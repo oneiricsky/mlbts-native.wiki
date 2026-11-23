@@ -1,5 +1,7 @@
 _This page is generated from `docs/map/regions/B-0x7000600000-0x7000bfffff.md` in the repo by `tools/wiki_build.py`. Edit the source, not this page._
 
+Part of [Game binary regions](Game-binary-regions).
+
 Map note, 1.0.20 addresses. Tags: [C] confirmed by a string, SDK symbol or documented fact shown in the index;
 [I] inferred from a strong pattern (neighbouring strings, callers, vtable roles); [H] guess, not checked.
 

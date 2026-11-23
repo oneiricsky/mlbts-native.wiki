@@ -1,5 +1,7 @@
 _This page is generated from `docs/map/regions/D-0x7001000000-0x70013fffff.md` in the repo by `tools/wiki_build.py`. Edit the source, not this page._
 
+Part of [Game binary regions](Game-binary-regions).
+
 Scope: 16 windows of 256 KB, about 4 MB, module `main`. Index-based notes only. Tags: [C] confirmed by a string, SDK
 symbol or documented fact; [I] inferred from a strong pattern; [H] guess. Generated C was read only for vtable
 structure and string-bearing handlers; most of the lifted code was not read.

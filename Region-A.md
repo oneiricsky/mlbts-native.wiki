@@ -1,5 +1,7 @@
 _This page is generated from `docs/map/regions/A-0x7000000000-0x70005fffff.md` in the repo by `tools/wiki_build.py`. Edit the source, not this page._
 
+Part of [Game binary regions](Game-binary-regions).
+
 Written from the local index only (`tools/map_find.py region`, `near`, `fn`, `str`; `work/map/index/*.jsonl`). No generated C was read and the game was not run. Tags: [C] confirmed by a string, SDK symbol or documented fact; [I] inferred from a strong pattern of neighbouring strings and callers; [H] guess.
 
 ## Summary

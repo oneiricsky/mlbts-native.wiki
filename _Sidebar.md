@@ -15,13 +15,17 @@ How it works
 - [Tracing playbook](Tracing-playbook)
 - [Dev harness and measuring](Dev-harness-and-measuring)
 
-Game binary regions
+<details><summary><b>Game binary regions</b></summary>
+
+- [Overview](Game-binary-regions)
 - [Region A](Region-A)
 - [Region B](Region-B)
 - [Region C](Region-C)
 - [Region D](Region-D)
 - [Region E](Region-E)
 - [Region F](Region-F)
+
+</details>
 
 Reference
 - [History and open questions](History-and-open-questions)

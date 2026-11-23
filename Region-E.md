@@ -1,7 +1,5 @@
 _This page is generated from `docs/map/regions/E-0x7001400000-0x70017fffff.md` in the repo by `tools/wiki_build.py`. Edit the source, not this page._
 
-Part of [Game binary regions](Game-binary-regions).
-
 Scope: 17,451 functions in 16 windows of 256 KB each, read from the local index (`work/map/index/`). Tags: [C] confirmed by a string, SDK symbol or direct structure; [I] inferred from a strong pattern; [H] guess.
 
 ## Summary

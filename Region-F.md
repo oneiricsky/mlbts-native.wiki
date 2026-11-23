@@ -1,7 +1,5 @@
 _This page is generated from `docs/map/regions/F-0x7001800000-end-and-sdk.md` in the repo by `tools/wiki_build.py`. Edit the source, not this page._
 
-Part of [Game binary regions](Game-binary-regions).
-
 Scope: the last part of `main` (0x7001800000 to 0x7001c22800, 14,539 generated functions), and the whole `sdk`
 module (40,069 functions, 19,260 with real names). Built from the local index (`work/map/index/`) with
 `tools/map_find.py`. No function bodies were read in full and the game was not run.

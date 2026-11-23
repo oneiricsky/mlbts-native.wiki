@@ -1,7 +1,5 @@
 _This page is generated from `docs/map/regions/C-0x7000c00000-0x7000ffffff.md` in the repo by `tools/wiki_build.py`. Edit the source, not this page._
 
-Part of [Game binary regions](Game-binary-regions).
-
 Built from the local index (`work/map/index`) with `tools/map_find.py region`, `near`, `fn`, `str`, `callers`, and
 the raw `function_strings.jsonl` and `vtables.jsonl`. Tags: [C] confirmed by a string, SDK symbol or documented fact;
 [I] inferred from a strong pattern; [H] guess. Generated C was not read for these functions, so behaviour claims rest

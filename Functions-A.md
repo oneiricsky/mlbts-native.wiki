@@ -4,6 +4,11 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 
 ## Named and string-bearing functions
 
+2,698 functions, in address order, folded in 256 KB bands. Open the band you need.
+
+<details>
+<summary>0x7000000000 – 0x700003ffff · 214 functions</summary>
+
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
 | 0x7000000010 | 0x160 | 0 | _init | exported symbol |
@@ -220,6 +225,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x700003a940 | 0x1210 | 2 | SCREAM audio code | strings name the library |
 | 0x700003be00 | 0x140 | 1 | uses "can't fopen" | string in the body |
 | 0x700003bf40 | 0x600 | 2 | uses "unknown image type" | string in the body |
+
+</details>
+<details>
+<summary>0x7000040000 – 0x700007ffff · 158 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000040b50 | 0x1d0 | 2 | stb_image helper: f_7000040d20 then f_7000040e90 | body read (batch salvage) |
 | 0x7000040d20 | 0x170 | 2 | stb_image code | strings name the library |
 | 0x7000041080 | 0x70 | 1 | uses "111 221 2222 11" | string in the body |
@@ -378,6 +390,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x7000074bb4 | 0xac | 1 | uses "eTextureFormat::k" | string in the body |
 | 0x7000074c60 | 0x4910 | 26 | uses "BC1_UNORM_NO_ALPHA" | string in the body |
 | 0x700007cf00 | 0x32b0 | 5 | uses "!A&,4" | string in the body |
+
+</details>
+<details>
+<summary>0x7000080000 – 0x70000bffff · 57 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000090100 | 0x14 | 1 | uses "vector" | string in the body |
 | 0x7000090164 | 0x1c | 1 | uses "vector" | string in the body |
 | 0x70000912ac | 0x14 | 4 | uses "vector" | string in the body |
@@ -435,6 +454,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x70000bebe4 | 0x58 | 22 | guarded getter for static 0x7002b14f0, built by f_70000bec3c | body read (batch 002) |
 | 0x70000bec3c | 0x64 | 1 | guarded init: static 0x7002b14e0 becomes a self-linked sentinel | body read (batch 002) |
 | 0x70000bff54 | 0x418 | 2 | uses "Loco Ring" | string in the body |
+
+</details>
+<details>
+<summary>0x70000c0000 – 0x70000fffff · 82 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70000c28f0 | 0x300 | 1 | memsets a work record then calls f_70000c2d48, f_70000c0e10, f_70000c2c14 | body read (batch 002) |
 | 0x70000c31c8 | 0x150 | 1 | allocates 0x1f8 bytes, calls f_70000c577c, sets fields, tail f_70005e6830 | body read (batch 002) |
 | 0x70000c3318 | 0x74 | 1 | frees and clears global 0x7002b13f10, tail f_70005e69d0 | body read (batch 002) |
@@ -517,6 +543,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x70000fdfa4 | 0x2d8 | 0 | uses "hasIntervals = %d, bCanEval = %d " | string in the body |
 | 0x70000fe27c | 0x40 | 0 | uses "pClient->NeedsRefresh = %d, nIntervals = %d " | string in the body |
 | 0x70000ff3e0 | 0x2f0 | 1 | allocates and clears a table with MemAlign/memset, fills via f_70000ff6d0 | body read (batch 004) |
+
+</details>
+<details>
+<summary>0x7000100000 – 0x700013ffff · 68 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000100440 | 0x160 | 1 | grows vector by count/3 using MemAlign, frees old via f_7000102d18 | body read (batch 004) |
 | 0x70001005a0 | 0xe0 | 3 | reserves vector capacity for x1 elements via MemAlign | body read (batch 004) |
 | 0x7000101090 | 0x5bc | 0 | uses "pClient->CanResort = %d, bFirstSort = %d " | string in the body |
@@ -585,6 +618,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x7000136018 | 0xa08 | 1 | change-of-direction test step calling f_7000104990 and five helpers | body read (batch 006) |
 | 0x700013742c | 0x6d8 | 0 | uses "Working ring" | string in the body |
 | 0x700013d280 | 0x130 | 2 | vector-like container operation using MemAlign allocator, 64-bit compares | body read (batch 006) |
+
+</details>
+<details>
+<summary>0x7000140000 – 0x700017ffff · 15 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70001525a4 | 0x5a0 | 1 | pitch-count tracking step; caller logs PitchesThisAB | body read (batch 006) |
 | 0x70001549c8 | 0x2d4 | 1 | windup start handling calling f_7000154c9c and five helpers | body read (batch 006) |
 | 0x7000155ad0 | 0x144 | 3 | lazy static initialisation guarded by __cxa_guard_acquire | body read (batch 006) |
@@ -600,6 +640,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x7000175b0c | 0x698 | 2 | uses "Loco Ring" | string in the body |
 | 0x7000178ca0 | 0x2e4 | 9 | uses "Working ring" | string in the body |
 | 0x700017c9d0 | 0x7bc | 4 | uses "Canned deflection" | string in the body |
+
+</details>
+<details>
+<summary>0x7000180000 – 0x70001bffff · 50 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70001810cc | 0x574 | 5 | uses "Throw Ring" | string in the body |
 | 0x7000188a40 | 0xc8 | 3 | validates throw-ring argument then calls f_700025a7c0 | body read (batch 008) |
 | 0x700018b2b8 | 0x260 | 1 | uses "Emotion pitcher back up" | string in the body |
@@ -650,6 +697,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x70001b811c | 0x108 | 1 | uses "working throw ring" | string in the body |
 | 0x70001bb674 | 0x14c | 2 | uses "working throw ring" | string in the body |
 | 0x70001bb974 | 0x1eb0 | 1 | uses "Working" | string in the body |
+
+</details>
+<details>
+<summary>0x70001c0000 – 0x70001fffff · 35 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70001c0c9c | 0x40 | 1 | rebuilds the record with f_70001b3ea0 then formats a from-to message | body read (batch 009) |
 | 0x70001c0cdc | 0x18c | 2 | resets the three play-candidate tag rings at +0x0, +0xf28, +0x1e50 | body read (batch 009) |
 | 0x70001c0e68 | 0x25c | 1 | uses "play candidate tag ring" | string in the body |
@@ -685,6 +739,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x70001fe3e4 | 0x2dc | 1 | uses "Intentional Walk" | string in the body |
 | 0x70001fe6c0 | 0x1900 | 1 | uses "Two-Run Home Run" | string in the body |
 | 0x70001fffc0 | 0x84 | 30 | formats into a 32-byte buffer with vsnprintf | body read (batch 010) |
+
+</details>
+<details>
+<summary>0x7000200000 – 0x700023ffff · 44 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000200044 | 0x84 | 113 | formats into a 64-byte buffer with vsnprintf | body read (batch 010) |
 | 0x70002000c8 | 0xd0 | 1 | zeroes a 0x108-byte block, frees it, tail f_70005e6830 | body read (batch 010) |
 | 0x70002001a0 | 0xc0 | 1 | resets the vector at +0x218/+0x210 and frees +0x228 | body read (batch 010) |
@@ -729,6 +790,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x700023f7b0 | 0x1e0 | 1 | allocates an aligned array, parses values via f_700023fb80/f_700023fe60 | body read (batch 012) |
 | 0x700023f990 | 0x150 | 1 | scans a string and allocates an array of its length | body read (batch 012) |
 | 0x700023fb80 | 0x2e0 | 1 | allocates an array then decodes via f_7000240110 and f_70002403d0 | body read (batch 012) |
+
+</details>
+<details>
+<summary>0x7000240000 – 0x700027ffff · 75 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000241160 | 0x230 | 1 | computes a rotation with sinf/cosf and f_70013f16e0 | body read (batch 012) |
 | 0x7000241c00 | 0x3b0 | 2 | uses "crouch-to-run" | string in the body |
 | 0x7000243b30 | 0x78 | 1 | constructs 0x18-byte object with +0xc=0x7ffffffff, calls f_70000cc4bc | body read (batch 013) |
@@ -804,6 +872,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x700027e570 | 0x3cc | 3 | uses "STRIDE CANCEL" | string in the body |
 | 0x700027ee3c | 0xbe8 | 2 | uses "StepOut Idle" | string in the body |
 | 0x700027fdf0 | 0x340 | 1 | uses "Bunt Unset" | string in the body |
+
+</details>
+<details>
+<summary>0x7000280000 – 0x70002bffff · 57 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x700028053c | 0x730 | 2 | uses "Swing Practice" | string in the body |
 | 0x7000280ce4 | 0x718 | 1 | uses "Take Pitch Walk Mistake" | string in the body |
 | 0x70002814a8 | 0x15c | 1 | uses "BatterCheckSwingRing" | string in the body |
@@ -861,6 +936,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x70002bf1f4 | 0x214 | 2 | uses "Avoid outfielder" | string in the body |
 | 0x70002bf884 | 0x53c | 2 | uses "RoleCutoff working ring" | string in the body |
 | 0x70002bfdc0 | 0xccc | 1 | uses "to idle" | string in the body |
+
+</details>
+<details>
+<summary>0x70002c0000 – 0x70002fffff · 95 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70002c0a8c | 0x7cc | 1 | uses "Hit reaction" | string in the body |
 | 0x70002c1258 | 0x150 | 1 | uses "Duck idle" | string in the body |
 | 0x70002c13a8 | 0x144 | 1 | uses "Un-duck" | string in the body |
@@ -956,6 +1038,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x70002ff960 | 0xf4 | 1 | reads +0x8f0 and +0xd08, allocates with operator new | body read (batch 016) |
 | 0x70002ffaf4 | 0x130 | 0 | computes atan2f for a heading | body read (batch 016) |
 | 0x70002ffc24 | 0xa0 | 0 | atan2f on vectors read from +0x718 | body read (batch 016) |
+
+</details>
+<details>
+<summary>0x7000300000 – 0x700033ffff · 59 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70003016e0 | 0xec | 1 | destroys +0x20 sub-object then frees via tail | body read (batch 016) |
 | 0x700030182c | 0xd20 | 0 | uses "Branch reaction tagged out" | string in the body |
 | 0x700030254c | 0x2fc | 1 | uses "Branch reaction at base" | string in the body |
@@ -1015,6 +1104,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x700033d7cc | 0x100 | 0 | virtual slot 2: atan2f angle then f_70003406a0 | body read (batch 018) |
 | 0x700033d8d0 | 0x144 | 0 | virtual call vtable+0xb8, atan2f, then f_70003406a0 | body read (batch 018) |
 | 0x700033da38 | 0x118 | 0 | atan2f with 0.6 constant then f_70003406a0 | body read (batch 018) |
+
+</details>
+<details>
+<summary>0x7000340000 – 0x700037ffff · 59 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x700034101c | 0x1a4 | 1 | virtual call vtable+0xb0, atan2f, then f_70003406a0 | body read (batch 018) |
 | 0x70003419d8 | 0x1e4 | 9 | computes atan2f angle pair, stores result at +0x28 | body read (batch 018) |
 | 0x7000342960 | 0x608 | 0 | uses "Working ring" | string in the body |
@@ -1074,6 +1170,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x7000378c64 | 0x29c | 11 | copies a 0xa0-byte record then runs two catch update paths | body read (batch 020) |
 | 0x7000379ea0 | 0x14d0 | 5 | uses "Canned catch" | string in the body |
 | 0x700037db00 | 0x18d4 | 2 | uses "Catcher to-ready trans" | string in the body |
+
+</details>
+<details>
+<summary>0x7000380000 – 0x70003bffff · 58 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000384a60 | 0x8c0 | 2 | uses "Throw" | string in the body |
 | 0x7000385a04 | 0x7dc | 2 | uses "Working" | string in the body |
 | 0x7000386640 | 0x1290 | 2 | uses "Pre-canned-catch duration idle" | string in the body |
@@ -1132,6 +1235,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x70003b12a8 | 0x80 | 2 | tests +0x8==0x17 then memcpy and virtual tail dispatch | body read (batch 021) |
 | 0x70003bac38 | 0x134 | 1 | queries three getters, builds an object, then frees it | body read (batch 021) |
 | 0x70003bf600 | 0x500 | 2 | uses "/135+" | string in the body |
+
+</details>
+<details>
+<summary>0x70003c0000 – 0x70003fffff · 210 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70003c07d0 | 0x20 | 1 | clears the 0x104-stride entry at +0x1f4 via memset | body read (batch 021) |
 | 0x70003c07f0 | 0xe0 | 1 | uses "CROSS\AI\RTTS_AHD\" | string in the body |
 | 0x70003c08d0 | 0x50 | 1 | memset 0x320 bytes at +0x5d88 then a big rebuild | body read (batch 021) |
@@ -1342,6 +1452,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x70003fc9d0 | 0xae0 | 1 | memsets 0x1600 bytes then loads RTTS data | body read (batch 024) |
 | 0x70003fd558 | 0x290 | 1 | validates player position, reports via f_70006ac344 | body read (batch 024) |
 | 0x70003fd900 | 0xdc | 1 | reads player slot +0x38, validates, error via f_70006ac344 | body read (batch 024) |
+
+</details>
+<details>
+<summary>0x7000400000 – 0x700043ffff · 62 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000401450 | 0x1e68 | 1 | uses "College equipment reward type (college %d): %d " | string in the body |
 | 0x700040353c | 0xc4 | 1 | clears 0x240 bytes, formats game time and teams, calls f_70004046f0 | body read (batch 025-a) |
 | 0x7000403600 | 0x10f0 | 2 | uses "gameTime: %s, homeTeam: %s, awayTeam: %s " | string in the body |
@@ -1404,6 +1521,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x700043e518 | 0xfc | 3 | triggers client mission for non-negative id, calls f_7000a317ec | body read (batch 027) |
 | 0x700043ec60 | 0x520 | 2 | large attribute apply with no-attribute error log | body read (batch 027) |
 | 0x700043fe00 | 0x324 | 3 | clears stat block, loads attributes, logs amounts via f_7000441c60 | body read (batch 027) |
+
+</details>
+<details>
+<summary>0x7000440000 – 0x700047ffff · 204 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70004410c0 | 0xba0 | 4 | uses "dynamic_source_id" | string in the body |
 | 0x7000441c60 | 0x700 | 1 | uses "amount: %s, attribute: %s, desc: %s " | string in the body |
 | 0x7000442360 | 0xbf0 | 1 | uses "pitch ID: %s, pitch attr ID: %s, pitch attr starting val: %s " | string in the body |
@@ -1608,6 +1732,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x700047f10c | 0x84 | 66 | printf-style formatter calling vsnprintf then NUL-terminating | body read (batch 030) |
 | 0x700047f4ac | 0x38 | 2 | uses "%d lbs" | string in the body |
 | 0x700047f4e4 | 0x5c | 4 | uses "%d'%d''" | string in the body |
+
+</details>
+<details>
+<summary>0x7000480000 – 0x70004bffff · 259 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70004807d8 | 0x88 | 2 | formats a signed number with snprintf | body read (batch 030) |
 | 0x7000480860 | 0x120 | 3 | builds contract text with $%.1fM via f_70004babc8 | body read (batch 030) |
 | 0x7000480980 | 0x3d8 | 3 | uses "%s %s" | string in the body |
@@ -1867,6 +1998,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x70004bf2e0 | 0x740 | 0 | uses "universal_profile.update_currency" | string in the body |
 | 0x70004bfa20 | 0x3e4 | 0 | uses "Failed to exit screen. Stack count greater than expected [%d]" | string in the body |
 | 0x70004bfe08 | 0x10a4 | 1 | uses "free_input_start" | string in the body |
+
+</details>
+<details>
+<summary>0x70004c0000 – 0x70004fffff · 212 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70004c1048 | 0x24 | 0 | destroys node then frees it in vtable slot 1 | body read (batch 032) |
 | 0x70004c106c | 0x34 | 0 | adjusts -0x8, destroys, frees, tails f_70004c10a0 | body read (batch 032) |
 | 0x70004c1440 | 0x8c | 1 | reads vtable slot +0x20 of +0x2a0 then strncpy | body read (batch 032) |
@@ -2079,6 +2217,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x70004ffc1c | 0x154 | 1 | uses "%s %s" | string in the body |
 | 0x70004ffd94 | 0xc | 0 | uses "GameInProgressView" | string in the body |
 | 0x70004fff60 | 0x190 | 1 | uses "NUM_FILES_DEVICE" | string in the body |
+
+</details>
+<details>
+<summary>0x7000500000 – 0x700053ffff · 205 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70005002ac | 0x190 | 0 | uses "DEVICE" | string in the body |
 | 0x7000500920 | 0x498 | 0 | uses "%a %b %d %H:%M:%S %Y" | string in the body |
 | 0x7000500ddc | 0xc | 0 | uses "DebugSaveDataTransfer" | string in the body |
@@ -2284,6 +2429,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x700053f500 | 0x66c | 3 | builds regex repetition node with operator new, throws regex_error | body read (batch 035) |
 | 0x700053fb6c | 0x54 | 3 | initialises locale facets and clears fields +0x8/+0x30 | body read (batch 035) |
 | 0x700053fc80 | 0x14 | 8 | uses "regex_error was thrown in -fno-exceptions mode" | string in the body |
+
+</details>
+<details>
+<summary>0x7000540000 – 0x700057ffff · 117 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000540580 | 0x14 | 2 | uses "regex_error was thrown in -fno-exceptions mode" | string in the body |
 | 0x7000540650 | 0x14 | 8 | uses "regex_error was thrown in -fno-exceptions mode" | string in the body |
 | 0x7000540c30 | 0x14 | 6 | uses "regex_error was thrown in -fno-exceptions mode" | string in the body |
@@ -2401,6 +2553,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x700057f1bc | 0x264 | 1 | constructs a statistics object and registers its table via f_700057f740 | body read (batch 037) |
 | 0x700057f420 | 0x320 | 2 | builds stat-entry map with std::string keys starting at +0x158 | body read (batch 037) |
 | 0x700057f740 | 0x950 | 1 | uses "Contact Hits (Perfect-Perfect)^n^" | string in the body |
+
+</details>
+<details>
+<summary>0x7000580000 – 0x70005bffff · 161 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000580830 | 0x850 | 1 | uses "Contact Hits (Perfect-Perfect)^n^" | string in the body |
 | 0x7000581340 | 0x3a0 | 1 | rehashes table: picks next prime size and redistributes buckets | body read (batch 037) |
 | 0x7000581eb0 | 0x3a0 | 1 | rehashes table: picks next prime and redistributes buckets | body read (batch 037) |
@@ -2562,6 +2721,13 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x70005beec0 | 0x90 | 12 | uses "Texture" | string in the body |
 | 0x70005bf000 | 0x130 | 2 | constructs a Flux class-broker handle from +0x1f8 | body read (batch 039) |
 | 0x70005bf544 | 0x24 | 0 | deleting destructor: f_70005bf130 then free | body read (batch 039) |
+
+</details>
+<details>
+<summary>0x70005c0000 – 0x70005fffff · 142 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70005c00e0 | 0xd4 | 4 | copies a 0x40-byte name into +0x98 with strncpy | body read (batch 039) |
 | 0x70005c0260 | 0x518 | 1 | decodes a stream, logging failures with %s and %d | body read (batch 039) |
 | 0x70005c0798 | 0x78 | 0 | broadcasts a method call via Method_Broadcaster at +0x220 | body read (batch 039) |
@@ -2704,6 +2870,8 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 2,698 car
 | 0x70005ff210 | 0xe0 | 2 | nlohmann JSON code | strings name the library |
 | 0x70005ff2f0 | 0x1b8 | 2 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x70005ff4f0 | 0x20 | 4 | uses "vector" | string in the body |
+
+</details>
 
 ## Functions by shape
 

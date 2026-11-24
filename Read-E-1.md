@@ -1,6 +1,11 @@
 _This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
-Region E, part 1 of 3: 3500 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+Region E, part 1 of 3: **3,500 functions** read from their own code (215 confirmed by a string or a named callee, 3,275 inferred from the operations, 10 guesses). These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+
+Rows are in address order and folded in 256 KB bands; open the band you need. The columns are the address, the role in plain words, and the tag that says how the reader justified it.
+
+<details>
+<summary>0x7001400000 – 0x700143ffff · 381 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -385,6 +390,13 @@ Region E, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x700143fc00 | tests the +0x808 table entry and calls f_700012cedc | I |
 | 0x700143fd00 | checks kind 6 then a nested byte equal to 0x0a | I |
 | 0x700143fe10 | large dispatcher rebuilding motion objects by kind at +0x8 | I |
+
+</details>
+<details>
+<summary>0x7001440000 – 0x700147ffff · 800 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70014404f0 | tests the +0x9e8 table byte for the node | I |
 | 0x7001440540 | constructs a vector: zeroes the header, allocates and memmoves | C |
 | 0x70014405d0 | predicate: kind +0x8 is 1 and nested byte set, variant 1 | I |
@@ -1185,6 +1197,13 @@ Region E, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x700147f5a0 | advances state +0x60 and runs f_700147f3f4/f_700147f694 helpers | I |
 | 0x700147f694 | large animation tick calling f_7001385bcc and f_7001346e24 | I |
 | 0x700147fbc0 | heavy update reading +0x80/+0x98, writing state +0x60 | I |
+
+</details>
+<details>
+<summary>0x7001480000 – 0x70014bffff · 425 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001480290 | sets flag +0xe1 and calls predicates f_70014803f0/510/630 | I |
 | 0x7001480348 | destructor: installs vtable, frees +0x68 when +0xe3 set | I |
 | 0x700148039c | scalar deleting destructor: frees +0x68 then the object | I |
@@ -1610,6 +1629,13 @@ Region E, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x70014bfb20 | compares element counts and returns 0/1 status | I |
 | 0x70014bfc24 | writes record via f_7000a00ea8 then f_70014bfed0 | I |
 | 0x70014bfed0 | appends entries with f_70008e5630 and grows capacity | I |
+
+</details>
+<details>
+<summary>0x70014c0000 – 0x70014fffff · 501 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70014c001c | memsets 0x151 bytes and installs vtable from +0xc90 | I |
 | 0x70014c0038 | validates record: f_700092ce50 then f_7000a006f0 | I |
 | 0x70014c0260 | reads record via f_700092ae20 then f_7000a00ea8 | I |
@@ -2111,6 +2137,13 @@ Region E, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x70014ffc50 | constructor: vtable at +0, zeroes +0x8 through +0x1c | I |
 | 0x70014fffc4 | constructor: vtable at +0, zeroes +0x8 through +0x50 | I |
 | 0x70014ffff8 | vtable slot 2: serialises byte +0x8 into stream buffer | I |
+
+</details>
+<details>
+<summary>0x7001500000 – 0x700153ffff · 673 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001500194 | vtable slot 3: deserialises a byte into +0x8, forwards f_70014ce850 | I |
 | 0x70015003a4 | constructor: vtable at +0, zeroes +0x8 through +0x20 | I |
 | 0x70015003c4 | vtable slot 2: writes byte +0x8, advances stream by 8 | I |
@@ -2784,6 +2817,13 @@ Region E, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x700153fe00 | sets vtable global+0x208, tests flag +0x20, walks +0x30 | I |
 | 0x700153fee0 | sets vtable, tests the +0x20 flag, releases the object | I |
 | 0x700153ffbc | releases the object via f_7001541118 | I |
+
+</details>
+<details>
+<summary>0x7001540000 – 0x700157ffff · 336 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001540164 | initialises MD5 state: constants 0x67452301 and 0xefcdab89 at +0x10 | I |
 | 0x700154019c | initialises MD5 state words +0x10 and +0x18, clears +0x8 | I |
 | 0x70015401cc | frees the MD5 context after f_70015401c8 | I |
@@ -3120,6 +3160,13 @@ Region E, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x700157fed0 | reads +0x28 of two objects then calls f_700156bdc0 | I |
 | 0x700157ff30 | forwards +0x28 and flag 2 to f_7001580980 | I |
 | 0x700157ff40 | vtable slot 0 forwards +0x28 to f_7001569e50 | I |
+
+</details>
+<details>
+<summary>0x7001580000 – 0x70015bffff · 384 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70015808d0 | vtable slot 3 forwards +0x28 to f_7001561e60 | I |
 | 0x7001580920 | vtable slot 1 forwards +0x28 to f_700156a370 | I |
 | 0x70015816a0 | returns constant 32 | I |
@@ -3504,3 +3551,5 @@ Region E, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x70015b1a30 | zeroes and compares state through four helpers, then f_70015c5960 | I |
 | 0x70015b1ad0 | returns x0 + 0x848 (fixed table-slot pointer) | I |
 | 0x70015b1ae0 | returns x0 + 0x8a0 (fixed table-slot pointer) | I |
+
+</details>

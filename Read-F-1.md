@@ -1,6 +1,11 @@
 _This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
-Region F, part 1 of 2: 3500 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+Region F, part 1 of 2: **3,500 functions** read from their own code (232 confirmed by a string or a named callee, 3,261 inferred from the operations, 7 guesses). These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+
+Rows are in address order and folded in 256 KB bands; open the band you need. The columns are the address, the role in plain words, and the tag that says how the reader justified it.
+
+<details>
+<summary>0x7001800000 – 0x700183ffff · 940 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -944,6 +949,13 @@ Region F, part 1 of 2: 3500 functions read from their own code. These are leads,
 | 0x700183f4d0 | sums six attribute values with a float constant | I |
 | 0x700183f5d0 | sums attribute values into f_7001839650 with float constants | I |
 | 0x700183f6e4 | one-time init calls f_700183dd60, returns static +0xaf0 | C |
+
+</details>
+<details>
+<summary>0x7001840000 – 0x700187ffff · 812 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001843bc4 | constructs six sub-objects, clears pointer at +0x58 | I |
 | 0x7001843c64 | packs x1 3 bits and x2 2 bits into +0x7c, clears +0x90 | I |
 | 0x7001843c8c | clears bit 51 of +0x7c, zeroes +0xa7, sets +0xa3=0x43ff | I |
@@ -1756,6 +1768,13 @@ Region F, part 1 of 2: 3500 functions read from their own code. These are leads,
 | 0x700187f930 | formats '%d x%d' text and calls f_70013f16e0 | I |
 | 0x700187fe90 | calls f_70008e4170, guards sign, reads object+0x920 | I |
 | 0x700187ff10 | calls f_70008e4170 then scans +0x920 with constant 0x6db7 | I |
+
+</details>
+<details>
+<summary>0x7001880000 – 0x70018bffff · 479 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001880020 | same as 0x700187ff10: scans +0x920 after f_70008e4170 | I |
 | 0x7001880124 | calls f_70008e4170, guards sign, reads +0x920 | I |
 | 0x70018801a4 | calls f_70008e4170 then long +0x920 walk (1046 ops) | I |
@@ -2235,6 +2254,13 @@ Region F, part 1 of 2: 3500 functions read from their own code. These are leads,
 | 0x70018bf790 | vtable slot 954: clears fields at +0x160 and rehashes via f_70018bf1c0 | I |
 | 0x70018bf9a0 | writes the string member to the ostream, else f_7000017780 | I |
 | 0x70018bf9f8 | builds a setRelativePathDirectoryRequest from the string at +0x248 | C |
+
+</details>
+<details>
+<summary>0x70018c0000 – 0x70018fffff · 416 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70018c07a0 | serialises request fields into a stream, frees the temporaries | I |
 | 0x70018c0a90 | bucket lookup: hashes the 32-bit key and returns the matching node | H |
 | 0x70018c0bd0 | hash-table insert: bucket via popcount, link node, set used byte | I |
@@ -2651,6 +2677,13 @@ Region F, part 1 of 2: 3500 functions read from their own code. These are leads,
 | 0x70018ffa20 | forwards a sub-range to f_70018e03d0 | I |
 | 0x70018ffb30 | loops within a range then calls f_70018e03d0 | I |
 | 0x70018ffd10 | computes log-scaled values over the block | I |
+
+</details>
+<details>
+<summary>0x7001900000 – 0x700193ffff · 230 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001900030 | computes a clamped 0x7fe0/0x4000 ratio then tails | I |
 | 0x7001900120 | compares sizes then calls f_70018dff40 | I |
 | 0x7001900210 | cosine window table generator | I |
@@ -2881,6 +2914,13 @@ Region F, part 1 of 2: 3500 functions read from their own code. These are leads,
 | 0x700193bdb0 | checks slot list +0xd00..+0xd08 non-empty, calls f_70019fb430 | I |
 | 0x700193be40 | compares bounding floats +0xce8, +0xcf0, +0xd68, returns flag | I |
 | 0x700193bf80 | top-level prop rebuild: allocates, calls f_70019263d0 and f_70019eea88 | I |
+
+</details>
+<details>
+<summary>0x7001940000 – 0x700197ffff · 224 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70019403b8 | destructor: resets vtable +0x270, frees block at +0x48 | I |
 | 0x70019404b4 | constructor: sets vtable +0x210, zeroes members +0x10..+0xb4 | I |
 | 0x70019405a4 | deleting destructor: f_70019404f0 then operator delete | I |
@@ -3105,6 +3145,13 @@ Region F, part 1 of 2: 3500 functions read from their own code. These are leads,
 | 0x700197fb5c | frees the +0x10 buffer through the memory pool | I |
 | 0x700197fcf0 | releases the +0x10 buffer and zeroes the length | I |
 | 0x700197fe84 | frees the +0x10 array with the pool allocator | I |
+
+</details>
+<details>
+<summary>0x7001980000 – 0x70019bffff · 335 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001980020 | allocates the entry vector at +0x30 and fills it via f_70019802b0 | I |
 | 0x70019802b0 | computes the entry's float bounds from +0x84/+0x8c with span 24.0 | I |
 | 0x7001980460 | inserts a terrain cell: queries f_7001988910 and copies its vector | I |
@@ -3440,6 +3487,13 @@ Region F, part 1 of 2: 3500 functions read from their own code. These are leads,
 | 0x70019bf370 | allocates an array and fills it with sinf/cosf values | I |
 | 0x70019bf520 | generates a sin/cos point ring into a vector via f_700193338c | I |
 | 0x70019bf840 | builds a sin/cos sampled array with operator new and frees old | I |
+
+</details>
+<details>
+<summary>0x70019c0000 – 0x70019fffff · 64 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70019c000c | zero-initialises the object and sets the u16 at +0xed to 1 | I |
 | 0x70019c0050 | destroys objects at +0x0 and +0x20, clears +0x100 | I |
 | 0x70019c01a0 | hex sampling loop: operator new[], sinf/cosf, f_700131c118 | I |
@@ -3504,3 +3558,5 @@ Region F, part 1 of 2: 3500 functions read from their own code. These are leads,
 | 0x70019c8a24 | vtable slot 1 teardown: two releases then free via f_7000607480 | I |
 | 0x70019c8a88 | vtable slot 4: allocates a 0x30-byte node for this broadcaster | I |
 | 0x70019c8b38 | vtable slot 1 teardown: two releases then free via f_7000607a80 | I |
+
+</details>

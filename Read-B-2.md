@@ -1,6 +1,11 @@
 _This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
-Region B, part 2 of 4: 3500 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+Region B, part 2 of 4: **3,500 functions** read from their own code (270 confirmed by a string or a named callee, 3,213 inferred from the operations, 17 guesses). These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+
+Rows are in address order and folded in 256 KB bands; open the band you need. The columns are the address, the role in plain words, and the tag that says how the reader justified it.
+
+<details>
+<summary>0x7000780000 – 0x70007bffff · 331 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -335,6 +340,13 @@ Region B, part 2 of 4: 3500 functions read from their own code. These are leads,
 | 0x70007bf970 | type-0xd handler reading +0x8 then f_7000755120 | I |
 | 0x70007bfaa0 | type-0xd handler formatting %s (%s) via f_70006fa860 | C |
 | 0x70007bfbb0 | large type-0xd handler testing flag at +0x8 | I |
+
+</details>
+<details>
+<summary>0x70007c0000 – 0x70007fffff · 870 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70007c0210 | loops 30 times calling f_70007457b0 per index | I |
 | 0x70007c0280 | type-0xd handler with 409 ops calling six helpers | I |
 | 0x70007c08f0 | type-0xd handler calling five helpers | I |
@@ -1205,6 +1217,13 @@ Region B, part 2 of 4: 3500 functions read from their own code. These are leads,
 | 0x70007ff2a0 | finds the entry by +0xe8 and calls f_700080d0b0 | I |
 | 0x70007ff490 | computes an element value from +0x26 via f_70007f22a4 and f_7000803630 | I |
 | 0x70007ff6a0 | huge routine ending in a tail call to f_70008026f0 | I |
+
+</details>
+<details>
+<summary>0x7000800000 – 0x700083ffff · 391 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70008000a0 | checks the +0xe8 count then calls f_7000801bb0 and f_70007fded4 | I |
 | 0x7000800180 | large layout routine running f_70007f36e8 then f_7000809080 | I |
 | 0x7000800780 | twin layout routine using f_70007f3c68 and f_70007e62d4 | I |
@@ -1596,6 +1615,13 @@ Region B, part 2 of 4: 3500 functions read from their own code. These are leads,
 | 0x700083f99c | compares float +0xac then updates layout via f_70007d57a0 | I |
 | 0x700083fec8 | tests bit10 of +0x35, compares +0xa4 with zero | I |
 | 0x700083ffb0 | tests bit10 of +0x35, compares +0xac with zero | I |
+
+</details>
+<details>
+<summary>0x7000840000 – 0x700087ffff · 479 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000840098 | tests bit10 of +0x35, compares +0xa0 with zero | I |
 | 0x700084017c | tests bit10 of +0x35, compares +0xa8 with zero | I |
 | 0x7000840260 | reads flags +0x26, calls f_70007f22a4 and f_700083bab8 | I |
@@ -2075,6 +2101,13 @@ Region B, part 2 of 4: 3500 functions read from their own code. These are leads,
 | 0x700087ff1c | forwards to f_700087fa80 then inserts the +0x30 sub-object | I |
 | 0x700087ff50 | forwards to f_700087fa90 then inserts the +0x30 sub-object | I |
 | 0x700087ff84 | inserts a node and stores it at +0x410, freeing the old | I |
+
+</details>
+<details>
+<summary>0x7000880000 – 0x70008bffff · 779 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70008800bc | adds x2 to the counter at +0x8 | I |
 | 0x70008800d4 | subtracts x1 from the counter at +0x8 | I |
 | 0x70008800ec | adds x1 to the counter at +0x8 | I |
@@ -2854,6 +2887,13 @@ Region B, part 2 of 4: 3500 functions read from their own code. These are leads,
 | 0x70008bfd60 | destructor: sets vtable from +0x940, destroys members | I |
 | 0x70008bfe70 | allocates 0x40 bytes, fills vector, deletes via f_70008bffa4 | C |
 | 0x70008bffb0 | string compare with memcmp against key from f_7001539890 | C |
+
+</details>
+<details>
+<summary>0x70008c0000 – 0x70008fffff · 406 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70008c01f0 | second memcmp-based key lookup over larger object | C |
 | 0x70008c03f0 | vtable slot 3: memcmp comparison of list at +0x88 | C |
 | 0x70008c04e0 | vtable slot 21: memcmp comparison of list at +0x88 | C |
@@ -3260,6 +3300,13 @@ Region B, part 2 of 4: 3500 functions read from their own code. These are leads,
 | 0x70008fac54 | vtable slot 1 destructor: calls f_70008fac50 then frees this | I |
 | 0x70008fac78 | large handler storing an int arg, calls f_7000df0aa0 | I |
 | 0x70008fff54 | frees pointer +0x270 and resets with f_70015411d0 | I |
+
+</details>
+<details>
+<summary>0x7000900000 – 0x700093ffff · 244 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000901aa0 | updates party state via f_70009b5754 and f_70009b5d1c | I |
 | 0x7000901e18 | reads dword +0x58cc behind the pointer at +0xcb0 | I |
 | 0x7000901f34 | looks up id 0xd06 in the map at +0x6c0 | I |
@@ -3504,3 +3551,5 @@ Region B, part 2 of 4: 3500 functions read from their own code. These are leads,
 | 0x700092e410 | indexed getter for the 0x18-entry option array at +0x130 | I |
 | 0x700092e42c | indexed setter for the option array at +0x130 | I |
 | 0x700092e440 | indexed getter for the option array at +0x194 | I |
+
+</details>

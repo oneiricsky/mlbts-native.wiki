@@ -4,6 +4,11 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 2,672 car
 
 ## Named and string-bearing functions
 
+2,672 functions, in address order, folded in 256 KB bands. Open the band you need.
+
+<details>
+<summary>0x7000c00000 – 0x7000c3ffff · 402 functions</summary>
+
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
 | 0x7000c0006c | 0x1e8 | 0 | uses "PlayerCardPrevBigBoardPlayer" | string in the body |
@@ -408,6 +413,13 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 2,672 car
 | 0x7000c3fe6c | 0xa4 | 0 | uses "team_id" | string in the body |
 | 0x7000c3ff10 | 0xec | 0 | uses "raid_team_id" | string in the body |
 | 0x7000c3fffc | 0xc8 | 0 | uses "raid_success" | string in the body |
+
+</details>
+<details>
+<summary>0x7000c40000 – 0x7000c7ffff · 297 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000c4014c | 0x24 | 0 | deleting destructor: runs f_7000c40114 then frees the object | body read (batch 099) |
 | 0x7000c401cc | 0x318 | 0 | uses "Resume Draft" | string in the body |
 | 0x7000c404e4 | 0xc | 0 | uses "r_Progress" | string in the body |
@@ -705,6 +717,13 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 2,672 car
 | 0x7000c7fd30 | 0x88 | 0 | uses "PlayerCardPrevLeftPlayer" | string in the body |
 | 0x7000c7fdb8 | 0x88 | 0 | uses "PlayerCardPrevRightPlayer" | string in the body |
 | 0x7000c7ffb0 | 0x118 | 1 | uses "IS_TEAM_FREE_AGENT" | string in the body |
+
+</details>
+<details>
+<summary>0x7000c80000 – 0x7000cbffff · 303 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000c807d0 | 0x264 | 1 | uses "PMLTable" | string in the body |
 | 0x7000c816e0 | 0x38c | 2 | sorts a table with qsort and reports duplicates through f_7000720980 | body read (batch 101) |
 | 0x7000c81a6c | 0x188 | 1 | reads option 0x13, compares to 3, fills EMPTY placeholder strings | body read (batch 101) |
@@ -1008,6 +1027,13 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 2,672 car
 | 0x7000cbf178 | 0xc | 0 | uses "TodaysGames" | string in the body |
 | 0x7000cbfb2c | 0xc | 0 | uses "RTTS_Anywhere_Base" | string in the body |
 | 0x7000cbfb70 | 0x38 | 1 | uses "DUMMY" | string in the body |
+
+</details>
+<details>
+<summary>0x7000cc0000 – 0x7000cfffff · 231 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000cc01bc | 0x38 | 0 | uses "HOME" | string in the body |
 | 0x7000cc01f4 | 0x15c | 0 | uses "positionplayer" | string in the body |
 | 0x7000cc0360 | 0x17c | 1 | uses "HAVE_INDUCTEES" | string in the body |
@@ -1239,6 +1265,13 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 2,672 car
 | 0x7000cfeff0 | 0x35c | 1 | clears 0x200-byte buffer, rebuilds list from +0x4c | body read (batch 106) |
 | 0x7000cffca0 | 0x1f0 | 5 | uses "^c%d^" | string in the body |
 | 0x7000cffe90 | 0x23c | 11 | sorts and rebuilds player list using qsort | body read (batch 106) |
+
+</details>
+<details>
+<summary>0x7000d00000 – 0x7000d3ffff · 167 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000d000cc | 0x484 | 1 | uses "TradeDetails_Exit" | string in the body |
 | 0x7000d00550 | 0x440 | 13 | uses "%.2fM" | string in the body |
 | 0x7000d00990 | 0x370 | 2 | uses "^c%d^" | string in the body |
@@ -1406,6 +1439,13 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 2,672 car
 | 0x7000d3f000 | 0x65c | 1 | uses "GameSceneBase Pool" | string in the body |
 | 0x7000d3f8e8 | 0x260 | 1 | uses "LHCM%d" | string in the body |
 | 0x7000d3fe18 | 0x14 | 9 | uses "basic_string" | string in the body |
+
+</details>
+<details>
+<summary>0x7000d40000 – 0x7000d7ffff · 96 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000d47cd0 | 0x44 | 2 | logs HInning then stores +0x20 and calls f_7001824c18 | body read (batch 108) |
 | 0x7000d493a0 | 0x394 | 4 | logs Score: %d to %d then 193-op state update | body read (batch 108) |
 | 0x7000d4bc18 | 0xb0 | 1 | advances inning counter +0x20 then logs HInning | body read (batch 108) |
@@ -1502,6 +1542,13 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 2,672 car
 | 0x7000d7f39c | 0x1b8 | 0 | libwebp code | strings name the library |
 | 0x7000d7f554 | 0x1c4 | 1 | libwebp code | strings name the library |
 | 0x7000d7f92c | 0x74 | 0 | copies a name into the +0x68 buffer after memset | body read (batch 110) |
+
+</details>
+<details>
+<summary>0x7000d80000 – 0x7000dbffff · 207 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000d81d4c | 0x50 | 1 | allocates a 0x148-byte object and stores it at +0x228 | body read (batch 110) |
 | 0x7000d81de8 | 0x34 | 1 | allocates a 0x168-byte array and stores count 10 at +0x4 | body read (batch 110) |
 | 0x7000d83eb0 | 0x1f0 | 6 | uses "ATT_SCREEN: No more pitchers left. " | string in the body |
@@ -1709,6 +1756,13 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 2,672 car
 | 0x7000dbea50 | 0x198 | 1 | uses "Footer_Text" | string in the body |
 | 0x7000dbebe8 | 0x34c | 1 | uses "BottomShade" | string in the body |
 | 0x7000dbef34 | 0x175c | 1 | uses "Pitch1 On/Off" | string in the body |
+
+</details>
+<details>
+<summary>0x7000dc0000 – 0x7000dfffff · 155 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000dc075c | 0x5a4 | 1 | uses "Header_Text" | string in the body |
 | 0x7000dc0d20 | 0x40 | 0 | deleting destructor clearing +0xcd0, calling f_7000dc8610, freeing | body read (batch 112) |
 | 0x7000dc0eec | 0x24 | 0 | deleting destructor calling f_7000dc0e80 then freeing | body read (batch 112) |
@@ -1864,6 +1918,13 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 2,672 car
 | 0x7000df7fc0 | 0x10a8 | 1 | uses "option_designatedhitter" | string in the body |
 | 0x7000df9180 | 0x6a70 | 0 | uses "plate_appearance_id" | string in the body |
 | 0x7000dffbf0 | 0x7b0 | 0 | uses "plate_appearance_id" | string in the body |
+
+</details>
+<details>
+<summary>0x7000e00000 – 0x7000e3ffff · 62 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000e003a0 | 0x1190 | 0 | uses "recievers_position_id" | string in the body |
 | 0x7000e017f0 | 0x1a0 | 3 | uses "opponent_user_ids" | string in the body |
 | 0x7000e01990 | 0x1d0 | 1 | uses "user%d_selected_players" | string in the body |
@@ -1926,6 +1987,13 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 2,672 car
 | 0x7000e3e530 | 0x74 | 0 | uses "[Cleared Conversation Follow Ups] " | string in the body |
 | 0x7000e3e5a4 | 0xb5c | 0 | uses "[Cleared Conversation Follow Ups] " | string in the body |
 | 0x7000e3f100 | 0x2f8 | 0 | uses "[Cleared Conversation Follow Ups] " | string in the body |
+
+</details>
+<details>
+<summary>0x7000e40000 – 0x7000e7ffff · 82 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000e407e0 | 0xa0 | 0 | uses "QuickTimeEvent Start" | string in the body |
 | 0x7000e42b9c | 0x58 | 11 | uses "[Cleared Conversation Follow Ups] " | string in the body |
 | 0x7000e472cc | 0x1464 | 3 | uses "[FielderMissedCatchHandler: Cleared Event Buffer] " | string in the body |
@@ -2008,6 +2076,13 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 2,672 car
 | 0x7000e7ee90 | 0x1b0 | 1 | grows a heap array, reading count at +0x0 and freeing old | body read (batch 118) |
 | 0x7000e7f040 | 0x6a0 | 1 | uses "Trade Rumor: %s interested in acquiring %s %s %s" | string in the body |
 | 0x7000e7f6e0 | 0x11a0 | 1 | uses "Report: %s seeking nine-figure %s in upcoming free agency" | string in the body |
+
+</details>
+<details>
+<summary>0x7000e80000 – 0x7000ebffff · 150 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000e80880 | 0x2b0 | 35 | allocates a 0x10c-byte text buffer, memsets, strcpy, frees | body read (batch 118) |
 | 0x7000e80b30 | 0xd50 | 1 | builds a random challenge text using rand and strcpy | body read (batch 118) |
 | 0x7000e81880 | 0x540 | 2 | copies a string list into a new heap buffer | body read (batch 118) |
@@ -2158,6 +2233,13 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 2,672 car
 | 0x7000ebbc04 | 0x814 | 2 | uses "%s %s recorded an at bat in the %s: %s " | string in the body |
 | 0x7000ebc418 | 0x198 | 1 | uses "%s %s recorded a removed at bat in the %s: %s due to an overturned cal" | string in the body |
 | 0x7000ebc5b0 | 0x1ac | 2 | uses "%s %s recorded an at bat result (PINCH RUNNER) in the %s: %s " | string in the body |
+
+</details>
+<details>
+<summary>0x7000ec0000 – 0x7000efffff · 113 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000ec037c | 0x28 | 1 | uses "onlineig" | string in the body |
 | 0x7000ec4f1c | 0x14 | 1 | uses "vector" | string in the body |
 | 0x7000ec4f30 | 0x14 | 2 | uses "vector" | string in the body |
@@ -2271,6 +2353,13 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 2,672 car
 | 0x7000efef04 | 0xc | 0 | uses "QUICKSHIFT" | string in the body |
 | 0x7000efefc0 | 0x54c | 1 | uses "HEADLINE_LOGO_TAB" | string in the body |
 | 0x7000eff530 | 0x100c | 1 | uses "%d-%d (%s in %s)" | string in the body |
+
+</details>
+<details>
+<summary>0x7000f00000 – 0x7000f3ffff · 210 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000f00b90 | 0x3d4 | 3 | uses "PreGameShowInactive" | string in the body |
 | 0x7000f00f6c | 0x24 | 0 | deleting destructor calling f_7000f00b90 then free | body read (batch 120) |
 | 0x7000f00f90 | 0x28 | 0 | secondary deleting destructor on this-0x98 then free | body read (batch 120) |
@@ -2481,6 +2570,13 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 2,672 car
 | 0x7000f3f6d4 | 0x84 | 1 | uses "ACT_DEF_POS_EXIT_MENU" | string in the body |
 | 0x7000f3f87c | 0xc | 0 | uses "DefPositioning" | string in the body |
 | 0x7000f3fea0 | 0x614 | 1 | uses "PITCH_COUNT_STRIKES" | string in the body |
+
+</details>
+<details>
+<summary>0x7000f40000 – 0x7000f7ffff · 140 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000f404d8 | 0x17f4 | 1 | uses "PROFILE async file write COMPLETE " | string in the body |
 | 0x7000f41e64 | 0x358 | 1 | uses ", %d 3B" | string in the body |
 | 0x7000f421bc | 0x290 | 1 | uses "Pitch %d" | string in the body |
@@ -2621,6 +2717,13 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 2,672 car
 | 0x7000f7a650 | 0x400 | 0 | uses "CatcherBlockInfoHandler" | string in the body |
 | 0x7000f7afd8 | 0x374 | 0 | uses "HitByPitch" | string in the body |
 | 0x7000f7b34c | 0xd50 | 0 | uses "SubPitcher" | string in the body |
+
+</details>
+<details>
+<summary>0x7000f80000 – 0x7000fbffff · 29 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000f844a8 | 0x200 | 0 | uses "PitcherHit" | string in the body |
 | 0x7000f846a8 | 0x668 | 0 | uses "[PxPHitResultFoul: Cleared Event Buffer] " | string in the body |
 | 0x7000f84f20 | 0x1088 | 0 | uses "BaseHitOutfield" | string in the body |
@@ -2650,6 +2753,13 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 2,672 car
 | 0x7000fb87b0 | 0x1650 | 0 | uses "BaseResultOut" | string in the body |
 | 0x7000fbc764 | 0xdd8 | 0 | uses "Strikeout" | string in the body |
 | 0x7000fbd684 | 0x760 | 0 | uses "[Walk: Clear Script Phrases] " | string in the body |
+
+</details>
+<details>
+<summary>0x7000fc0000 – 0x7000ffffff · 28 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000fc061c | 0x594 | 0 | uses "TagOutBetweenBases" | string in the body |
 | 0x7000fc0d40 | 0x528 | 0 | uses "PitchGetsAway" | string in the body |
 | 0x7000fc17f8 | 0x3b4 | 0 | uses "HitByPitch" | string in the body |
@@ -2678,6 +2788,8 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 2,672 car
 | 0x7000ffa154 | 0x114 | 0 | uses "Audio\PGPXP.MRK" | string in the body |
 | 0x7000ffa2b4 | 0x5c | 1 | uses "PlayByPlay" | string in the body |
 | 0x7000ffa3d4 | 0xabc | 0 | uses "DoIntroLineupLeadInPXP" | string in the body |
+
+</details>
 
 ## Functions by shape
 

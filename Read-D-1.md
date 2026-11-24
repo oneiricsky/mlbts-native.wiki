@@ -1,6 +1,11 @@
 _This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
-Region D, part 1 of 3: 3500 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+Region D, part 1 of 3: **3,500 functions** read from their own code (111 confirmed by a string or a named callee, 3,373 inferred from the operations, 16 guesses). These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+
+Rows are in address order and folded in 256 KB bands; open the band you need. The columns are the address, the role in plain words, and the tag that says how the reader justified it.
+
+<details>
+<summary>0x7001000000 – 0x700103ffff · 261 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -265,6 +270,13 @@ Region D, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x700103ff94 | reads attribute 0x1b, returns whether value positive | I |
 | 0x700103ffe4 | returns min(x1, 6) | I |
 | 0x700103fff4 | returns min(x1, 6) | I |
+
+</details>
+<details>
+<summary>0x7001040000 – 0x700107ffff · 503 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001040004 | maps x1 through 1, 2, 3 cases to 0..3 | I |
 | 0x7001040028 | virtual call slot +0x138 with 3, then 0x2d compare | I |
 | 0x700104013c | validates x1 in 1..3 then virtual call and 0x2d compare | I |
@@ -768,6 +780,13 @@ Region D, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x700107f9e0 | lazily allocates the +0xaa0 object via f_700107ec98 when null | C |
 | 0x700107fa30 | reads flag bit 0x8 of +0x10, calls f_7000f1f7dc, caches at +0xc | I |
 | 0x700107fa80 | builds name string: strncpy 0xff bytes from +0x42, strcat, isalpha | C |
+
+</details>
+<details>
+<summary>0x7001080000 – 0x70010bffff · 294 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001080700 | reads global at +0xab0 into x0, returns nonzero flag | I |
 | 0x7001080730 | constructs two f_7000d74558 sub-objects at +0x0 and +0x30, clears +0x88 | I |
 | 0x700108082c | constructor: zeroes +0x60/+0xc0, installs vtable from +0xff0, tails f_7000d74150 | I |
@@ -1062,6 +1081,13 @@ Region D, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x70010bf92c | copies global +0x38e0 into +0x29b8 when at least 1 | I |
 | 0x70010bf9c4 | recursive string-table builder using strcpy and f_7000000f10 | C |
 | 0x70010bfe14 | large stat formatter writing the absolute value to +0x1fa0 | I |
+
+</details>
+<details>
+<summary>0x70010c0000 – 0x70010fffff · 956 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70010c0d64 | builds the Projected Averages text via f_7000ee2bb0 | C |
 | 0x70010c1a38 | refreshes the OSD text from +0xda0 and +0xe20 | I |
 | 0x70010c1c90 | reads player byte +0x47 into +0x1fa0 and builds the block | I |
@@ -2018,6 +2044,13 @@ Region D, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x70010fff14 | extracts bit 39 of qword slot 0x26584 | I |
 | 0x70010fff38 | tests bit 9 of slot 0x25ffc, then reads 0x2658c | I |
 | 0x70010fff78 | tests bit 29 of slot 0x2658c, then 81-op path at +0x25000 | I |
+
+</details>
+<details>
+<summary>0x7001100000 – 0x700113ffff · 1,370 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70011000fc | tests bit 29 of slot 0x2658c, reads +0x1a000 | I |
 | 0x7001100154 | reads slot 0x26198, calls f_700181a6bc on object +0xda0 | I |
 | 0x7001100384 | calls f_7000d73bf0 on +0xf30 object with 5, reads byte +0x8 | I |
@@ -3388,6 +3421,13 @@ Region D, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x700113be38 | f_7001824b74(0x13)=4 then reads +0x460 slot value | I |
 | 0x700113bea0 | f_7001824b74(0x13)=4 then f_7000425160 on +0x1b0a8 slot | I |
 | 0x700113bf70 | 43 KB vtable slot 8 body allocating with operator new[] and free | C |
+
+</details>
+<details>
+<summary>0x7001140000 – 0x700117ffff · 116 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001146c90 | decoder-buffer init (ABI 0x209) then decode through f_7001146d50 | I |
 | 0x7001146fa0 | calls f_70011468b0 then packs four sub-struct pointers from x8 | I |
 | 0x7001147020 | validates crop rectangle in x0..x5 and returns bool | I |
@@ -3504,3 +3544,5 @@ Region D, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x700115d770 | row convert loop at x3+2 with coefficient 0x4a85 | I |
 | 0x700115d860 | second row convert variant at x3+2 with 0x4a85 | I |
 | 0x700115d950 | row loop at x3+3 with 0xff alpha mask | I |
+
+</details>

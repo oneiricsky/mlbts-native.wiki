@@ -1,6 +1,11 @@
 _This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
-Region D, part 3 of 3: 834 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+Region D, part 3 of 3: **834 functions** read from their own code (52 confirmed by a string or a named callee, 781 inferred from the operations, 1 guesses). These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+
+Rows are in address order and folded in 256 KB bands; open the band you need. The columns are the address, the role in plain words, and the tag that says how the reader justified it.
+
+<details>
+<summary>0x7001380000 – 0x70013bffff · 400 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -404,6 +409,13 @@ Region D, part 3 of 3: 834 functions read from their own code. These are leads, 
 | 0x70013bfdd0 | guards +0x90 >= 1 then runs f_70013becd0 | I |
 | 0x70013bfe54 | copies vec4 then applies mode bits from +0x18 | I |
 | 0x70013bfef8 | builds rotation from angle with sinf/cosf, mode 0xc branch | C |
+
+</details>
+<details>
+<summary>0x70013c0000 – 0x70013fffff · 434 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70013c0310 | extracts Euler angles from a matrix using atan2f and asinf | C |
 | 0x70013c09a0 | zero-initialises the 0x60-byte transform structure | I |
 | 0x70013c09d0 | copies eight floats from x1 into x0 fields | I |
@@ -838,3 +850,5 @@ Region D, part 3 of 3: 834 functions read from their own code. These are leads, 
 | 0x70013fe000 | very large state update, 1639 omitted ops | I |
 | 0x70013ff900 | builds transition list and allocates via MemAlign path | I |
 | 0x70013ffd20 | large update calling f_70013f1200 and f_70013f9c24 | I |
+
+</details>

@@ -1,12 +1,29 @@
 _This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
-A save is zlib-compressed and begins with a self-describing archive: the game writes the class and field names it uses, with a record size and a type descriptor per field. This page is that schema, read from the saves on the dev machine by `tools/save_schema.py`: **35 classes** and **903 field entries** (729 distinct field names). These are the game's own names, which makes them the cheapest way to name data and to search the code: `python -I tools/map_find.py str "D_USER_SETTINGS"` finds the functions that read or write a class.
+A save is zlib-compressed and begins with a self-describing archive: the game writes the class and field names it uses, with a record size and a type descriptor per field. This page is that schema, read from the saves on the dev machine by `tools/save_schema.py`.
 
-**The container is solved.** `SAVEINFO` is 168 bytes: display name (96, NUL padded), a Unix time at 128, and at 136 a SHA-256 over the *compressed* `SAVE_000` bytes. Changing the display name does not touch the hash; changing the archive does, and `tools/save_edit.py` recompresses and rehashes it (`recompress --write`), verified by decompressing the result back to the same bytes. The values themselves follow a `[DATA]` marker: class name, a u32, then that class's value bytes; strings are NUL-terminated. Per-field value sizes are not decoded yet, so value editing is not implemented.
+## At a glance
 
-## FRAN000000006DC0E6E7
+| Item | Value |
+|---|---|
+| Saves parsed | 3 |
+| Classes | 35 (35 distinct names) |
+| Field entries | 903 |
+| Distinct field names | 729 |
+| Container | zlib stream; `SAVEINFO` 168 B, SHA-256 over the compressed payload |
+| Editing | by class and field name; one edit proven to load in game |
 
-31 classes, schema ends at byte 22006 of 52359168.
+## The container
+
+**`SAVEINFO` is 168 bytes**: display name at 0 (96, NUL padded), a Unix time at 128, and at 136 a SHA-256 over the *compressed* `SAVE_000` bytes. Changing the display name does not touch the hash; changing the archive does, and `tools/save_edit.py` recompresses and rehashes it (`recompress --write`), verified by decompressing the result back to the same bytes.
+
+**The archive** is `[DESC]` (this schema) then `[DATA]`: for each class, its name, a u32, then that class's value bytes. Strings are NUL-terminated. The next section is the decoded schema of each save on this machine.
+
+## Schema by save
+
+### FRAN000000006DC0E6E7
+
+31 classes; the schema ends at byte 22,006 of 52,359,168.
 
 | Class | Bytes | Fields | Values |
 |---|---|---|---|
@@ -42,680 +59,862 @@ A save is zlib-compressed and begins with a self-describing archive: the game wr
 | D_TEAM_STATS | 5028 | 157 | 314 |
 | D_ROSTER_MOVES | 36 | 1 | 2 |
 
-| Class | Field | Type | Dims | Offset |
-|---|---|---|---|---|
-| D_AWARD_STRUCT | PLAYER | 1 | 1x2 | 0 |
-| D_AWARD_STRUCT | POS_INDEX | 3 | 1x1 | 2 |
-| D_AWARD_STRUCT | TEAM | 6 | 1x1 | 3 |
-| D_AWARD_STRUCT | STAT_TOTAL | 5 | 1x4 | 4 |
-| D_AWARD_STRUCT | STAT_VAL | 4 | 7x28 | 8 |
-| D_AWARD_STRUCT | FIRST_NAME | 7 | 16x16 | 36 |
-| D_AWARD_STRUCT | LAST_NAME | 0 | 16x16 | 52 |
-| D_AWARD_STRUCT | HISTORICAL_REC | 8 | 1x1 | 68 |
-| D_AWARD_STRUCT | HITTING_BASED | 2 | 1x1 | 69 |
-| D_GIP_DATA | PACKED_32 | 0 | 1x4 | 0 |
-| D_GIP_DATA | SCORES | 11 | 1x8 | 4 |
-| D_GIP_DATA | RUNNERS | 7 | 1x3 | 12 |
-| D_GIP_DATA | RUNNERPITCHER | 12 | 1x3 | 15 |
-| D_GIP_DATA | RUNNEREARNED | 13 | 1x3 | 18 |
-| D_GIP_DATA | STARTINGPITCHER | 3 | 1x2 | 21 |
-| D_GIP_DATA | CURRENTPITCHER | 4 | 1x2 | 23 |
-| D_GIP_DATA | LASTPITCHER | 6 | 1x2 | 25 |
-| D_GIP_DATA | WINNINGPITCHER | 10 | 1x1 | 27 |
-| D_GIP_DATA | LOSINGPITCHER | 8 | 1x1 | 28 |
-| D_GIP_DATA | SAVINGPITCHER | 9 | 1x1 | 29 |
-| D_GIP_DATA | SAVEQUALIFY | 14 | 1x1 | 30 |
-| D_GIP_DATA | PTR_BALL_CNT | 15 | 1x2 | 31 |
-| D_GIP_DATA | PTR_STRK_CNT | 2 | 1x2 | 33 |
-| D_GIP_DATA | BULLPEN_PTR_INX | 1 | 1x4 | 35 |
-| D_GIP_DATA | BULLPEN_PTR_WRM | 5 | 1x4 | 39 |
-| D_GAME_OPTIONS | PLAYMODE | 81 | 1x1 | 0 |
-| D_GAME_OPTIONS | HOMETEAM | 73 | 1x1 | 1 |
-| D_GAME_OPTIONS | AWAYTEAM | 78 | 1x1 | 2 |
-| D_GAME_OPTIONS | INNINGSPLAYED | 69 | 1x1 | 3 |
-| D_GAME_OPTIONS | INNINGS | 5 | 1x1 | 4 |
-| D_GAME_OPTIONS | TEMPERATURE | 86 | 1x1 | 5 |
-| D_GAME_OPTIONS | CLOUD_COVER | 90 | 1x1 | 6 |
-| D_GAME_OPTIONS | DHOPTION | 26 | 1x1 | 7 |
-| D_GAME_OPTIONS | DHFLAG | 19 | 1x1 | 8 |
-| D_GAME_OPTIONS | STADIUM | 70 | 1x1 | 9 |
-| D_GAME_OPTIONS | CRIT_SITUATION | 40 | 1x1 | 10 |
-| D_GAME_OPTIONS | NUMPLAYERS | 21 | 1x1 | 11 |
-| D_GAME_OPTIONS | CC_SUBSTITUTIONS | 27 | 1x1 | 12 |
-| D_GAME_OPTIONS | FEMALE_ROSTERS | 63 | 1x1 | 13 |
-| D_GAME_OPTIONS | FRAN_MODE | 66 | 1x1 | 14 |
-| D_GAME_OPTIONS | JOYPAD0 | 7 | 1x1 | 15 |
-| D_GAME_OPTIONS | JOYPAD1 | 30 | 1x1 | 16 |
-| D_GAME_OPTIONS | JOYPAD2 | 11 | 1x1 | 17 |
-| D_GAME_OPTIONS | JOYPAD3 | 77 | 1x1 | 18 |
-| D_GAME_OPTIONS | GAMEMODE | 29 | 1x1 | 19 |
-| D_GAME_OPTIONS | MODESTATE | 2 | 1x1 | 20 |
-| D_GAME_OPTIONS | MANAGERMODE | 97 | 1x1 | 21 |
-| D_GAME_OPTIONS | TRAININGMODE | 12 | 1x1 | 22 |
-| D_GAME_OPTIONS | TRAININGPLAYER | 89 | 1x1 | 23 |
-| D_GAME_OPTIONS | TRAININGDATA | 43 | 1x1 | 24 |
-| D_GAME_OPTIONS | TRAININGPITCHES | 42 | 1x1 | 25 |
-| D_GAME_OPTIONS | CURRENTTEAM | 41 | 1x1 | 26 |
-| D_GAME_OPTIONS | VIEWEDORG | 44 | 1x1 | 27 |
-| D_GAME_OPTIONS | CURLEAGUETYPE | 76 | 1x1 | 28 |
-| D_GAME_OPTIONS | SEASONTYPE | 65 | 1x1 | 29 |
-| D_GAME_OPTIONS | CPUTRADING | 85 | 1x1 | 30 |
-| D_GAME_OPTIONS | INSTANT_TRADES | 84 | 1x1 | 31 |
-| D_GAME_OPTIONS | PLAYOFFROUND | 72 | 1x1 | 32 |
-| D_GAME_OPTIONS | PA_ANNOUNCER | 95 | 1x1 | 33 |
-| D_GAME_OPTIONS | FANTASY_DRAFT | 6 | 1x1 | 34 |
-| D_GAME_OPTIONS | FORCE_TRADES | 20 | 1x1 | 35 |
-| D_GAME_OPTIONS | IGNORE_BUDGETS | 1 | 1x1 | 36 |
-| D_GAME_OPTIONS | STADIUM_SELECT | 61 | 1x1 | 37 |
-| D_GAME_OPTIONS | CPU_ROSTER_CTRL | 0 | 1x1 | 38 |
-| D_GAME_OPTIONS | OFFSEAS_NEW_YEAR | 39 | 1x1 | 39 |
-| D_GAME_OPTIONS | COMM_CREW | 14 | 1x1 | 40 |
-| D_GAME_OPTIONS | REUSE_41 | 98 | 1x1 | 41 |
-| D_GAME_OPTIONS | REUSE_42 | 92 | 1x1 | 42 |
-| D_GAME_OPTIONS | REUSE_43 | 71 | 1x1 | 43 |
-| D_GAME_OPTIONS | REUSE_44 | 68 | 1x1 | 44 |
-| D_GAME_OPTIONS | CO_OP_BAT_HOME | 62 | 1x1 | 45 |
-| D_GAME_OPTIONS | CO_OP_PIT_HOME | 99 | 1x1 | 46 |
-| D_GAME_OPTIONS | CO_OP_CAT_HOME | 13 | 1x1 | 47 |
-| D_GAME_OPTIONS | CO_OP_INF_HOME | 46 | 1x1 | 48 |
-| D_GAME_OPTIONS | CO_OP_OUT_HOME | 38 | 1x1 | 49 |
-| D_GAME_OPTIONS | CO_OP_BAT_AWAY | 51 | 1x1 | 50 |
-| D_GAME_OPTIONS | CO_OP_PIT_AWAY | 94 | 1x1 | 51 |
-| D_GAME_OPTIONS | CO_OP_CAT_AWAY | 54 | 1x1 | 52 |
-| D_GAME_OPTIONS | CO_OP_INF_AWAY | 67 | 1x1 | 53 |
-| D_GAME_OPTIONS | CO_OP_OUT_AWAY | 60 | 1x1 | 54 |
-| D_GAME_OPTIONS | TM_CAPTAIN_AWAY | 47 | 1x1 | 55 |
-| D_GAME_OPTIONS | TM_CAPTAIN_HOME | 57 | 1x1 | 56 |
-| D_GAME_OPTIONS | PLAYOFFS_DS_LEN | 58 | 1x1 | 57 |
-| D_GAME_OPTIONS | PLAYOFFS_CS_LEN | 59 | 1x1 | 58 |
-| D_GAME_OPTIONS | PLAYOFFS_WS_LEN | 45 | 1x1 | 59 |
-| D_GAME_OPTIONS | GEN_PITCH_COUNT | 36 | 1x1 | 60 |
-| D_GAME_OPTIONS | HRD_TIME | 53 | 1x1 | 61 |
-| D_GAME_OPTIONS | HRD_TIMEOUT | 49 | 1x1 | 62 |
-| D_GAME_OPTIONS | PRES_THEME | 80 | 1x1 | 63 |
-| D_GAME_OPTIONS | GM_CONTRACTS | 50 | 1x1 | 64 |
-| D_GAME_OPTIONS | REUSE_65 | 52 | 1x1 | 65 |
-| D_GAME_OPTIONS | ALLOW_NA_FA | 48 | 1x1 | 66 |
-| D_GAME_OPTIONS | TIME_OF_YEAR | 37 | 1x1 | 67 |
-| D_GAME_OPTIONS | TIME_OF_DAY | 28 | 1x1 | 68 |
-| D_GAME_OPTIONS | RETRACTABLE_ROOF | 34 | 1x1 | 69 |
-| D_GAME_OPTIONS | HUMIDITY | 35 | 1x1 | 70 |
-| D_GAME_OPTIONS | EIGHT_BIT | 55 | 1x1 | 71 |
-| D_GAME_OPTIONS | RETRO_MODE | 87 | 1x1 | 72 |
-| D_GAME_OPTIONS | FOG | 9 | 1x1 | 73 |
-| D_GAME_OPTIONS | SOCKS_HOME_TEAM | 31 | 1x1 | 74 |
-| D_GAME_OPTIONS | SOCKS_AWAY_TEAM | 8 | 1x1 | 75 |
-| D_GAME_OPTIONS | REUSE_76 | 75 | 1x1 | 76 |
-| D_GAME_OPTIONS | PLAY_STYLE | 3 | 1x1 | 77 |
-| D_GAME_OPTIONS | EX_INNING_RUNNER | 4 | 1x1 | 78 |
-| D_GAME_OPTIONS | LEVERAGE_INDEX | 64 | 1x1 | 79 |
-| D_GAME_OPTIONS | PLAYER_MOMENTS | 83 | 1x1 | 80 |
-| D_GAME_OPTIONS | MIN_INNING | 56 | 1x1 | 81 |
-| D_GAME_OPTIONS | MIN_PHM_INNING | 88 | 1x1 | 82 |
-| D_GAME_OPTIONS | PRES_SUBTHEME | 25 | 1x1 | 83 |
-| D_GAME_OPTIONS | START_YEAR | 82 | 1x2 | 84 |
-| D_GAME_OPTIONS | SEASONYEAR | 23 | 1x2 | 86 |
-| D_GAME_OPTIONS | SEASONDATE | 93 | 1x2 | 88 |
-| D_GAME_OPTIONS | OFFSEASONDATE | 74 | 1x2 | 90 |
-| D_GAME_OPTIONS | CAREER_FLAGS | 16 | 1x4 | 92 |
-| D_GAME_OPTIONS | MINIGM_CTRL_INFO | 15 | 10x10 | 96 |
-| D_GAME_OPTIONS | MINIGM_LEAG_INFO | 18 | 10x10 | 106 |
-| D_GAME_OPTIONS | USER_TEAM_FLAGS | 17 | 1x4 | 116 |
-| D_GAME_OPTIONS | PROF_ASSOCIATION | 33 | 30x30 | 120 |
-| D_GAME_OPTIONS | SF_SPLASH_COUNT | 32 | 1x2 | 150 |
-| D_GAME_OPTIONS | BUCCO_BLAST_CNT | 96 | 1x2 | 152 |
-| D_GAME_OPTIONS | MIL_STRIKE_COUNT | 10 | 1x2 | 154 |
-| D_GAME_OPTIONS | HR_DERBY_WINNER | 22 | 1x2 | 156 |
-| D_GAME_OPTIONS | START_TIME | 24 | 1x2 | 158 |
-| D_GAME_OPTIONS | UUID_STR | 91 | 40x40 | 160 |
-| D_GAME_OPTIONS | RTTS_ANYWHERE_PL | 79 | 9x36 | 200 |
-| D_ONE_INN_STATS | HITS | 10 | 1x1 | 0 |
-| D_ONE_INN_STATS | RUNS | 16 | 1x1 | 1 |
-| D_ONE_INN_STATS | ERRORS | 15 | 1x1 | 2 |
-| D_ONE_INN_STATS | WALKS | 5 | 1x1 | 3 |
-| D_ONE_INN_STATS | STRIKEOUTS | 4 | 1x1 | 4 |
-| D_ONE_INN_STATS | HOMERUNS | 9 | 1x1 | 5 |
-| D_ONE_INN_STATS | LEFT_ON_BASE | 13 | 1x1 | 6 |
-| D_ONE_INN_STATS | MOUND_VISITS | 14 | 1x1 | 7 |
-| D_ONE_INN_STATS | BALKS | 6 | 1x1 | 8 |
-| D_ONE_INN_STATS | PICKOFFS | 12 | 1x1 | 9 |
-| D_ONE_INN_STATS | PICKOFFS_D | 11 | 1x1 | 10 |
-| D_ONE_INN_STATS | LEADOFFS_1ST | 3 | 1x1 | 11 |
-| D_ONE_INN_STATS | LEADOFFS_2ND | 8 | 1x1 | 12 |
-| D_ONE_INN_STATS | STEAL_1ST | 0 | 1x1 | 13 |
-| D_ONE_INN_STATS | STEAL_2ND | 17 | 1x1 | 14 |
-| D_ONE_INN_STATS | HITANDRUNS | 2 | 1x1 | 15 |
-| D_ONE_INN_STATS | PITCHOUTS | 1 | 1x1 | 16 |
-| D_ONE_INN_STATS | BUNTATTEMPTS | 7 | 1x1 | 17 |
-| D_ONE_INN_STATS | PITCHESTHROWN | 18 | 1x1 | 18 |
-| D_LEAGUE_LEADER | FIRST_NAME | 4 | 16x16 | 0 |
-| D_LEAGUE_LEADER | LAST_NAME | 1 | 16x16 | 16 |
-| D_LEAGUE_LEADER | STAT_VAL | 0 | 1x4 | 32 |
-| D_LEAGUE_LEADER | PLAYER_NUM | 2 | 1x2 | 36 |
-| D_LEAGUE_LEADER | POSITION | 3 | 1x1 | 38 |
-| D_LEAGUE_LEADER | TEAM | 6 | 1x1 | 39 |
-| D_LEAGUE_LEADER | PLACE | 5 | 1x1 | 40 |
-| D_LEAGUE_LEADER | TIED | 7 | 1x1 | 41 |
-| D_MLB_RECORD | RECORD_YEAR | 5 | 1x2 | 0 |
-| D_MLB_RECORD | RECORD_AMOUNT | 0 | 1x2 | 2 |
-| D_MLB_RECORD | RECORD_ORG | 4 | 1x1 | 4 |
-| D_MLB_RECORD | PLAYER_NUM | 2 | 1x2 | 5 |
-| D_MLB_RECORD | FIRST_NAME | 3 | 16x16 | 7 |
-| D_MLB_RECORD | LAST_NAME | 1 | 16x16 | 23 |
-| D_PLAYER_INFO | PLAYER_NUM | 7 | 1x2 | 0 |
-| D_PLAYER_ACC | PACKED_U32 | 1 | 3x12 | 0 |
-| D_PLAYER_ACC | BAT | 3 | 1x2 | 12 |
-| D_PLAYER_ACC | ACCESSORY_COLORS | 2 | 60x60 | 14 |
-| D_PLAYER_ACC | BAT_GRIP | 9 | 1x1 | 74 |
-| D_PLAYER_ACC | BATTING_GLOVES | 13 | 1x1 | 75 |
-| D_PLAYER_ACC | CATCHER_MASK | 0 | 1x1 | 76 |
-| D_PLAYER_ACC | CATCHER_SHN_GRD | 8 | 1x1 | 77 |
-| D_PLAYER_ACC | CHEST_PROTECTOR | 7 | 1x1 | 78 |
-| D_PLAYER_ACC | COMP_SLEEVES | 14 | 1x1 | 79 |
-| D_PLAYER_ACC | ELBOW_GUARD | 6 | 1x1 | 80 |
-| D_PLAYER_ACC | GLASSES | 5 | 1x1 | 81 |
-| D_PLAYER_ACC | GLOVE | 12 | 1x1 | 82 |
-| D_PLAYER_ACC | SHOES | 11 | 1x1 | 83 |
-| D_PLAYER_ACC | SHIN_GUARD | 10 | 1x1 | 84 |
-| D_PLAYER_ACC | WRIST_BRACES | 4 | 1x1 | 85 |
-| D_PLAYER_APP | PACKED_U32 | 6 | 3x12 | 0 |
-| D_PLAYER_APP | FACE_HAIR_STYLE | 5 | 4x4 | 12 |
-| D_PLAYER_APP | SKIN_U | 23 | 1x1 | 16 |
-| D_PLAYER_APP | SKIN_V | 9 | 1x1 | 17 |
-| D_PLAYER_APP | WEIGHT_ADJUST | 14 | 1x1 | 18 |
-| D_PLAYER_APP | HEAD_SCALE | 10 | 1x1 | 19 |
-| D_PLAYER_APP | NECK_SCALE | 30 | 1x1 | 20 |
-| D_PLAYER_APP | SHOULDERS_SCALE | 11 | 1x1 | 21 |
-| D_PLAYER_APP | SLEEVES_SCALE | 24 | 1x1 | 22 |
-| D_PLAYER_APP | SPINE_SCALE | 28 | 1x1 | 23 |
-| D_PLAYER_APP | COLLARBONE_SCALE | 27 | 1x1 | 24 |
-| D_PLAYER_APP | HIPS_SCALE | 17 | 1x1 | 25 |
-| D_PLAYER_APP | THIGHS_SCALE | 18 | 1x1 | 26 |
-| D_PLAYER_APP | GLUTES_SCALE | 0 | 1x1 | 27 |
-| D_PLAYER_APP | ARMS_SCALE | 29 | 1x1 | 28 |
-| D_PLAYER_APP | BROW_COLOR_U | 16 | 1x1 | 29 |
-| D_PLAYER_APP | BROW_COLOR_V | 15 | 1x1 | 30 |
-| D_PLAYER_APP | FACIAL_H_COLOR_U | 20 | 1x1 | 31 |
-| D_PLAYER_APP | FACIAL_H_COLOR_V | 19 | 1x1 | 32 |
-| D_PLAYER_APP | HAIR_COLOR_U | 33 | 1x1 | 33 |
-| D_PLAYER_APP | HAIR_COLOR_V | 13 | 1x1 | 34 |
-| D_PLAYER_APP | COLOR_CONTRAST | 7 | 1x1 | 35 |
-| D_PLAYER_APP | HAIR_ROUGHNESS | 22 | 1x1 | 36 |
-| D_PLAYER_APP | HEAD_SHAPE | 3 | 1x1 | 37 |
-| D_PLAYER_APP | HAIR_STYLE | 2 | 1x1 | 38 |
-| D_PLAYER_APP | PIMPLES | 8 | 1x1 | 39 |
-| D_PLAYER_APP | MOLES | 32 | 1x1 | 40 |
-| D_PLAYER_APP | HC_STRAND_U | 26 | 1x1 | 41 |
-| D_PLAYER_APP | HC_STRAND_V | 25 | 1x1 | 42 |
-| D_PLAYER_APP | HC_STRAND_TYPE | 31 | 1x1 | 43 |
-| D_PLAYER_APP | HC_STRAND_SLIDER | 1 | 1x1 | 44 |
-| D_PLAYER_APP | HC_STRAND_ALPHA | 4 | 1x1 | 45 |
-| D_PLAYER_APP | APPEAR_VALUES | 21 | 194x194 | 46 |
-| D_PLAYER_APP | CURR_SKIN_EFF | 12 | 1x1 | 240 |
-| D_PLAYER_ATTS | BAT_PRC_FLY_GB | 33 | 1x1 | 0 |
-| D_PLAYER_ATTS | BAT_PRC_L_FIELD | 38 | 1x1 | 1 |
-| D_PLAYER_ATTS | BAT_PRC_R_FIELD | 37 | 1x1 | 2 |
-| D_PLAYER_ATTS | RANK | 40 | 1x1 | 3 |
-| D_PLAYER_ATTS | CONTACT_LEFT | 39 | 1x1 | 4 |
-| D_PLAYER_ATTS | CONTACT_RIGHT | 42 | 1x1 | 5 |
-| D_PLAYER_ATTS | POWER_LEFT | 41 | 1x1 | 6 |
-| D_PLAYER_ATTS | POWER_RIGHT | 50 | 1x1 | 7 |
-| D_PLAYER_ATTS | BATTING_CLUTCH | 49 | 1x1 | 8 |
-| D_PLAYER_ATTS | BUNTING_ABILITY | 52 | 1x1 | 9 |
-| D_PLAYER_ATTS | DRG_BUNTING_ABLT | 51 | 1x1 | 10 |
-| D_PLAYER_ATTS | PLATE_VISION | 54 | 1x1 | 11 |
-| D_PLAYER_ATTS | PLATE_DISCIPLINE | 53 | 1x1 | 12 |
-| D_PLAYER_ATTS | POTENTIAL | 31 | 1x1 | 13 |
-| D_PLAYER_ATTS | DURABILITY | 26 | 1x1 | 14 |
-| D_PLAYER_ATTS | SPEED | 28 | 1x1 | 15 |
-| D_PLAYER_ATTS | BASE_STEALING | 25 | 1x1 | 16 |
-| D_PLAYER_ATTS | BASERUNNING_AGG | 12 | 1x1 | 17 |
-| D_PLAYER_ATTS | ARM_STRENGTH | 7 | 1x1 | 18 |
-| D_PLAYER_ATTS | ARM_ACCURACY | 10 | 1x1 | 19 |
-| D_PLAYER_ATTS | FIELDING_ABILITY | 36 | 1x1 | 20 |
-| D_PLAYER_ATTS | REACTION_TIME | 47 | 1x1 | 21 |
-| D_PLAYER_ATTS | REACTION_RIGHT | 48 | 1x1 | 22 |
-| D_PLAYER_ATTS | REACTION_FORWARD | 43 | 1x1 | 23 |
-| D_PLAYER_ATTS | REACTION_BACK | 44 | 1x1 | 24 |
-| D_PLAYER_ATTS | BLOCKING | 45 | 1x1 | 25 |
-| D_PLAYER_ATTS | POP_TIME | 46 | 1x1 | 26 |
-| D_PLAYER_ATTS | WAR_MOD_RANK | 32 | 1x1 | 27 |
-| D_PLAYER_ATTS | HIT_ZONES | 6 | 3x12 | 28 |
-| D_PLAYER_ATTS | STAMINA | 13 | 1x1 | 40 |
-| D_PLAYER_ATTS | PITCHING_CLUTCH | 14 | 1x1 | 41 |
-| D_PLAYER_ATTS | HITS_PER_BF | 23 | 1x1 | 42 |
-| D_PLAYER_ATTS | HITS_PER_BF_RGHT | 20 | 1x1 | 43 |
-| D_PLAYER_ATTS | HR_PER_BF | 9 | 1x1 | 44 |
-| D_PLAYER_ATTS | K_PER_BF_LEFT | 56 | 1x1 | 45 |
-| D_PLAYER_ATTS | K_PER_BF_RIGHT | 55 | 1x1 | 46 |
-| D_PLAYER_ATTS | BB_PER_BF | 58 | 1x1 | 47 |
-| D_PLAYER_ATTS | CCONTROL_0 | 57 | 1x1 | 48 |
-| D_PLAYER_ATTS | CCONTROL_1 | 60 | 1x1 | 49 |
-| D_PLAYER_ATTS | CCONTROL_2 | 59 | 1x1 | 50 |
-| D_PLAYER_ATTS | CCONTROL_3 | 17 | 1x1 | 51 |
-| D_PLAYER_ATTS | CCONTROL_4 | 5 | 1x1 | 52 |
-| D_PLAYER_ATTS | CCONTROL_5 | 11 | 1x1 | 53 |
-| D_PLAYER_ATTS | VELOCITY_0 | 8 | 1x1 | 54 |
-| D_PLAYER_ATTS | VELOCITY_1 | 22 | 1x1 | 55 |
-| D_PLAYER_ATTS | VELOCITY_2 | 63 | 1x1 | 56 |
-| D_PLAYER_ATTS | VELOCITY_3 | 64 | 1x1 | 57 |
-| D_PLAYER_ATTS | VELOCITY_4 | 61 | 1x1 | 58 |
-| D_PLAYER_ATTS | VELOCITY_5 | 62 | 1x1 | 59 |
-| D_PLAYER_ATTS | PITCH_MOVEMENT_0 | 65 | 1x1 | 60 |
-| D_PLAYER_ATTS | PITCH_MOVEMENT_1 | 66 | 1x1 | 61 |
-| D_PLAYER_ATTS | PITCH_MOVEMENT_2 | 27 | 1x1 | 62 |
-| D_PLAYER_ATTS | PITCH_MOVEMENT_3 | 2 | 1x1 | 63 |
-| D_PLAYER_ATTS | PITCH_MOVEMENT_4 | 1 | 1x1 | 64 |
-| D_PLAYER_ATTS | PITCH_MOVEMENT_5 | 34 | 1x1 | 65 |
-| D_PLAYER_ATTS | PITCH_USAGE_0 | 29 | 1x1 | 66 |
-| D_PLAYER_ATTS | PITCH_USAGE_1 | 0 | 1x1 | 67 |
-| D_PLAYER_ATTS | PITCH_USAGE_2 | 4 | 1x1 | 68 |
-| D_PLAYER_ATTS | PITCH_USAGE_3 | 24 | 1x1 | 69 |
-| D_PLAYER_ATTS | PITCH_USAGE_4 | 15 | 1x1 | 70 |
-| D_PLAYER_ATTS | PITCH_USAGE_5 | 30 | 1x1 | 71 |
-| D_PLAYER_ATTS | PITCH_TYPE_0 | 3 | 1x1 | 72 |
-| D_PLAYER_ATTS | PITCH_TYPE_1 | 19 | 1x1 | 73 |
-| D_PLAYER_ATTS | PITCH_TYPE_2 | 21 | 1x1 | 74 |
-| D_PLAYER_ATTS | PITCH_TYPE_3 | 35 | 1x1 | 75 |
-| D_PLAYER_ATTS | PITCH_TYPE_4 | 18 | 1x1 | 76 |
-| D_PLAYER_ATTS | PITCH_TYPE_5 | 16 | 1x1 | 77 |
-| D_PITCHER_ATTS | PITCH_TYPES | 0 | 6x6 | 0 |
-| D_PITCHER_ATTS | PITCHER_ATTS | 1 | 24x24 | 6 |
-| D_GAME_NOTABLE | PACKED_DATA | 1 | 1x2 | 0 |
-| D_GAME_NOTABLE | STAT_TYPE | 0 | 4x4 | 2 |
-| D_GAME_NOTABLE | STAT_VAL | 2 | 4x4 | 6 |
-| D_PLR_PROFILE | UNSIGNED_PACK | 17 | 7x28 | 0 |
-| D_PLR_PROFILE | SIGNED_PACK | 9 | 1x4 | 28 |
-| D_PLR_PROFILE | PLAYER_ID | 15 | 1x2 | 32 |
-| D_PLR_PROFILE | FIRST_NAME_ID | 16 | 1x2 | 34 |
-| D_PLR_PROFILE | LAST_NAME_ID | 6 | 1x2 | 36 |
-| D_PLR_PROFILE | FIRST_NAME | 13 | 16x16 | 38 |
-| D_PLR_PROFILE | LAST_NAME | 5 | 16x16 | 54 |
-| D_PLR_PROFILE | DATABASE_INDEX | 2 | 1x2 | 70 |
-| D_PLR_PROFILE | ENERGY | 1 | 1x1 | 72 |
-| D_PLR_PROFILE | CONFIDENCE | 10 | 1x1 | 73 |
-| D_PLR_PROFILE | INJURY_DUR | 3 | 1x1 | 74 |
-| D_PLR_PROFILE | DL_TIME | 4 | 1x1 | 75 |
-| D_PLR_PROFILE | MLB_SD_SEASON | 8 | 1x1 | 76 |
-| D_PLR_PROFILE | MLB_SERVICE_DAYS | 12 | 1x1 | 77 |
-| D_PLR_PROFILE | WAIVER_CLAIMS | 7 | 1x4 | 78 |
-| D_PLR_PROFILE | ONLINE_ID | 0 | 1x4 | 82 |
-| D_PLR_PROFILE | INJ_DATE | 14 | 1x2 | 86 |
-| D_PLR_PROFILE | POSITION | 11 | 1x1 | 88 |
-| D_PLYR_ANIMS | BATTING_STYLE | 2 | 1x2 | 0 |
-| D_PLYR_ANIMS | HOME_RUN_CELEB | 4 | 1x2 | 2 |
-| D_PLYR_ANIMS | PITCHING_STYLE | 3 | 1x2 | 4 |
-| D_PLYR_ANIMS | HOME_RUN_LEFT | 6 | 1x1 | 6 |
-| D_PLYR_ANIMS | HOME_RUN_RIGHT | 0 | 1x1 | 7 |
-| D_PLYR_ANIMS | BASE_HIT_CELEB | 1 | 1x2 | 8 |
-| D_PLYR_ANIMS | CLOSER_ENTRANCE | 5 | 1x2 | 10 |
-| D_PLYR_AUDIO | HOMERUN_HANDLE | 1 | 1x2 | 0 |
-| D_PLYR_AUDIO | MOUND_MUSIC_HNDL | 0 | 1x2 | 2 |
-| D_PLYR_AUDIO | WALKUP_MUS_HNDL | 2 | 1x2 | 4 |
-| D_PLYR_AUDIO | HOMERUN_START | 3 | 1x1 | 6 |
-| D_PLYR_AUDIO | MOUND_MUS_START | 4 | 1x1 | 7 |
-| D_PLYR_AUDIO | WALKUP_START | 5 | 1x1 | 8 |
-| D_PLYR_FLAGS | FLAGS | 0 | 1x4 | 0 |
-| D_QUIRKS | DATA | 0 | 4x4 | 0 |
-| D_PLYR_CONTRACT | DATA | 3 | 1x2 | 0 |
-| D_PLYR_CONTRACT | TOTAL_SAL | 2 | 1x4 | 2 |
-| D_PLYR_CONTRACT | CURR_SALARY | 1 | 1x4 | 6 |
-| D_PLYR_CONTRACT | DATA_BYTE | 0 | 1x1 | 10 |
-| D_LINEUP | ROSTER | 0 | 10x10 | 0 |
-| D_LINEUP | BATTING_ORDER | 1 | 9x9 | 10 |
-| D_ROSTER_HLPR | DB_TYPE | 2 | 1x4 | 0 |
-| D_ROSTER_HLPR | PLAYER_NUMS | 1 | 1x380 | 4 |
-| D_ROSTER_HLPR | ROT_INDEX | 4 | 1x1 | 384 |
-| D_ROSTER_HLPR | BG_PLAYER_ID | 0 | 1x2 | 385 |
-| D_ROSTER_HLPR | BG_ROT_INDEX | 3 | 1x1 | 387 |
-| D_PLAYER_STATS | GAMES | 31 | 1x1 | 0 |
-| D_PLAYER_STATS | AT_BATS | 6 | 1x2 | 1 |
-| D_PLAYER_STATS | AT_BATS_RHP | 5 | 1x2 | 3 |
-| D_PLAYER_STATS | AT_BATS_LHP | 40 | 1x2 | 5 |
-| D_PLAYER_STATS | AT_BATS_RSP | 59 | 1x1 | 7 |
-| D_PLAYER_STATS | AT_BATS_H | 72 | 1x2 | 8 |
-| D_PLAYER_STATS | AT_BATS_A | 42 | 1x2 | 10 |
-| D_PLAYER_STATS | AT_BATS_TMON | 76 | 1x1 | 12 |
-| D_PLAYER_STATS | AT_BATS_TMON_RHP | 16 | 1x1 | 13 |
-| D_PLAYER_STATS | AT_BATS_TMON_LHP | 22 | 1x1 | 14 |
-| D_PLAYER_STATS | AT_BATS_LMON | 21 | 1x1 | 15 |
-| D_PLAYER_STATS | AT_BATS_SERIES | 48 | 1x1 | 16 |
-| D_PLAYER_STATS | HITS | 74 | 1x2 | 17 |
-| D_PLAYER_STATS | HITS_RHP | 17 | 1x2 | 19 |
-| D_PLAYER_STATS | HITS_LHP | 79 | 1x2 | 21 |
-| D_PLAYER_STATS | HITS_RSP | 63 | 1x1 | 23 |
-| D_PLAYER_STATS | HITS_HOME | 47 | 1x1 | 24 |
-| D_PLAYER_STATS | HITS_AWAY | 46 | 1x1 | 25 |
-| D_PLAYER_STATS | HITS_TMON | 62 | 1x1 | 26 |
-| D_PLAYER_STATS | HITS_TMON_RHP | 50 | 1x1 | 27 |
-| D_PLAYER_STATS | HITS_TMON_LHP | 69 | 1x1 | 28 |
-| D_PLAYER_STATS | HITS_LMON | 18 | 1x1 | 29 |
-| D_PLAYER_STATS | HITS_SERIES | 51 | 1x1 | 30 |
-| D_PLAYER_STATS | DOUBLES | 49 | 1x1 | 31 |
-| D_PLAYER_STATS | DOUBLES_TMON | 73 | 1x1 | 32 |
-| D_PLAYER_STATS | DOUBLES_LMON | 9 | 1x1 | 33 |
-| D_PLAYER_STATS | DOUBLES_SERIES | 8 | 1x1 | 34 |
-| D_PLAYER_STATS | TRIPLES | 38 | 1x1 | 35 |
-| D_PLAYER_STATS | TRIPLES_TMON | 37 | 1x1 | 36 |
-| D_PLAYER_STATS | TRIPLES_LMON | 14 | 1x1 | 37 |
-| D_PLAYER_STATS | TRIPLES_SERIES | 15 | 1x1 | 38 |
-| D_PLAYER_STATS | HR | 13 | 1x1 | 39 |
-| D_PLAYER_STATS | HR_RHP | 3 | 1x1 | 40 |
-| D_PLAYER_STATS | HR_LHP | 2 | 1x1 | 41 |
-| D_PLAYER_STATS | HR_HOME | 4 | 1x1 | 42 |
-| D_PLAYER_STATS | HR_AWAY | 19 | 1x1 | 43 |
-| D_PLAYER_STATS | HR_TMON | 52 | 1x1 | 44 |
-| D_PLAYER_STATS | HR_TMON_RHP | 55 | 1x1 | 45 |
-| D_PLAYER_STATS | HR_TMON_LHP | 53 | 1x1 | 46 |
-| D_PLAYER_STATS | HR_LMON | 20 | 1x1 | 47 |
-| D_PLAYER_STATS | HR_SERIES | 11 | 1x1 | 48 |
-| D_PLAYER_STATS | RUNS | 43 | 1x2 | 49 |
-| D_PLAYER_STATS | RBI | 45 | 1x2 | 51 |
-| D_PLAYER_STATS | RBI_RHP | 61 | 1x1 | 53 |
-| D_PLAYER_STATS | RBI_LHP | 44 | 1x1 | 54 |
-| D_PLAYER_STATS | RBI_RSP | 33 | 1x1 | 55 |
-| D_PLAYER_STATS | RBI_HOME | 32 | 1x1 | 56 |
-| D_PLAYER_STATS | RBI_AWAY | 35 | 1x1 | 57 |
-| D_PLAYER_STATS | RBI_TMON | 0 | 1x1 | 58 |
-| D_PLAYER_STATS | RBI_LMON | 1 | 1x1 | 59 |
-| D_PLAYER_STATS | RBI_SERIES | 23 | 1x1 | 60 |
-| D_PLAYER_STATS | STRIKEOUTS | 60 | 1x2 | 61 |
-| D_PLAYER_STATS | STRIKEOUTS_RHP | 25 | 1x1 | 63 |
-| D_PLAYER_STATS | STRIKEOUTS_LHP | 65 | 1x1 | 64 |
-| D_PLAYER_STATS | STRIKEOUTS_TMON | 83 | 1x1 | 65 |
-| D_PLAYER_STATS | STRIKEOUTS_SRS | 54 | 1x1 | 66 |
-| D_PLAYER_STATS | BASE_on_BALLS | 34 | 1x1 | 67 |
-| D_PLAYER_STATS | BB_TMON | 30 | 1x1 | 68 |
-| D_PLAYER_STATS | BB_LMON | 12 | 1x1 | 69 |
-| D_PLAYER_STATS | IBB | 70 | 1x1 | 70 |
-| D_PLAYER_STATS | HIT_BY_PITCH | 64 | 1x1 | 71 |
-| D_PLAYER_STATS | SAC_FLY | 39 | 1x1 | 72 |
-| D_PLAYER_STATS | SAC_HITS | 58 | 1x1 | 73 |
-| D_PLAYER_STATS | GROUNDED_DP | 10 | 1x1 | 74 |
-| D_PLAYER_STATS | ASSISTS | 28 | 1x2 | 75 |
-| D_PLAYER_STATS | ASSISTS_TMON | 66 | 1x1 | 77 |
-| D_PLAYER_STATS | PUTOUTS | 56 | 1x2 | 78 |
-| D_PLAYER_STATS | PUTOUTS_TMON | 27 | 1x1 | 80 |
-| D_PLAYER_STATS | ERRORS | 67 | 1x1 | 81 |
-| D_PLAYER_STATS | ERRORS_TMON | 68 | 1x1 | 82 |
-| D_PLAYER_STATS | INNINGS | 41 | 1x2 | 83 |
-| D_PLAYER_STATS | PASSED_BALLS | 36 | 1x1 | 85 |
-| D_PLAYER_STATS | TOTAL_BASES | 81 | 1x2 | 86 |
-| D_PLAYER_STATS | TOTAL_BASES_TMON | 57 | 1x2 | 88 |
-| D_PLAYER_STATS | TOTAL_BASES_LMON | 78 | 1x2 | 90 |
-| D_PLAYER_STATS | EXTRA_BASE_HITS | 26 | 1x2 | 92 |
-| D_PLAYER_STATS | TPA | 71 | 1x2 | 94 |
-| D_PLAYER_STATS | STOLEN_BASES | 7 | 1x1 | 96 |
-| D_PLAYER_STATS | SB_TMON | 29 | 1x1 | 97 |
-| D_PLAYER_STATS | SB_SERIES | 77 | 1x1 | 98 |
-| D_PLAYER_STATS | CAUGHT_STEALING | 80 | 1x1 | 99 |
-| D_PLAYER_STATS | CS_TMON | 82 | 1x1 | 100 |
-| D_PLAYER_STATS | HIT_STRK_DATA | 75 | 1x1 | 101 |
-| D_PLAYER_STATS | HIT_STRK_GAMES | 24 | 1x1 | 102 |
-| D_PITCHER_STATS | P_GAMES | 70 | 1x1 | 0 |
-| D_PITCHER_STATS | P_G_HOME | 15 | 1x1 | 1 |
-| D_PITCHER_STATS | P_G_AWAY | 19 | 1x1 | 2 |
-| D_PITCHER_STATS | P_G_TMON | 40 | 1x1 | 3 |
-| D_PITCHER_STATS | P_G_SERIES | 3 | 1x1 | 4 |
-| D_PITCHER_STATS | P_G_STARTED | 13 | 1x1 | 5 |
-| D_PITCHER_STATS | P_COMPLETEGAMES | 22 | 1x1 | 6 |
-| D_PITCHER_STATS | P_SHUTOUTS | 10 | 1x1 | 7 |
-| D_PITCHER_STATS | P_QUALITYSTARTS | 2 | 1x1 | 8 |
-| D_PITCHER_STATS | P_WINS | 18 | 1x1 | 9 |
-| D_PITCHER_STATS | P_W_STREAK | 12 | 1x1 | 10 |
-| D_PITCHER_STATS | P_W_HOME | 32 | 1x1 | 11 |
-| D_PITCHER_STATS | P_W_AWAY | 4 | 1x1 | 12 |
-| D_PITCHER_STATS | P_W_TMON | 17 | 1x1 | 13 |
-| D_PITCHER_STATS | P_W_LMON | 1 | 1x1 | 14 |
-| D_PITCHER_STATS | P_LOSSES | 11 | 1x1 | 15 |
-| D_PITCHER_STATS | P_L_STREAK | 64 | 1x1 | 16 |
-| D_PITCHER_STATS | P_L_HOME | 49 | 1x1 | 17 |
-| D_PITCHER_STATS | P_L_AWAY | 7 | 1x1 | 18 |
-| D_PITCHER_STATS | P_L_TMON | 20 | 1x1 | 19 |
-| D_PITCHER_STATS | P_L_LMON | 41 | 1x1 | 20 |
-| D_PITCHER_STATS | P_SAVES | 14 | 1x1 | 21 |
-| D_PITCHER_STATS | P_SV_STREAK | 16 | 1x1 | 22 |
-| D_PITCHER_STATS | P_SV_HOME | 68 | 1x1 | 23 |
-| D_PITCHER_STATS | P_SV_AWAY | 46 | 1x1 | 24 |
-| D_PITCHER_STATS | P_SV_TMON | 53 | 1x1 | 25 |
-| D_PITCHER_STATS | P_SV_LMON | 61 | 1x1 | 26 |
-| D_PITCHER_STATS | P_SV_SER | 25 | 1x1 | 27 |
-| D_PITCHER_STATS | P_BLOWNSAVES | 5 | 1x1 | 28 |
-| D_PITCHER_STATS | P_B_SAVES_TMON | 48 | 1x1 | 29 |
-| D_PITCHER_STATS | P_B_SAVES_LMON | 63 | 1x1 | 30 |
-| D_PITCHER_STATS | P_HOLDS | 27 | 1x1 | 31 |
-| D_PITCHER_STATS | P_ATBATS | 58 | 1x2 | 32 |
-| D_PITCHER_STATS | P_AB_RHB | 33 | 1x2 | 34 |
-| D_PITCHER_STATS | P_AB_LHB | 35 | 1x2 | 36 |
-| D_PITCHER_STATS | P_AB_RSP | 56 | 1x2 | 38 |
-| D_PITCHER_STATS | P_HITS | 34 | 1x2 | 40 |
-| D_PITCHER_STATS | P_H_RHB | 57 | 1x2 | 42 |
-| D_PITCHER_STATS | P_H_LHB | 69 | 1x2 | 44 |
-| D_PITCHER_STATS | P_H_RSP | 47 | 1x2 | 46 |
-| D_PITCHER_STATS | P_H_TMON | 54 | 1x1 | 48 |
-| D_PITCHER_STATS | P_H_LMON | 62 | 1x1 | 49 |
-| D_PITCHER_STATS | P_RUNS | 26 | 1x2 | 50 |
-| D_PITCHER_STATS | P_EARNEDRUNS | 66 | 1x2 | 52 |
-| D_PITCHER_STATS | P_ER_HOME | 44 | 1x2 | 54 |
-| D_PITCHER_STATS | P_ER_AWAY | 59 | 1x2 | 56 |
-| D_PITCHER_STATS | P_ER_TMON | 23 | 1x1 | 58 |
-| D_PITCHER_STATS | P_ER_LMON | 60 | 1x1 | 59 |
-| D_PITCHER_STATS | P_ER_SER | 24 | 1x1 | 60 |
-| D_PITCHER_STATS | P_HOMERUNS | 45 | 1x1 | 61 |
-| D_PITCHER_STATS | P_HOMERUNS_TMON | 67 | 1x1 | 62 |
-| D_PITCHER_STATS | P_HOMERUNS_LMON | 79 | 1x1 | 63 |
-| D_PITCHER_STATS | P_BASEONBALLS | 78 | 1x1 | 64 |
-| D_PITCHER_STATS | P_BB_TMON | 77 | 1x1 | 65 |
-| D_PITCHER_STATS | P_BB_LMON | 76 | 1x1 | 66 |
-| D_PITCHER_STATS | P_STRIKEOUTS | 75 | 1x2 | 67 |
-| D_PITCHER_STATS | P_SO_RHB | 74 | 1x2 | 69 |
-| D_PITCHER_STATS | P_SO_LHB | 71 | 1x2 | 71 |
-| D_PITCHER_STATS | P_SO_RSP | 52 | 1x2 | 73 |
-| D_PITCHER_STATS | P_SO_HOME | 39 | 1x2 | 75 |
-| D_PITCHER_STATS | P_SO_AWAY | 37 | 1x2 | 77 |
-| D_PITCHER_STATS | P_SO_TMON | 38 | 1x1 | 79 |
-| D_PITCHER_STATS | P_SO_LMON | 8 | 1x1 | 80 |
-| D_PITCHER_STATS | P_SO_SRS | 29 | 1x1 | 81 |
-| D_PITCHER_STATS | P_TOTAL_BF | 21 | 1x2 | 82 |
-| D_PITCHER_STATS | P_IP | 0 | 1x2 | 84 |
-| D_PITCHER_STATS | P_IP_HOME | 73 | 1x2 | 86 |
-| D_PITCHER_STATS | P_IP_AWAY | 36 | 1x2 | 88 |
-| D_PITCHER_STATS | P_IP_TMON | 6 | 1x1 | 90 |
-| D_PITCHER_STATS | P_IP_LMON | 55 | 1x1 | 91 |
-| D_PITCHER_STATS | P_IP_SERIES | 50 | 1x1 | 92 |
-| D_PITCHER_STATS | P_WILDPITCHES | 31 | 1x1 | 93 |
-| D_PITCHER_STATS | P_HIT_BATSMEN | 43 | 1x1 | 94 |
-| D_PITCHER_STATS | PITCHES_TODAY | 65 | 1x1 | 95 |
-| D_PITCHER_STATS | PITCHES_1D_AGO | 42 | 1x1 | 96 |
-| D_PITCHER_STATS | PITCHES_2D_AGO | 72 | 1x1 | 97 |
-| D_PITCHER_STATS | PITCHES_3D_AGO | 51 | 1x1 | 98 |
-| D_PITCHER_STATS | PITCHES_4D_AGO | 9 | 1x1 | 99 |
-| D_PITCHER_STATS | PITCHES_5D_AGO | 30 | 1x1 | 100 |
-| D_PITCHER_STATS | PITCHES_6D_AGO | 28 | 1x1 | 101 |
-| D_TEAM_PROF | CITY_NAME | 8 | 20x20 | 0 |
-| D_TEAM_PROF | TEAM_NAME | 2 | 20x20 | 20 |
-| D_TEAM_PROF | SHORT_NAME | 0 | 5x5 | 40 |
-| D_TEAM_PROF | LEAGUE_INX | 10 | 1x1 | 45 |
-| D_TEAM_PROF | DIVISION_INX | 1 | 1x1 | 46 |
-| D_TEAM_PROF | TEAM_INX | 6 | 1x4 | 47 |
-| D_TEAM_PROF | LONGITUDE | 13 | 1x1 | 51 |
-| D_TEAM_PROF | DATA_8_BIT | 7 | 1x1 | 52 |
-| D_TEAM_PROF | CUSTOM_TYPE | 5 | 1x1 | 53 |
-| D_TEAM_PROF | AUDIO_LOCATION | 3 | 1x2 | 54 |
-| D_TEAM_PROF | AUDIO_NAME | 4 | 1x2 | 56 |
-| D_TEAM_PROF | STADIUM_LASTGEN | 11 | 1x2 | 58 |
-| D_TEAM_PROF | STADIUM_NEXTGEN | 12 | 1x2 | 60 |
-| D_TEAM_PROF | YEAR_EDITED | 9 | 1x2 | 62 |
-| D_TEAM_TRD_BLK | NUM_PLAYERS | 2 | 1x1 | 0 |
-| D_TEAM_TRD_BLK | PLAYERS | 0 | 20x40 | 1 |
-| D_TEAM_TRD_BLK | CATEGORIES | 3 | 1x4 | 41 |
-| D_TEAM_TRD_BLK | TARGETS | 1 | 4x8 | 45 |
-| D_TEAM_STATS | GAMES | 31 | 1x2 | 0 |
-| D_TEAM_STATS | AT_BATS | 6 | 1x2 | 2 |
-| D_TEAM_STATS | AT_BATS_RHP | 5 | 1x2 | 4 |
-| D_TEAM_STATS | AT_BATS_LHP | 40 | 1x2 | 6 |
-| D_TEAM_STATS | AT_BATS_RSP | 59 | 1x2 | 8 |
-| D_TEAM_STATS | AT_BATS_H | 79 | 1x2 | 10 |
-| D_TEAM_STATS | AT_BATS_A | 42 | 1x2 | 12 |
-| D_TEAM_STATS | AT_BATS_TMON | 16 | 1x2 | 14 |
-| D_TEAM_STATS | AT_BATS_TMON_RHP | 22 | 1x2 | 16 |
-| D_TEAM_STATS | AT_BATS_TMON_LHP | 154 | 1x2 | 18 |
-| D_TEAM_STATS | AT_BATS_LMON | 99 | 1x2 | 20 |
-| D_TEAM_STATS | AT_BATS_SERIES | 103 | 1x2 | 22 |
-| D_TEAM_STATS | HITS | 87 | 1x2 | 24 |
-| D_TEAM_STATS | HITS_RHP | 97 | 1x2 | 26 |
-| D_TEAM_STATS | HITS_LHP | 111 | 1x2 | 28 |
-| D_TEAM_STATS | HITS_RSP | 106 | 1x2 | 30 |
-| D_TEAM_STATS | HITS_HOME | 21 | 1x2 | 32 |
-| D_TEAM_STATS | HITS_AWAY | 94 | 1x2 | 34 |
-| D_TEAM_STATS | HITS_TMON | 125 | 1x2 | 36 |
-| D_TEAM_STATS | HITS_TMON_RHP | 48 | 1x2 | 38 |
-| D_TEAM_STATS | HITS_TMON_LHP | 81 | 1x2 | 40 |
-| D_TEAM_STATS | HITS_LMON | 17 | 1x2 | 42 |
-| D_TEAM_STATS | HITS_SERIES | 74 | 1x2 | 44 |
-| D_TEAM_STATS | DOUBLES | 86 | 1x2 | 46 |
-| D_TEAM_STATS | DOUBLES_TMON | 102 | 1x2 | 48 |
-| D_TEAM_STATS | DOUBLES_LMON | 96 | 1x2 | 50 |
-| D_TEAM_STATS | DOUBLES_SERIES | 63 | 1x2 | 52 |
-| D_TEAM_STATS | TRIPLES | 116 | 1x2 | 54 |
-| D_TEAM_STATS | TRIPLES_TMON | 47 | 1x2 | 56 |
-| D_TEAM_STATS | TRIPLES_LMON | 88 | 1x2 | 58 |
-| D_TEAM_STATS | TRIPLES_SERIES | 101 | 1x2 | 60 |
-| D_TEAM_STATS | HR | 85 | 1x2 | 62 |
-| D_TEAM_STATS | HR_RHP | 95 | 1x2 | 64 |
-| D_TEAM_STATS | HR_LHP | 148 | 1x2 | 66 |
-| D_TEAM_STATS | HR_HOME | 46 | 1x2 | 68 |
-| D_TEAM_STATS | HR_AWAY | 133 | 1x2 | 70 |
-| D_TEAM_STATS | HR_TMON | 62 | 1x2 | 72 |
-| D_TEAM_STATS | HR_TMON_RHP | 50 | 1x2 | 74 |
-| D_TEAM_STATS | HR_TMON_LHP | 69 | 1x2 | 76 |
-| D_TEAM_STATS | HR_LMON | 91 | 1x2 | 78 |
-| D_TEAM_STATS | HR_SERIES | 104 | 1x2 | 80 |
-| D_TEAM_STATS | RUNS | 98 | 1x2 | 82 |
-| D_TEAM_STATS | RBI | 18 | 1x2 | 84 |
-| D_TEAM_STATS | RBI_RHP | 51 | 1x2 | 86 |
-| D_TEAM_STATS | RBI_LHP | 124 | 1x2 | 88 |
-| D_TEAM_STATS | RBI_RSP | 49 | 1x2 | 90 |
-| D_TEAM_STATS | RBI_HOME | 100 | 1x2 | 92 |
-| D_TEAM_STATS | RBI_AWAY | 80 | 1x2 | 94 |
-| D_TEAM_STATS | RBI_TMON | 9 | 1x2 | 96 |
-| D_TEAM_STATS | RBI_LMON | 152 | 1x2 | 98 |
-| D_TEAM_STATS | RBI_SERIES | 130 | 1x2 | 100 |
-| D_TEAM_STATS | STRIKEOUTS | 137 | 1x2 | 102 |
-| D_TEAM_STATS | STRIKEOUTS_RHP | 145 | 1x2 | 104 |
-| D_TEAM_STATS | STRIKEOUTS_LHP | 109 | 1x2 | 106 |
-| D_TEAM_STATS | STRIKEOUTS_TMON | 8 | 1x2 | 108 |
-| D_TEAM_STATS | STRIKEOUTS_SRS | 38 | 1x2 | 110 |
-| D_TEAM_STATS | BASE_on_BALLS | 37 | 1x2 | 112 |
-| D_TEAM_STATS | BB_TMON | 89 | 1x2 | 114 |
-| D_TEAM_STATS | BB_LMON | 132 | 1x2 | 116 |
-| D_TEAM_STATS | IBB | 147 | 1x2 | 118 |
-| D_TEAM_STATS | HIT_BY_PITCH | 142 | 1x2 | 120 |
-| D_TEAM_STATS | SAC_FLY | 117 | 1x2 | 122 |
-| D_TEAM_STATS | SAC_HITS | 119 | 1x2 | 124 |
-| D_TEAM_STATS | GROUNDED_DP | 140 | 1x2 | 126 |
-| D_TEAM_STATS | ASSISTS | 118 | 1x2 | 128 |
-| D_TEAM_STATS | ASSISTS_TMON | 141 | 1x2 | 130 |
-| D_TEAM_STATS | PUTOUTS | 83 | 1x2 | 132 |
-| D_TEAM_STATS | PUTOUTS_TMON | 153 | 1x2 | 134 |
-| D_TEAM_STATS | ERRORS | 131 | 1x2 | 136 |
-| D_TEAM_STATS | ERRORS_TMON | 138 | 1x2 | 138 |
-| D_TEAM_STATS | INNINGS | 146 | 1x2 | 140 |
-| D_TEAM_STATS | PASSED_BALLS | 110 | 1x2 | 142 |
-| D_TEAM_STATS | STOLEN_BASES | 14 | 1x2 | 144 |
-| D_TEAM_STATS | SB_TMON | 150 | 1x2 | 146 |
-| D_TEAM_STATS | SB_SERIES | 128 | 1x2 | 148 |
-| D_TEAM_STATS | CAUGHT_STEALING | 15 | 1x2 | 150 |
-| D_TEAM_STATS | CS_TMON | 13 | 1x2 | 152 |
-| D_TEAM_STATS | HIT_STRK_DATA | 143 | 1x2 | 154 |
-| D_TEAM_STATS | HIT_STRK_GAMES | 107 | 1x2 | 156 |
-| D_TEAM_STATS | TOTAL_BASES | 3 | 1x2 | 158 |
-| D_TEAM_STATS | TOTAL_BASES_TMON | 2 | 1x2 | 160 |
-| D_TEAM_STATS | TOTAL_BASES_LMON | 4 | 1x2 | 162 |
-| D_TEAM_STATS | EXTRA_BASE_HITS | 144 | 1x2 | 164 |
-| D_TEAM_STATS | PLATE_APP | 108 | 1x2 | 166 |
-| D_TEAM_STATS | P_GAMES | 129 | 1x2 | 168 |
-| D_TEAM_STATS | P_G_HOME | 151 | 1x2 | 170 |
-| D_TEAM_STATS | P_G_AWAY | 19 | 1x2 | 172 |
-| D_TEAM_STATS | P_G_TMON | 52 | 1x2 | 174 |
-| D_TEAM_STATS | P_G_SERIES | 55 | 1x2 | 176 |
-| D_TEAM_STATS | P_G_STARTED | 53 | 1x2 | 178 |
-| D_TEAM_STATS | P_COMPLETEGAMES | 20 | 1x2 | 180 |
-| D_TEAM_STATS | P_SHUTOUTS | 155 | 1x2 | 182 |
-| D_TEAM_STATS | P_QUALITYSTARTS | 136 | 1x2 | 184 |
-| D_TEAM_STATS | P_WINS | 11 | 1x2 | 186 |
-| D_TEAM_STATS | P_W_STREAK | 43 | 1x2 | 188 |
-| D_TEAM_STATS | P_W_HOME | 45 | 1x2 | 190 |
-| D_TEAM_STATS | P_W_AWAY | 123 | 1x2 | 192 |
-| D_TEAM_STATS | P_W_TMON | 121 | 1x2 | 194 |
-| D_TEAM_STATS | P_W_LMON | 61 | 1x2 | 196 |
-| D_TEAM_STATS | P_LOSSES | 122 | 1x2 | 198 |
-| D_TEAM_STATS | P_L_STREAK | 44 | 1x2 | 200 |
-| D_TEAM_STATS | P_L_HOME | 33 | 1x2 | 202 |
-| D_TEAM_STATS | P_L_AWAY | 32 | 1x2 | 204 |
-| D_TEAM_STATS | P_L_TMON | 92 | 1x2 | 206 |
-| D_TEAM_STATS | P_L_LMON | 113 | 1x2 | 208 |
-| D_TEAM_STATS | P_SAVES | 105 | 1x2 | 210 |
-| D_TEAM_STATS | P_SV_STREAK | 84 | 1x2 | 212 |
-| D_TEAM_STATS | P_SV_HOME | 35 | 1x2 | 214 |
-| D_TEAM_STATS | P_SV_AWAY | 0 | 1x2 | 216 |
-| D_TEAM_STATS | P_SV_TMON | 1 | 1x2 | 218 |
-| D_TEAM_STATS | P_SV_LMON | 23 | 1x2 | 220 |
-| D_TEAM_STATS | P_SV_SERIES | 60 | 1x2 | 222 |
-| D_TEAM_STATS | P_BLOWNSAVES | 25 | 1x2 | 224 |
-| D_TEAM_STATS | P_B_SAVES_TMON | 65 | 1x2 | 226 |
-| D_TEAM_STATS | P_B_SAVES_LMON | 78 | 1x2 | 228 |
-| D_TEAM_STATS | P_HOLDS | 54 | 1x2 | 230 |
-| D_TEAM_STATS | P_ATBATS | 34 | 1x2 | 232 |
-| D_TEAM_STATS | P_AB_RHB | 30 | 1x2 | 234 |
-| D_TEAM_STATS | P_AB_LHB | 120 | 1x2 | 236 |
-| D_TEAM_STATS | P_AB_RSP | 12 | 1x2 | 238 |
-| D_TEAM_STATS | P_HITS | 70 | 1x2 | 240 |
-| D_TEAM_STATS | P_H_RHB | 64 | 1x2 | 242 |
-| D_TEAM_STATS | P_H_LHB | 90 | 1x2 | 244 |
-| D_TEAM_STATS | P_H_RSP | 39 | 1x2 | 246 |
-| D_TEAM_STATS | P_HITS_TMON | 58 | 1x2 | 248 |
-| D_TEAM_STATS | P_HITS_LMON | 10 | 1x2 | 250 |
-| D_TEAM_STATS | P_RUNS | 28 | 1x2 | 252 |
-| D_TEAM_STATS | P_EARNEDRUNS | 139 | 1x2 | 254 |
-| D_TEAM_STATS | P_ER_HOME | 134 | 1x2 | 256 |
-| D_TEAM_STATS | P_ER_AWAY | 66 | 1x2 | 258 |
-| D_TEAM_STATS | P_ER_TMON | 115 | 1x2 | 260 |
-| D_TEAM_STATS | P_ER_LMON | 56 | 1x2 | 262 |
-| D_TEAM_STATS | P_ER_SER | 27 | 1x2 | 264 |
-| D_TEAM_STATS | P_HOMERUNS | 127 | 1x2 | 266 |
-| D_TEAM_STATS | P_HOMERUNS_TMON | 149 | 1x2 | 268 |
-| D_TEAM_STATS | P_HOMERUNS_LMON | 67 | 1x2 | 270 |
-| D_TEAM_STATS | P_BASEONBALLS | 68 | 1x2 | 272 |
-| D_TEAM_STATS | P_BB_TMON | 126 | 1x2 | 274 |
-| D_TEAM_STATS | P_BB_LMON | 41 | 1x2 | 276 |
-| D_TEAM_STATS | P_STRIKEOUTS | 156 | 1x2 | 278 |
-| D_TEAM_STATS | P_SO_RHB | 36 | 1x2 | 280 |
-| D_TEAM_STATS | P_SO_LHB | 76 | 1x2 | 282 |
-| D_TEAM_STATS | P_SO_RSP | 57 | 1x2 | 284 |
-| D_TEAM_STATS | P_SO_HOME | 73 | 1x2 | 286 |
-| D_TEAM_STATS | P_SO_AWAY | 26 | 1x2 | 288 |
-| D_TEAM_STATS | P_SO_TMON | 71 | 1x2 | 290 |
-| D_TEAM_STATS | P_SO_LMON | 7 | 1x2 | 292 |
-| D_TEAM_STATS | P_SO_SRS | 29 | 1x2 | 294 |
-| D_TEAM_STATS | P_TOTAL_BF | 135 | 1x2 | 296 |
-| D_TEAM_STATS | P_IP | 93 | 1x2 | 298 |
-| D_TEAM_STATS | P_IP_HOME | 72 | 1x2 | 300 |
-| D_TEAM_STATS | P_IP_AWAY | 75 | 1x2 | 302 |
-| D_TEAM_STATS | P_IP_TMON | 114 | 1x2 | 304 |
-| D_TEAM_STATS | P_IP_LMON | 77 | 1x2 | 306 |
-| D_TEAM_STATS | P_IP_SERIES | 82 | 1x2 | 308 |
-| D_TEAM_STATS | P_WILDPITCHES | 24 | 1x2 | 310 |
-| D_TEAM_STATS | P_HIT_BATSMEN | 112 | 1x2 | 312 |
-| D_ROSTER_MOVES | NUM_MOVES | 0 | 1x2 | 0 |
+Each class folds; open one to see its fields. **Type** is the element width, **Dims** the element count by capacity, **Offset** the byte position inside that class's `[DATA]` value block.
 
-## PLYA0000000009A18EC3
+<details>
+<summary>D_AWARD_STRUCT · 9 fields · 70 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| PLAYER | 2 | 1x2 | 0 |
+| POS_INDEX | 1 | 1x1 | 2 |
+| TEAM | 1 | 1x1 | 3 |
+| STAT_TOTAL | 4 | 1x4 | 4 |
+| STAT_VAL | 4 | 7x28 | 8 |
+| FIRST_NAME | 1 | 16x16 | 36 |
+| LAST_NAME | 1 | 16x16 | 52 |
+| HISTORICAL_REC | 1 | 1x1 | 68 |
+| HITTING_BASED | 1 | 1x1 | 69 |
+
+</details>
+<details>
+<summary>D_GIP_DATA · 16 fields · 43 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| PACKED_32 | 4 | 1x4 | 0 |
+| SCORES | 8 | 1x8 | 4 |
+| RUNNERS | 3 | 1x3 | 12 |
+| RUNNERPITCHER | 3 | 1x3 | 15 |
+| RUNNEREARNED | 3 | 1x3 | 18 |
+| STARTINGPITCHER | 2 | 1x2 | 21 |
+| CURRENTPITCHER | 2 | 1x2 | 23 |
+| LASTPITCHER | 2 | 1x2 | 25 |
+| WINNINGPITCHER | 1 | 1x1 | 27 |
+| LOSINGPITCHER | 1 | 1x1 | 28 |
+| SAVINGPITCHER | 1 | 1x1 | 29 |
+| SAVEQUALIFY | 1 | 1x1 | 30 |
+| PTR_BALL_CNT | 2 | 1x2 | 31 |
+| PTR_STRK_CNT | 2 | 1x2 | 33 |
+| BULLPEN_PTR_INX | 4 | 1x4 | 35 |
+| BULLPEN_PTR_WRM | 4 | 1x4 | 39 |
+
+</details>
+<details>
+<summary>D_GAME_OPTIONS · 100 fields · 236 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| PLAYMODE | 1 | 1x1 | 0 |
+| HOMETEAM | 1 | 1x1 | 1 |
+| AWAYTEAM | 1 | 1x1 | 2 |
+| INNINGSPLAYED | 1 | 1x1 | 3 |
+| INNINGS | 1 | 1x1 | 4 |
+| TEMPERATURE | 1 | 1x1 | 5 |
+| CLOUD_COVER | 1 | 1x1 | 6 |
+| DHOPTION | 1 | 1x1 | 7 |
+| DHFLAG | 1 | 1x1 | 8 |
+| STADIUM | 1 | 1x1 | 9 |
+| CRIT_SITUATION | 1 | 1x1 | 10 |
+| NUMPLAYERS | 1 | 1x1 | 11 |
+| CC_SUBSTITUTIONS | 1 | 1x1 | 12 |
+| FEMALE_ROSTERS | 1 | 1x1 | 13 |
+| FRAN_MODE | 1 | 1x1 | 14 |
+| JOYPAD0 | 1 | 1x1 | 15 |
+| JOYPAD1 | 1 | 1x1 | 16 |
+| JOYPAD2 | 1 | 1x1 | 17 |
+| JOYPAD3 | 1 | 1x1 | 18 |
+| GAMEMODE | 1 | 1x1 | 19 |
+| MODESTATE | 1 | 1x1 | 20 |
+| MANAGERMODE | 1 | 1x1 | 21 |
+| TRAININGMODE | 1 | 1x1 | 22 |
+| TRAININGPLAYER | 1 | 1x1 | 23 |
+| TRAININGDATA | 1 | 1x1 | 24 |
+| TRAININGPITCHES | 1 | 1x1 | 25 |
+| CURRENTTEAM | 1 | 1x1 | 26 |
+| VIEWEDORG | 1 | 1x1 | 27 |
+| CURLEAGUETYPE | 1 | 1x1 | 28 |
+| SEASONTYPE | 1 | 1x1 | 29 |
+| CPUTRADING | 1 | 1x1 | 30 |
+| INSTANT_TRADES | 1 | 1x1 | 31 |
+| PLAYOFFROUND | 1 | 1x1 | 32 |
+| PA_ANNOUNCER | 1 | 1x1 | 33 |
+| FANTASY_DRAFT | 1 | 1x1 | 34 |
+| FORCE_TRADES | 1 | 1x1 | 35 |
+| IGNORE_BUDGETS | 1 | 1x1 | 36 |
+| STADIUM_SELECT | 1 | 1x1 | 37 |
+| CPU_ROSTER_CTRL | 1 | 1x1 | 38 |
+| OFFSEAS_NEW_YEAR | 1 | 1x1 | 39 |
+| COMM_CREW | 1 | 1x1 | 40 |
+| REUSE_41 | 1 | 1x1 | 41 |
+| REUSE_42 | 1 | 1x1 | 42 |
+| REUSE_43 | 1 | 1x1 | 43 |
+| REUSE_44 | 1 | 1x1 | 44 |
+| CO_OP_BAT_HOME | 1 | 1x1 | 45 |
+| CO_OP_PIT_HOME | 1 | 1x1 | 46 |
+| CO_OP_CAT_HOME | 1 | 1x1 | 47 |
+| CO_OP_INF_HOME | 1 | 1x1 | 48 |
+| CO_OP_OUT_HOME | 1 | 1x1 | 49 |
+| CO_OP_BAT_AWAY | 1 | 1x1 | 50 |
+| CO_OP_PIT_AWAY | 1 | 1x1 | 51 |
+| CO_OP_CAT_AWAY | 1 | 1x1 | 52 |
+| CO_OP_INF_AWAY | 1 | 1x1 | 53 |
+| CO_OP_OUT_AWAY | 1 | 1x1 | 54 |
+| TM_CAPTAIN_AWAY | 1 | 1x1 | 55 |
+| TM_CAPTAIN_HOME | 1 | 1x1 | 56 |
+| PLAYOFFS_DS_LEN | 1 | 1x1 | 57 |
+| PLAYOFFS_CS_LEN | 1 | 1x1 | 58 |
+| PLAYOFFS_WS_LEN | 1 | 1x1 | 59 |
+| GEN_PITCH_COUNT | 1 | 1x1 | 60 |
+| HRD_TIME | 1 | 1x1 | 61 |
+| HRD_TIMEOUT | 1 | 1x1 | 62 |
+| PRES_THEME | 1 | 1x1 | 63 |
+| GM_CONTRACTS | 1 | 1x1 | 64 |
+| REUSE_65 | 1 | 1x1 | 65 |
+| ALLOW_NA_FA | 1 | 1x1 | 66 |
+| TIME_OF_YEAR | 1 | 1x1 | 67 |
+| TIME_OF_DAY | 1 | 1x1 | 68 |
+| RETRACTABLE_ROOF | 1 | 1x1 | 69 |
+| HUMIDITY | 1 | 1x1 | 70 |
+| EIGHT_BIT | 1 | 1x1 | 71 |
+| RETRO_MODE | 1 | 1x1 | 72 |
+| FOG | 1 | 1x1 | 73 |
+| SOCKS_HOME_TEAM | 1 | 1x1 | 74 |
+| SOCKS_AWAY_TEAM | 1 | 1x1 | 75 |
+| REUSE_76 | 1 | 1x1 | 76 |
+| PLAY_STYLE | 1 | 1x1 | 77 |
+| EX_INNING_RUNNER | 1 | 1x1 | 78 |
+| LEVERAGE_INDEX | 1 | 1x1 | 79 |
+| PLAYER_MOMENTS | 1 | 1x1 | 80 |
+| MIN_INNING | 1 | 1x1 | 81 |
+| MIN_PHM_INNING | 1 | 1x1 | 82 |
+| PRES_SUBTHEME | 1 | 1x1 | 83 |
+| START_YEAR | 2 | 1x2 | 84 |
+| SEASONYEAR | 2 | 1x2 | 86 |
+| SEASONDATE | 2 | 1x2 | 88 |
+| OFFSEASONDATE | 2 | 1x2 | 90 |
+| CAREER_FLAGS | 4 | 1x4 | 92 |
+| MINIGM_CTRL_INFO | 1 | 10x10 | 96 |
+| MINIGM_LEAG_INFO | 1 | 10x10 | 106 |
+| USER_TEAM_FLAGS | 4 | 1x4 | 116 |
+| PROF_ASSOCIATION | 1 | 30x30 | 120 |
+| SF_SPLASH_COUNT | 2 | 1x2 | 150 |
+| BUCCO_BLAST_CNT | 2 | 1x2 | 152 |
+| MIL_STRIKE_COUNT | 2 | 1x2 | 154 |
+| HR_DERBY_WINNER | 2 | 1x2 | 156 |
+| START_TIME | 2 | 1x2 | 158 |
+| UUID_STR | 1 | 40x40 | 160 |
+| RTTS_ANYWHERE_PL | 4 | 9x36 | 200 |
+
+</details>
+<details>
+<summary>D_ONE_INN_STATS · 19 fields · 19 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| HITS | 1 | 1x1 | 0 |
+| RUNS | 1 | 1x1 | 1 |
+| ERRORS | 1 | 1x1 | 2 |
+| WALKS | 1 | 1x1 | 3 |
+| STRIKEOUTS | 1 | 1x1 | 4 |
+| HOMERUNS | 1 | 1x1 | 5 |
+| LEFT_ON_BASE | 1 | 1x1 | 6 |
+| MOUND_VISITS | 1 | 1x1 | 7 |
+| BALKS | 1 | 1x1 | 8 |
+| PICKOFFS | 1 | 1x1 | 9 |
+| PICKOFFS_D | 1 | 1x1 | 10 |
+| LEADOFFS_1ST | 1 | 1x1 | 11 |
+| LEADOFFS_2ND | 1 | 1x1 | 12 |
+| STEAL_1ST | 1 | 1x1 | 13 |
+| STEAL_2ND | 1 | 1x1 | 14 |
+| HITANDRUNS | 1 | 1x1 | 15 |
+| PITCHOUTS | 1 | 1x1 | 16 |
+| BUNTATTEMPTS | 1 | 1x1 | 17 |
+| PITCHESTHROWN | 1 | 1x1 | 18 |
+
+</details>
+<details>
+<summary>D_LEAGUE_LEADER · 8 fields · 42 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| FIRST_NAME | 1 | 16x16 | 0 |
+| LAST_NAME | 1 | 16x16 | 16 |
+| STAT_VAL | 4 | 1x4 | 32 |
+| PLAYER_NUM | 2 | 1x2 | 36 |
+| POSITION | 1 | 1x1 | 38 |
+| TEAM | 1 | 1x1 | 39 |
+| PLACE | 1 | 1x1 | 40 |
+| TIED | 1 | 1x1 | 41 |
+
+</details>
+<details>
+<summary>D_MLB_RECORD · 6 fields · 39 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| RECORD_YEAR | 2 | 1x2 | 0 |
+| RECORD_AMOUNT | 2 | 1x2 | 2 |
+| RECORD_ORG | 1 | 1x1 | 4 |
+| PLAYER_NUM | 2 | 1x2 | 5 |
+| FIRST_NAME | 1 | 16x16 | 7 |
+| LAST_NAME | 1 | 16x16 | 23 |
+
+</details>
+<details>
+<summary>D_PLAYER_INFO · 1 fields · 2 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| PLAYER_NUM | 2 | 1x2 | 0 |
+
+</details>
+<details>
+<summary>D_PLAYER_ACC · 15 fields · 86 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| PACKED_U32 | 4 | 3x12 | 0 |
+| BAT | 2 | 1x2 | 12 |
+| ACCESSORY_COLORS | 1 | 60x60 | 14 |
+| BAT_GRIP | 1 | 1x1 | 74 |
+| BATTING_GLOVES | 1 | 1x1 | 75 |
+| CATCHER_MASK | 1 | 1x1 | 76 |
+| CATCHER_SHN_GRD | 1 | 1x1 | 77 |
+| CHEST_PROTECTOR | 1 | 1x1 | 78 |
+| COMP_SLEEVES | 1 | 1x1 | 79 |
+| ELBOW_GUARD | 1 | 1x1 | 80 |
+| GLASSES | 1 | 1x1 | 81 |
+| GLOVE | 1 | 1x1 | 82 |
+| SHOES | 1 | 1x1 | 83 |
+| SHIN_GUARD | 1 | 1x1 | 84 |
+| WRIST_BRACES | 1 | 1x1 | 85 |
+
+</details>
+<details>
+<summary>D_PLAYER_APP · 34 fields · 241 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| PACKED_U32 | 4 | 3x12 | 0 |
+| FACE_HAIR_STYLE | 1 | 4x4 | 12 |
+| SKIN_U | 1 | 1x1 | 16 |
+| SKIN_V | 1 | 1x1 | 17 |
+| WEIGHT_ADJUST | 1 | 1x1 | 18 |
+| HEAD_SCALE | 1 | 1x1 | 19 |
+| NECK_SCALE | 1 | 1x1 | 20 |
+| SHOULDERS_SCALE | 1 | 1x1 | 21 |
+| SLEEVES_SCALE | 1 | 1x1 | 22 |
+| SPINE_SCALE | 1 | 1x1 | 23 |
+| COLLARBONE_SCALE | 1 | 1x1 | 24 |
+| HIPS_SCALE | 1 | 1x1 | 25 |
+| THIGHS_SCALE | 1 | 1x1 | 26 |
+| GLUTES_SCALE | 1 | 1x1 | 27 |
+| ARMS_SCALE | 1 | 1x1 | 28 |
+| BROW_COLOR_U | 1 | 1x1 | 29 |
+| BROW_COLOR_V | 1 | 1x1 | 30 |
+| FACIAL_H_COLOR_U | 1 | 1x1 | 31 |
+| FACIAL_H_COLOR_V | 1 | 1x1 | 32 |
+| HAIR_COLOR_U | 1 | 1x1 | 33 |
+| HAIR_COLOR_V | 1 | 1x1 | 34 |
+| COLOR_CONTRAST | 1 | 1x1 | 35 |
+| HAIR_ROUGHNESS | 1 | 1x1 | 36 |
+| HEAD_SHAPE | 1 | 1x1 | 37 |
+| HAIR_STYLE | 1 | 1x1 | 38 |
+| PIMPLES | 1 | 1x1 | 39 |
+| MOLES | 1 | 1x1 | 40 |
+| HC_STRAND_U | 1 | 1x1 | 41 |
+| HC_STRAND_V | 1 | 1x1 | 42 |
+| HC_STRAND_TYPE | 1 | 1x1 | 43 |
+| HC_STRAND_SLIDER | 1 | 1x1 | 44 |
+| HC_STRAND_ALPHA | 1 | 1x1 | 45 |
+| APPEAR_VALUES | 1 | 194x194 | 46 |
+| CURR_SKIN_EFF | 1 | 1x1 | 240 |
+
+</details>
+<details>
+<summary>D_PLAYER_ATTS · 67 fields · 78 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| BAT_PRC_FLY_GB | 1 | 1x1 | 0 |
+| BAT_PRC_L_FIELD | 1 | 1x1 | 1 |
+| BAT_PRC_R_FIELD | 1 | 1x1 | 2 |
+| RANK | 1 | 1x1 | 3 |
+| CONTACT_LEFT | 1 | 1x1 | 4 |
+| CONTACT_RIGHT | 1 | 1x1 | 5 |
+| POWER_LEFT | 1 | 1x1 | 6 |
+| POWER_RIGHT | 1 | 1x1 | 7 |
+| BATTING_CLUTCH | 1 | 1x1 | 8 |
+| BUNTING_ABILITY | 1 | 1x1 | 9 |
+| DRG_BUNTING_ABLT | 1 | 1x1 | 10 |
+| PLATE_VISION | 1 | 1x1 | 11 |
+| PLATE_DISCIPLINE | 1 | 1x1 | 12 |
+| POTENTIAL | 1 | 1x1 | 13 |
+| DURABILITY | 1 | 1x1 | 14 |
+| SPEED | 1 | 1x1 | 15 |
+| BASE_STEALING | 1 | 1x1 | 16 |
+| BASERUNNING_AGG | 1 | 1x1 | 17 |
+| ARM_STRENGTH | 1 | 1x1 | 18 |
+| ARM_ACCURACY | 1 | 1x1 | 19 |
+| FIELDING_ABILITY | 1 | 1x1 | 20 |
+| REACTION_TIME | 1 | 1x1 | 21 |
+| REACTION_RIGHT | 1 | 1x1 | 22 |
+| REACTION_FORWARD | 1 | 1x1 | 23 |
+| REACTION_BACK | 1 | 1x1 | 24 |
+| BLOCKING | 1 | 1x1 | 25 |
+| POP_TIME | 1 | 1x1 | 26 |
+| WAR_MOD_RANK | 1 | 1x1 | 27 |
+| HIT_ZONES | 4 | 3x12 | 28 |
+| STAMINA | 1 | 1x1 | 40 |
+| PITCHING_CLUTCH | 1 | 1x1 | 41 |
+| HITS_PER_BF | 1 | 1x1 | 42 |
+| HITS_PER_BF_RGHT | 1 | 1x1 | 43 |
+| HR_PER_BF | 1 | 1x1 | 44 |
+| K_PER_BF_LEFT | 1 | 1x1 | 45 |
+| K_PER_BF_RIGHT | 1 | 1x1 | 46 |
+| BB_PER_BF | 1 | 1x1 | 47 |
+| CCONTROL_0 | 1 | 1x1 | 48 |
+| CCONTROL_1 | 1 | 1x1 | 49 |
+| CCONTROL_2 | 1 | 1x1 | 50 |
+| CCONTROL_3 | 1 | 1x1 | 51 |
+| CCONTROL_4 | 1 | 1x1 | 52 |
+| CCONTROL_5 | 1 | 1x1 | 53 |
+| VELOCITY_0 | 1 | 1x1 | 54 |
+| VELOCITY_1 | 1 | 1x1 | 55 |
+| VELOCITY_2 | 1 | 1x1 | 56 |
+| VELOCITY_3 | 1 | 1x1 | 57 |
+| VELOCITY_4 | 1 | 1x1 | 58 |
+| VELOCITY_5 | 1 | 1x1 | 59 |
+| PITCH_MOVEMENT_0 | 1 | 1x1 | 60 |
+| PITCH_MOVEMENT_1 | 1 | 1x1 | 61 |
+| PITCH_MOVEMENT_2 | 1 | 1x1 | 62 |
+| PITCH_MOVEMENT_3 | 1 | 1x1 | 63 |
+| PITCH_MOVEMENT_4 | 1 | 1x1 | 64 |
+| PITCH_MOVEMENT_5 | 1 | 1x1 | 65 |
+| PITCH_USAGE_0 | 1 | 1x1 | 66 |
+| PITCH_USAGE_1 | 1 | 1x1 | 67 |
+| PITCH_USAGE_2 | 1 | 1x1 | 68 |
+| PITCH_USAGE_3 | 1 | 1x1 | 69 |
+| PITCH_USAGE_4 | 1 | 1x1 | 70 |
+| PITCH_USAGE_5 | 1 | 1x1 | 71 |
+| PITCH_TYPE_0 | 1 | 1x1 | 72 |
+| PITCH_TYPE_1 | 1 | 1x1 | 73 |
+| PITCH_TYPE_2 | 1 | 1x1 | 74 |
+| PITCH_TYPE_3 | 1 | 1x1 | 75 |
+| PITCH_TYPE_4 | 1 | 1x1 | 76 |
+| PITCH_TYPE_5 | 1 | 1x1 | 77 |
+
+</details>
+<details>
+<summary>D_PITCHER_ATTS · 2 fields · 30 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| PITCH_TYPES | 1 | 6x6 | 0 |
+| PITCHER_ATTS | 1 | 24x24 | 6 |
+
+</details>
+<details>
+<summary>D_GAME_NOTABLE · 3 fields · 10 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| PACKED_DATA | 2 | 1x2 | 0 |
+| STAT_TYPE | 1 | 4x4 | 2 |
+| STAT_VAL | 1 | 4x4 | 6 |
+
+</details>
+<details>
+<summary>D_PLR_PROFILE · 18 fields · 89 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| UNSIGNED_PACK | 4 | 7x28 | 0 |
+| SIGNED_PACK | 4 | 1x4 | 28 |
+| PLAYER_ID | 2 | 1x2 | 32 |
+| FIRST_NAME_ID | 2 | 1x2 | 34 |
+| LAST_NAME_ID | 2 | 1x2 | 36 |
+| FIRST_NAME | 1 | 16x16 | 38 |
+| LAST_NAME | 1 | 16x16 | 54 |
+| DATABASE_INDEX | 2 | 1x2 | 70 |
+| ENERGY | 1 | 1x1 | 72 |
+| CONFIDENCE | 1 | 1x1 | 73 |
+| INJURY_DUR | 1 | 1x1 | 74 |
+| DL_TIME | 1 | 1x1 | 75 |
+| MLB_SD_SEASON | 1 | 1x1 | 76 |
+| MLB_SERVICE_DAYS | 1 | 1x1 | 77 |
+| WAIVER_CLAIMS | 4 | 1x4 | 78 |
+| ONLINE_ID | 4 | 1x4 | 82 |
+| INJ_DATE | 2 | 1x2 | 86 |
+| POSITION | 1 | 1x1 | 88 |
+
+</details>
+<details>
+<summary>D_PLYR_ANIMS · 7 fields · 12 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| BATTING_STYLE | 2 | 1x2 | 0 |
+| HOME_RUN_CELEB | 2 | 1x2 | 2 |
+| PITCHING_STYLE | 2 | 1x2 | 4 |
+| HOME_RUN_LEFT | 1 | 1x1 | 6 |
+| HOME_RUN_RIGHT | 1 | 1x1 | 7 |
+| BASE_HIT_CELEB | 2 | 1x2 | 8 |
+| CLOSER_ENTRANCE | 2 | 1x2 | 10 |
+
+</details>
+<details>
+<summary>D_PLYR_AUDIO · 6 fields · 9 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| HOMERUN_HANDLE | 2 | 1x2 | 0 |
+| MOUND_MUSIC_HNDL | 2 | 1x2 | 2 |
+| WALKUP_MUS_HNDL | 2 | 1x2 | 4 |
+| HOMERUN_START | 1 | 1x1 | 6 |
+| MOUND_MUS_START | 1 | 1x1 | 7 |
+| WALKUP_START | 1 | 1x1 | 8 |
+
+</details>
+<details>
+<summary>D_PLYR_FLAGS · 1 fields · 4 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| FLAGS | 4 | 1x4 | 0 |
+
+</details>
+<details>
+<summary>D_QUIRKS · 1 fields · 4 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| DATA | 1 | 4x4 | 0 |
+
+</details>
+<details>
+<summary>D_PLYR_CONTRACT · 4 fields · 11 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| DATA | 2 | 1x2 | 0 |
+| TOTAL_SAL | 4 | 1x4 | 2 |
+| CURR_SALARY | 4 | 1x4 | 6 |
+| DATA_BYTE | 1 | 1x1 | 10 |
+
+</details>
+<details>
+<summary>D_LINEUP · 2 fields · 19 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| ROSTER | 1 | 10x10 | 0 |
+| BATTING_ORDER | 1 | 9x9 | 10 |
+
+</details>
+<details>
+<summary>D_ROSTER_HLPR · 5 fields · 388 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| DB_TYPE | 4 | 1x4 | 0 |
+| PLAYER_NUMS | 380 | 1x380 | 4 |
+| ROT_INDEX | 1 | 1x1 | 384 |
+| BG_PLAYER_ID | 2 | 1x2 | 385 |
+| BG_ROT_INDEX | 1 | 1x1 | 387 |
+
+</details>
+<details>
+<summary>D_PLAYER_STATS · 84 fields · 103 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| GAMES | 1 | 1x1 | 0 |
+| AT_BATS | 2 | 1x2 | 1 |
+| AT_BATS_RHP | 2 | 1x2 | 3 |
+| AT_BATS_LHP | 2 | 1x2 | 5 |
+| AT_BATS_RSP | 1 | 1x1 | 7 |
+| AT_BATS_H | 2 | 1x2 | 8 |
+| AT_BATS_A | 2 | 1x2 | 10 |
+| AT_BATS_TMON | 1 | 1x1 | 12 |
+| AT_BATS_TMON_RHP | 1 | 1x1 | 13 |
+| AT_BATS_TMON_LHP | 1 | 1x1 | 14 |
+| AT_BATS_LMON | 1 | 1x1 | 15 |
+| AT_BATS_SERIES | 1 | 1x1 | 16 |
+| HITS | 2 | 1x2 | 17 |
+| HITS_RHP | 2 | 1x2 | 19 |
+| HITS_LHP | 2 | 1x2 | 21 |
+| HITS_RSP | 1 | 1x1 | 23 |
+| HITS_HOME | 1 | 1x1 | 24 |
+| HITS_AWAY | 1 | 1x1 | 25 |
+| HITS_TMON | 1 | 1x1 | 26 |
+| HITS_TMON_RHP | 1 | 1x1 | 27 |
+| HITS_TMON_LHP | 1 | 1x1 | 28 |
+| HITS_LMON | 1 | 1x1 | 29 |
+| HITS_SERIES | 1 | 1x1 | 30 |
+| DOUBLES | 1 | 1x1 | 31 |
+| DOUBLES_TMON | 1 | 1x1 | 32 |
+| DOUBLES_LMON | 1 | 1x1 | 33 |
+| DOUBLES_SERIES | 1 | 1x1 | 34 |
+| TRIPLES | 1 | 1x1 | 35 |
+| TRIPLES_TMON | 1 | 1x1 | 36 |
+| TRIPLES_LMON | 1 | 1x1 | 37 |
+| TRIPLES_SERIES | 1 | 1x1 | 38 |
+| HR | 1 | 1x1 | 39 |
+| HR_RHP | 1 | 1x1 | 40 |
+| HR_LHP | 1 | 1x1 | 41 |
+| HR_HOME | 1 | 1x1 | 42 |
+| HR_AWAY | 1 | 1x1 | 43 |
+| HR_TMON | 1 | 1x1 | 44 |
+| HR_TMON_RHP | 1 | 1x1 | 45 |
+| HR_TMON_LHP | 1 | 1x1 | 46 |
+| HR_LMON | 1 | 1x1 | 47 |
+| HR_SERIES | 1 | 1x1 | 48 |
+| RUNS | 2 | 1x2 | 49 |
+| RBI | 2 | 1x2 | 51 |
+| RBI_RHP | 1 | 1x1 | 53 |
+| RBI_LHP | 1 | 1x1 | 54 |
+| RBI_RSP | 1 | 1x1 | 55 |
+| RBI_HOME | 1 | 1x1 | 56 |
+| RBI_AWAY | 1 | 1x1 | 57 |
+| RBI_TMON | 1 | 1x1 | 58 |
+| RBI_LMON | 1 | 1x1 | 59 |
+| RBI_SERIES | 1 | 1x1 | 60 |
+| STRIKEOUTS | 2 | 1x2 | 61 |
+| STRIKEOUTS_RHP | 1 | 1x1 | 63 |
+| STRIKEOUTS_LHP | 1 | 1x1 | 64 |
+| STRIKEOUTS_TMON | 1 | 1x1 | 65 |
+| STRIKEOUTS_SRS | 1 | 1x1 | 66 |
+| BASE_on_BALLS | 1 | 1x1 | 67 |
+| BB_TMON | 1 | 1x1 | 68 |
+| BB_LMON | 1 | 1x1 | 69 |
+| IBB | 1 | 1x1 | 70 |
+| HIT_BY_PITCH | 1 | 1x1 | 71 |
+| SAC_FLY | 1 | 1x1 | 72 |
+| SAC_HITS | 1 | 1x1 | 73 |
+| GROUNDED_DP | 1 | 1x1 | 74 |
+| ASSISTS | 2 | 1x2 | 75 |
+| ASSISTS_TMON | 1 | 1x1 | 77 |
+| PUTOUTS | 2 | 1x2 | 78 |
+| PUTOUTS_TMON | 1 | 1x1 | 80 |
+| ERRORS | 1 | 1x1 | 81 |
+| ERRORS_TMON | 1 | 1x1 | 82 |
+| INNINGS | 2 | 1x2 | 83 |
+| PASSED_BALLS | 1 | 1x1 | 85 |
+| TOTAL_BASES | 2 | 1x2 | 86 |
+| TOTAL_BASES_TMON | 2 | 1x2 | 88 |
+| TOTAL_BASES_LMON | 2 | 1x2 | 90 |
+| EXTRA_BASE_HITS | 2 | 1x2 | 92 |
+| TPA | 2 | 1x2 | 94 |
+| STOLEN_BASES | 1 | 1x1 | 96 |
+| SB_TMON | 1 | 1x1 | 97 |
+| SB_SERIES | 1 | 1x1 | 98 |
+| CAUGHT_STEALING | 1 | 1x1 | 99 |
+| CS_TMON | 1 | 1x1 | 100 |
+| HIT_STRK_DATA | 1 | 1x1 | 101 |
+| HIT_STRK_GAMES | 1 | 1x1 | 102 |
+
+</details>
+<details>
+<summary>D_PITCHER_STATS · 80 fields · 102 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| P_GAMES | 1 | 1x1 | 0 |
+| P_G_HOME | 1 | 1x1 | 1 |
+| P_G_AWAY | 1 | 1x1 | 2 |
+| P_G_TMON | 1 | 1x1 | 3 |
+| P_G_SERIES | 1 | 1x1 | 4 |
+| P_G_STARTED | 1 | 1x1 | 5 |
+| P_COMPLETEGAMES | 1 | 1x1 | 6 |
+| P_SHUTOUTS | 1 | 1x1 | 7 |
+| P_QUALITYSTARTS | 1 | 1x1 | 8 |
+| P_WINS | 1 | 1x1 | 9 |
+| P_W_STREAK | 1 | 1x1 | 10 |
+| P_W_HOME | 1 | 1x1 | 11 |
+| P_W_AWAY | 1 | 1x1 | 12 |
+| P_W_TMON | 1 | 1x1 | 13 |
+| P_W_LMON | 1 | 1x1 | 14 |
+| P_LOSSES | 1 | 1x1 | 15 |
+| P_L_STREAK | 1 | 1x1 | 16 |
+| P_L_HOME | 1 | 1x1 | 17 |
+| P_L_AWAY | 1 | 1x1 | 18 |
+| P_L_TMON | 1 | 1x1 | 19 |
+| P_L_LMON | 1 | 1x1 | 20 |
+| P_SAVES | 1 | 1x1 | 21 |
+| P_SV_STREAK | 1 | 1x1 | 22 |
+| P_SV_HOME | 1 | 1x1 | 23 |
+| P_SV_AWAY | 1 | 1x1 | 24 |
+| P_SV_TMON | 1 | 1x1 | 25 |
+| P_SV_LMON | 1 | 1x1 | 26 |
+| P_SV_SER | 1 | 1x1 | 27 |
+| P_BLOWNSAVES | 1 | 1x1 | 28 |
+| P_B_SAVES_TMON | 1 | 1x1 | 29 |
+| P_B_SAVES_LMON | 1 | 1x1 | 30 |
+| P_HOLDS | 1 | 1x1 | 31 |
+| P_ATBATS | 2 | 1x2 | 32 |
+| P_AB_RHB | 2 | 1x2 | 34 |
+| P_AB_LHB | 2 | 1x2 | 36 |
+| P_AB_RSP | 2 | 1x2 | 38 |
+| P_HITS | 2 | 1x2 | 40 |
+| P_H_RHB | 2 | 1x2 | 42 |
+| P_H_LHB | 2 | 1x2 | 44 |
+| P_H_RSP | 2 | 1x2 | 46 |
+| P_H_TMON | 1 | 1x1 | 48 |
+| P_H_LMON | 1 | 1x1 | 49 |
+| P_RUNS | 2 | 1x2 | 50 |
+| P_EARNEDRUNS | 2 | 1x2 | 52 |
+| P_ER_HOME | 2 | 1x2 | 54 |
+| P_ER_AWAY | 2 | 1x2 | 56 |
+| P_ER_TMON | 1 | 1x1 | 58 |
+| P_ER_LMON | 1 | 1x1 | 59 |
+| P_ER_SER | 1 | 1x1 | 60 |
+| P_HOMERUNS | 1 | 1x1 | 61 |
+| P_HOMERUNS_TMON | 1 | 1x1 | 62 |
+| P_HOMERUNS_LMON | 1 | 1x1 | 63 |
+| P_BASEONBALLS | 1 | 1x1 | 64 |
+| P_BB_TMON | 1 | 1x1 | 65 |
+| P_BB_LMON | 1 | 1x1 | 66 |
+| P_STRIKEOUTS | 2 | 1x2 | 67 |
+| P_SO_RHB | 2 | 1x2 | 69 |
+| P_SO_LHB | 2 | 1x2 | 71 |
+| P_SO_RSP | 2 | 1x2 | 73 |
+| P_SO_HOME | 2 | 1x2 | 75 |
+| P_SO_AWAY | 2 | 1x2 | 77 |
+| P_SO_TMON | 1 | 1x1 | 79 |
+| P_SO_LMON | 1 | 1x1 | 80 |
+| P_SO_SRS | 1 | 1x1 | 81 |
+| P_TOTAL_BF | 2 | 1x2 | 82 |
+| P_IP | 2 | 1x2 | 84 |
+| P_IP_HOME | 2 | 1x2 | 86 |
+| P_IP_AWAY | 2 | 1x2 | 88 |
+| P_IP_TMON | 1 | 1x1 | 90 |
+| P_IP_LMON | 1 | 1x1 | 91 |
+| P_IP_SERIES | 1 | 1x1 | 92 |
+| P_WILDPITCHES | 1 | 1x1 | 93 |
+| P_HIT_BATSMEN | 1 | 1x1 | 94 |
+| PITCHES_TODAY | 1 | 1x1 | 95 |
+| PITCHES_1D_AGO | 1 | 1x1 | 96 |
+| PITCHES_2D_AGO | 1 | 1x1 | 97 |
+| PITCHES_3D_AGO | 1 | 1x1 | 98 |
+| PITCHES_4D_AGO | 1 | 1x1 | 99 |
+| PITCHES_5D_AGO | 1 | 1x1 | 100 |
+| PITCHES_6D_AGO | 1 | 1x1 | 101 |
+
+</details>
+<details>
+<summary>D_TEAM_PROF · 14 fields · 64 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| CITY_NAME | 1 | 20x20 | 0 |
+| TEAM_NAME | 1 | 20x20 | 20 |
+| SHORT_NAME | 1 | 5x5 | 40 |
+| LEAGUE_INX | 1 | 1x1 | 45 |
+| DIVISION_INX | 1 | 1x1 | 46 |
+| TEAM_INX | 4 | 1x4 | 47 |
+| LONGITUDE | 1 | 1x1 | 51 |
+| DATA_8_BIT | 1 | 1x1 | 52 |
+| CUSTOM_TYPE | 1 | 1x1 | 53 |
+| AUDIO_LOCATION | 2 | 1x2 | 54 |
+| AUDIO_NAME | 2 | 1x2 | 56 |
+| STADIUM_LASTGEN | 2 | 1x2 | 58 |
+| STADIUM_NEXTGEN | 2 | 1x2 | 60 |
+| YEAR_EDITED | 2 | 1x2 | 62 |
+
+</details>
+<details>
+<summary>D_TEAM_TRD_BLK · 4 fields · 53 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| NUM_PLAYERS | 1 | 1x1 | 0 |
+| PLAYERS | 2 | 20x40 | 1 |
+| CATEGORIES | 4 | 1x4 | 41 |
+| TARGETS | 2 | 4x8 | 45 |
+
+</details>
+<details>
+<summary>D_TEAM_STATS · 157 fields · 314 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| GAMES | 2 | 1x2 | 0 |
+| AT_BATS | 2 | 1x2 | 2 |
+| AT_BATS_RHP | 2 | 1x2 | 4 |
+| AT_BATS_LHP | 2 | 1x2 | 6 |
+| AT_BATS_RSP | 2 | 1x2 | 8 |
+| AT_BATS_H | 2 | 1x2 | 10 |
+| AT_BATS_A | 2 | 1x2 | 12 |
+| AT_BATS_TMON | 2 | 1x2 | 14 |
+| AT_BATS_TMON_RHP | 2 | 1x2 | 16 |
+| AT_BATS_TMON_LHP | 2 | 1x2 | 18 |
+| AT_BATS_LMON | 2 | 1x2 | 20 |
+| AT_BATS_SERIES | 2 | 1x2 | 22 |
+| HITS | 2 | 1x2 | 24 |
+| HITS_RHP | 2 | 1x2 | 26 |
+| HITS_LHP | 2 | 1x2 | 28 |
+| HITS_RSP | 2 | 1x2 | 30 |
+| HITS_HOME | 2 | 1x2 | 32 |
+| HITS_AWAY | 2 | 1x2 | 34 |
+| HITS_TMON | 2 | 1x2 | 36 |
+| HITS_TMON_RHP | 2 | 1x2 | 38 |
+| HITS_TMON_LHP | 2 | 1x2 | 40 |
+| HITS_LMON | 2 | 1x2 | 42 |
+| HITS_SERIES | 2 | 1x2 | 44 |
+| DOUBLES | 2 | 1x2 | 46 |
+| DOUBLES_TMON | 2 | 1x2 | 48 |
+| DOUBLES_LMON | 2 | 1x2 | 50 |
+| DOUBLES_SERIES | 2 | 1x2 | 52 |
+| TRIPLES | 2 | 1x2 | 54 |
+| TRIPLES_TMON | 2 | 1x2 | 56 |
+| TRIPLES_LMON | 2 | 1x2 | 58 |
+| TRIPLES_SERIES | 2 | 1x2 | 60 |
+| HR | 2 | 1x2 | 62 |
+| HR_RHP | 2 | 1x2 | 64 |
+| HR_LHP | 2 | 1x2 | 66 |
+| HR_HOME | 2 | 1x2 | 68 |
+| HR_AWAY | 2 | 1x2 | 70 |
+| HR_TMON | 2 | 1x2 | 72 |
+| HR_TMON_RHP | 2 | 1x2 | 74 |
+| HR_TMON_LHP | 2 | 1x2 | 76 |
+| HR_LMON | 2 | 1x2 | 78 |
+| HR_SERIES | 2 | 1x2 | 80 |
+| RUNS | 2 | 1x2 | 82 |
+| RBI | 2 | 1x2 | 84 |
+| RBI_RHP | 2 | 1x2 | 86 |
+| RBI_LHP | 2 | 1x2 | 88 |
+| RBI_RSP | 2 | 1x2 | 90 |
+| RBI_HOME | 2 | 1x2 | 92 |
+| RBI_AWAY | 2 | 1x2 | 94 |
+| RBI_TMON | 2 | 1x2 | 96 |
+| RBI_LMON | 2 | 1x2 | 98 |
+| RBI_SERIES | 2 | 1x2 | 100 |
+| STRIKEOUTS | 2 | 1x2 | 102 |
+| STRIKEOUTS_RHP | 2 | 1x2 | 104 |
+| STRIKEOUTS_LHP | 2 | 1x2 | 106 |
+| STRIKEOUTS_TMON | 2 | 1x2 | 108 |
+| STRIKEOUTS_SRS | 2 | 1x2 | 110 |
+| BASE_on_BALLS | 2 | 1x2 | 112 |
+| BB_TMON | 2 | 1x2 | 114 |
+| BB_LMON | 2 | 1x2 | 116 |
+| IBB | 2 | 1x2 | 118 |
+| HIT_BY_PITCH | 2 | 1x2 | 120 |
+| SAC_FLY | 2 | 1x2 | 122 |
+| SAC_HITS | 2 | 1x2 | 124 |
+| GROUNDED_DP | 2 | 1x2 | 126 |
+| ASSISTS | 2 | 1x2 | 128 |
+| ASSISTS_TMON | 2 | 1x2 | 130 |
+| PUTOUTS | 2 | 1x2 | 132 |
+| PUTOUTS_TMON | 2 | 1x2 | 134 |
+| ERRORS | 2 | 1x2 | 136 |
+| ERRORS_TMON | 2 | 1x2 | 138 |
+| INNINGS | 2 | 1x2 | 140 |
+| PASSED_BALLS | 2 | 1x2 | 142 |
+| STOLEN_BASES | 2 | 1x2 | 144 |
+| SB_TMON | 2 | 1x2 | 146 |
+| SB_SERIES | 2 | 1x2 | 148 |
+| CAUGHT_STEALING | 2 | 1x2 | 150 |
+| CS_TMON | 2 | 1x2 | 152 |
+| HIT_STRK_DATA | 2 | 1x2 | 154 |
+| HIT_STRK_GAMES | 2 | 1x2 | 156 |
+| TOTAL_BASES | 2 | 1x2 | 158 |
+| TOTAL_BASES_TMON | 2 | 1x2 | 160 |
+| TOTAL_BASES_LMON | 2 | 1x2 | 162 |
+| EXTRA_BASE_HITS | 2 | 1x2 | 164 |
+| PLATE_APP | 2 | 1x2 | 166 |
+| P_GAMES | 2 | 1x2 | 168 |
+| P_G_HOME | 2 | 1x2 | 170 |
+| P_G_AWAY | 2 | 1x2 | 172 |
+| P_G_TMON | 2 | 1x2 | 174 |
+| P_G_SERIES | 2 | 1x2 | 176 |
+| P_G_STARTED | 2 | 1x2 | 178 |
+| P_COMPLETEGAMES | 2 | 1x2 | 180 |
+| P_SHUTOUTS | 2 | 1x2 | 182 |
+| P_QUALITYSTARTS | 2 | 1x2 | 184 |
+| P_WINS | 2 | 1x2 | 186 |
+| P_W_STREAK | 2 | 1x2 | 188 |
+| P_W_HOME | 2 | 1x2 | 190 |
+| P_W_AWAY | 2 | 1x2 | 192 |
+| P_W_TMON | 2 | 1x2 | 194 |
+| P_W_LMON | 2 | 1x2 | 196 |
+| P_LOSSES | 2 | 1x2 | 198 |
+| P_L_STREAK | 2 | 1x2 | 200 |
+| P_L_HOME | 2 | 1x2 | 202 |
+| P_L_AWAY | 2 | 1x2 | 204 |
+| P_L_TMON | 2 | 1x2 | 206 |
+| P_L_LMON | 2 | 1x2 | 208 |
+| P_SAVES | 2 | 1x2 | 210 |
+| P_SV_STREAK | 2 | 1x2 | 212 |
+| P_SV_HOME | 2 | 1x2 | 214 |
+| P_SV_AWAY | 2 | 1x2 | 216 |
+| P_SV_TMON | 2 | 1x2 | 218 |
+| P_SV_LMON | 2 | 1x2 | 220 |
+| P_SV_SERIES | 2 | 1x2 | 222 |
+| P_BLOWNSAVES | 2 | 1x2 | 224 |
+| P_B_SAVES_TMON | 2 | 1x2 | 226 |
+| P_B_SAVES_LMON | 2 | 1x2 | 228 |
+| P_HOLDS | 2 | 1x2 | 230 |
+| P_ATBATS | 2 | 1x2 | 232 |
+| P_AB_RHB | 2 | 1x2 | 234 |
+| P_AB_LHB | 2 | 1x2 | 236 |
+| P_AB_RSP | 2 | 1x2 | 238 |
+| P_HITS | 2 | 1x2 | 240 |
+| P_H_RHB | 2 | 1x2 | 242 |
+| P_H_LHB | 2 | 1x2 | 244 |
+| P_H_RSP | 2 | 1x2 | 246 |
+| P_HITS_TMON | 2 | 1x2 | 248 |
+| P_HITS_LMON | 2 | 1x2 | 250 |
+| P_RUNS | 2 | 1x2 | 252 |
+| P_EARNEDRUNS | 2 | 1x2 | 254 |
+| P_ER_HOME | 2 | 1x2 | 256 |
+| P_ER_AWAY | 2 | 1x2 | 258 |
+| P_ER_TMON | 2 | 1x2 | 260 |
+| P_ER_LMON | 2 | 1x2 | 262 |
+| P_ER_SER | 2 | 1x2 | 264 |
+| P_HOMERUNS | 2 | 1x2 | 266 |
+| P_HOMERUNS_TMON | 2 | 1x2 | 268 |
+| P_HOMERUNS_LMON | 2 | 1x2 | 270 |
+| P_BASEONBALLS | 2 | 1x2 | 272 |
+| P_BB_TMON | 2 | 1x2 | 274 |
+| P_BB_LMON | 2 | 1x2 | 276 |
+| P_STRIKEOUTS | 2 | 1x2 | 278 |
+| P_SO_RHB | 2 | 1x2 | 280 |
+| P_SO_LHB | 2 | 1x2 | 282 |
+| P_SO_RSP | 2 | 1x2 | 284 |
+| P_SO_HOME | 2 | 1x2 | 286 |
+| P_SO_AWAY | 2 | 1x2 | 288 |
+| P_SO_TMON | 2 | 1x2 | 290 |
+| P_SO_LMON | 2 | 1x2 | 292 |
+| P_SO_SRS | 2 | 1x2 | 294 |
+| P_TOTAL_BF | 2 | 1x2 | 296 |
+| P_IP | 2 | 1x2 | 298 |
+| P_IP_HOME | 2 | 1x2 | 300 |
+| P_IP_AWAY | 2 | 1x2 | 302 |
+| P_IP_TMON | 2 | 1x2 | 304 |
+| P_IP_LMON | 2 | 1x2 | 306 |
+| P_IP_SERIES | 2 | 1x2 | 308 |
+| P_WILDPITCHES | 2 | 1x2 | 310 |
+| P_HIT_BATSMEN | 2 | 1x2 | 312 |
+
+</details>
+<details>
+<summary>D_ROSTER_MOVES · 1 fields · 2 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| NUM_MOVES | 2 | 1x2 | 0 |
+
+</details>
+
+### PLYA0000000009A18EC3
 
 No class schema in this save (empty or not yet written).
 
-## SETT00000000122054E2
+### SETT00000000122054E2
 
-4 classes, schema ends at byte 7758 of 17282.
+4 classes; the schema ends at byte 7,758 of 17,282.
 
 | Class | Bytes | Fields | Values |
 |---|---|---|---|
@@ -724,256 +923,332 @@ No class schema in this save (empty or not yet written).
 | D_FRANOPTIONS | 388 | 12 | 12 |
 | D_ORTCOUNTERS | 36 | 1 | 238 |
 
-| Class | Field | Type | Dims | Offset |
-|---|---|---|---|---|
-| D_CSTM_SETTINGS | PROFILE_NAME | 5 | 16x16 | 0 |
-| D_CSTM_SETTINGS | ORG_ID | 3 | 1x1 | 16 |
-| D_CSTM_SETTINGS | LOADED | 2 | 1x1 | 17 |
-| D_CSTM_SETTINGS | DEFAULT | 1 | 1x1 | 18 |
-| D_USER_SETTINGS | HITTING_DIFF | 196 | 1x1 | 0 |
-| D_USER_SETTINGS | PITCHING_DIFF | 32 | 1x1 | 1 |
-| D_USER_SETTINGS | PITCHING_INT | 103 | 1x1 | 2 |
-| D_USER_SETTINGS | BATTING_INT | 14 | 1x1 | 3 |
-| D_USER_SETTINGS | GUESS_PITCH | 159 | 1x1 | 4 |
-| D_USER_SETTINGS | SWING_ANALYSIS | 53 | 1x1 | 5 |
-| D_USER_SETTINGS | PITCHER_CONF | 203 | 1x1 | 6 |
-| D_USER_SETTINGS | BATTING_CURSOR | 16 | 1x1 | 7 |
-| D_USER_SETTINGS | BATTER_WALKUP | 111 | 1x1 | 8 |
-| D_USER_SETTINGS | UMP_TENDENCIES | 78 | 1x1 | 9 |
-| D_USER_SETTINGS | ABS_CHALLENGE | 54 | 1x1 | 10 |
-| D_USER_SETTINGS | UMP_CLOSEPLAYS | 180 | 1x1 | 11 |
-| D_USER_SETTINGS | CHECKSWING_APP | 117 | 1x1 | 12 |
-| D_USER_SETTINGS | BALKS | 181 | 1x1 | 13 |
-| D_USER_SETTINGS | API | 88 | 1x1 | 14 |
-| D_USER_SETTINGS | RTTS_FLD | 169 | 1x1 | 15 |
-| D_USER_SETTINGS | BATTINGVIEW | 87 | 1x1 | 16 |
-| D_USER_SETTINGS | PITCHING_VIEW | 155 | 1x1 | 17 |
-| D_USER_SETTINGS | FIELDINGVW_OFF | 48 | 1x1 | 18 |
-| D_USER_SETTINGS | FIELDINGVW_DEF | 22 | 1x1 | 19 |
-| D_USER_SETTINGS | MM_BAT_VIEW | 23 | 1x1 | 20 |
-| D_USER_SETTINGS | MM_FLD_VIEW | 126 | 1x1 | 21 |
-| D_USER_SETTINGS | STRIKEZONES | 82 | 1x1 | 22 |
-| D_USER_SETTINGS | HOTZONES | 68 | 1x1 | 23 |
-| D_USER_SETTINGS | BALLMARKER_FLD | 157 | 1x1 | 24 |
-| D_USER_SETTINGS | BALLMARKER_PIT | 191 | 1x1 | 25 |
-| D_USER_SETTINGS | CALLTEXT | 174 | 1x1 | 26 |
-| D_USER_SETTINGS | AUTO_BASE_RUN | 151 | 1x1 | 27 |
-| D_USER_SETTINGS | AUTOSLIDING | 200 | 1x1 | 28 |
-| D_USER_SETTINGS | AUTO_THROWING | 179 | 1x1 | 29 |
-| D_USER_SETTINGS | FIELDER_ASSIST | 28 | 1x1 | 30 |
-| D_USER_SETTINGS | FIELDER_DJ | 129 | 1x1 | 31 |
-| D_USER_SETTINGS | CROWDSOUND | 104 | 1x1 | 32 |
-| D_USER_SETTINGS | SOUNDEFFECTS | 75 | 1x1 | 33 |
-| D_USER_SETTINGS | ANNOUNCER1 | 127 | 1x1 | 34 |
-| D_USER_SETTINGS | PA_VOLUME | 34 | 1x1 | 35 |
-| D_USER_SETTINGS | CDVOLUME | 62 | 1x1 | 36 |
-| D_USER_SETTINGS | DUALSHOCKFLAG | 217 | 1x1 | 37 |
-| D_USER_SETTINGS | BROADCAST_VIEWS | 35 | 1x1 | 38 |
-| D_USER_SETTINGS | BASERUNNINGWIND | 123 | 1x1 | 39 |
-| D_USER_SETTINGS | BASERUN_CTRL | 171 | 1x1 | 40 |
-| D_USER_SETTINGS | HR_CEL_CAMERA | 36 | 1x1 | 41 |
-| D_USER_SETTINGS | HEADSET | 161 | 1x1 | 42 |
-| D_USER_SETTINGS | THROWING_METER | 21 | 1x1 | 43 |
-| D_USER_SETTINGS | RTTS_FIELDOPPS | 73 | 1x1 | 44 |
-| D_USER_SETTINGS | RTTS_BASERUNOPPS | 211 | 1x1 | 45 |
-| D_USER_SETTINGS | RTTS_CPUTTEAMHIT | 89 | 1x1 | 46 |
-| D_USER_SETTINGS | AUTO_WARM_UP | 219 | 1x1 | 47 |
-| D_USER_SETTINGS | PITCH_DELAY | 65 | 1x1 | 48 |
-| D_USER_SETTINGS | CATCHER_OPP | 20 | 1x1 | 49 |
-| D_USER_SETTINGS | RTTS_BASERUNNING | 185 | 1x1 | 50 |
-| D_USER_SETTINGS | HR_DERBY_CAMERA | 221 | 1x1 | 51 |
-| D_USER_SETTINGS | THROW_INTERFACE | 56 | 1x1 | 52 |
-| D_USER_SETTINGS | THROW_CANCELLING | 128 | 1x1 | 53 |
-| D_USER_SETTINGS | EJECTIONS | 26 | 1x1 | 54 |
-| D_USER_SETTINGS | INJURIES | 59 | 1x1 | 55 |
-| D_USER_SETTINGS | TICK_PSN_UPDATES | 60 | 1x1 | 56 |
-| D_USER_SETTINGS | AUTO_SAVING | 31 | 1x1 | 57 |
-| D_USER_SETTINGS | FOUL_BALL_CAMERA | 192 | 1x1 | 58 |
-| D_USER_SETTINGS | MOTION_BAT_STYLE | 190 | 1x1 | 59 |
-| D_USER_SETTINGS | MOTION_BAT_STNCE | 193 | 1x1 | 60 |
-| D_USER_SETTINGS | MOTION_PIT_TYPE | 110 | 1x1 | 61 |
-| D_USER_SETTINGS | MOTION_FLDG_CTRL | 201 | 1x1 | 62 |
-| D_USER_SETTINGS | MN_FLDG_CTRL_DIF | 96 | 1x1 | 63 |
-| D_USER_SETTINGS | PN_HITTING_DIFF | 57 | 1x1 | 64 |
-| D_USER_SETTINGS | PN_PITCHING_DIFF | 95 | 1x1 | 65 |
-| D_USER_SETTINGS | PN_GUESS_PITCH | 4 | 1x1 | 66 |
-| D_USER_SETTINGS | PN_STRIKEZONES | 55 | 1x1 | 67 |
-| D_USER_SETTINGS | PN_HOTZONES | 195 | 1x1 | 68 |
-| D_USER_SETTINGS | PN_UMPIRE_TEND | 114 | 1x1 | 69 |
-| D_USER_SETTINGS | PN_EJECTIONS | 84 | 1x1 | 70 |
-| D_USER_SETTINGS | PN_INJURIES | 71 | 1x1 | 71 |
-| D_USER_SETTINGS | PN_BCAST_VIEWS | 184 | 1x1 | 72 |
-| D_USER_SETTINGS | PN_BALKS | 74 | 1x1 | 73 |
-| D_USER_SETTINGS | PITCH_INFO | 156 | 1x1 | 74 |
-| D_USER_SETTINGS | BACK_TOUCH | 149 | 1x1 | 75 |
-| D_USER_SETTINGS | DEFENSIVE_SHIFT | 214 | 1x1 | 76 |
-| D_USER_SETTINGS | GR_HITTING_DIFF | 209 | 1x1 | 77 |
-| D_USER_SETTINGS | GR_PITCHING_DIFF | 119 | 1x1 | 78 |
-| D_USER_SETTINGS | GR_INNINGS | 120 | 1x1 | 79 |
-| D_USER_SETTINGS | GR_GUESS_PITCH | 113 | 1x1 | 80 |
-| D_USER_SETTINGS | GR_STRIKEZONES | 50 | 1x1 | 81 |
-| D_USER_SETTINGS | GR_HOTZONES | 99 | 1x1 | 82 |
-| D_USER_SETTINGS | GR_EJECTIONS | 45 | 1x1 | 83 |
-| D_USER_SETTINGS | GR_INJURIES | 112 | 1x1 | 84 |
-| D_USER_SETTINGS | GR_BCAST_VIEWS | 170 | 1x1 | 85 |
-| D_USER_SETTINGS | GR_GAME_MODE | 108 | 1x1 | 86 |
-| D_USER_SETTINGS | GR_BALKS | 92 | 1x1 | 87 |
-| D_USER_SETTINGS | PULSE_METER_DISP | 3 | 1x1 | 88 |
-| D_USER_SETTINGS | PCI_TRANSPARENCY | 188 | 1x1 | 89 |
-| D_USER_SETTINGS | GAME_LOG_ORDER | 15 | 1x1 | 90 |
-| D_USER_SETTINGS | SCOREBAR_DISPLAY | 204 | 1x1 | 91 |
-| D_USER_SETTINGS | PITCH_SELECT_DIS | 105 | 1x1 | 92 |
-| D_USER_SETTINGS | BEGINNER_SLIDER | 183 | 1x1 | 93 |
-| D_USER_SETTINGS | DECISION_TIMER | 46 | 1x1 | 94 |
-| D_USER_SETTINGS | BEGINNERSLIDER_P | 79 | 1x1 | 95 |
-| D_USER_SETTINGS | SIM_SPEED | 176 | 1x1 | 96 |
-| D_USER_SETTINGS | DYNAMIC_PROG_B | 198 | 1x1 | 97 |
-| D_USER_SETTINGS | DYNAMIC_PROG_P | 213 | 1x1 | 98 |
-| D_USER_SETTINGS | PLAYNOW_GPC | 58 | 1x1 | 99 |
-| D_USER_SETTINGS | GAMEROOM_GPC | 91 | 1x1 | 100 |
-| D_USER_SETTINGS | DIR_HIT_INDCATR | 207 | 1x1 | 101 |
-| D_USER_SETTINGS | BAT_INT_INPUT | 118 | 1x1 | 102 |
-| D_USER_SETTINGS | BAT_INT_CAMSHIFT | 220 | 1x1 | 103 |
-| D_USER_SETTINGS | LEADERBOARD_DISP | 208 | 1x1 | 104 |
-| D_USER_SETTINGS | LDRBRD_DSPLY_TYP | 130 | 1x1 | 105 |
-| D_USER_SETTINGS | AUDIO_PRESETS | 49 | 1x1 | 106 |
-| D_USER_SETTINGS | DYN_DIFF_UPDATES | 63 | 1x1 | 107 |
-| D_USER_SETTINGS | GT_BATTING | 107 | 1x1 | 108 |
-| D_USER_SETTINGS | GT_BASERUNNING | 197 | 1x1 | 109 |
-| D_USER_SETTINGS | GT_PITCHING | 24 | 1x1 | 110 |
-| D_USER_SETTINGS | GT_FIELDING | 25 | 1x1 | 111 |
-| D_USER_SETTINGS | SHOWTIME_DISPLAY | 69 | 1x1 | 112 |
-| D_USER_SETTINGS | RTTS_THROW_IFACE | 172 | 1x1 | 113 |
-| D_USER_SETTINGS | PCI_ANCHOR_RESET | 80 | 1x1 | 114 |
-| D_USER_SETTINGS | PITCH_FEEDBACK | 66 | 1x1 | 115 |
-| D_USER_SETTINGS | GAME_RESOLUTION | 85 | 1x1 | 116 |
-| D_USER_SETTINGS | HDR_MODE | 72 | 1x1 | 117 |
-| D_USER_SETTINGS | RTTS_IF_FLD_RCTN | 199 | 1x1 | 118 |
-| D_USER_SETTINGS | SOTS_VOLUME | 202 | 1x1 | 119 |
-| D_USER_SETTINGS | PREPITCH_CAMERAS | 2 | 1x1 | 120 |
-| D_USER_SETTINGS | PREPITCH_TYPES | 153 | 1x1 | 121 |
-| D_USER_SETTINGS | PRE_PITCH_FREQ | 27 | 1x1 | 122 |
-| D_USER_SETTINGS | WALL_RIBBON | 138 | 1x1 | 123 |
-| D_USER_SETTINGS | AUTO_INF_JUMP | 100 | 1x1 | 124 |
-| D_USER_SETTINGS | AUTO_INF_DIVE | 186 | 1x1 | 125 |
-| D_USER_SETTINGS | PCI_CENTER | 12 | 1x1 | 126 |
-| D_USER_SETTINGS | PCI_INNER | 210 | 1x1 | 127 |
-| D_USER_SETTINGS | PCI_OUTER | 215 | 1x1 | 128 |
-| D_USER_SETTINGS | PCI_COLOR | 168 | 1x1 | 129 |
-| D_USER_SETTINGS | PCI_FADEOUT | 152 | 1x1 | 130 |
-| D_USER_SETTINGS | CROSS_PLAT_PLAY | 47 | 1x1 | 131 |
-| D_USER_SETTINGS | WIND | 18 | 1x1 | 132 |
-| D_USER_SETTINGS | V_CAM_MOVEMENT | 19 | 1x1 | 133 |
-| D_USER_SETTINGS | H_CAM_MOVEMENT | 109 | 1x1 | 134 |
-| D_USER_SETTINGS | JUKEBOX_MUSIC | 189 | 1x1 | 135 |
-| D_USER_SETTINGS | CRAS_TUTORIAL | 141 | 1x1 | 136 |
-| D_USER_SETTINGS | FIELDING_DIFF | 106 | 1x1 | 137 |
-| D_USER_SETTINGS | ROUTE_BALL_IND | 160 | 1x1 | 138 |
-| D_USER_SETTINGS | BASE_PLAY_ICON | 67 | 1x1 | 139 |
-| D_USER_SETTINGS | NO_MARKER_DRIFT | 81 | 1x1 | 140 |
-| D_USER_SETTINGS | GAME_BALANCE | 187 | 1x1 | 141 |
-| D_USER_SETTINGS | RTTS_GAME_FLOW | 144 | 1x1 | 142 |
-| D_USER_SETTINGS | CAMERA_SPEED | 148 | 1x1 | 143 |
-| D_USER_SETTINGS | PROP_SORTING | 167 | 1x1 | 144 |
-| D_USER_SETTINGS | PROP_SEARCHING | 165 | 1x1 | 145 |
-| D_USER_SETTINGS | PROP_ROTATION | 164 | 1x1 | 146 |
-| D_USER_SETTINGS | PROP_MOVEMENT | 205 | 1x1 | 147 |
-| D_USER_SETTINGS | WALL_SORTING | 166 | 1x1 | 148 |
-| D_USER_SETTINGS | RAISE_WALL | 175 | 1x1 | 149 |
-| D_USER_SETTINGS | ACCESSIBILITY | 216 | 1x1 | 150 |
-| D_USER_SETTINGS | PCI_ANCHOR | 182 | 1x1 | 151 |
-| D_USER_SETTINGS | PCI_ANCHOR_DOTS | 7 | 1x1 | 152 |
-| D_USER_SETTINGS | PLAYER_NAME_DIS | 143 | 1x1 | 153 |
-| D_USER_SETTINGS | GT_NEW_FEATURE | 13 | 1x1 | 154 |
-| D_USER_SETTINGS | IG_NOTIFICATIONS | 102 | 1x1 | 155 |
-| D_USER_SETTINGS | BAT_CNTRLS_DSPLY | 218 | 1x1 | 156 |
-| D_USER_SETTINGS | MOB_HITTING_DIFF | 178 | 1x1 | 157 |
-| D_USER_SETTINGS | MOB_PITCH_DIFF | 116 | 1x1 | 158 |
-| D_USER_SETTINGS | MOB_HIT_CAM | 97 | 1x1 | 159 |
-| D_USER_SETTINGS | MOB_PITCH_CAM | 98 | 1x1 | 160 |
-| D_USER_SETTINGS | PITCH_CLOCK | 145 | 1x1 | 161 |
-| D_USER_SETTINGS | RTTS_BFP_PROMPT | 101 | 1x1 | 162 |
-| D_USER_SETTINGS | RTTS_BR_PROMPT | 212 | 1x1 | 163 |
-| D_USER_SETTINGS | PCI_ANC_RHP_RHH | 133 | 1x1 | 164 |
-| D_USER_SETTINGS | PCI_ANC_RHP_LHH | 134 | 1x1 | 165 |
-| D_USER_SETTINGS | BUG_ANC_LHP_RHH | 42 | 1x1 | 166 |
-| D_USER_SETTINGS | BUG_ANC_LHP_LHH | 30 | 1x1 | 167 |
-| D_USER_SETTINGS | AUTO_BULLPEN | 137 | 1x1 | 168 |
-| D_USER_SETTINGS | INTERACTIVESTORY | 1 | 1x1 | 169 |
-| D_USER_SETTINGS | REACTION_DISPLAY | 83 | 1x1 | 170 |
-| D_USER_SETTINGS | AMBUSH_HIT_CTRLS | 77 | 1x1 | 171 |
-| D_USER_SETTINGS | PITCH_HIST_DIS | 64 | 1x1 | 172 |
-| D_USER_SETTINGS | PM_RING_COLOR | 94 | 1x1 | 173 |
-| D_USER_SETTINGS | PITCHER_DELIVERY | 0 | 1x1 | 174 |
-| D_USER_SETTINGS | HR_CAM | 52 | 1x1 | 175 |
-| D_USER_SETTINGS | PITCH_COM | 163 | 1x1 | 176 |
-| D_USER_SETTINGS | PITCHCOM_AUDIO | 86 | 1x1 | 177 |
-| D_USER_SETTINGS | PITCHCOM_VOLUME | 162 | 1x1 | 178 |
-| D_USER_SETTINGS | MOTION_BLUR | 173 | 1x1 | 179 |
-| D_USER_SETTINGS | FAN_YELLS | 61 | 1x1 | 180 |
-| D_USER_SETTINGS | PA_MUSIC | 206 | 1x1 | 181 |
-| D_USER_SETTINGS | PA_SFX | 177 | 1x1 | 182 |
-| D_USER_SETTINGS | MENU_SFX | 131 | 1x1 | 183 |
-| D_USER_SETTINGS | UMP_VOLUME | 135 | 1x1 | 184 |
-| D_USER_SETTINGS | PL_YELLS | 10 | 1x1 | 185 |
-| D_USER_SETTINGS | PL_YELLS_VOL | 51 | 1x1 | 186 |
-| D_USER_SETTINGS | PCI_SENSITIVITY | 90 | 1x1 | 187 |
-| D_USER_SETTINGS | PCI_ZF_SENS | 115 | 1x1 | 188 |
-| D_USER_SETTINGS | PCI_ANCHOR_MIR | 5 | 1x1 | 189 |
-| D_USER_SETTINGS | PLOT_COLORS | 93 | 1x1 | 190 |
-| D_USER_SETTINGS | PLOT_FILL | 158 | 1x1 | 191 |
-| D_USER_SETTINGS | PLOT_TEXT | 147 | 1x1 | 192 |
-| D_USER_SETTINGS | PLOT_FILTER | 44 | 1x1 | 193 |
-| D_USER_SETTINGS | PLOT_SITUATION | 194 | 1x1 | 194 |
-| D_USER_SETTINGS | MONO_AUDIO | 33 | 1x1 | 195 |
-| D_USER_SETTINGS | CC | 11 | 1x1 | 196 |
-| D_USER_SETTINGS | LEAGUE_UPD | 40 | 1x1 | 197 |
-| D_USER_SETTINGS | P_FIXED_LOC | 70 | 1x1 | 198 |
-| D_USER_SETTINGS | P_PLOT_COLORS | 41 | 1x1 | 199 |
-| D_USER_SETTINGS | P_PLOT_FILL | 142 | 1x1 | 200 |
-| D_USER_SETTINGS | P_PLOT_TEXT | 146 | 1x1 | 201 |
-| D_USER_SETTINGS | P_PLOT_FILTER | 154 | 1x1 | 202 |
-| D_USER_SETTINGS | P_PLOT_SITUATION | 136 | 1x1 | 203 |
-| D_USER_SETTINGS | COOP_BR_CAM | 139 | 1x1 | 204 |
-| D_USER_SETTINGS | MAS_VOL | 124 | 1x1 | 205 |
-| D_USER_SETTINGS | MONO_AUD_BAL | 17 | 1x1 | 206 |
-| D_USER_SETTINGS | OFF_P_HIS | 29 | 1x1 | 207 |
-| D_USER_SETTINGS | DEF_P_HIS | 122 | 1x1 | 208 |
-| D_USER_SETTINGS | PLOC_SENS | 132 | 1x1 | 209 |
-| D_USER_SETTINGS | STICK_DRIFT_P | 125 | 1x1 | 210 |
-| D_USER_SETTINGS | STICK_DRIFT | 43 | 1x1 | 211 |
-| D_USER_SETTINGS | BZ_HIT_INDCATR | 140 | 1x1 | 212 |
-| D_USER_SETTINGS | C_FIXED_LOC | 76 | 1x1 | 213 |
-| D_USER_SETTINGS | CLOC_SENS | 38 | 1x1 | 214 |
-| D_USER_SETTINGS | STICK_DRIFT_C | 37 | 1x1 | 215 |
-| D_USER_SETTINGS | H_DOF | 6 | 1x1 | 216 |
-| D_USER_SETTINGS | BZ_COLOR | 39 | 1x1 | 217 |
-| D_USER_SETTINGS | BZ_TRANSPARENCY | 150 | 1x1 | 218 |
-| D_USER_SETTINGS | BZ_CDISPLAY | 9 | 1x1 | 219 |
-| D_USER_SETTINGS | BZ_FADEOUT | 8 | 1x1 | 220 |
-| D_USER_SETTINGS | GAME_TIPS | 121 | 16x16 | 221 |
-| D_FRANOPTIONS | LINEUPS | 7 | 1x1 | 0 |
-| D_FRANOPTIONS | ROSTER_MOVES | 5 | 1x1 | 1 |
-| D_FRANOPTIONS | 40_MAN_ROSTER | 9 | 1x1 | 2 |
-| D_FRANOPTIONS | WAIVERS | 11 | 1x1 | 3 |
-| D_FRANOPTIONS | INJURIES | 8 | 1x1 | 4 |
-| D_FRANOPTIONS | MANAGEMENT | 4 | 1x1 | 5 |
-| D_FRANOPTIONS | TRADES | 10 | 1x1 | 6 |
-| D_FRANOPTIONS | FREEAGENCY | 2 | 1x1 | 7 |
-| D_FRANOPTIONS | CONTRACTS | 6 | 1x1 | 8 |
-| D_FRANOPTIONS | SCOUTING | 0 | 1x1 | 9 |
-| D_FRANOPTIONS | ARBITRATION | 3 | 1x1 | 10 |
-| D_FRANOPTIONS | RENEWABLES | 1 | 1x1 | 11 |
-| D_ORTCOUNTERS | ORT_COUNTERS | 0 | 238x238 | 0 |
+Each class folds; open one to see its fields. **Type** is the element width, **Dims** the element count by capacity, **Offset** the byte position inside that class's `[DATA]` value block.
 
-The five u16 in a field descriptor are **[property id, type, dim1, dim2, 0]**, and that is verified, not guessed: each registration builder writes a 32-byte record per field, `[name][0][attr0][attr1]`, and `type = attr0.u16[2]`, `dim1 = attr0.u16[3]`, `dim2 = attr1.u16[0]`. Reconstructing the builders' tables from their own code and comparing them with the saves gives **18 exact matches in 19 field comparisons across three classes** (the one non-match is a name that is not a save field). For example `PROFILE_NAME` gives `type=1, dims=16x16` against the save's `[1,16,16]`, and `SCORES` gives `type=8, dims=1x8` against `[8,1,8]`. The type values seen (1, 2, 3, 4, 8) are element widths in bytes, and the value model is **verified: value bytes = type × dim1, summed over the fields**, with dim2 a capacity/stride that does not affect the size. Four classes check exactly: D_CSTM_SETTINGS 19 (16+1+1+1), D_USER_SETTINGS 237 (221×1 + 16), D_FRANOPTIONS 12 (12×1), D_ORTCOUNTERS 238 (238×1). The Values column in the class table is that prediction. The property id comes from elsewhere; the fifth u16 is always 0.
+<details>
+<summary>D_CSTM_SETTINGS · 4 fields · 19 bytes</summary>
 
-The writer side is located: `0x7000df270c` writes `[DESC]`, `0x7000df27d4` writes `[DATA]`, the per-class writer (e.g. `0x70018286f0` for the settings classes) emits one entry per property through `0x7000df1e90`, which builds a type word as `4 | (type << 5)` and passes a 16-byte packet to the archive writer `0x7000df1d30`.
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| PROFILE_NAME | 1 | 16x16 | 0 |
+| ORG_ID | 1 | 1x1 | 16 |
+| LOADED | 1 | 1x1 | 17 |
+| DEFAULT | 1 | 1x1 | 18 |
 
-The metadata tables are not in the image: they are built at start-up into `.bss` (regions pointed to by globals around `0x70022a6000`) by the same builder functions, and reading their store sequence offline is what produced the matches above. One value block also decodes by hand: `D_CSTM_SETTINGS` is `CASUAL\0` followed by 12 bytes, i.e. a NUL-terminated string and three 4-byte scalars, matching its four fields.
+</details>
+<details>
+<summary>D_USER_SETTINGS · 222 fields · 237 bytes</summary>
 
-**Editing works by name already.** `tools/save_edit.py set-field --class D_CSTM_SETTINGS --field PROFILE_NAME --string TESTNAME --write` finds the class's record in the `[DATA]` stream, computes the field's offset inside it from the value model (cumulative `type × dim1`), patches it, recompresses and rehashes. On a copy of the settings save it turned `CASUAL` into `TESTNAME` at archive offset `0x1e68`, re-read the archive identical, and the hash verified. What is still missing is the *load* proof (needs a game run, by the owner) and the mapping from a field name to its offset in the live C++ object, which the save format does not carry.
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| HITTING_DIFF | 1 | 1x1 | 0 |
+| PITCHING_DIFF | 1 | 1x1 | 1 |
+| PITCHING_INT | 1 | 1x1 | 2 |
+| BATTING_INT | 1 | 1x1 | 3 |
+| GUESS_PITCH | 1 | 1x1 | 4 |
+| SWING_ANALYSIS | 1 | 1x1 | 5 |
+| PITCHER_CONF | 1 | 1x1 | 6 |
+| BATTING_CURSOR | 1 | 1x1 | 7 |
+| BATTER_WALKUP | 1 | 1x1 | 8 |
+| UMP_TENDENCIES | 1 | 1x1 | 9 |
+| ABS_CHALLENGE | 1 | 1x1 | 10 |
+| UMP_CLOSEPLAYS | 1 | 1x1 | 11 |
+| CHECKSWING_APP | 1 | 1x1 | 12 |
+| BALKS | 1 | 1x1 | 13 |
+| API | 1 | 1x1 | 14 |
+| RTTS_FLD | 1 | 1x1 | 15 |
+| BATTINGVIEW | 1 | 1x1 | 16 |
+| PITCHING_VIEW | 1 | 1x1 | 17 |
+| FIELDINGVW_OFF | 1 | 1x1 | 18 |
+| FIELDINGVW_DEF | 1 | 1x1 | 19 |
+| MM_BAT_VIEW | 1 | 1x1 | 20 |
+| MM_FLD_VIEW | 1 | 1x1 | 21 |
+| STRIKEZONES | 1 | 1x1 | 22 |
+| HOTZONES | 1 | 1x1 | 23 |
+| BALLMARKER_FLD | 1 | 1x1 | 24 |
+| BALLMARKER_PIT | 1 | 1x1 | 25 |
+| CALLTEXT | 1 | 1x1 | 26 |
+| AUTO_BASE_RUN | 1 | 1x1 | 27 |
+| AUTOSLIDING | 1 | 1x1 | 28 |
+| AUTO_THROWING | 1 | 1x1 | 29 |
+| FIELDER_ASSIST | 1 | 1x1 | 30 |
+| FIELDER_DJ | 1 | 1x1 | 31 |
+| CROWDSOUND | 1 | 1x1 | 32 |
+| SOUNDEFFECTS | 1 | 1x1 | 33 |
+| ANNOUNCER1 | 1 | 1x1 | 34 |
+| PA_VOLUME | 1 | 1x1 | 35 |
+| CDVOLUME | 1 | 1x1 | 36 |
+| DUALSHOCKFLAG | 1 | 1x1 | 37 |
+| BROADCAST_VIEWS | 1 | 1x1 | 38 |
+| BASERUNNINGWIND | 1 | 1x1 | 39 |
+| BASERUN_CTRL | 1 | 1x1 | 40 |
+| HR_CEL_CAMERA | 1 | 1x1 | 41 |
+| HEADSET | 1 | 1x1 | 42 |
+| THROWING_METER | 1 | 1x1 | 43 |
+| RTTS_FIELDOPPS | 1 | 1x1 | 44 |
+| RTTS_BASERUNOPPS | 1 | 1x1 | 45 |
+| RTTS_CPUTTEAMHIT | 1 | 1x1 | 46 |
+| AUTO_WARM_UP | 1 | 1x1 | 47 |
+| PITCH_DELAY | 1 | 1x1 | 48 |
+| CATCHER_OPP | 1 | 1x1 | 49 |
+| RTTS_BASERUNNING | 1 | 1x1 | 50 |
+| HR_DERBY_CAMERA | 1 | 1x1 | 51 |
+| THROW_INTERFACE | 1 | 1x1 | 52 |
+| THROW_CANCELLING | 1 | 1x1 | 53 |
+| EJECTIONS | 1 | 1x1 | 54 |
+| INJURIES | 1 | 1x1 | 55 |
+| TICK_PSN_UPDATES | 1 | 1x1 | 56 |
+| AUTO_SAVING | 1 | 1x1 | 57 |
+| FOUL_BALL_CAMERA | 1 | 1x1 | 58 |
+| MOTION_BAT_STYLE | 1 | 1x1 | 59 |
+| MOTION_BAT_STNCE | 1 | 1x1 | 60 |
+| MOTION_PIT_TYPE | 1 | 1x1 | 61 |
+| MOTION_FLDG_CTRL | 1 | 1x1 | 62 |
+| MN_FLDG_CTRL_DIF | 1 | 1x1 | 63 |
+| PN_HITTING_DIFF | 1 | 1x1 | 64 |
+| PN_PITCHING_DIFF | 1 | 1x1 | 65 |
+| PN_GUESS_PITCH | 1 | 1x1 | 66 |
+| PN_STRIKEZONES | 1 | 1x1 | 67 |
+| PN_HOTZONES | 1 | 1x1 | 68 |
+| PN_UMPIRE_TEND | 1 | 1x1 | 69 |
+| PN_EJECTIONS | 1 | 1x1 | 70 |
+| PN_INJURIES | 1 | 1x1 | 71 |
+| PN_BCAST_VIEWS | 1 | 1x1 | 72 |
+| PN_BALKS | 1 | 1x1 | 73 |
+| PITCH_INFO | 1 | 1x1 | 74 |
+| BACK_TOUCH | 1 | 1x1 | 75 |
+| DEFENSIVE_SHIFT | 1 | 1x1 | 76 |
+| GR_HITTING_DIFF | 1 | 1x1 | 77 |
+| GR_PITCHING_DIFF | 1 | 1x1 | 78 |
+| GR_INNINGS | 1 | 1x1 | 79 |
+| GR_GUESS_PITCH | 1 | 1x1 | 80 |
+| GR_STRIKEZONES | 1 | 1x1 | 81 |
+| GR_HOTZONES | 1 | 1x1 | 82 |
+| GR_EJECTIONS | 1 | 1x1 | 83 |
+| GR_INJURIES | 1 | 1x1 | 84 |
+| GR_BCAST_VIEWS | 1 | 1x1 | 85 |
+| GR_GAME_MODE | 1 | 1x1 | 86 |
+| GR_BALKS | 1 | 1x1 | 87 |
+| PULSE_METER_DISP | 1 | 1x1 | 88 |
+| PCI_TRANSPARENCY | 1 | 1x1 | 89 |
+| GAME_LOG_ORDER | 1 | 1x1 | 90 |
+| SCOREBAR_DISPLAY | 1 | 1x1 | 91 |
+| PITCH_SELECT_DIS | 1 | 1x1 | 92 |
+| BEGINNER_SLIDER | 1 | 1x1 | 93 |
+| DECISION_TIMER | 1 | 1x1 | 94 |
+| BEGINNERSLIDER_P | 1 | 1x1 | 95 |
+| SIM_SPEED | 1 | 1x1 | 96 |
+| DYNAMIC_PROG_B | 1 | 1x1 | 97 |
+| DYNAMIC_PROG_P | 1 | 1x1 | 98 |
+| PLAYNOW_GPC | 1 | 1x1 | 99 |
+| GAMEROOM_GPC | 1 | 1x1 | 100 |
+| DIR_HIT_INDCATR | 1 | 1x1 | 101 |
+| BAT_INT_INPUT | 1 | 1x1 | 102 |
+| BAT_INT_CAMSHIFT | 1 | 1x1 | 103 |
+| LEADERBOARD_DISP | 1 | 1x1 | 104 |
+| LDRBRD_DSPLY_TYP | 1 | 1x1 | 105 |
+| AUDIO_PRESETS | 1 | 1x1 | 106 |
+| DYN_DIFF_UPDATES | 1 | 1x1 | 107 |
+| GT_BATTING | 1 | 1x1 | 108 |
+| GT_BASERUNNING | 1 | 1x1 | 109 |
+| GT_PITCHING | 1 | 1x1 | 110 |
+| GT_FIELDING | 1 | 1x1 | 111 |
+| SHOWTIME_DISPLAY | 1 | 1x1 | 112 |
+| RTTS_THROW_IFACE | 1 | 1x1 | 113 |
+| PCI_ANCHOR_RESET | 1 | 1x1 | 114 |
+| PITCH_FEEDBACK | 1 | 1x1 | 115 |
+| GAME_RESOLUTION | 1 | 1x1 | 116 |
+| HDR_MODE | 1 | 1x1 | 117 |
+| RTTS_IF_FLD_RCTN | 1 | 1x1 | 118 |
+| SOTS_VOLUME | 1 | 1x1 | 119 |
+| PREPITCH_CAMERAS | 1 | 1x1 | 120 |
+| PREPITCH_TYPES | 1 | 1x1 | 121 |
+| PRE_PITCH_FREQ | 1 | 1x1 | 122 |
+| WALL_RIBBON | 1 | 1x1 | 123 |
+| AUTO_INF_JUMP | 1 | 1x1 | 124 |
+| AUTO_INF_DIVE | 1 | 1x1 | 125 |
+| PCI_CENTER | 1 | 1x1 | 126 |
+| PCI_INNER | 1 | 1x1 | 127 |
+| PCI_OUTER | 1 | 1x1 | 128 |
+| PCI_COLOR | 1 | 1x1 | 129 |
+| PCI_FADEOUT | 1 | 1x1 | 130 |
+| CROSS_PLAT_PLAY | 1 | 1x1 | 131 |
+| WIND | 1 | 1x1 | 132 |
+| V_CAM_MOVEMENT | 1 | 1x1 | 133 |
+| H_CAM_MOVEMENT | 1 | 1x1 | 134 |
+| JUKEBOX_MUSIC | 1 | 1x1 | 135 |
+| CRAS_TUTORIAL | 1 | 1x1 | 136 |
+| FIELDING_DIFF | 1 | 1x1 | 137 |
+| ROUTE_BALL_IND | 1 | 1x1 | 138 |
+| BASE_PLAY_ICON | 1 | 1x1 | 139 |
+| NO_MARKER_DRIFT | 1 | 1x1 | 140 |
+| GAME_BALANCE | 1 | 1x1 | 141 |
+| RTTS_GAME_FLOW | 1 | 1x1 | 142 |
+| CAMERA_SPEED | 1 | 1x1 | 143 |
+| PROP_SORTING | 1 | 1x1 | 144 |
+| PROP_SEARCHING | 1 | 1x1 | 145 |
+| PROP_ROTATION | 1 | 1x1 | 146 |
+| PROP_MOVEMENT | 1 | 1x1 | 147 |
+| WALL_SORTING | 1 | 1x1 | 148 |
+| RAISE_WALL | 1 | 1x1 | 149 |
+| ACCESSIBILITY | 1 | 1x1 | 150 |
+| PCI_ANCHOR | 1 | 1x1 | 151 |
+| PCI_ANCHOR_DOTS | 1 | 1x1 | 152 |
+| PLAYER_NAME_DIS | 1 | 1x1 | 153 |
+| GT_NEW_FEATURE | 1 | 1x1 | 154 |
+| IG_NOTIFICATIONS | 1 | 1x1 | 155 |
+| BAT_CNTRLS_DSPLY | 1 | 1x1 | 156 |
+| MOB_HITTING_DIFF | 1 | 1x1 | 157 |
+| MOB_PITCH_DIFF | 1 | 1x1 | 158 |
+| MOB_HIT_CAM | 1 | 1x1 | 159 |
+| MOB_PITCH_CAM | 1 | 1x1 | 160 |
+| PITCH_CLOCK | 1 | 1x1 | 161 |
+| RTTS_BFP_PROMPT | 1 | 1x1 | 162 |
+| RTTS_BR_PROMPT | 1 | 1x1 | 163 |
+| PCI_ANC_RHP_RHH | 1 | 1x1 | 164 |
+| PCI_ANC_RHP_LHH | 1 | 1x1 | 165 |
+| BUG_ANC_LHP_RHH | 1 | 1x1 | 166 |
+| BUG_ANC_LHP_LHH | 1 | 1x1 | 167 |
+| AUTO_BULLPEN | 1 | 1x1 | 168 |
+| INTERACTIVESTORY | 1 | 1x1 | 169 |
+| REACTION_DISPLAY | 1 | 1x1 | 170 |
+| AMBUSH_HIT_CTRLS | 1 | 1x1 | 171 |
+| PITCH_HIST_DIS | 1 | 1x1 | 172 |
+| PM_RING_COLOR | 1 | 1x1 | 173 |
+| PITCHER_DELIVERY | 1 | 1x1 | 174 |
+| HR_CAM | 1 | 1x1 | 175 |
+| PITCH_COM | 1 | 1x1 | 176 |
+| PITCHCOM_AUDIO | 1 | 1x1 | 177 |
+| PITCHCOM_VOLUME | 1 | 1x1 | 178 |
+| MOTION_BLUR | 1 | 1x1 | 179 |
+| FAN_YELLS | 1 | 1x1 | 180 |
+| PA_MUSIC | 1 | 1x1 | 181 |
+| PA_SFX | 1 | 1x1 | 182 |
+| MENU_SFX | 1 | 1x1 | 183 |
+| UMP_VOLUME | 1 | 1x1 | 184 |
+| PL_YELLS | 1 | 1x1 | 185 |
+| PL_YELLS_VOL | 1 | 1x1 | 186 |
+| PCI_SENSITIVITY | 1 | 1x1 | 187 |
+| PCI_ZF_SENS | 1 | 1x1 | 188 |
+| PCI_ANCHOR_MIR | 1 | 1x1 | 189 |
+| PLOT_COLORS | 1 | 1x1 | 190 |
+| PLOT_FILL | 1 | 1x1 | 191 |
+| PLOT_TEXT | 1 | 1x1 | 192 |
+| PLOT_FILTER | 1 | 1x1 | 193 |
+| PLOT_SITUATION | 1 | 1x1 | 194 |
+| MONO_AUDIO | 1 | 1x1 | 195 |
+| CC | 1 | 1x1 | 196 |
+| LEAGUE_UPD | 1 | 1x1 | 197 |
+| P_FIXED_LOC | 1 | 1x1 | 198 |
+| P_PLOT_COLORS | 1 | 1x1 | 199 |
+| P_PLOT_FILL | 1 | 1x1 | 200 |
+| P_PLOT_TEXT | 1 | 1x1 | 201 |
+| P_PLOT_FILTER | 1 | 1x1 | 202 |
+| P_PLOT_SITUATION | 1 | 1x1 | 203 |
+| COOP_BR_CAM | 1 | 1x1 | 204 |
+| MAS_VOL | 1 | 1x1 | 205 |
+| MONO_AUD_BAL | 1 | 1x1 | 206 |
+| OFF_P_HIS | 1 | 1x1 | 207 |
+| DEF_P_HIS | 1 | 1x1 | 208 |
+| PLOC_SENS | 1 | 1x1 | 209 |
+| STICK_DRIFT_P | 1 | 1x1 | 210 |
+| STICK_DRIFT | 1 | 1x1 | 211 |
+| BZ_HIT_INDCATR | 1 | 1x1 | 212 |
+| C_FIXED_LOC | 1 | 1x1 | 213 |
+| CLOC_SENS | 1 | 1x1 | 214 |
+| STICK_DRIFT_C | 1 | 1x1 | 215 |
+| H_DOF | 1 | 1x1 | 216 |
+| BZ_COLOR | 1 | 1x1 | 217 |
+| BZ_TRANSPARENCY | 1 | 1x1 | 218 |
+| BZ_CDISPLAY | 1 | 1x1 | 219 |
+| BZ_FADEOUT | 1 | 1x1 | 220 |
+| GAME_TIPS | 1 | 16x16 | 221 |
 
-**The edit loads.** Proof, 2026-11-24: the edit was applied to a copy of the whole profile (`work/scratch/load-test`, so the real profile was untouched), `mlb.exe --profile work/scratch/load-test` was started, and the settings preset list showed **TESTNAME** in the row that read `CASUAL`. A memory dump of that run (the same bytes F8 writes, taken by reading the process) contains `TESTNAME`. The first attempt failed for a reason worth knowing: a minimal profile with only the save slot made the game create a new user id, so it never looked at the edited save; the full profile copy preserved the user id and the save was read.
+</details>
+<details>
+<summary>D_FRANOPTIONS · 12 fields · 12 bytes</summary>
 
-**Where the values land.** The save classes are not one-to-one with memory structs: changing a field and diffing two memory dumps shows the loader dispatching fields to engine structures. Measured for `D_CSTM_SETTINGS` on 2026-11-24: `PROFILE_NAME` lands in a 16-byte slot array at `0x7003ae1ef2` (three presets, stride 16), and `ORG_ID` in a one-byte slot array at `0x7003ae1ed4` (three entries, stride 1); a change of `ORG_ID` from 25 to 165 appears at that address and nowhere else. `LOADED` is a control flag, not a stored value: setting it to 0 makes the loader skip the preset, which clears both arrays (name zeroed, org 0). `DEFAULT` behaves the same way. So there is no single class-offset table to find: a field either has its own destination in engine state or is consumed while loading.
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| LINEUPS | 1 | 1x1 | 0 |
+| ROSTER_MOVES | 1 | 1x1 | 1 |
+| 40_MAN_ROSTER | 1 | 1x1 | 2 |
+| WAIVERS | 1 | 1x1 | 3 |
+| INJURIES | 1 | 1x1 | 4 |
+| MANAGEMENT | 1 | 1x1 | 5 |
+| TRADES | 1 | 1x1 | 6 |
+| FREEAGENCY | 1 | 1x1 | 7 |
+| CONTRACTS | 1 | 1x1 | 8 |
+| SCOUTING | 1 | 1x1 | 9 |
+| ARBITRATION | 1 | 1x1 | 10 |
+| RENEWABLES | 1 | 1x1 | 11 |
+
+</details>
+<details>
+<summary>D_ORTCOUNTERS · 1 fields · 238 bytes</summary>
+
+| Field | Type | Dims | Offset |
+|---|---|---|---|
+| ORT_COUNTERS | 1 | 238x238 | 0 |
+
+</details>
+
+## The five u16
+
+A field descriptor is **`[property id, type, dim1, dim2, 0]`**, and that is verified, not guessed. Each registration builder writes a 32-byte record per field, `[name][0][attr0][attr1]`, and `type = attr0.u16[2]`, `dim1 = attr0.u16[3]`, `dim2 = attr1.u16[0]`. Reconstructing the builders from their own code and comparing with the saves gives **18 exact matches in 19 field comparisons across three classes**; the one non-match is a name that is not a save field.
+
+| Field | Builder attrs | Predicted | Save |
+|---|---|---|---|
+| `PROFILE_NAME` | `0x0010000100000000` / `0x8000000000000010` | type 1, 16×16 | `[1,16,16]` |
+| `ORG_ID` | `0x0001000100000000` / `0x8000000000000001` | type 1, 1×1 | `[1,1,1]` |
+| `SCORES` | `0x0001000800000000` / `0x8000000000000008` | type 8, 1×8 | `[8,1,8]` |
+| `STARTINGPITCHER` | `0x0001000200000000` / `0x8000000000000002` | type 2, 1×2 | `[2,1,2]` |
+
+The type values seen (1, 2, 3, 4, 8) are element widths in bytes. The property id comes from elsewhere; the fifth u16 is always 0.
+
+## Value sizes
+
+**Value bytes for a class = Σ (type × dim1) over its fields**, with `dim2` a capacity or stride that does not affect the size. Four classes check exactly:
+
+| Class | Prediction | Measured |
+|---|---|---|
+| `D_CSTM_SETTINGS` | 16 + 1 + 1 + 1 = 19 | 19 |
+| `D_USER_SETTINGS` | 221×1 + 16 = 237 | 237 |
+| `D_FRANOPTIONS` | 12×1 = 12 | 12 |
+| `D_ORTCOUNTERS` | 238×1 = 238 | 238 |
+
+The `Values` column in the class tables is that prediction.
+
+## Writer side
+
+`0x7000df270c` writes `[DESC]`, `0x7000df27d4` writes `[DATA]`, and the per-class writer (for the settings classes, `0x70018286f0`) emits one entry per property through `0x7000df1e90`, which builds a type word as `4 | (type << 5)` and passes a 16-byte packet to the archive writer `0x7000df1d30`.
+
+The metadata tables are not in the image: the same builders create them at start-up in `.bss`, around `0x70022a6000`, and reading their store sequence offline is what produced the matches above. One value block also decodes by hand: `D_CSTM_SETTINGS` is `CASUAL` and a NUL, followed by 12 bytes — a NUL-terminated string and three 4-byte scalars, matching its four fields.
+
+## Editing
+
+`tools/save_edit.py set-field` finds a class's record in `[DATA]`, computes the field's offset from the value model, patches it, recompresses and rewrites the hash:
+
+```text
+python -I tools/save_edit.py set-field --profile <profile> --slot SETT00000000122054E2 \
+    --class D_CSTM_SETTINGS --field PROFILE_NAME --string TESTNAME --write
+```
+
+On a copy of the settings save it turned `CASUAL` into `TESTNAME` at archive offset `0x1e68`; the archive re-read identical and the hash verified.
+
+**The edit loads.** Proof, 2026-11-24: the edit was applied to a copy of the whole profile (`work/scratch/load-test`, the real profile untouched), `mlb.exe --profile work/scratch/load-test` started, and the settings preset list showed **TESTNAME** in the row that read `CASUAL`; a memory dump of that run contains `TESTNAME`. A minimal profile with only the save slot failed, because the game created a new user id and never read the edited save; the full copy preserved the user id.
+
+## Where the values land
+
+The save classes are not memory structs: the loader dispatches fields into engine structures. Measured by changing a field and diffing two memory dumps (`D_CSTM_SETTINGS`, 2026-11-24):
+
+| Field | Destination | Evidence |
+|---|---|---|
+| `PROFILE_NAME` | `0x7003ae1ef2`, 16-byte slots | `TESTNAME` appears there; the screen shows it |
+| `ORG_ID` | `0x7003ae1ed4`, 1-byte slots | changing 25 to 165 altered exactly that byte |
+| `LOADED` | none, a loader flag | set to 0, the loader skips the preset and clears both tables |
+| `DEFAULT` | none, a loader flag | same behaviour |
+
+The two tables are UI data, referenced by a static engine descriptor at `0x7002292850`. Their owner's constructor `0x7000c7bd20` clears `0x1e0` (480) bytes of the name table, thirty 16-byte slots, and 24 bytes of the org table; a live trace shows five UI constructors calling it. The code that fills the tables from the archive was not isolated.
+
+So there is no single class-offset table: a field either has its own destination in engine state or is consumed while loading.

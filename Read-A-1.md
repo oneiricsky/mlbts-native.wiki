@@ -1,6 +1,11 @@
 _This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
-Region A, part 1 of 3: 3500 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+Region A, part 1 of 3: **3,500 functions** read from their own code (313 confirmed by a string or a named callee, 3,119 inferred from the operations, 68 guesses). These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+
+Rows are in address order and folded in 256 KB bands; open the band you need. The columns are the address, the role in plain words, and the tag that says how the reader justified it.
+
+<details>
+<summary>0x7000000000 – 0x700003ffff · 321 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -325,6 +330,13 @@ Region A, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x700003f980 | three-tap filter comparison over bytes at x1 | I |
 | 0x700003fc40 | applies the three-tap filter twice then f_700003fc90 | I |
 | 0x700003fc90 | resamples a row with f_7000056f20 | I |
+
+</details>
+<details>
+<summary>0x7000040000 – 0x700007ffff · 154 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000040b50 | stb_image helper: f_7000040d20 then f_7000040e90 | C |
 | 0x7000040e90 | resampling loop calling f_7000040d20 | I |
 | 0x70000410f0 | converts decoded image rows into the texture layout | H |
@@ -479,6 +491,13 @@ Region A, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x70000797f0 | indexes a 0x1cc-stride table at +0x640 by lane | I |
 | 0x7000079810 | tests format id x0 against 2, 0x13, 0x28, 0x2b | I |
 | 0x7000079880 | large compressed-block decoder expanding blocks into the output image | I |
+
+</details>
+<details>
+<summary>0x7000080000 – 0x70000bffff · 475 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70000801b0 | large conversion loop with powf, allocate and memset | I |
 | 0x7000087740 | second large conversion loop with powf and geometry helpers | I |
 | 0x700008dfc0 | decodes a texture calling f_7000079880 then f_7000087740 | I |
@@ -954,6 +973,13 @@ Region A, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x70000bfa6c | tests +0x300==1 and +0x310==2, masks +0x30c with ~1 | I |
 | 0x70000bfbf0 | returns 0 without arg, else tests f_70003488c8(x1)+0x300==1 | I |
 | 0x70000bfdf8 | reads [x1+0x60]+0x1728, filters via f_70000bfbf0 and +0x80+0x18 | I |
+
+</details>
+<details>
+<summary>0x70000c0000 – 0x70000fffff · 403 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70000c036c | writes -1/0 into a 16-byte record, tail-calls f_70005e6830 | I |
 | 0x70000c0424 | dispatches on [0x700227e6a8]+0x1730 state over 16 cases | I |
 | 0x70000c06b8 | returns 0 when [x0+4] is -1, else tail f_70001b1f50 | I |
@@ -1357,6 +1383,13 @@ Region A, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x70000ff6d0 | resizes vector from +0x10-+0x0 count then calls f_70000ffa20 | I |
 | 0x70000ffa20 | vtable slot 11: stores x1 at [x2], then three calls | I |
 | 0x70000ffb9c | vtable slot 12: reads +0x10, calls f_7001469548 and f_700146d3c4 | I |
+
+</details>
+<details>
+<summary>0x7000100000 – 0x700013ffff · 323 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000100240 | sorts interval lists via f_7000100440 and f_70001005a0 into working ring | I |
 | 0x7000100440 | grows vector by count/3 using MemAlign, frees old via f_7000102d18 | C |
 | 0x70001005a0 | reserves vector capacity for x1 elements via MemAlign | C |
@@ -1680,6 +1713,13 @@ Region A, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x700013f7d0 | multi-step state decision; 255 ops omitted, six helpers | H |
 | 0x700013fc20 | calls f_70016703f0 then five helpers; 144 ops omitted | I |
 | 0x700013feb0 | reads +0x300 of the object at +0x8 then six helper calls | I |
+
+</details>
+<details>
+<summary>0x7000140000 – 0x700017ffff · 305 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000140030 | calls f_70016703f0 then four play-event helpers | I |
 | 0x7000140300 | play-event decision; 1520 ops omitted, ends in float equality | H |
 | 0x7000141aa4 | flag gate then returns 1 when type at +0xc matches | I |
@@ -1985,6 +2025,13 @@ Region A, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x700017ff30 | queries action id 0xc361 then calls f_700144b270 | I |
 | 0x700017ffa8 | returns constant zero | I |
 | 0x700017ffb0 | guards then tail-calls f_70000ebb50 | I |
+
+</details>
+<details>
+<summary>0x7000180000 – 0x70001bffff · 377 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000180050 | large ring handler calling f_700143ee50 and f_7001441368 | I |
 | 0x7000180e78 | walks +0x358 container and returns 1 on match | I |
 | 0x7000180ed4 | computes ring vectors with sinf and cosf | I |
@@ -2362,6 +2409,13 @@ Region A, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x70001bea30 | updates the ring state, checking the masked byte against 0x58 | I |
 | 0x70001bec5c | early-outs unless +0x1e558 has byte +0x1c and a pointer | I |
 | 0x70001bedf4 | huge ring decision routine comparing against the f_700033a5f0 result | I |
+
+</details>
+<details>
+<summary>0x70001c0000 – 0x70001fffff · 259 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70001c0a8c | queries f_7000185794 with 0 and 1, returns bit 0 | I |
 | 0x70001c0ad0 | scales the f_7000217a30 float by the value at x19 | I |
 | 0x70001c0b30 | virtual call via +0x60 then checks byte +0x9 equals 0xa | I |
@@ -2621,6 +2675,13 @@ Region A, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x70001fdd50 | looks up the object at +0xda0 and calls f_700181cac4 | I |
 | 0x70001fdeb0 | large scoring routine walking box-score entries via f_700184abb4 | I |
 | 0x70001fffc0 | formats into a 32-byte buffer with vsnprintf | C |
+
+</details>
+<details>
+<summary>0x7000200000 – 0x700023ffff · 501 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000200044 | formats into a 64-byte buffer with vsnprintf | C |
 | 0x70002000c8 | zeroes a 0x108-byte block, frees it, tail f_70005e6830 | C |
 | 0x70002001a0 | resets the vector at +0x218/+0x210 and frees +0x228 | C |
@@ -3122,6 +3183,13 @@ Region A, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x700023fae0 | scans bytes until the 0x3e delimiter, writing a flag | I |
 | 0x700023fb80 | allocates an array then decodes via f_7000240110 and f_70002403d0 | C |
 | 0x700023fe60 | recursive parser decoding a token with f_7000240690 | I |
+
+</details>
+<details>
+<summary>0x7000240000 – 0x700027ffff · 318 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000240110 | table-driven byte decoder using tables at -1 and +0x2bd | I |
 | 0x70002403d0 | table-driven byte decoder using the second table at +0x3bd | I |
 | 0x7000240690 | table-driven byte decoder using the table at +0x4bd | I |
@@ -3440,6 +3508,13 @@ Region A, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x700027e29c | guards +0x18 == 0x2da then calls f_7001386d40/f_7001386e48 | I |
 | 0x700027eaa4 | at-bat handler calling f_700027de18 and f_700135359c | I |
 | 0x700027fa24 | reads child +0x8 and computes a value via f_7001444d10 | I |
+
+</details>
+<details>
+<summary>0x7000280000 – 0x70002bffff · 64 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70002803f0 | shared accessor: f_7000d1cd98 then tail f_7000206034 | I |
 | 0x7000280404 | reads child at +0x8 and tails f_70001b0bb4 | I |
 | 0x7000280c6c | forwards child +0x8 to f_70003488e0 | I |
@@ -3504,3 +3579,5 @@ Region A, part 1 of 3: 3500 functions read from their own code. These are leads,
 | 0x700028c6d0 | requests clip 0xc36b at lines 0x2cb and 0x2ce | I |
 | 0x700028c734 | requests clip 0xc36d at lines 0x2e3 and 0x2e6 | I |
 | 0x700028c784 | returns 0 unless clip 0xc36d is active, then calls f_70016703f0 | I |
+
+</details>

@@ -1,6 +1,11 @@
 _This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
-Region C, part 2 of 2: 2557 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+Region C, part 2 of 2: **2,557 functions** read from their own code (229 confirmed by a string or a named callee, 2,301 inferred from the operations, 27 guesses). These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+
+Rows are in address order and folded in 256 KB bands; open the band you need. The columns are the address, the role in plain words, and the tag that says how the reader justified it.
+
+<details>
+<summary>0x7000dc0000 – 0x7000dfffff · 84 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -88,6 +93,13 @@ Region C, part 2 of 2: 2557 functions read from their own code. These are leads,
 | 0x7000df68c0 | fills a summary record: float at +0x68, pointers at +0x70 | I |
 | 0x7000df6be0 | reads +0xae0, sets flags 0x2b0/0x2b1, long telemetry body | I |
 | 0x7000df9068 | clears flags 0x2b0 and 0x2b1 via f_70005e69d0 | I |
+
+</details>
+<details>
+<summary>0x7000e00000 – 0x7000e3ffff · 112 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000e01530 | rebuilds a string: strlen then memmove inside its buffer | I |
 | 0x7000e01680 | tests two predicates then dispatches through f_7000a3b7e0 | I |
 | 0x7000e077e0 | returns whether global 0 low byte differs from 8 | I |
@@ -200,6 +212,13 @@ Region C, part 2 of 2: 2557 functions read from their own code. These are leads,
 | 0x7000e3fa2c | virtual +0xf0 then tests the result against 4 | I |
 | 0x7000e3fb14 | copies x1 into +0x328 and one of the +0x730 counters | I |
 | 0x7000e3fb30 | large event handler testing x0==0x167, calls f_7000dd2674 | I |
+
+</details>
+<details>
+<summary>0x7000e40000 – 0x7000e7ffff · 301 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000e404e4 | marks a +0x780 table slot when the x1 flags allow | I |
 | 0x7000e40550 | compares the +0x780 counter with x1+0x10, dispatches +0x3e0 | I |
 | 0x7000e4059c | stores x1 into +0x17c/+0x180 for events 0x2a8/0x2a9 | I |
@@ -501,6 +520,13 @@ Region C, part 2 of 2: 2557 functions read from their own code. These are leads,
 | 0x7000e75e60 | length-checks and searches a substring with strlen and strstr | C |
 | 0x7000e7b400 | compares two records by bytes at +0x8 and word at +0x4 | I |
 | 0x7000e7ee90 | grows a heap array, reading count at +0x0 and freeing old | C |
+
+</details>
+<details>
+<summary>0x7000e80000 – 0x7000ebffff · 201 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000e80880 | allocates a 0x10c-byte text buffer, memsets, strcpy, frees | C |
 | 0x7000e80b30 | builds a random challenge text using rand and strcpy | C |
 | 0x7000e81880 | copies a string list into a new heap buffer | C |
@@ -702,6 +728,13 @@ Region C, part 2 of 2: 2557 functions read from their own code. These are leads,
 | 0x7000ebf8a0 | computes appearance stats, writes ten halfword fields | I |
 | 0x7000ebfc20 | builds a two-number record summary from game data | I |
 | 0x7000ebff90 | builds a record summary, stores twelve halfwords | I |
+
+</details>
+<details>
+<summary>0x7000ec0000 – 0x7000efffff · 335 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000ec02cc | compares two float pointers, returns 0 or 1 | I |
 | 0x7000ec0320 | float compare then forwards to f_70004b8eb8 | I |
 | 0x7000ec03a4 | clears the two qwords at +0x488 and +0x490 | I |
@@ -1037,6 +1070,13 @@ Region C, part 2 of 2: 2557 functions read from their own code. These are leads,
 | 0x7000efebc8 | compares record pairs at +0x118/+0x1e0 and +0x12c/+0x1f4 | I |
 | 0x7000efeca4 | dispatches on state +0x104 == 9 calling f_7000160824 | I |
 | 0x7000efef34 | compares two records by byte +0x10 and qword +0 | I |
+
+</details>
+<details>
+<summary>0x7000f00000 – 0x7000f3ffff · 418 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000f0053c | constructor: sets vtables at +0 and +0x110 | I |
 | 0x7000f00604 | constructor body zeroing +0xe4..+0x11a and building lists | I |
 | 0x7000f00f6c | deleting destructor calling f_7000f00b90 then free | C |
@@ -1455,6 +1495,13 @@ Region C, part 2 of 2: 2557 functions read from their own code. These are leads,
 | 0x7000f3f934 | deleting destructor: calls f_7000f3f8ec then frees this | I |
 | 0x7000f3f958 | initializer: stores argument at +0x28, -1 at +0x54, reads +0x310 | I |
 | 0x7000f3fe30 | stores atoi(argument) into word +0x50 | I |
+
+</details>
+<details>
+<summary>0x7000f40000 – 0x7000f7ffff · 183 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000f41ccc | walks list from index +0x108, calling f_7000f45f18 | I |
 | 0x7000f41da0 | iterates from index +0x108 and processes entries via f_700181c784 | I |
 | 0x7000f4244c | virtual lookup f_70000c38a0 on +0x660 then f_7000329c8c | I |
@@ -1638,6 +1685,13 @@ Region C, part 2 of 2: 2557 functions read from their own code. These are leads,
 | 0x7000f64ee0 | initialises +0x3850 header then tail f_7000f93e80 | I |
 | 0x7000f64f28 | constructor: installs vtable and registers +0x2fb0 sub-object | I |
 | 0x7000f73410 | gated on argument 4, calls f_7001442e18 for big update | I |
+
+</details>
+<details>
+<summary>0x7000f80000 – 0x7000fbffff · 470 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000f92d50 | PxP handler dispatching via f_7000e488fc No Doubt Home Run | C |
 | 0x7000f937c8 | switches on 16-bit opcode 0x51/0xd2/0x284, tail f_70003df4b8 | I |
 | 0x7000f93e80 | resets 0x2e4-byte buffer to 0xff and sets +0x3844=19 | C |
@@ -2108,6 +2162,13 @@ Region C, part 2 of 2: 2557 functions read from their own code. These are leads,
 | 0x7000fad874 | stores +0x3850/+0x3858 fields then tail f_7000fd9a80 | I |
 | 0x7000fad8bc | vtable slot 0 init: stores vtable at +0x0, calls f_70003d4138 | I |
 | 0x7000fbb320 | dispatches on x0==4 after f_7001442e18, reads +0x18 byte | I |
+
+</details>
+<details>
+<summary>0x7000fc0000 – 0x7000ffffff · 453 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000fd8700 | reads +0x18 pointer, calls f_70003e5c44 then 734-op update | I |
 | 0x7000fd91c8 | switches on LD16[x0+8] values 0xea/0x3f3/0x2f7 | I |
 | 0x7000fd9a80 | memsets 0x2e4 bytes at object+0x356c to 0xff | C |
@@ -2561,3 +2622,5 @@ Region C, part 2 of 2: 2557 functions read from their own code. These are leads,
 | 0x7000ffa268 | forwards x1+0x20 to f_70003dfc0c and tests the +0xc flag | I |
 | 0x7000ffa320 | writes 0x131 at +0x3850 then tails f_700102b5c8 | I |
 | 0x7000ffa368 | vtable slot 0 constructor: class ptr at +0x0 then +0x2fb0 init | I |
+
+</details>

@@ -1,6 +1,11 @@
 _This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
-Region A, part 2 of 3: 3500 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+Region A, part 2 of 3: **3,500 functions** read from their own code (373 confirmed by a string or a named callee, 3,120 inferred from the operations, 7 guesses). These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+
+Rows are in address order and folded in 256 KB bands; open the band you need. The columns are the address, the role in plain words, and the tag that says how the reader justified it.
+
+<details>
+<summary>0x7000280000 – 0x70002bffff · 185 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -189,6 +194,13 @@ Region A, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x70002bf128 | reads +0x40 minus 9 and tails f_700143a720 | I |
 | 0x70002bf494 | uses +0x6a8 table with id 6, calls f_700144b270 | I |
 | 0x70002bf83c | tests manager +0x148 with id 0x16 via f_7001436500 | I |
+
+</details>
+<details>
+<summary>0x70002c0000 – 0x70002fffff · 193 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70002c2330 | cutoff-role handler calling f_7000175090 and f_700017fa50 | I |
 | 0x70002c28e8 | reads manager +0x148 then calls f_7000178c94 | I |
 | 0x70002c2a7c | calls f_70000c9f88 then f_7001657330 pose update | I |
@@ -382,6 +394,13 @@ Region A, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x70002ffaf4 | computes atan2f for a heading | C |
 | 0x70002ffc24 | atan2f on vectors read from +0x718 | C |
 | 0x70002ffd84 | tests event 0xc378 then tails f_7000262ca4 | I |
+
+</details>
+<details>
+<summary>0x7000300000 – 0x700033ffff · 426 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000300458 | tests f_70000a7620, reads +0x20, calls f_700015f688 | I |
 | 0x700030054c | compares +0x4==4 and two ids via +0x678 | I |
 | 0x70003005c0 | calls f_700140f098 then tests +0xbc==0x1f | I |
@@ -808,6 +827,13 @@ Region A, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x700033ee5c | allocates 0x10-byte object storing +0x390, calls f_70005e6b40 | I |
 | 0x700033eec4 | compares node +0x20 then dispatches virtual +0x18 | I |
 | 0x700033f130 | big builder: allocates and fills from the +0xf38 table | I |
+
+</details>
+<details>
+<summary>0x7000340000 – 0x700037ffff · 257 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000340554 | tests flag bit 7 of argument then f_70013417d0 | I |
 | 0x70003406a0 | runner base evaluator dispatching to f_7000340a58 and f_7000340b30 | I |
 | 0x7000340a58 | checks record type 3, combines f_70014699e0 result | I |
@@ -1065,6 +1091,13 @@ Region A, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x700037da98 | guards +0x40 equal 2 then runs a long handler writing +0x28 | I |
 | 0x700037f3d4 | throw handler switching on x1-0x18, calls f_70003841c4 and f_7000378c30 | I |
 | 0x700037f5d0 | catcher state update selecting 0x60 or 0x13 then calls f_7000380234 | I |
+
+</details>
+<details>
+<summary>0x7000380000 – 0x70003bffff · 306 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000380234 | returns true when type +0xbc is 0x23 and subcode 0x1c | I |
 | 0x7000380290 | tests subcode +0xc against the +0x9e8 manager and returns boolean | I |
 | 0x70003802ec | returns true when subcode +0xc equals 2 | I |
@@ -1371,6 +1404,13 @@ Region A, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x70003bf5dc | normalises float +0x624 by the count at +0x628 | I |
 | 0x70003bfb00 | decodes a 2-bit type from bits of x1+0x21 into +0x20 | I |
 | 0x70003bfc10 | large routine: getters then f_70002e2348 | I |
+
+</details>
+<details>
+<summary>0x70003c0000 – 0x70003fffff · 652 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70003c03a4 | computes flag word at +0xcc then calls f_70006b3748 | I |
 | 0x70003c05b4 | builds audio call arguments from getters with f_700166a51c | I |
 | 0x70003c07b0 | returns the 0x104-stride array element at +0xf4 for index below 5 | I |
@@ -2023,6 +2063,13 @@ Region A, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x70003ff400 | large keyed lookup guarded by f_700043b2d8, uses f_700043db00 | I |
 | 0x70003ffe94 | returns 0 or 0xb from two float comparisons | I |
 | 0x70003fffbc | looks up 0xd06 then f_700040fa04 and f_7000437c50 | I |
+
+</details>
+<details>
+<summary>0x7000400000 – 0x700043ffff · 533 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x700040000c | returns whether low byte of x0 is at least 0x18 | I |
 | 0x7000400020 | range check via f_700043b2d8, writes 0 to x2 | I |
 | 0x70004000e8 | looks up 0xd06 then tail f_7000665d34 | I |
@@ -2556,6 +2603,13 @@ Region A, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x700043fd90 | resolves record via f_700043b2d8, returns five-op result | I |
 | 0x700043fdd0 | zero-fills 0x43-byte struct, sets byte +2 to 0xff | I |
 | 0x700043fe00 | clears stat block, loads attributes, logs amounts via f_7000441c60 | C |
+
+</details>
+<details>
+<summary>0x7000440000 – 0x700047ffff · 650 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000440124 | zeroes three 16-bit counters at +0x938, +0x940, +0x948 | I |
 | 0x700044018c | returns 16-bit field at stat block +0x12c2 | I |
 | 0x70004401d0 | large stat rebuild, resolves +0x6c0 and writes attributes | I |
@@ -3206,6 +3260,13 @@ Region A, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x700047f8d0 | builds a stat string with strcat then f_70004b9aac | I |
 | 0x700047fc40 | concatenates award text into a buffer with strcat | I |
 | 0x700047ffe0 | strips last character of a string when non-empty | I |
+
+</details>
+<details>
+<summary>0x7000480000 – 0x70004bffff · 298 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x700048003c | binary-search compare over container at +0x998 | I |
 | 0x70004800f4 | tail-calls f_7000481e9c with object at +0x60 | I |
 | 0x7000480160 | large text composer ending in tail f_7000416b40 | I |
@@ -3504,3 +3565,5 @@ Region A, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x70004b9b6c | reads table at +0x218 via +0x218, tails f_70004b8f34 | I |
 | 0x70004b9bc4 | reads table at +0x228 via +0x228, tails f_70004b8f34 | I |
 | 0x70004b9c1c | reads table at +0x238 via +0x288, tails f_70004b8f34 | I |
+
+</details>

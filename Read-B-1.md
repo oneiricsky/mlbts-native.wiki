@@ -1,6 +1,11 @@
 _This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
-Region B, part 1 of 4: 3500 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+Region B, part 1 of 4: **3,500 functions** read from their own code (302 confirmed by a string or a named callee, 3,131 inferred from the operations, 67 guesses). These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+
+Rows are in address order and folded in 256 KB bands; open the band you need. The columns are the address, the role in plain words, and the tag that says how the reader justified it.
+
+<details>
+<summary>0x7000600000 – 0x700063ffff · 429 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -433,6 +438,13 @@ Region B, part 1 of 4: 3500 functions read from their own code. These are leads,
 | 0x700063fbb0 | divides x2-1 by 100 (magic 0x51eb851f), stores byte +0x3c | I |
 | 0x700063fc60 | packs B operand (x11<<23) into the code array [x8+(x9<<2)] | I |
 | 0x700063fe50 | loads a record based at +0x24 and calls f_7000640050 | I |
+
+</details>
+<details>
+<summary>0x7000640000 – 0x700067ffff · 505 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000640050 | iterates records while [x2+0x18] is set, calling f_70006405b0 | I |
 | 0x70006405b0 | returns 1 when LD8[x0+0x8] equals 4, else 0 | I |
 | 0x7000640a80 | checks arg 1 via f_7000624870, fileresult f_7000625120, returns count-1 | I |
@@ -938,6 +950,13 @@ Region B, part 1 of 4: 3500 functions read from their own code. These are leads,
 | 0x700067f93c | sets uint16 out to 0xffff then scans entries | I |
 | 0x700067fb0c | reads entry via f_7000676b84 then calls f_700067fdc4 | I |
 | 0x700067fdc4 | reads uint16 at +0x4 then builds text via f_700181a7e8 | I |
+
+</details>
+<details>
+<summary>0x7000680000 – 0x70006bffff · 569 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000680150 | switches on x2 equal 2, fills via f_700067fb0c | I |
 | 0x7000680348 | bounds-checks 0x1d then reads via f_7000773da0 | I |
 | 0x7000680420 | iterates entries via f_70017cd2c8 and f_70017cd26c | I |
@@ -1507,6 +1526,13 @@ Region B, part 1 of 4: 3500 functions read from their own code. These are leads,
 | 0x70006bff20 | indexes byte table +0x418 by argument and 0xfe | I |
 | 0x70006bff6c | indexes byte table +0x426 by argument and 0xfe | I |
 | 0x70006bffc0 | hash lookup at +0xda0 via f_700181c7f8 with byte key | I |
+
+</details>
+<details>
+<summary>0x70006c0000 – 0x70006fffff · 630 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70006c0058 | hash lookup at +0xda0 with byte and int keys | I |
 | 0x70006c00e0 | returns byte +0x1cd indexed by the two int arguments | I |
 | 0x70006c0128 | guarded call f_70007108d0 on child at +0x600 | I |
@@ -2137,6 +2163,13 @@ Region B, part 1 of 4: 3500 functions read from their own code. These are leads,
 | 0x70006ff9d0 | memsets 0x140 bytes and qsorts a secondary list | I |
 | 0x70006ffc04 | qsort comparator on halfwords at +0x6, returns their difference | I |
 | 0x70006ffc50 | memsets 0x6838 bytes then rebuilds via f_70006ff410 | I |
+
+</details>
+<details>
+<summary>0x7000700000 – 0x700073ffff · 430 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000700110 | rebuilds a sorted table: f_70006fee60 then f_70006ff410 | I |
 | 0x7000700860 | calls f_70006fee60 then f_70006ff410 to refresh the table | I |
 | 0x7000700a20 | qsorts the container after a callback and a string lookup | I |
@@ -2567,6 +2600,13 @@ Region B, part 1 of 4: 3500 functions read from their own code. These are leads,
 | 0x700073f854 | walks records computing a weighted float with divide and fma | I |
 | 0x700073fa60 | walks a list accumulating a floating-point total | I |
 | 0x700073fc20 | aggregates stats, converting floats to ints, reads string fields | I |
+
+</details>
+<details>
+<summary>0x7000740000 – 0x700077ffff · 698 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000740480 | tests the record with f_70006b9da4 then calls f_70007404f8 | I |
 | 0x70007404f8 | clamps a computed rating float and stores via f_700183aad4 | I |
 | 0x7000740a60 | iterates the list at +0x6c0 calling f_700073f854 | I |
@@ -3265,6 +3305,13 @@ Region B, part 1 of 4: 3500 functions read from their own code. These are leads,
 | 0x700077fd00 | range-checks two indices <= 0x1d then calls f_700073b19c | I |
 | 0x700077fe14 | queries f_70018260f0, else calls f_7001812610(0xffff,0xffff) | I |
 | 0x700077fe7c | looks up entry then tests bit 6 of byte +0x26 | I |
+
+</details>
+<details>
+<summary>0x7000780000 – 0x70007bffff · 239 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000780058 | resolves an id via f_7001812610 and calls f_700077fe7c | I |
 | 0x70007800f4 | reads id at +0x40 and calls f_7000754620/f_70007546d0 on +0x760 | I |
 | 0x7000780454 | calls f_7000780470 and tests result plus one | I |
@@ -3504,3 +3551,5 @@ Region B, part 1 of 4: 3500 functions read from their own code. These are leads,
 | 0x70007a6360 | validates index via f_70007a37b0 then calls f_70007a4c40 | I |
 | 0x70007a64b0 | large uniform colour setup calling f_700073d4d0 and f_70006b3b60 | I |
 | 0x70007a72b0 | reads count at +0x760+0x38 and calls f_70006b3b60 | I |
+
+</details>

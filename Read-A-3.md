@@ -1,6 +1,11 @@
 _This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
-Region A, part 3 of 3: 1924 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+Region A, part 3 of 3: **1,924 functions** read from their own code (254 confirmed by a string or a named callee, 1,646 inferred from the operations, 24 guesses). These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+
+Rows are in address order and folded in 256 KB bands; open the band you need. The columns are the address, the role in plain words, and the tag that says how the reader justified it.
+
+<details>
+<summary>0x7000480000 – 0x70004bffff · 66 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -70,6 +75,13 @@ Region A, part 3 of 3: 1924 functions read from their own code. These are leads,
 | 0x70004bf120 | selects BottomShade widget 11 in Selection Box 2 | C |
 | 0x70004bf1b4 | selects BottomShade widget 12 in Selection Box 2 | C |
 | 0x70004bf248 | selects BottomShade widget 13 then runs 1603 ops | C |
+
+</details>
+<details>
+<summary>0x70004c0000 – 0x70004fffff · 403 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70004c0eac | recursively destroys child tree at +0xbc0, vtable slot 0 | I |
 | 0x70004c1048 | destroys node then frees it in vtable slot 1 | C |
 | 0x70004c106c | adjusts -0x8, destroys, frees, tails f_70004c10a0 | C |
@@ -473,6 +485,13 @@ Region A, part 3 of 3: 1924 functions read from their own code. These are leads,
 | 0x70004ffb78 | sets a seven-entry constant table at object+0x1e4 | I |
 | 0x70004ffd70 | destructor: calls f_7000c0d028 then frees the object | I |
 | 0x70004ffef4 | constructor: zeroes +0xc0..+0xf0, sets +0x100 to 0xb | I |
+
+</details>
+<details>
+<summary>0x7000500000 – 0x700053ffff · 198 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70005000f0 | layout pass: begin, f_7000df0ed0, end | I |
 | 0x70005001ec | iterates the container at +0x96d8 with f_7000d77d64 and f_7000d7d180 | I |
 | 0x700050043c | tests the dword at +0x96d8 against range 5..7 | I |
@@ -671,6 +690,13 @@ Region A, part 3 of 3: 1924 functions read from their own code. These are leads,
 | 0x700053fbc0 | allocates 0x58-byte node with operator new, fills locale references | I |
 | 0x700053fdcc | sets vtable pointer from +0x408 then destroys locale member | I |
 | 0x700053ffd0 | destroys object: sets vtable +0x438, releases count, frees | I |
+
+</details>
+<details>
+<summary>0x7000540000 – 0x700057ffff · 409 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000540120 | rebuilds container from field +0x2c, calls f_700053aca0 | I |
 | 0x70005402b0 | dispatches on node type byte to f_7000540b30/f_7000540c44 | I |
 | 0x7000540440 | parses bracket expression: operator new, f_7000541738, f_7000542830 | I |
@@ -1080,6 +1106,13 @@ Region A, part 3 of 3: 1924 functions read from their own code. These are leads,
 | 0x700057f0e0 | clears 32 bytes at x1 and frees the f_700054b114 object | I |
 | 0x700057f1bc | constructs a statistics object and registers its table via f_700057f740 | C |
 | 0x700057f420 | builds stat-entry map with std::string keys starting at +0x158 | C |
+
+</details>
+<details>
+<summary>0x7000580000 – 0x70005bffff · 408 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x700058025c | looks up or inserts hash map entry, sets flag at +0x100 | I |
 | 0x7000580330 | assigns string and vector fields of a stat record | I |
 | 0x7000580700 | reallocates a vector of three-field records via f_7000018f6c | I |
@@ -1488,6 +1521,13 @@ Region A, part 3 of 3: 1924 functions read from their own code. These are leads,
 | 0x70005bfb40 | loads a payload into target buffers at +0x4a0 and +0x4b0 | I |
 | 0x70005bff44 | resets flags at +0x211 and +0x213 then calls f_7000594ac0 | I |
 | 0x70005bffa4 | stores a slot pointer at +0x28+x1*8 and mode at +0x20e | I |
+
+</details>
+<details>
+<summary>0x70005c0000 – 0x70005fffff · 440 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70005c0018 | checks slot validity at +0xf4 then tail-dispatches | I |
 | 0x70005c00e0 | copies a 0x40-byte name into +0x98 with strncpy | C |
 | 0x70005c01b4 | returns slot pointer at +0x28 selected by the +0x20e byte | I |
@@ -1928,3 +1968,5 @@ Region A, part 3 of 3: 1924 functions read from their own code. These are leads,
 | 0x70005ff620 | recursively frees child nodes at +0x0 and +0x8 | I |
 | 0x70005ff680 | looks up a key node and allocates it with operator new | I |
 | 0x70005ff7a0 | large member builder walking entry ranges via f_7000600730 | I |
+
+</details>

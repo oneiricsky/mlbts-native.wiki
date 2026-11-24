@@ -1,6 +1,11 @@
 _This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
-Region B, part 3 of 4: 3500 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+Region B, part 3 of 4: **3,500 functions** read from their own code (544 confirmed by a string or a named callee, 2,921 inferred from the operations, 35 guesses). These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+
+Rows are in address order and folded in 256 KB bands; open the band you need. The columns are the address, the role in plain words, and the tag that says how the reader justified it.
+
+<details>
+<summary>0x7000900000 – 0x700093ffff · 118 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -122,6 +127,13 @@ Region B, part 3 of 4: 3500 functions read from their own code. These are leads,
 | 0x700093f730 | locks +0x10 and lazily initializes statics via guarded init | C |
 | 0x700093f830 | locks +0x10, guarded static init, fills array +0x238 | C |
 | 0x700093fe40 | slot 5: copies 16-byte key to +0x330, calls f_700094311c | I |
+
+</details>
+<details>
+<summary>0x7000940000 – 0x700097ffff · 212 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70009400c0 | checks globals then walks array +0x238 via f_70009a6de4 | I |
 | 0x7000940f04 | stores byte x3 at +0x364 when x3 <= 4, calls f_700184c1e4 | I |
 | 0x7000940fb0 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c | I |
@@ -334,6 +346,13 @@ Region B, part 3 of 4: 3500 functions read from their own code. These are leads,
 | 0x700097e1b0 | map lookup comparing node key at +0x10 via strcmp | I |
 | 0x700097e8f0 | resizes vector at +0x8 by (end-begin)>>2, calls f_700097ea20 | I |
 | 0x700097ea20 | registers player fields: jersey number, flags, contract length | C |
+
+</details>
+<details>
+<summary>0x7000980000 – 0x70009bffff · 344 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000982850 | allocates 0x48-byte descriptor, registers field reader f_70009829c0 | I |
 | 0x7000999bf0 | copies vector range at +0x8, tail f_700099a030 | I |
 | 0x700099a1fc | 16-bit setter at +0x9c over base +0x50, returns previous | I |
@@ -678,6 +697,13 @@ Region B, part 3 of 4: 3500 functions read from their own code. These are leads,
 | 0x70009bfdec | allocates 0x40 bytes then calls f_70014cc308 | I |
 | 0x70009bfe18 | allocates 0x58 bytes then calls f_70014cc4dc | I |
 | 0x70009bfe44 | allocates 0xf8 bytes then calls f_70014cc5f8 | I |
+
+</details>
+<details>
+<summary>0x70009c0000 – 0x70009fffff · 414 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70009c019c | clears a variant tag at +0 then calls f_70000e3b50 and f_70009c0710 | I |
 | 0x70009c0430 | destroys a std::string list: memmove plus f_70000e3894 basic_string | I |
 | 0x70009c0730 | parses a string list calling f_70009c0430 and f_70009c0a50 per element | I |
@@ -1092,6 +1118,13 @@ Region B, part 3 of 4: 3500 functions read from their own code. These are leads,
 | 0x70009ffdf0 | when x2 equals 4 stores it at entry +0x28 | I |
 | 0x70009ffea0 | finds node by key, writes bytes +0x29 and +0x2a | I |
 | 0x70009fff00 | appends record to +0x38 list, stores byte +0x2f | I |
+
+</details>
+<details>
+<summary>0x7000a00000 – 0x7000a3ffff · 342 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000a000b0 | frees list at +0x38 walking +0x20 links | I |
 | 0x7000a00258 | recursively frees two-child tree nodes | I |
 | 0x7000a002b0 | recursive two-child tree free then f_7000a0031c path | I |
@@ -1434,6 +1467,13 @@ Region B, part 3 of 4: 3500 functions read from their own code. These are leads,
 | 0x7000a3e878 | float-heavy body reading +0x3c, calls f_7000a3ece0 with -1.0 | I |
 | 0x7000a3ece0 | huge resumable switch body calling f_7000a3ff90 and f_7000a3e014 | I |
 | 0x7000a3ff90 | resumable switch body calling buffer helpers f_7000a45818/f_7000a45910 | I |
+
+</details>
+<details>
+<summary>0x7000a40000 – 0x7000a7ffff · 393 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000a40070 | vtable slot 7: frees object at +0xac0 via f_7000a5391c | C |
 | 0x7000a4104c | tests bit 2 of byte +0x35 then calls f_7000a57d80 | I |
 | 0x7000a41188 | converts +0x20 int to float and bounds against +0x36c | I |
@@ -1827,6 +1867,13 @@ Region B, part 3 of 4: 3500 functions read from their own code. These are leads,
 | 0x7000a7f160 | copies StartingSituationData strings into vector f_7000a7c764 | I |
 | 0x7000a7f570 | builds vector via f_7000a7c2d0, tail f_7000a7c778 | I |
 | 0x7000a7fb44 | copies fields from x1 into x0, tail f_7000a805cc | I |
+
+</details>
+<details>
+<summary>0x7000a80000 – 0x7000abffff · 567 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000a805e0 | copies object pair at +0x0 into string and vector | I |
 | 0x7000a80ba0 | indexes vector f_7000a80190 using divide-by-12 magic | I |
 | 0x7000a80d10 | builds string and vector from pair at +0x0, tail f_7000a805cc | I |
@@ -2394,6 +2441,13 @@ Region B, part 3 of 4: 3500 functions read from their own code. These are leads,
 | 0x7000abfe34 | calls f_7000ac62c0 then indexes table +0xa08 | I |
 | 0x7000abfee8 | calls f_7000ac62c0, reads +0xa08 count, compares with 1 | I |
 | 0x7000abffb0 | large handler: f_7000ac62c0 then flags 0x5f50000 | I |
+
+</details>
+<details>
+<summary>0x7000ac0000 – 0x7000afffff · 375 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000ac04d0 | walks list at +0xd80 with f_7000ac62c0 | I |
 | 0x7000ac0aa0 | builds PLR_FE card entry via f_7000ac8ed0 | C |
 | 0x7000ac0f74 | gets list +0x9b0 head and calls f_7000aa8304 | I |
@@ -2769,6 +2823,13 @@ Region B, part 3 of 4: 3500 functions read from their own code. These are leads,
 | 0x7000afef74 | deleting destructor wrapper around f_7000afef70 | I |
 | 0x7000affbc0 | constructor: vtable from +0x168 | I |
 | 0x7000affbf4 | deleting destructor wrapper around f_7000affbf0 | I |
+
+</details>
+<details>
+<summary>0x7000b00000 – 0x7000b3ffff · 291 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000b00200 | applies f_700092b004 to the squad at engine+0x350 | I |
 | 0x7000b00280 | calls f_700092b3fc on the +0x350 squad when present | I |
 | 0x7000b002bc | creates a squad entry with operator new, fills +0xb6 | I |
@@ -3060,6 +3121,13 @@ Region B, part 3 of 4: 3500 functions read from their own code. These are leads,
 | 0x7000b3feac | constructor: sets vtable, +0x98=1, clears +0xf0/+0xd0 | I |
 | 0x7000b3ff00 | destructor: frees list at +0xd0, tail f_70007e10f0 | I |
 | 0x7000b3ffa8 | deleting destructor: calls f_7000b3ff00 then frees | I |
+
+</details>
+<details>
+<summary>0x7000b40000 – 0x7000b7ffff · 355 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000b40d30 | walks singleton child +0x78, calls f_70009eb1a0 | I |
 | 0x7000b40e6c | detaches singleton child +0x78 via f_70009ef268 | I |
 | 0x7000b40ec0 | gets singleton, builds string at +0x1b0 via f_7001525640 | I |
@@ -3415,6 +3483,13 @@ Region B, part 3 of 4: 3500 functions read from their own code. These are leads,
 | 0x7000b7f9b4 | destructor: releases +0xa8 via f_70008d9090, tail base dtor | I |
 | 0x7000b7f9ec | deleting destructor: calls f_7000b7f9b4 then frees object | C |
 | 0x7000b7fab0 | copies string-backed object at +0x1e8 via memmove and basic_string helper | I |
+
+</details>
+<details>
+<summary>0x7000b80000 – 0x7000bbffff · 89 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000b80070 | builds object from std::string argument, stores pointer at +0x10 | I |
 | 0x7000b80170 | copies NUL-terminated argument string with strlen and memmove into +0x10 | C |
 | 0x7000b80270 | builds roster-update request strings and calls f_7000b8037c | I |
@@ -3504,3 +3579,5 @@ Region B, part 3 of 4: 3500 functions read from their own code. These are leads,
 | 0x7000b9291c | parses editor field with atoi then f_70007ade84 and f_7000b97c90 | C |
 | 0x7000b930b0 | parses color id, adds atoi into byte +0x77c, handles Color names | C |
 | 0x7000b93170 | compares editor state +0xa70 with 0, calls f_70007adf64 with 0xc | I |
+
+</details>

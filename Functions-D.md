@@ -4,6 +4,11 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 
 ## Named and string-bearing functions
 
+2,002 functions, in address order, folded in 256 KB bands. Open the band you need.
+
+<details>
+<summary>0x7001000000 – 0x700103ffff · 26 functions</summary>
+
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
 | 0x7001003a30 | 0x28c | 0 | uses "StealRunnerGoes" | string in the body |
@@ -32,6 +37,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x700102b87c | 0x7fd4 | 0 | uses "[Chatter Registered By Tsunami] " | string in the body |
 | 0x7001033850 | 0x2a50 | 0 | uses "[DefensiveLineup: Clear Script Phrases] " | string in the body |
 | 0x700103de8c | 0x2b4 | 11 | computes vector magnitude with sqrtf over three components | body read (batch 129) |
+
+</details>
+<details>
+<summary>0x7001040000 – 0x700107ffff · 139 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001043250 | 0x42c | 1 | counts then sorts record array with qsort | body read (batch 130) |
 | 0x70010462e0 | 0x140 | 2 | allocates 0x800-byte buffer, converts, frees | body read (batch 130) |
 | 0x7001046610 | 0x430 | 3 | builds array then sorts it with qsort | body read (batch 130) |
@@ -171,6 +183,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x700107fa80 | 0x2ec | 1 | builds name string: strncpy 0xff bytes from +0x42, strcat, isalpha | body read (batch 132) |
 | 0x700107fd6c | 0x200 | 1 | uses "PreviewFocusSprite" | string in the body |
 | 0x700107ff6c | 0xbc | 1 | uses "SELECT" | string in the body |
+
+</details>
+<details>
+<summary>0x7001080000 – 0x70010bffff · 142 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001080028 | 0xe8 | 2 | uses "SELECT_RETREAT" | string in the body |
 | 0x7001080110 | 0x5f0 | 1 | uses "RV_WaterMarkInFocusSprite" | string in the body |
 | 0x7001080854 | 0x24 | 0 | vtable slot 1 destructor: calls f_700108082c then frees | body read (batch 132) |
@@ -313,6 +332,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70010befb8 | 0xcc | 6 | uses "PresFanCam" | string in the body |
 | 0x70010bf9c4 | 0x7c | 2 | recursive string-table builder using strcpy and f_7000000f10 | body read (batch 133) |
 | 0x70010bfa40 | 0x3d4 | 1 | uses "%s Fielding pct." | string in the body |
+
+</details>
+<details>
+<summary>0x70010c0000 – 0x70010fffff · 104 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70010c0318 | 0x834 | 1 | uses "Defeated %s (%d-%d)" | string in the body |
 | 0x70010c0b4c | 0x218 | 1 | uses "Division" | string in the body |
 | 0x70010c0d64 | 0x100 | 1 | builds the Projected Averages text via f_7000ee2bb0 | body read (batch 133) |
@@ -417,6 +443,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70010f9c10 | 0xf0 | 0 | builds a string with operator new[], f_700107bcd0, then frees | body read (batch 137) |
 | 0x70010f9d00 | 0xe0 | 0 | allocates 0x800 bytes with operator new[], fills, frees | body read (batch 137) |
 | 0x70010fa000 | 0xd8 | 0 | allocates 0x800 bytes with operator new[], fills, frees | body read (batch 137) |
+
+</details>
+<details>
+<summary>0x7001100000 – 0x700113ffff · 22 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x700110c020 | 0x90 | 0 | reads a float pair from f_7001822a34 and calls atan2f | body read (batch 139) |
 | 0x7001116a58 | 0x100 | 0 | one-time init of statics +0xc80,+0xc88 under __cxa_guard | body read (batch 141) |
 | 0x700112674c | 0x318 | 0 | uses "Perfect Grounder" | string in the body |
@@ -439,6 +472,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70011379c0 | 0x2c0 | 0 | fills float array with -1.0 then sorts with qsort | body read (batch 144) |
 | 0x7001137c80 | 0x2b8 | 0 | fills float array with -1.0 then sorts with qsort | body read (batch 144) |
 | 0x700113bf70 | 0xa810 | 0 | 43 KB vtable slot 8 body allocating with operator new[] and free | body read (batch 145) |
+
+</details>
+<details>
+<summary>0x7001140000 – 0x700117ffff · 135 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70011468b0 | 0x3e0 | 2 | libwebp code | strings name the library |
 | 0x7001146d50 | 0x250 | 1 | libwebp code | strings name the library |
 | 0x7001147260 | 0x1f0 | 1 | libwebp code | strings name the library |
@@ -574,6 +614,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70011794b0 | 0xda0 | 1 | libwebp code | strings name the library |
 | 0x700117bd80 | 0xa50 | 1 | libwebp code | strings name the library |
 | 0x700117e6d0 | 0x980 | 1 | libwebp code | strings name the library |
+
+</details>
+<details>
+<summary>0x7001180000 – 0x70011bffff · 148 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001180b50 | 0x250 | 1 | uses "`n`lns&" | string in the body |
 | 0x7001180da0 | 0x5d0 | 1 | libwebp code | strings name the library |
 | 0x7001181910 | 0x620 | 1 | libwebp code | strings name the library |
@@ -722,6 +769,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70011bb7f0 | 0x1a0 | 1 | parses a table row with atoi and strcspn into vectors | body read (batch 147) |
 | 0x70011bb990 | 0x3410 | 1 | uses "Face with invalid vertex index found. " | string in the body |
 | 0x70011beda0 | 0x250 | 1 | constructs a temporary string and appends entries | body read (batch 147) |
+
+</details>
+<details>
+<summary>0x70011c0000 – 0x70011fffff · 209 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70011c0250 | 0x150 | 3 | compares a string key with strlen and memcmp | body read (batch 147) |
 | 0x70011c03a0 | 0x340 | 1 | copies a mesh block into a new vector allocation | body read (batch 147) |
 | 0x70011c06e0 | 0x130 | 1 | resizes a vector: computes element count and reallocates | body read (batch 147) |
@@ -931,6 +985,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70011ff710 | 0x250 | 1 | copies a struct containing three hash maps | body read (batch 149) |
 | 0x70011ffcac | 0x17c | 1 | writes object fields as JSON at +0x18/+0x8 | body read (batch 149) |
 | 0x70011ffe28 | 0x1f8 | 2 | lazily builds a string from +0xc80 table under a guard | body read (batch 149) |
+
+</details>
+<details>
+<summary>0x7001200000 – 0x700123ffff · 258 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001200020 | 0x420 | 0 | uses ".lua" | string in the body |
 | 0x7001200440 | 0x184 | 0 | per-frame update over +0x28 children using s_fDeltaTime | body read (batch 149) |
 | 0x70012005c4 | 0x464 | 1 | uses "s_fDeltaTime" | string in the body |
@@ -1189,6 +1250,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x700123f994 | 0x10c | 1 | computes the angle between two vectors with atan2f/acosf | body read (batch 151) |
 | 0x700123fad0 | 0x320 | 1 | builds a rotated result with sinf/cosf then f_70013ea228 | body read (batch 151) |
 | 0x700123fe40 | 0x370 | 1 | computes the camera field of view with atanf and tanf | body read (batch 151) |
+
+</details>
+<details>
+<summary>0x7001240000 – 0x700127ffff · 139 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001240394 | 0xec | 0 | uses "Near Far based on Target" | string in the body |
 | 0x7001240480 | 0x2fc | 2 | computes a projection with tanf and returns vec3 at +0x2c | body read (batch 151) |
 | 0x70012407a0 | 0x80 | 4 | uses "kkObject" | string in the body |
@@ -1328,6 +1396,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x700127f228 | 0x18 | 2 | uses "vector" | string in the body |
 | 0x700127f240 | 0x370 | 1 | builds a hash map sized by __next_prime then f_700127f5b0 | body read (batch 153) |
 | 0x700127f810 | 0x20 | 10 | uses "vector" | string in the body |
+
+</details>
+<details>
+<summary>0x7001280000 – 0x70012bffff · 254 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001280e34 | 0x1c | 1 | uses "vector" | string in the body |
 | 0x7001280e50 | 0x90 | 2 | uses "G4MaterialRef" | string in the body |
 | 0x7001280f78 | 0x58 | 2 | constructs a Flux class broker object and zeroes its fields | body read (batch 153) |
@@ -1582,6 +1657,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70012be500 | 0x500 | 1 | uses "<empty>" | string in the body |
 | 0x70012bf030 | 0x4e0 | 2 | uses "etch and Toss" | string in the body |
 | 0x70012bff70 | 0x190 | 0 | destroys three Method_Broadcaster members and frees this | body read (batch 155) |
+
+</details>
+<details>
+<summary>0x70012c0000 – 0x70012fffff · 111 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70012c0100 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70012c0310 | 0x310 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70012c0620 | 0x308 | 1 | uses "Method_Broadcaster" | string in the body |
@@ -1693,6 +1775,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70012ff7f0 | 0x2e0 | 1 | uses "Exceeded 65535 dispatch in dimension!" | string in the body |
 | 0x70012ffad0 | 0x2e0 | 1 | uses "Exceeded 65535 dispatch in dimension!" | string in the body |
 | 0x70012ffdb0 | 0x554 | 4 | uses "AliasTemp" | string in the body |
+
+</details>
+<details>
+<summary>0x7001300000 – 0x700133ffff · 164 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70013003b0 | 0x380 | 1 | hash-table insert with __next_prime rehash, sets state 3 | body read (batch 157) |
 | 0x7001300730 | 0xb0 | 0 | uses "TextureCopyFromCubeToRWCube" | string in the body |
 | 0x70013007e0 | 0x90 | 1 | uses "UniformDistributionNode" | string in the body |
@@ -1857,6 +1946,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x700133e1e4 | 0x160 | 1 | uses "HRDERBY_STATE_IN_PLAY: state = PRESENTATION" | string in the body |
 | 0x700133e344 | 0xc8 | 1 | uses "HRDERBY_STATE_IN_PLAY: state = NULL" | string in the body |
 | 0x700133f260 | 0x9dc | 0 | uses "MY HRDERBY ROUND IS COMPLETE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! " | string in the body |
+
+</details>
+<details>
+<summary>0x7001340000 – 0x700137ffff · 53 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001342b70 | 0x70 | 1 | constructs object then calls nn::account::Initialize, TryOpenPreselectedUser, GetUserId | body read (batch 159) |
 | 0x700134331c | 0x70 | 0 | polls nn::oe::GetCurrentFocusState and dispatches dashboard-enter work | body read (batch 159) |
 | 0x700134338c | 0x14 | 2 | uses "vector" | string in the body |
@@ -1910,6 +2006,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x700136f3a0 | 0x104 | 1 | clamps the input and computes its acosf | body read (batch 161) |
 | 0x7001375324 | 0x1c | 1 | uses "vector" | string in the body |
 | 0x700137a960 | 0x3f0 | 1 | uses "NS60WXIGQ0ON179Z9X0YPOU29RHZTNHJHMIEK1T9" | string in the body |
+
+</details>
+<details>
+<summary>0x7001380000 – 0x70013bffff · 53 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70013839d0 | 0x344 | 3 | uses "NULL%d" | string in the body |
 | 0x7001383e80 | 0x2a4 | 2 | uses "Kinematics::Update() - UPDATING UNINITIALIZED KINEMATICS - stopped wit" | string in the body |
 | 0x7001385220 | 0xb0 | 4 | uses "Kinematics::UpdateSkeletonOnly() - UPDATING UNINITIALIZED KINEMATICS -" | string in the body |
@@ -1963,6 +2066,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70013af7fc | 0x318 | 2 | uses "m_iTransitionLengthKCT_RS4 = %d " | string in the body |
 | 0x70013b9660 | 0x32a0 | 1 | large 3338-op pose solver using sinf and cosf | body read (batch 165) |
 | 0x70013bfef8 | 0x418 | 1 | builds rotation from angle with sinf/cosf, mode 0xc branch | body read (batch 165) |
+
+</details>
+<details>
+<summary>0x70013c0000 – 0x70013fffff · 45 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70013c0310 | 0x690 | 1 | extracts Euler angles from a matrix using atan2f and asinf | body read (batch 165) |
 | 0x70013c0c50 | 0x460 | 1 | builds a rotation from an angle using sinf and cosf | body read (batch 165) |
 | 0x70013c25b0 | 0x4e0 | 2 | computes lengths between 0x60-stride entries using sqrtf | body read (batch 165) |
@@ -2008,6 +2118,8 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70013f526c | 0x780 | 1 | uses "Right elbow twisting too much" | string in the body |
 | 0x70013f6030 | 0xe38 | 3 | uses "batting_ik.pose" | string in the body |
 | 0x70013f7664 | 0x1c | 1 | uses "vector" | string in the body |
+
+</details>
 
 ## Functions by shape
 

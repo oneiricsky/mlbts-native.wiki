@@ -4,6 +4,11 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 
 ## Named and string-bearing functions
 
+3,357 functions, in address order, folded in 256 KB bands. Open the band you need.
+
+<details>
+<summary>0x7001800000 – 0x700183ffff · 200 functions</summary>
+
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
 | 0x7001808310 | 0x70 | 1 | uses "UNION_DATA" | string in the body |
@@ -206,6 +211,13 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x700183f760 | 0x1a0 | 1 | uses "DATABASE_INDEX" | string in the body |
 | 0x700183f900 | 0x1c0 | 1 | uses "s9Amp" | string in the body |
 | 0x700183fc98 | 0x3f2c | 1 | uses "m_playerFlags" | string in the body |
+
+</details>
+<details>
+<summary>0x7001840000 – 0x700187ffff · 138 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001844100 | 0x44 | 32 | uses "%s %s" | string in the body |
 | 0x7001844144 | 0x2c | 27 | uses "%s %s" | string in the body |
 | 0x7001844880 | 0x3fc | 6 | uses "D_PLYR_CONTRACT" | string in the body |
@@ -344,6 +356,13 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x700187e964 | 0x11c | 5 | increments +0x10 counter, calls challenge.post_stats and f_70008e4170 | body read (batch 213) |
 | 0x700187ea80 | 0x650 | 0 | builds formatted text with sprintf in a loop, refreshes labels | body read (batch 213) |
 | 0x700187f140 | 0x7f0 | 0 | uses "Deep Fly Ball" | string in the body |
+
+</details>
+<details>
+<summary>0x7001880000 – 0x70018bffff · 170 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x700188033c | 0x330 | 0 | uses "Average Grade %.2f" | string in the body |
 | 0x70018807a4 | 0x384 | 0 | uses "Average Grade %.2f" | string in the body |
 | 0x7001881858 | 0x568 | 0 | uses "Average Grade %.2f" | string in the body |
@@ -514,6 +533,13 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x70018bf9f8 | 0x78 | 1 | builds a setRelativePathDirectoryRequest from the string at +0x248 | body read (batch 215) |
 | 0x70018bfa70 | 0x220 | 1 | uses "setRelativePathDirectoryRequest" | string in the body |
 | 0x70018bfc90 | 0x450 | 1 | uses "targetChangelist" | string in the body |
+
+</details>
+<details>
+<summary>0x70018c0000 – 0x70018fffff · 53 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70018c00e0 | 0x2d0 | 1 | uses "getDevkitFileServingDirectoryRequest" | string in the body |
 | 0x70018c03b0 | 0x3e0 | 0 | uses "otificationForOutputEPNS_2os11SystemEventE" | string in the body |
 | 0x70018c1020 | 0x300 | 0 | uses "PerforceInterface_GetChangelistsInCurrentWorkspace" | string in the body |
@@ -567,6 +593,13 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x70018d35e0 | 0x820 | 1 | libfvad code | strings name the library |
 | 0x70018d3e00 | 0x150 | 1 | libfvad code | strings name the library |
 | 0x70018d42a0 | 0x380 | 1 | libfvad code | strings name the library |
+
+</details>
+<details>
+<summary>0x7001900000 – 0x700193ffff · 76 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70019119ac | 0x124 | 1 | replaces a string: allocates strlen+1, copies, frees | body read (batch 217) |
 | 0x7001911bb0 | 0x30 | 1 | prints the string at +0x852 then tails into a dump | body read (batch 217) |
 | 0x7001911be0 | 0x10c | 1 | uses "Free Entries:" | string in the body |
@@ -643,6 +676,13 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x7001936d50 | 0x7e0 | 1 | uses "Wall_Surface" | string in the body |
 | 0x7001937530 | 0x1680 | 1 | builds wall-surface geometry: memset buffers, acosf, f_7001936c14 | body read (batch 218) |
 | 0x700193aa70 | 0x1f0 | 2 | one-time init under __cxa_guard_acquire copying static table | body read (batch 218) |
+
+</details>
+<details>
+<summary>0x7001940000 – 0x700197ffff · 94 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001940890 | 0x20 | 2 | uses "vector" | string in the body |
 | 0x7001940ec4 | 0x1c | 3 | uses "vector" | string in the body |
 | 0x7001941298 | 0x18 | 8 | uses "vector" | string in the body |
@@ -737,6 +777,13 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x7001975f90 | 0x780 | 1 | uses "<empty>" | string in the body |
 | 0x700197d7ac | 0x134 | 2 | locks/unlocks the mutex at +0x1240 via nn::os thread calls | body read (batch 219) |
 | 0x700197ee30 | 0x128 | 2 | uses "Found curve with %d knots " | string in the body |
+
+</details>
+<details>
+<summary>0x7001980000 – 0x70019bffff · 77 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70019812e0 | 0x1f0 | 1 | uses "unordered_map::at: key not found" | string in the body |
 | 0x70019814d0 | 0x1f0 | 2 | uses "StandUpToCancer" | string in the body |
 | 0x70019816c0 | 0x540 | 1 | uses "AX_COLLEGE_CSUF" | string in the body |
@@ -814,6 +861,13 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x70019be724 | 0x8c | 1 | runs the msdfgen pass via f_70019be7b0 after f_7001824b74 | body read (batch 221) |
 | 0x70019be7b0 | 0xbc0 | 1 | msdfgen code | strings name the library |
 | 0x70019bfb00 | 0x504 | 1 | uses "grass tiles generated in %.4fms " | string in the body |
+
+</details>
+<details>
+<summary>0x70019c0000 – 0x70019fffff · 156 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70019c0b04 | 0x1c | 1 | uses "vector" | string in the body |
 | 0x70019c0f8c | 0x14 | 1 | uses "vector" | string in the body |
 | 0x70019c1384 | 0x1c | 1 | uses "vector" | string in the body |
@@ -970,6 +1024,13 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x70019feb38 | 0x18 | 2 | uses "vector" | string in the body |
 | 0x70019ff190 | 0x138 | 1 | uses "$(WORLD_PLATFORM)/stadiums/props/textures/bedroomFlag_USA_basecolor.$(" | string in the body |
 | 0x70019ff9c0 | 0x10d0 | 1 | uses "officeTeamColor_Basecolor" | string in the body |
+
+</details>
+<details>
+<summary>0x7001a00000 – 0x7001a3ffff · 178 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001a00bcc | 0x310 | 1 | uses "TeamColorSecondary" | string in the body |
 | 0x7001a00f70 | 0x500 | 0 | uses "grass_material" | string in the body |
 | 0x7001a01848 | 0x1e0 | 0 | uses "%s.msh" | string in the body |
@@ -1148,6 +1209,13 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x7001a3f670 | 0x154 | 3 | builds a std::string via memmove and a length check | body read (batch 224) |
 | 0x7001a3f7c4 | 0x1a8 | 11 | resolves a set by name and logs it being made visible | body read (batch 224) |
 | 0x7001a3ff08 | 0x128 | 1 | uses "CROSS/CreateAStadium/Environments/env_%lu.dat" | string in the body |
+
+</details>
+<details>
+<summary>0x7001a40000 – 0x7001a7ffff · 245 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001a40538 | 0x68 | 11 | uses "cras" | string in the body |
 | 0x7001a405a0 | 0x208 | 2 | uses "cras" | string in the body |
 | 0x7001a408fc | 0x354 | 4 | handles state 0xd9 kicking a set, logging hang in kick | body read (batch 224) |
@@ -1393,6 +1461,13 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x7001a7fa10 | 0x90 | 1 | uses "Server %s is blacklisted " | string in the body |
 | 0x7001a7fc24 | 0x58 | 1 | resumes an interrupted transfer from the stored byte offset | body read (batch 226) |
 | 0x7001a7fc7c | 0x564 | 6 | uses "** Resuming transfer from byte position %ld " | string in the body |
+
+</details>
+<details>
+<summary>0x7001a80000 – 0x7001abffff · 302 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001a804ec | 0xf4 | 1 | uses "%3ldd %02ldh" | string in the body |
 | 0x7001a805e0 | 0x140 | 1 | uses "%2ld.%0ldM" | string in the body |
 | 0x7001a80720 | 0x140 | 2 | uses "WARNING: Using weak random seed " | string in the body |
@@ -1695,6 +1770,13 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x7001abfaf0 | 0xc0 | 0 | uses "(%d) ("%s") Handle 0x%x, Grain %i: %s " | string in the body |
 | 0x7001abfbb0 | 0x180 | 0 | uses "(%d) ("%s") Handle 0x%x, Grain %i: %s " | string in the body |
 | 0x7001abfd30 | 0x360 | 0 | SCREAM audio code | strings name the library |
+
+</details>
+<details>
+<summary>0x7001ac0000 – 0x7001afffff · 308 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001ac0090 | 0x40 | 0 | uses "(%d) Stream Layer Volumes Grain (grain #%d) in Sound '%s' is no longer" | string in the body |
 | 0x7001ac00d0 | 0x340 | 0 | SCREAM audio code | strings name the library |
 | 0x7001ac0410 | 0x190 | 0 | uses "(%d) ("%s") Handle 0x%x, Grain %i: %s " | string in the body |
@@ -2003,6 +2085,13 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x7001affd20 | 0x110 | 1 | SCREAM audio code | strings name the library |
 | 0x7001affe30 | 0x140 | 1 | SCREAM audio code | strings name the library |
 | 0x7001afff70 | 0x220 | 1 | SCREAM audio code | strings name the library |
+
+</details>
+<details>
+<summary>0x7001b00000 – 0x7001b3ffff · 191 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001b00190 | 0x290 | 1 | SCREAM audio code | strings name the library |
 | 0x7001b00420 | 0x5c0 | 1 | SCREAM audio code | strings name the library |
 | 0x7001b009e0 | 0x13d0 | 1 | SCREAM audio code | strings name the library |
@@ -2194,6 +2283,13 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x7001b3f9c0 | 0x2e0 | 1 | uses "%s(%d) : ERROR AsyncIsReadComplete failed on %s " | string in the body |
 | 0x7001b3fca0 | 0x100 | 1 | uses "%s(%d) : ERROR Unrecognized MIDI buffer at %p. " | string in the body |
 | 0x7001b3fda0 | 0x5d0 | 2 | uses "%s(%d) : sndi_FreeStreamHandler: voice still allocated! %d " | string in the body |
+
+</details>
+<details>
+<summary>0x7001b40000 – 0x7001b7ffff · 81 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001b403f0 | 0xf60 | 2 | uses "lobal azimuth variable %s! " | string in the body |
 | 0x7001b41350 | 0x150 | 1 | uses "ERROR: CueToTime is not currently supported for AAC or VBR Opus stream" | string in the body |
 | 0x7001b41610 | 0x190 | 1 | uses "[%d]: WARNING: sndi_CloseAsyncFilePlayer has %d requests outstanding. " | string in the body |
@@ -2275,6 +2371,13 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x7001b7da80 | 0x68 | 0 | clears buffer at +0x78 using count at +0x94, scales float | body read (batch 232) |
 | 0x7001b7ecd0 | 0x1c0 | 0 | virtual method computes exponential gain via expf, calls f_7001b75ff0 | body read (batch 232) |
 | 0x7001b7f060 | 0xa48 | 0 | large filter design using powf, cosf, tanf, f_7001b7e880 | body read (batch 232) |
+
+</details>
+<details>
+<summary>0x7001b80000 – 0x7001bbffff · 169 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001b803e0 | 0x200 | 0 | uses "kEvent_SetData_PDataHi32" | string in the body |
 | 0x7001b81180 | 0x150 | 1 | clears list at +0x38 and stores tagged pointer at +0x20 | body read (batch 232) |
 | 0x7001b816a0 | 0x340 | 0 | uses "kConstructorParam_PermittedCodecs" | string in the body |
@@ -2444,6 +2547,13 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x7001bbefd0 | 0xb80 | 0 | SCREAM audio code | strings name the library |
 | 0x7001bbfb50 | 0xc0 | 0 | SCREAM audio code | strings name the library |
 | 0x7001bbfc10 | 0x440 | 1 | SCREAM audio code | strings name the library |
+
+</details>
+<details>
+<summary>0x7001bc0000 – 0x7001bfffff · 163 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001bc0050 | 0x430 | 0 | SCREAM audio code | strings name the library |
 | 0x7001bc04b0 | 0x160 | 0 | SCREAM audio code | strings name the library |
 | 0x7001bc0610 | 0x360 | 1 | uses "Assertion failed: %s " | string in the body |
@@ -2607,6 +2717,13 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x7001bf8610 | 0x384 | 1 | wraps the second (stereo) position with fmodf | body read (batch 232) |
 | 0x7001bfac30 | 0x480 | 0 | uses "normal jump ," | string in the body |
 | 0x7001bfd4d0 | 0x1820 | 1 | Bink video code | strings name the library |
+
+</details>
+<details>
+<summary>0x7001c00000 – 0x7001c3ffff · 756 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001c010f0 | 0x130 | 1 | uses "Out of range thread number." | string in the body |
 | 0x7001c01220 | 0x200 | 1 | Bink video code | strings name the library |
 | 0x7001c01420 | 0x1a0 | 1 | Bink video code | strings name the library |
@@ -3363,6 +3480,8 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x7001c227d0 | 0x10 | 2 | nn::os::BroadcastConditionVariable | import symbol |
 | 0x7001c227e0 | 0x10 | 1 | nn::mem::StandardAllocator | import symbol |
 | 0x7001c227f0 | 0x10 | 1 | nn::mem::StandardAllocator | import symbol |
+
+</details>
 
 ## Functions by shape
 

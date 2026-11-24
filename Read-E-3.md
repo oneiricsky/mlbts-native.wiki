@@ -1,6 +1,11 @@
 _This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
-Region E, part 3 of 3: 346 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+Region E, part 3 of 3: **346 functions** read from their own code (3 confirmed by a string or a named callee, 343 inferred from the operations, 0 guesses). These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+
+Rows are in address order and folded in 256 KB bands; open the band you need. The columns are the address, the role in plain words, and the tag that says how the reader justified it.
+
+<details>
+<summary>0x70017c0000 – 0x70017fffff · 346 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -350,3 +355,5 @@ Region E, part 3 of 3: 346 functions read from their own code. These are leads, 
 | 0x70017fec20 | prints via puts, writes 16-byte pairs at +0x150..+0x1f0 | C |
 | 0x70017ff664 | guards null and float >= 1, then processes a 0x54-sized buffer | I |
 | 0x70017ff9b8 | zeroes 0x60 bytes of the object then runs an inlined virtual dispatch | I |
+
+</details>

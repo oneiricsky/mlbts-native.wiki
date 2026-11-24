@@ -1,6 +1,11 @@
 _This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
-Region F, part 2 of 2: 2422 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+Region F, part 2 of 2: **2,422 functions** read from their own code (360 confirmed by a string or a named callee, 2,055 inferred from the operations, 7 guesses). These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+
+Rows are in address order and folded in 256 KB bands; open the band you need. The columns are the address, the role in plain words, and the tag that says how the reader justified it.
+
+<details>
+<summary>0x70019c0000 – 0x70019fffff · 280 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -284,6 +289,13 @@ Region F, part 2 of 2: 2422 functions read from their own code. These are leads,
 | 0x70019fed20 | finds tree insertion point comparing +0x20 keys | I |
 | 0x70019feee8 | recursively destroys left and right subtree nodes then frees | I |
 | 0x70019ff2c8 | large engine update reading +0x188 object and +0xb8 count | I |
+
+</details>
+<details>
+<summary>0x7001a00000 – 0x7001a3ffff · 328 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001a00a90 | registers class labels 0x2da and 0x29c | I |
 | 0x7001a00ae0 | handles message ids 8 and 7, decrements counter at +0x150 | I |
 | 0x7001a00b90 | on label 0x29c stores value at +0x3f0 and byte +0x3f8 | I |
@@ -612,6 +624,13 @@ Region F, part 2 of 2: 2422 functions read from their own code. These are leads,
 | 0x7001a3f7c4 | resolves a set by name and logs it being made visible | C |
 | 0x7001a3fa58 | loads CRAS audio for the +0xd08 set via f_7001a3fd64 | I |
 | 0x7001a3fd64 | loads a CRAS sound bank and returns its handle | I |
+
+</details>
+<details>
+<summary>0x7001a40000 – 0x7001a7ffff · 397 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001a40030 | reads a float property at +0x20, defaulting to 1.0f | I |
 | 0x7001a40078 | rebuilds the +0x448 object graph with f_70019c644c | I |
 | 0x7001a40210 | lookup helper comparing against the +0x68 table, returns bit 7 | I |
@@ -1009,6 +1028,13 @@ Region F, part 2 of 2: 2422 functions read from their own code. These are leads,
 | 0x7001a7fbd8 | sets bit 1 of +0x66c when the +0x4c8 entry matches | I |
 | 0x7001a7fc14 | clears bit 1 of the flag byte at +0x66c | I |
 | 0x7001a7fc24 | resumes an interrupted transfer from the stored byte offset | C |
+
+</details>
+<details>
+<summary>0x7001a80000 – 0x7001abffff · 401 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001a801e0 | clears offsets +0xf80/+0xf88 and flag bits 0x60 | I |
 | 0x7001a801f8 | stores x1 at +0xf80 and sets bit 6, or clears on negative | I |
 | 0x7001a80220 | stores x1 at +0xf88 and sets bit 5, or clears on negative | I |
@@ -1410,6 +1436,13 @@ Region F, part 2 of 2: 2422 functions read from their own code. These are leads,
 | 0x7001ab5dc4 | fills 0x30 bytes with the 0x0001000100010001 pattern | I |
 | 0x7001ab5de0 | initialises default state: zeroes fields and stores float constants | I |
 | 0x7001ab5e70 | long routine calling f_7001addf40/f_7001addfe0 and f_7001b32a60 | I |
+
+</details>
+<details>
+<summary>0x7001ac0000 – 0x7001afffff · 118 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001ac5dc0 | frees the +0x890 object then checks the +0x880 flag | I |
 | 0x7001ac6fd0 | synthesises a waveform with cosf and powf over the +0x880 state | I |
 | 0x7001ac7d50 | clears 0x10-byte hash slots keyed by bytes of x1 | I |
@@ -1528,6 +1561,13 @@ Region F, part 2 of 2: 2422 functions read from their own code. These are leads,
 | 0x7001af5ab0 | tail-dispatches the callback at +0x620 with selector 0x13 | I |
 | 0x7001af5d2c | locks mutex 2, zeroes a 0x18-byte struct, then unlocks | I |
 | 0x7001af69a0 | under mutex 2 runs a huge dispatch on the x19 sign bit | I |
+
+</details>
+<details>
+<summary>0x7001b00000 – 0x7001b3ffff · 106 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001b09a70 | writes three 32-bit zeros at x1 then walks 0x40-byte records | I |
 | 0x7001b09e00 | forwards to f_7001b09e24 and returns its result | I |
 | 0x7001b0a160 | counts set bits of +0x18 when +0x39 is set, calls f_7001b0a840 | I |
@@ -1634,6 +1674,13 @@ Region F, part 2 of 2: 2422 functions read from their own code. These are leads,
 | 0x7001b3eed0 | links a callback node at +0x508 into the list at +0x548 | I |
 | 0x7001b3ef60 | reports zero-latency stream state then logs via f_7001ad9090 | I |
 | 0x7001b3f700 | advances the stream pointer +0x8 and calls f_7001b34540 | I |
+
+</details>
+<details>
+<summary>0x7001b40000 – 0x7001b7ffff · 431 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001b40370 | applies a stream parameter using the object at +0x4ab0 | I |
 | 0x7001b414a0 | converts cue positions using +0x46c and sets flag +0x11a2 | I |
 | 0x7001b417b0 | advances stream state at +0x4de4 from 0xa to 0xb | I |
@@ -2065,6 +2112,13 @@ Region F, part 2 of 2: 2422 functions read from their own code. These are leads,
 | 0x7001b7fbcc | initialises six audio subsystems and zeroes +0xa0 | I |
 | 0x7001b7fd10 | sets flag bit at +0x2c and calls three sequencer helpers | I |
 | 0x7001b7fea4 | tests flags at +0x18/+0x3c/+0x80 then stores pointer at +0x20 | I |
+
+</details>
+<details>
+<summary>0x7001b80000 – 0x7001bbffff · 74 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001b805e0 | returns this+0x3d0 sub-object | I |
 | 0x7001b805fc | writes out-param size 0x68 and stride 8 | I |
 | 0x7001b80614 | sets vtable, zeroes +0x50..+0x60, tail-calls f_7001b7cd98 | I |
@@ -2139,6 +2193,13 @@ Region F, part 2 of 2: 2422 functions read from their own code. These are leads,
 | 0x7001bbac10 | checks frame range +0x18..+0x20 then processes | I |
 | 0x7001bbb83c | flag test at +0x8 then long per-element loop | I |
 | 0x7001bbd9b0 | vector math with sign masks and 1.4375 scale | I |
+
+</details>
+<details>
+<summary>0x7001bc0000 – 0x7001bfffff · 146 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001bc0480 | type-tag 0xc check then large dispatch | I |
 | 0x7001bc1c30 | type-tag 0x68 check then dispatch | I |
 | 0x7001bc25d0 | clears 33-dword entries after +0x80, zeroes +0x6c | C |
@@ -2285,6 +2346,13 @@ Region F, part 2 of 2: 2422 functions read from their own code. These are leads,
 | 0x7001bff790 | rebuilds the queue under the +0x1d8 mutex using memset | I |
 | 0x7001bffa00 | pops the buffer at +0x260, decrements +0x1d4, memmove shifts queue | I |
 | 0x7001bffe30 | walks the +0x270 table by index x1 and frees via f_7001c1d0b0 | I |
+
+</details>
+<details>
+<summary>0x7001c00000 – 0x7001c3ffff · 141 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001c005d0 | switches track when +0x1c4 differs, locking queue and signalling waiters | I |
 | 0x7001c007a0 | seek path: tests +0x6d8 and +0x1c4 then calls f_7001bffa00 | I |
 | 0x7001c00b20 | frees queued nodes while +0x1d4 exceeds 0, walking list at +0x298 | I |
@@ -2426,3 +2494,5 @@ Region F, part 2 of 2: 2422 functions read from their own code. These are leads,
 | 0x7001c1f030 | bit reader consuming up to two bits and updating x1 fields | I |
 | 0x7001c1f410 | wrapper decoding values with f_7001c1f030 and zeroed stack state | I |
 | 0x7001c1f8b0 | startup: initialises nn::mem StandardAllocator and the +0x178 block | C |
+
+</details>

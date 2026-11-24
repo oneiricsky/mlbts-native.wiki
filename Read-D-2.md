@@ -1,6 +1,11 @@
 _This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
-Region D, part 2 of 3: 3500 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+Region D, part 2 of 3: **3,500 functions** read from their own code (383 confirmed by a string or a named callee, 3,096 inferred from the operations, 21 guesses). These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+
+Rows are in address order and folded in 256 KB bands; open the band you need. The columns are the address, the role in plain words, and the tag that says how the reader justified it.
+
+<details>
+<summary>0x7001140000 – 0x700117ffff · 80 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -84,6 +89,13 @@ Region D, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x700117f050 | forwards to the virtual method at +0xf78 with the +0x168 argument | I |
 | 0x700117f0a0 | forwards to the virtual method at +0xf80 with the +0x188 argument | I |
 | 0x700117f0f0 | frame driver: context +0x28, calls f_700117e430/f_700117e610/f_7001186da0 | I |
+
+</details>
+<details>
+<summary>0x7001180000 – 0x70011bffff · 305 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001181370 | clears the 0x108-stride table at +0xe20 and tails f_7001182c80 | I |
 | 0x70011822b0 | copies the 0x13-entry table from +0x28 and calls f_7001182530 | I |
 | 0x7001182530 | builds a 3-entry table from +0x4c8, assert at 0x79 | I |
@@ -389,6 +401,13 @@ Region D, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x70011bf32c | constructs an object with sentinel shorts at +0x48/+0x68/+0xa0 | I |
 | 0x70011bf690 | destructor: frees buffers at +0x290 and +0x278 | I |
 | 0x70011bfa00 | builds an array of 0xb8-byte face records | I |
+
+</details>
+<details>
+<summary>0x70011c0000 – 0x70011fffff · 378 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70011c0250 | compares a string key with strlen and memcmp | C |
 | 0x70011c03a0 | copies a mesh block into a new vector allocation | C |
 | 0x70011c06e0 | resizes a vector: computes element count and reallocates | C |
@@ -767,6 +786,13 @@ Region D, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x70011ffb50 | releases four map sub-objects at +0x9a8, +0x6a8, +0x3a8, +0xa8 | I |
 | 0x70011ffcac | writes object fields as JSON at +0x18/+0x8 | C |
 | 0x70011ffe28 | lazily builds a string from +0xc80 table under a guard | C |
+
+</details>
+<details>
+<summary>0x7001200000 – 0x700123ffff · 440 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001200440 | per-frame update over +0x28 children using s_fDeltaTime | C |
 | 0x7001200a28 | per-frame update over +0x28 children, pool allocates | I |
 | 0x7001200b9c | per-frame update over +0x28 children then frees | I |
@@ -1207,6 +1233,13 @@ Region D, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x700123fdf0 | sets flags at +0x1c and stores x2 at +0x38 when enabled | I |
 | 0x700123fe1c | clears +0x1c and stores x1 at +0x38 when enabled | I |
 | 0x700123fe40 | computes the camera field of view with atanf and tanf | C |
+
+</details>
+<details>
+<summary>0x7001240000 – 0x700127ffff · 383 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70012401b0 | scales +0x48 by the inputs and clamps against 1.0 | I |
 | 0x7001240248 | multiplies the input by 3.0 then tail-calls virtual +0x18 | I |
 | 0x700124029c | resets +0x2c/+0x30 and calls f_70003fb160, tail f_70005198a0 | I |
@@ -1590,6 +1623,13 @@ Region D, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x700127f5b0 | initialises hash buckets and relinks entries via f_700127f810 | I |
 | 0x700127fde0 | point-in-triangle test on 3D floats | I |
 | 0x700127ffa0 | closest-point triangle test writing a record before x8 | I |
+
+</details>
+<details>
+<summary>0x7001280000 – 0x70012bffff · 404 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001280150 | triangle barycentric test writing outputs 1 and 2 | I |
 | 0x70012802e0 | reserves a 12-byte-stride triangle array before testing | I |
 | 0x70012805a0 | tests a triangle from the array and writes results | I |
@@ -1994,6 +2034,13 @@ Region D, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x70012bfa60 | large mesh setup storing x1 at +0x0 then drawing | I |
 | 0x70012bfea0 | iterates the +0x70 entries calling f_70011a9b68 | I |
 | 0x70012bff70 | destroys three Method_Broadcaster members and frees this | C |
+
+</details>
+<details>
+<summary>0x70012c0000 – 0x70012fffff · 254 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70012c092c | allocates 0x10 bytes storing a pointer to base+0x908 | I |
 | 0x70012c0968 | creates the object only when state at +0x10 is 0 or 1 | I |
 | 0x70012c09d8 | destructor: two f_700054b114 calls then free | I |
@@ -2248,6 +2295,13 @@ Region D, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x70012fde88 | thread-local fallback at tpidr+0x1760, tail f_70005a93ac | I |
 | 0x70012fdf14 | same thread-local fallback, calls f_70005a8b04 and f_70012a0418 | I |
 | 0x70012fe270 | popcounts +0x10 then calls f_70012a0418 | I |
+
+</details>
+<details>
+<summary>0x7001300000 – 0x700133ffff · 417 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001300304 | tests (LD8[+0x1c6] & 0xfe) == 4, tail f_70012ffdb0 | I |
 | 0x70013003b0 | hash-table insert with __next_prime rehash, sets state 3 | C |
 | 0x7001300aa0 | destructor freeing +0x130 and destroying container at +0x128 | I |
@@ -2665,6 +2719,13 @@ Region D, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x700133fe20 | bounds-checks index below 8, tests byte at entry+len+3 | I |
 | 0x700133fec0 | selects 4 or byte [+0x7d0] by flag bit, calls f_7001341060 | I |
 | 0x700133ff80 | maps flag bit to 4 or byte [+0x7d0] then calls f_7001341060 | I |
+
+</details>
+<details>
+<summary>0x7001340000 – 0x700137ffff · 715 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001340040 | compares record byte +0xf33 with 1, initialises via f_7001342ac4 | I |
 | 0x70013400e0 | if record byte +0xf33 below 1, sets up via f_7001342ac4 | I |
 | 0x7001340160 | compares argument byte to record +0xf33 and table [+0x7d8] | I |
@@ -3380,6 +3441,13 @@ Region D, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x700137fa60 | blends toward 1.0 based on +0x168, calls f_70013815f8 | I |
 | 0x700137fbdc | angle-blend update calling f_70013805f0, f_700138082c, f_7001380b54 | I |
 | 0x700137ffac | larger angle-blend path using bits 0xc0 and f_70013805f0 | I |
+
+</details>
+<details>
+<summary>0x7001380000 – 0x70013bffff · 124 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70013805f0 | tests magnitude under 1e-5, calls f_70013ec458/f_70013ec4c4 | I |
 | 0x700138082c | returns 1 unless +0x218 set, otherwise acosf blend | I |
 | 0x7001380b54 | compares magnitude of x1 with 1e-5 then calls f_7001380d58 | I |
@@ -3504,3 +3572,5 @@ Region D, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x700138a3d0 | dispatches on type word +0x18, passes +0x8 to f_700138a600 | I |
 | 0x700138a5cc | advances an index into the table at +0x2c bounded by +0x28 | I |
 | 0x700138a600 | reads the index at [x1] and writes 16-bit frame entries | I |
+
+</details>

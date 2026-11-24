@@ -1,6 +1,11 @@
 _This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
-Region E, part 2 of 3: 3500 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+Region E, part 2 of 3: **3,500 functions** read from their own code (434 confirmed by a string or a named callee, 3,057 inferred from the operations, 9 guesses). These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+
+Rows are in address order and folded in 256 KB bands; open the band you need. The columns are the address, the role in plain words, and the tag that says how the reader justified it.
+
+<details>
+<summary>0x7001580000 – 0x70015bffff · 170 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -174,6 +179,13 @@ Region E, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x70015bf6a0 | tries successive config lookups f_7001575060, f_7001575470, f_70015754b0 | I |
 | 0x70015bf790 | returns 0 (empty method slot) | I |
 | 0x70015bf7a0 | returns 0 (empty method slot) | I |
+
+</details>
+<details>
+<summary>0x70015c0000 – 0x70015fffff · 328 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70015c06b0 | assembles an output structure with f_70015a7f90/f_70015a81f0 and memcpy | I |
 | 0x70015c0840 | looks up OID 0x3406 via f_7001593b00, falls back to f_7001593260 | I |
 | 0x70015c1690 | checks the type from f_700159daf0 then calls f_70015945f0/f_70015a0300 | I |
@@ -502,6 +514,13 @@ Region E, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x70015ff2e0 | checks +0x0==1 then rebuilds +0x8 via f_70015f6d20 | I |
 | 0x70015ff8f0 | resets +0x10 for opcode 1 or 3, calls f_7001554160 | I |
 | 0x70015ffd10 | iterates entries formatting Registered ID via f_7001600260 | C |
+
+</details>
+<details>
+<summary>0x7001600000 – 0x700163ffff · 231 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001601690 | applies f_7001601580 to each element of the collection | I |
 | 0x7001601800 | returns the difference of two int fields reached by pointers | I |
 | 0x7001601820 | walks the list at +0x60 comparing names via f_7001609160 | I |
@@ -733,6 +752,13 @@ Region E, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x700163e790 | checks +0xa8->+0x2a0, else calls f_7001617a20 with 0 | C |
 | 0x700163f0b0 | calls f_70016279e0 with 0x400 and returns whether nonzero | C |
 | 0x700163f0e0 | jump-table on (+0x5c - 0x14) up to 0x18, returns 1 | I |
+
+</details>
+<details>
+<summary>0x7001640000 – 0x700167ffff · 371 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001642520 | calls f_7001617a20 then reads 0x40 bytes via f_700161f550 | C |
 | 0x7001642c50 | jump-table maps x0 up to 0x78 to 0x28 or 0x1c20 | I |
 | 0x7001642ca0 | calls f_7001614cb0, virtual-dispatches +0x18, tails f_7001614d10 | C |
@@ -1104,6 +1130,13 @@ Region E, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x7001679cdc | zeroes 0x50-byte struct, copies x1 fields, tails f_7001679d18 | I |
 | 0x7001679d18 | huge ball-flight routine, 1929 ops, six helper calls | I |
 | 0x700167fdd4 | indexes a 128-entry table from +0x418*3 and x1 | I |
+
+</details>
+<details>
+<summary>0x7001680000 – 0x70016bffff · 337 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001680870 | azimuth computation with sinf/cosf, returns 1 or 15 | C |
 | 0x7001680b34 | gated on +0x4e, calls f_70018c1870 and f_70000bbad0 | I |
 | 0x7001680f44 | large hit routine indexing the +0xd68 table by signed int | I |
@@ -1441,6 +1474,13 @@ Region E, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x70016bee00 | selects +0xa64 or +0xa8c by flag bit x0 | I |
 | 0x70016bee30 | large layout pass over +0x5b8, tails f_7001762194 | I |
 | 0x70016bfe50 | rebuilds the preview list from +0x5c0 with memcpy | I |
+
+</details>
+<details>
+<summary>0x70016c0000 – 0x70016fffff · 283 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70016c04a0 | tails f_70016bd630 when the screen exists | I |
 | 0x70016c04c0 | returns 1 when the screen and nested pointers are set | I |
 | 0x70016c0540 | copies the +0xab8 buffer when its flag byte is set | I |
@@ -1724,6 +1764,13 @@ Region E, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x70016ffa20 | sets vtable from +0x558 then tails f_700000e16c | I |
 | 0x70016ffa58 | forwards the +0x8 pointer to the recursive free f_7001705f0c | I |
 | 0x70016ffa60 | builds a glove-part name string and inserts it into the cache | I |
+
+</details>
+<details>
+<summary>0x7001700000 – 0x700173ffff · 266 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001700390 | looks up a name in the table at +0x5b0 using memcmp | I |
 | 0x70017004c0 | looks up a name in the table at +0x598 via memcmp | I |
 | 0x70017005e8 | parses a glove name with atoi across the +0xa48 table | C |
@@ -1990,6 +2037,13 @@ Region E, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x700173efe0 | frees a GPU resource then calls f_70017403c0 | I |
 | 0x700173f390 | loads a model asset by key with the .$(EXT_TEX) variant | C |
 | 0x700173f970 | copies a name with strncpy and loads its .$(EXT_TEX) variant | C |
+
+</details>
+<details>
+<summary>0x7001740000 – 0x700177ffff · 377 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70017400f8 | registers a resource with the loader, creating it via f_700173edd8 | I |
 | 0x70017403c0 | checks three pointer fields then runs uniform setup | I |
 | 0x700174073c | zeroes a 0x30-byte struct when the flag byte is set | I |
@@ -2367,6 +2421,13 @@ Region E, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x700177f5e0 | clears the 0x200-byte +0xd4 buffer and copies its name | I |
 | 0x700177f6b0 | drives the +0x38 child tree via f_7001780040 and f_70017802c0 | I |
 | 0x700177fb70 | allocates a 0xc0 node then tails f_7001780040 | I |
+
+</details>
+<details>
+<summary>0x7001780000 – 0x70017bffff · 480 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7001780040 | renders the +0x38 child through f_7001781370 and f_7001781730 | I |
 | 0x70017802c0 | walks the +0x38 child via f_7001788ba0 and f_7001788cc0 | I |
 | 0x70017805c0 | requires +0x20 and +0x38, then calls f_70013576dc | I |
@@ -2847,6 +2908,13 @@ Region E, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x70017bf3a0 | large string copy building path with strlen, operator new and memcpy | I |
 | 0x70017bfe90 | strncpy 0x3f bytes and memset a fresh buffer at +0 | I |
 | 0x70017bffd8 | virtual dispatch then increments counter at +0x30 | I |
+
+</details>
+<details>
+<summary>0x70017c0000 – 0x70017fffff · 657 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x70017c00bc | checks +0x20 pointer then forwards to f_70017c0160 | I |
 | 0x70017c0160 | large render setup calling f_70012a5e50 and f_70012e7450 | I |
 | 0x70017c0c80 | compares floats at +0x8 of both objects, returns 1 or 0 | I |
@@ -3504,3 +3572,5 @@ Region E, part 2 of 3: 3500 functions read from their own code. These are leads,
 | 0x70017ef8e0 | clones a 0x10-byte setter functor for field +0x12 (16-bit, class 0x70022406e8) | I |
 | 0x70017ef948 | clones a 0x10-byte getter functor for field +0x14 (16-bit, class 0x7002240730) | I |
 | 0x70017ef9ac | clones a 0x10-byte setter functor for field +0x14 (16-bit, class 0x7002240778) | I |
+
+</details>

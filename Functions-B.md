@@ -4,6 +4,11 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 
 ## Named and string-bearing functions
 
+4,665 functions, in address order, folded in 256 KB bands. Open the band you need.
+
+<details>
+<summary>0x7000600000 – 0x700063ffff · 307 functions</summary>
+
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
 | 0x7000600dc0 | 0x90 | 14 | uses "FluxHandle<>" | string in the body |
@@ -313,6 +318,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x700063ee10 | 0x390 | 1 | uses "function or expression needs too many registers" | string in the body |
 | 0x700063f390 | 0x130 | 1 | uses "function or expression needs too many registers" | string in the body |
 | 0x700063f4c0 | 0x5a0 | 1 | uses "function or expression needs too many registers" | string in the body |
+
+</details>
+<details>
+<summary>0x7000640000 – 0x700067ffff · 203 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70006406f0 | 0x180 | 1 | uses "coroutine" | string in the body |
 | 0x7000640870 | 0x90 | 0 | Lua code | strings name the library |
 | 0x7000640900 | 0x80 | 0 | uses "assertion failed!" | string in the body |
@@ -516,6 +528,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x700067c8c0 | 0x110 | 1 | looks up a key in the tree with memcmp | body read (batch 046) |
 | 0x700067c9d0 | 0x7d0 | 0 | Dear ImGui code | strings name the library |
 | 0x700067d3a0 | 0x560 | 1 | uses "FNAMJSON_XMLLODSLRIGLMAPUDTA_MIDBVHPBVHRLAYRFSCNMETAMESHMTRLCMAPNAMEGC" | string in the body |
+
+</details>
+<details>
+<summary>0x7000680000 – 0x70006bffff · 41 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000683f54 | 0x30c | 1 | computes expf ratio between two looked-up values | body read (batch 046) |
 | 0x7000685aa0 | 0x359c | 1 | uses "frontend//personality_table.xml" | string in the body |
 | 0x700068b7a8 | 0x728 | 3 | sorts collected entries with qsort comparator f_700077a414 | body read (batch 046) |
@@ -557,6 +576,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x70006b7a30 | 0x2c0 | 2 | collects via f_70006b5bb4 then qsort sorts | body read (batch 048) |
 | 0x70006b7cf0 | 0x170 | 1 | computes totals via f_70006b6330 then qsort | body read (batch 048) |
 | 0x70006ba860 | 0xb0 | 0 | uses "$(PLATFORM)/PRESENTATION/FESitchTree.sit" | string in the body |
+
+</details>
+<details>
+<summary>0x70006c0000 – 0x70006fffff · 96 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70006c37f4 | 0xb8 | 0 | hash lookup at +0xda0, parses result text with atof | body read (batch 049) |
 | 0x70006c6810 | 0x68 | 0 | uses "$(PLATFORM)/PRESENTATION/DialogSceneFE.dsd" | string in the body |
 | 0x70006c6990 | 0x24c | 0 | formats bytes at +0x34c..+0x34e with std::to_string | body read (batch 050) |
@@ -653,6 +679,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x70006fdbd8 | 0x60 | 1 | ASTC codec code | strings name the library |
 | 0x70006fe2a0 | 0x414 | 1 | uses "%s %s" | string in the body |
 | 0x70006fe6b4 | 0xcc | 2 | uses "ShowPresentation" | string in the body |
+
+</details>
+<details>
+<summary>0x7000700000 – 0x700073ffff · 51 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000703cb0 | 0x2f0 | 1 | uses "{ %s : %s }" | string in the body |
 | 0x7000707ad0 | 0x394 | 1 | uses "ERROR!  Could not find player %s %s on team %d! " | string in the body |
 | 0x7000711ef8 | 0x120 | 4 | uses "f5MF" | string in the body |
@@ -704,6 +737,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x700073c1f8 | 0x28 | 1 | removes a player then reports the failing removal | body read (batch 054) |
 | 0x700073c220 | 0x4e0 | 4 | uses "Error: Unable to remove player when trying to promote him to CP." | string in the body |
 | 0x700073c700 | 0xb04 | 6 | uses "Error: Unable to remove player when trying to bench him from CP." | string in the body |
+
+</details>
+<details>
+<summary>0x7000740000 – 0x700077ffff · 56 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000743840 | 0xbfc | 1 | uses "OPFILEFNAMJSON_XMLLODSLRIGLMAPUDTA_MIDBVHPBVHRLAYRFSCNMETAMESHMTRLCMAP" | string in the body |
 | 0x700074443c | 0xb4 | 2 | sets an attribute by index or logs a no-attribute error | body read (batch 054) |
 | 0x70007444f0 | 0x214 | 1 | loads the player file via f_7000743840 then deserialises it | body read (batch 054) |
@@ -760,6 +800,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x700077f200 | 0x268 | 1 | collects entries then qsorts with comparator f_700077ee6c | body read (batch 058) |
 | 0x700077f468 | 0x14 | 1 | tail qsorts entries of size 0x18 using comparator at +0xd98 | body read (batch 058) |
 | 0x700077f8dc | 0x424 | 1 | collects entries via f_700079b240 then qsorts them | body read (batch 058) |
+
+</details>
+<details>
+<summary>0x7000780000 – 0x70007bffff · 60 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000781110 | 0x278 | 3 | builds array via f_700181ac54 then qsorts it | body read (batch 058) |
 | 0x7000782750 | 0x224 | 2 | clears record then qsorts via f_7000782974 | body read (batch 058) |
 | 0x70007852e4 | 0x6cc | 5 | builds a list in stack slots then qsorts it | body read (batch 058) |
@@ -820,6 +867,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x70007ba4f0 | 0x238 | 1 | parses upper-case numeric strings with snprintf, toupper, atof | body read (batch 060) |
 | 0x70007beee0 | 0x4c0 | 1 | clears struct via f_70007be284 then strncpy a name | body read (batch 061) |
 | 0x70007bfaa0 | 0x110 | 1 | type-0xd handler formatting %s (%s) via f_70006fa860 | body read (batch 061) |
+
+</details>
+<details>
+<summary>0x70007c0000 – 0x70007fffff · 95 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70007c0d90 | 0x100 | 0 | uses "EventEndOfSeason::UpdateROYServiceTimes Looping over %d players " | string in the body |
 | 0x70007c2180 | 0x10 | 0 | uses "cEventExitGameModeClient" | string in the body |
 | 0x70007c22a0 | 0x130 | 0 | writes AmateurProgression_%d.txt via f_7000652a90 | body read (batch 061) |
@@ -915,6 +969,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x70007fba8c | 0x14 | 2 | uses "vector" | string in the body |
 | 0x70007fbd14 | 0x14 | 1 | uses "vector" | string in the body |
 | 0x70007fcc40 | 0x448 | 1 | uses "CURRENT_ROW_TEMPLATE_INSTANCE_NZ" | string in the body |
+
+</details>
+<details>
+<summary>0x7000800000 – 0x700083ffff · 32 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000806160 | 0x14 | 1 | uses "vector" | string in the body |
 | 0x7000806174 | 0x1c | 4 | uses "vector" | string in the body |
 | 0x700080d214 | 0xec | 1 | uses "UIDropShadowBlurColumn" | string in the body |
@@ -947,6 +1008,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x700083b710 | 0x1f8 | 1 | sorts entries with qsort then calls f_700083c380 and f_700083c920 | body read (batch 067) |
 | 0x700083d904 | 0x110 | 4 | reads texture via f_70008a2370 when x3 bit0 set | body read (batch 067) |
 | 0x700083f450 | 0x98 | 1 | uses "CAN_SCROLL_RIGHT" | string in the body |
+
+</details>
+<details>
+<summary>0x7000840000 – 0x700087ffff · 29 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70008420a0 | 0xf4 | 1 | uses "MIN_STR" | string in the body |
 | 0x7000844918 | 0x2c | 1 | formats a float with the %.1f callee f_7000844968 | body read (batch 067) |
 | 0x7000844944 | 0x24 | 1 | forwards stack argument to the %.1f formatter f_7000844968 | body read (batch 067) |
@@ -976,6 +1044,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x7000875520 | 0x20 | 2 | uses "basic_string" | string in the body |
 | 0x7000875588 | 0x38 | 2 | allocates a 1000-entry 0x3e80-byte array and zeroes the count | body read (batch 069) |
 | 0x700087c0d0 | 0x974 | 1 | computes a transform with powf, sinf, cosf, sqrtf, exp2f | body read (batch 069) |
+
+</details>
+<details>
+<summary>0x7000880000 – 0x70008bffff · 176 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000880104 | 0xa4 | 1 | copies a name with strncpy into a node and reinserts it | body read (batch 069) |
 | 0x70008844b0 | 0x2dc | 1 | uses "<VALUE>" | string in the body |
 | 0x7000886ca0 | 0x70 | 1 | creates the +0x7b0 object with operator new when absent | body read (batch 070) |
@@ -1152,6 +1227,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x70008bfc60 | 0x80 | 1 | uses "TOTAL_PAGES" | string in the body |
 | 0x70008bfe70 | 0x134 | 2 | allocates 0x40 bytes, fills vector, deletes via f_70008bffa4 | body read (batch 073) |
 | 0x70008bffb0 | 0x240 | 7 | string compare with memcmp against key from f_7001539890 | body read (batch 073) |
+
+</details>
+<details>
+<summary>0x70008c0000 – 0x70008fffff · 234 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70008c01f0 | 0x200 | 6 | second memcmp-based key lookup over larger object | body read (batch 073) |
 | 0x70008c03f0 | 0xf0 | 0 | vtable slot 3: memcmp comparison of list at +0x88 | body read (batch 073) |
 | 0x70008c04e0 | 0xf0 | 0 | vtable slot 21: memcmp comparison of list at +0x88 | body read (batch 073) |
@@ -1386,6 +1468,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x70008ffac0 | 0x70 | 0 | uses "mini_run_id" | string in the body |
 | 0x70008ffb30 | 0x424 | 0 | uses "sManPlayAudioState" | string in the body |
 | 0x70008fff9c | 0xb0 | 0 | uses "OnlineQueryView" | string in the body |
+
+</details>
+<details>
+<summary>0x7000900000 – 0x700093ffff · 301 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x700090004c | 0xa8 | 0 | uses "sale_time_left" | string in the body |
 | 0x70009000f4 | 0xb0 | 0 | uses "NOTIFICATION_ITEM" | string in the body |
 | 0x70009001a4 | 0x6c | 0 | uses "NUM_PACKS_OWNED" | string in the body |
@@ -1687,6 +1776,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x700093f730 | 0x100 | 2 | locks +0x10 and lazily initializes statics via guarded init | body read (batch 077) |
 | 0x700093f830 | 0xf8 | 2 | locks +0x10, guarded static init, fills array +0x238 | body read (batch 077) |
 | 0x700093f928 | 0x60 | 0 | uses "CNetSoloGame : Async match join progress - (%d) %s " | string in the body |
+
+</details>
+<details>
+<summary>0x7000940000 – 0x700097ffff · 161 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70009401f0 | 0xd14 | 1 | uses "CNetSoloGame : Failed to fetch roster player %d from cache " | string in the body |
 | 0x70009419bc | 0x14 | 2 | uses "vector" | string in the body |
 | 0x7000941dcc | 0x14 | 3 | uses "vector" | string in the body |
@@ -1848,6 +1944,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x700097d4d0 | 0x250 | 1 | uses "Server roster is outdated, canceling auto load. " | string in the body |
 | 0x700097ea20 | 0x70 | 2 | registers player fields: jersey number, flags, contract length | body read (batch 078) |
 | 0x700097ea90 | 0x30a0 | 1 | uses "original_jersey_number" | string in the body |
+
+</details>
+<details>
+<summary>0x7000980000 – 0x70009bffff · 158 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000981b30 | 0x2a0 | 1 | uses "player_flags" | string in the body |
 | 0x7000981dd0 | 0x5d0 | 1 | uses "anim_home_run_celeb" | string in the body |
 | 0x70009823a0 | 0x4b0 | 2 | uses "contract_length" | string in the body |
@@ -2006,6 +2109,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x70009bf828 | 0x5c | 1 | uses "bypass" | string in the body |
 | 0x70009bf884 | 0xa8 | 2 | uses "prod" | string in the body |
 | 0x70009bfe70 | 0x1b8 | 0 | uses "development" | string in the body |
+
+</details>
+<details>
+<summary>0x70009c0000 – 0x70009fffff · 276 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70009c0040 | 0x15c | 0 | uses "frontend/servers_local.xml" | string in the body |
 | 0x70009c0710 | 0x20 | 4 | uses "vector" | string in the body |
 | 0x70009c0cb4 | 0xfc | 1 | uses "client_trust.txt" | string in the body |
@@ -2282,6 +2392,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x70009ff190 | 0x2a4 | 1 | AddPlayer: copies player record with memmove, grows vector | body read (batch 082) |
 | 0x70009ff434 | 0x14 | 1 | uses "vector" | string in the body |
 | 0x70009ff4ec | 0x54 | 1 | uses "Raid Moment has user starting score higher than CPU, which is a proble" | string in the body |
+
+</details>
+<details>
+<summary>0x7000a00000 – 0x7000a3ffff · 127 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000a00308 | 0x14 | 1 | uses "vector" | string in the body |
 | 0x7000a07d2c | 0x14 | 4 | uses "vector" | string in the body |
 | 0x7000a07f40 | 0x14 | 4 | uses "vector" | string in the body |
@@ -2409,6 +2526,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x7000a3e74c | 0x58 | 1 | allocates 0x88-byte object and registers it through f_7000a53070 | body read (batch 084) |
 | 0x7000a3ee10 | 0xbd0 | 1 | uses "<<CS>> SYNC CANCEL CATCH for %s " | string in the body |
 | 0x7000a3f9e0 | 0x5b0 | 1 | uses "<<TS>> SYNC CANCEL THROW for %s " | string in the body |
+
+</details>
+<details>
+<summary>0x7000a40000 – 0x7000a7ffff · 186 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000a40070 | 0x40 | 0 | vtable slot 7: frees object at +0xac0 via f_7000a5391c | body read (batch 084) |
 | 0x7000a400b0 | 0xf9c | 0 | uses "<<CS>> SYNC CATCH for %s " | string in the body |
 | 0x7000a44550 | 0x2a8 | 1 | uses "<<CS>> SYNC CATCH for %s " | string in the body |
@@ -2595,6 +2719,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x7000a7ea68 | 0x14 | 3 | uses "vector" | string in the body |
 | 0x7000a7ea7c | 0x14 | 3 | uses "vector" | string in the body |
 | 0x7000a7fea4 | 0x1c | 2 | uses "vector" | string in the body |
+
+</details>
+<details>
+<summary>0x7000a80000 – 0x7000abffff · 372 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000a80190 | 0x20 | 2 | uses "vector" | string in the body |
 | 0x7000a805cc | 0x14 | 2 | uses "vector" | string in the body |
 | 0x7000a816ec | 0x32c | 0 | formats hex text into buffer at +0x2b8 | body read (batch 086) |
@@ -2967,6 +3098,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x7000abec3c | 0x120 | 0 | atoi's option then calls f_700069b4e0 and f_700069b320 | body read (batch 088) |
 | 0x7000abf620 | 0x31c | 0 | guards +0xdf4, builds PLR_FE area via f_7000ac8ed0 | body read (batch 088) |
 | 0x7000abfdcc | 0x68 | 0 | atoi's option, compares +0x284 with 0x225 | body read (batch 088) |
+
+</details>
+<details>
+<summary>0x7000ac0000 – 0x7000afffff · 315 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000ac05b0 | 0x4f0 | 0 | uses "MUSIC" | string in the body |
 | 0x7000ac0aa0 | 0x4d4 | 0 | builds PLR_FE card entry via f_7000ac8ed0 | body read (batch 088) |
 | 0x7000ac16ac | 0x70 | 0 | atoi's option then calls f_7000acad8c ClosePopup | body read (batch 088) |
@@ -3282,6 +3420,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x7000aff910 | 0x12c | 0 | uses "arena_pitching_rotation" | string in the body |
 | 0x7000affa3c | 0x184 | 0 | uses "player1[pitching_position]" | string in the body |
 | 0x7000affc20 | 0xc | 0 | uses "dd_PitchingRotation" | string in the body |
+
+</details>
+<details>
+<summary>0x7000b00000 – 0x7000b3ffff · 440 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000b003a8 | 0x108 | 0 | uses "description" | string in the body |
 | 0x7000b004c0 | 0x220 | 1 | uses "MOST_PLAYED_HAS_RECORD" | string in the body |
 | 0x7000b0075c | 0x134 | 1 | uses "ChallengeOptions" | string in the body |
@@ -3722,6 +3867,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x7000b3f92c | 0xb4 | 0 | uses "pages" | string in the body |
 | 0x7000b3fa40 | 0x3ac | 0 | uses "TTS, %s %s %s" | string in the body |
 | 0x7000b3fdec | 0xc0 | 0 | uses "dd_QuestMap" | string in the body |
+
+</details>
+<details>
+<summary>0x7000b40000 – 0x7000b7ffff · 385 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000b40028 | 0x4ec | 0 | uses "display_position" | string in the body |
 | 0x7000b40514 | 0xc | 0 | uses "dd_PickDef" | string in the body |
 | 0x7000b40b10 | 0x220 | 1 | uses "DEBUG_PLAYERCOUNT" | string in the body |
@@ -4107,6 +4259,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x7000b7f704 | 0x244 | 0 | uses "reverse_sort" | string in the body |
 | 0x7000b7f9ec | 0x24 | 0 | deleting destructor: calls f_7000b7f9b4 then frees object | body read (batch 094) |
 | 0x7000b7fc20 | 0x450 | 0 | uses "player[%d].first_name" | string in the body |
+
+</details>
+<details>
+<summary>0x7000b80000 – 0x7000bbffff · 338 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000b80170 | 0x100 | 1 | copies NUL-terminated argument string with strlen and memmove into +0x10 | body read (batch 094) |
 | 0x7000b8037c | 0xc | 1 | uses "ol_RosterUpdate" | string in the body |
 | 0x7000b8095c | 0xb4 | 0 | uses "down" | string in the body |
@@ -4445,6 +4604,13 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x7000bbf878 | 0xc | 0 | uses "ol_NewsReader" | string in the body |
 | 0x7000bbfe58 | 0x10c | 0 | uses "TboxCredits" | string in the body |
 | 0x7000bbff64 | 0x90 | 0 | uses "TboxCredits" | string in the body |
+
+</details>
+<details>
+<summary>0x7000bc0000 – 0x7000bfffff · 226 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7000bc0130 | 0x374 | 1 | uses "%s\%s" | string in the body |
 | 0x7000bc04c8 | 0xc | 0 | uses "Credits" | string in the body |
 | 0x7000bc0658 | 0xa0 | 0 | parses x3 with atoi, then calls f_700181b000 and f_700181a850 | body read (batch 095) |
@@ -4671,6 +4837,8 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 car
 | 0x7000bff00c | 0xc | 0 | uses "PPIEligiblePlayers" | string in the body |
 | 0x7000bff170 | 0x230 | 0 | scout assignment update reading bytes +0x58b and +0x59b | body read (batch 097) |
 | 0x7000bff93c | 0x190 | 0 | logs each entry of the +0x58b list with f_7000c02790 | body read (batch 098) |
+
+</details>
 
 ## Functions by shape
 

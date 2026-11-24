@@ -1,6 +1,11 @@
 _This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
-Region C, part 1 of 2: 3500 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+Region C, part 1 of 2: **3,500 functions** read from their own code (436 confirmed by a string or a named callee, 3,051 inferred from the operations, 13 guesses). These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+
+Rows are in address order and folded in 256 KB bands; open the band you need. The columns are the address, the role in plain words, and the tag that says how the reader justified it.
+
+<details>
+<summary>0x7000c00000 – 0x7000c3ffff · 302 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -306,6 +311,13 @@ Region C, part 1 of 2: 3500 functions read from their own code. These are leads,
 | 0x7000c3f234 | tests state +0x98 against three for a 0x48 code | I |
 | 0x7000c3f288 | computes the difference of the +0xa8 pair with count +0x9c | I |
 | 0x7000c3f2e0 | returns true when the field at +0x10 equals seven | I |
+
+</details>
+<details>
+<summary>0x7000c40000 – 0x7000c7ffff · 315 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000c400c4 | constructor: vtable base+0x408, clears +0x98 through +0xb2 | I |
 | 0x7000c40114 | destructor: releases the member at +0xa0 via f_7000b45428 | I |
 | 0x7000c4014c | deleting destructor: runs f_7000c40114 then frees the object | C |
@@ -621,6 +633,13 @@ Region C, part 1 of 2: 3500 functions read from their own code. These are leads,
 | 0x7000c7fbf4 | checks state byte at +0xcbab0, calls f_7000c814f0 and f_7000c9e044 | I |
 | 0x7000c7fe40 | parses a text argument with atoi and applies f_70008bb440 | I |
 | 0x7000c7feac | parses an id with atoi then builds the table via f_7000c816e0 | I |
+
+</details>
+<details>
+<summary>0x7000c80000 – 0x7000cbffff · 564 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000c804c4 | validates index under 1, zeroes the output slot, calls f_70008bb4d0 | I |
 | 0x7000c805b0 | queries the card at +0xcbab0 and reads fields from +0xcb908 | I |
 | 0x7000c806c0 | writes 0x101 at +0xcbab1 then memcpy of card data | I |
@@ -1185,6 +1204,13 @@ Region C, part 1 of 2: 3500 functions read from their own code. These are leads,
 | 0x7000cbfc7c | copies *x1 to a stack temp and calls f_7000df0aa0 with +0x738 | I |
 | 0x7000cbfcb8 | tests f_7001825110 byte result and branches before calling f_70008e04b0 | I |
 | 0x7000cbff90 | reads the +0xda8 object then calls f_70018263f8 and f_7001824f30 | I |
+
+</details>
+<details>
+<summary>0x7000cc0000 – 0x7000cfffff · 427 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000cc00f0 | allocates 0x28 and copies a 0x40-byte string with strncpy | I |
 | 0x7000cc04dc | virtual refresh: resolves list entry at +0x98 and formats via f_7000df0e34 | I |
 | 0x7000cc0924 | constructor: vtable from +0x600, clears +0x98, stores f_700183a6f4 result | I |
@@ -1612,6 +1638,13 @@ Region C, part 1 of 2: 3500 functions read from their own code. These are leads,
 | 0x7000cff34c | reads +0x7b0 and calls f_700076c360 with mode 6 | I |
 | 0x7000cffb18 | zeroes 0x50-byte trade struct then fills from +0x7b0 | I |
 | 0x7000cffe90 | sorts and rebuilds player list using qsort | C |
+
+</details>
+<details>
+<summary>0x7000d00000 – 0x7000d3ffff · 386 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000d02640 | reads byte behind +0xf00 pointer and tests indices | I |
 | 0x7000d02710 | appends label with strcat then calls UI helpers f_70007807a4 and f_7000780878 | C |
 | 0x7000d038a0 | TransactionHandbook page constructor reading +0x30000 region and +0xdb8 | C |
@@ -1998,6 +2031,13 @@ Region C, part 1 of 2: 3500 functions read from their own code. These are leads,
 | 0x7000d3fe2c | constructs object from +0x398/+0x388 bases, zeroes +0x10 block | I |
 | 0x7000d3ffb0 | initialiser: sets +0x0 from +0xc08, f_7000d4c940, zeroes +0x818 | I |
 | 0x7000d3ffe4 | deleting destructor: calls f_7000d3ffb0 then free | I |
+
+</details>
+<details>
+<summary>0x7000d40000 – 0x7000d7ffff · 505 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000d40080 | zeroes +0x158 then tail-calls f_7000d47d50 | I |
 | 0x7000d40138 | calls f_7001824b74 with 4, stores masked result at +0x24 | I |
 | 0x7000d40368 | checks +0x170 flag, clears +0x188, calls f_70000c44b0 | I |
@@ -2503,6 +2543,13 @@ Region C, part 1 of 2: 3500 functions read from their own code. These are leads,
 | 0x7000d7fc00 | updates the +0x10 field when the f_7000d7f9ac predicate holds | I |
 | 0x7000d7fdf4 | constructs: stores kind at +0x10 and count 0x100 at +0x14 | I |
 | 0x7000d7ffe8 | advances the cursor over the array at +0x8 bounded by +0x10 | I |
+
+</details>
+<details>
+<summary>0x7000d80000 – 0x7000dbffff · 391 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000d80688 | increments the counter at +0x8 and resets the +0xc entry | I |
 | 0x7000d80728 | tests f_7000d807d8 and f_7000d8087c then updates the +0x8 vector | I |
 | 0x7000d807d8 | queries action 0xa1 through f_70018688e4 and returns the flag | I |
@@ -2894,6 +2941,13 @@ Region C, part 1 of 2: 3500 functions read from their own code. These are leads,
 | 0x7000dbd554 | returns 4-float vector, zeroed unless lookup succeeds | I |
 | 0x7000dbd5c8 | interpolates two 2D points at 0.5 into local vector | I |
 | 0x7000dbd61c | tests float +0x50 above zero then updates glow | I |
+
+</details>
+<details>
+<summary>0x7000dc0000 – 0x7000dfffff · 610 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000dc0690 | builds options-table entry from index at +0x0 | I |
 | 0x7000dc0d20 | deleting destructor clearing +0xcd0, calling f_7000dc8610, freeing | C |
 | 0x7000dc0da0 | copies pointer at obj+0xd48 into out param | I |
@@ -3504,3 +3558,5 @@ Region C, part 1 of 2: 3500 functions read from their own code. These are leads,
 | 0x7000debe60 | vtable slot 2: rejects index 0xffff then calls f_7000deaa10 | I |
 | 0x7000debf44 | resolves entry at +0x10 then applies f_70007454f4 | I |
 | 0x7000dec320 | wrapper over f_7000debf44 with cached register arguments | I |
+
+</details>

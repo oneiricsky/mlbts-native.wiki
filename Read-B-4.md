@@ -1,6 +1,11 @@
 _This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
-Region B, part 4 of 4: 725 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+Region B, part 4 of 4: **725 functions** read from their own code (145 confirmed by a string or a named callee, 576 inferred from the operations, 4 guesses). These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+
+Rows are in address order and folded in 256 KB bands; open the band you need. The columns are the address, the role in plain words, and the tag that says how the reader justified it.
+
+<details>
+<summary>0x7000b80000 – 0x7000bbffff · 214 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -218,6 +223,13 @@ Region B, part 4 of 4: 725 functions read from their own code. These are leads, 
 | 0x7000bbf4a8 | vtable slot 0: stores [x8+0x910] subobject, tests bit at +0xc8 | I |
 | 0x7000bbf554 | vtable slot 1: calls f_7000bbf4a8 then frees the object | I |
 | 0x7000bbfff4 | tests bytes +0xa9 and +0xa8, then sets +0xa9 to 1 | I |
+
+</details>
+<details>
+<summary>0x7000bc0000 – 0x7000bfffff · 511 functions</summary>
+
+| Address | Role | Tag |
+|---|---|---|
 | 0x7000bc0098 | scans entries at [x0+0xa0] while byte +0xa8 is set | I |
 | 0x7000bc00e0 | returns 2 when byte at +0xa8 is nonzero, else 0 | I |
 | 0x7000bc00f4 | base ctor, zeroes +0xa8 and +0x98, sets vtable +0x9c0 | I |
@@ -729,3 +741,5 @@ Region B, part 4 of 4: 725 functions read from their own code. These are leads, 
 | 0x7000bfff00 | derives +0x59a state from bytes +0x123/+0x133/+0x143 | I |
 | 0x7000bfff44 | reads 16-bit arg via f_70008bbc30, updates +0x58b/+0x59b state | I |
 | 0x7000bffff0 | atoi parses index, resolves it with f_7000c021a4, walks entry | I |
+
+</details>

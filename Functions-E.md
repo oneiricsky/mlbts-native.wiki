@@ -4,6 +4,11 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 
 ## Named and string-bearing functions
 
+2,801 functions, in address order, folded in 256 KB bands. Open the band you need.
+
+<details>
+<summary>0x7001400000 – 0x700143ffff · 50 functions</summary>
+
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
 | 0x7001406694 | 0x1c | 1 | uses "vector" | string in the body |
@@ -56,6 +61,13 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x700143a720 | 0x188 | 60 | removes the last ring entry at +0xc0 and memmoves the table | body read (batch 169) |
 | 0x700143a8bc | 0xa0 | 0 | resets a loco object with memset, clears +0x1fc, tail f_7001444d10 | body read (batch 169) |
 | 0x700143b274 | 0x2dc | 2 | uses "Client" | string in the body |
+
+</details>
+<details>
+<summary>0x7001440000 – 0x700147ffff · 115 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001440540 | 0x90 | 1 | constructs a vector: zeroes the header, allocates and memmoves | body read (batch 169) |
 | 0x70014413d4 | 0xbe8 | 0 | uses "Loco Ring" | string in the body |
 | 0x70014421d4 | 0x1c | 1 | uses "vector" | string in the body |
@@ -171,6 +183,13 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x700147eaf0 | 0x2a0 | 1 | allocates object using graphics memory pools, reads config at +0xe08 | body read (batch 173) |
 | 0x700147eeb8 | 0x1e4 | 1 | uses "brokenbat_bottom" | string in the body |
 | 0x700147f1a0 | 0xe4 | 4 | gets current thread and caches it at +0xe20 | body read (batch 173) |
+
+</details>
+<details>
+<summary>0x7001480000 – 0x70014bffff · 114 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70014809ac | 0x100 | 1 | uses "BallObject" | string in the body |
 | 0x7001480ab8 | 0xdc | 1 | uses "GameBallLighting" | string in the body |
 | 0x7001480e9c | 0x1bc | 1 | uses "$(PLATFORM)/Objects/Game/RttsBallMarker" | string in the body |
@@ -285,6 +304,13 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x70014b52f0 | 0x360 | 2 | builds sprite draws: f_70014b5650 SpriteRaw then f_70014b7360 | body read (batch 175) |
 | 0x70014b5650 | 0x1d10 | 2 | uses "SpriteRaw" | string in the body |
 | 0x70014b8330 | 0x18a0 | 1 | sorts sprite list with qsort and memcpys entries, 1595 ops | body read (batch 175) |
+
+</details>
+<details>
+<summary>0x70014c0000 – 0x70014fffff · 17 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70014cb144 | 0x14 | 1 | uses "vector" | string in the body |
 | 0x70014cb158 | 0x144 | 2 | vector or string update: memmove plus f_70000e3894 basic_string helper | body read (batch 176) |
 | 0x70014cd2a0 | 0x748 | 2 | uses "0,0,230,0,0,30,0,0,120,0,0,30,0,0,30,0,0,0,30,0,0,255," | string in the body |
@@ -302,6 +328,13 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x70014f8958 | 0x18 | 1 | uses "vector" | string in the body |
 | 0x70014ff2d8 | 0x18 | 1 | uses "vector" | string in the body |
 | 0x70014ff4e4 | 0x1c | 1 | uses "vector" | string in the body |
+
+</details>
+<details>
+<summary>0x7001500000 – 0x700153ffff · 175 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001503944 | 0x14 | 1 | uses "vector" | string in the body |
 | 0x7001503e60 | 0xf0 | 1 | uses "map::at:  key not found" | string in the body |
 | 0x7001505ecc | 0x14 | 1 | uses "vector" | string in the body |
@@ -477,6 +510,13 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x700153fcb0 | 0xd0 | 37 | finds a 0x20-byte node by name with strcmp | body read (batch 181) |
 | 0x700153fda0 | 0x60 | 9 | searches a list comparing keys with strcmp | body read (batch 181) |
 | 0x700153ffe0 | 0x15c | 2 | uses "false" | string in the body |
+
+</details>
+<details>
+<summary>0x7001540000 – 0x700157ffff · 334 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x700154013c | 0x14 | 1 | uses "vector" | string in the body |
 | 0x7001540150 | 0x14 | 3 | uses "vector" | string in the body |
 | 0x7001540f28 | 0xbc | 5 | uses "%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x" | string in the body |
@@ -811,6 +851,13 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x700157fb00 | 0x1c0 | 0 | OpenSSL code | strings name the library |
 | 0x700157fd90 | 0x70 | 0 | OpenSSL code | strings name the library |
 | 0x700157ff50 | 0x910 | 0 | OpenSSL code | strings name the library |
+
+</details>
+<details>
+<summary>0x7001580000 – 0x70015bffff · 244 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001580860 | 0x70 | 0 | OpenSSL code | strings name the library |
 | 0x70015808e0 | 0x40 | 0 | OpenSSL code | strings name the library |
 | 0x7001580930 | 0x50 | 0 | OpenSSL code | strings name the library |
@@ -1055,6 +1102,13 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x70015bf7b0 | 0x760 | 0 | OpenSSL code | strings name the library |
 | 0x70015bff10 | 0x70 | 0 | OpenSSL code | strings name the library |
 | 0x70015bff90 | 0x70 | 0 | OpenSSL code | strings name the library |
+
+</details>
+<details>
+<summary>0x70015c0000 – 0x70015fffff · 301 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70015c0000 | 0x60 | 0 | OpenSSL code | strings name the library |
 | 0x70015c0060 | 0x70 | 0 | OpenSSL code | strings name the library |
 | 0x70015c00d0 | 0x1d0 | 0 | OpenSSL code | strings name the library |
@@ -1356,6 +1410,13 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x70015ffd10 | 0xd0 | 1 | iterates entries formatting Registered ID via f_7001600260 | body read (batch 187) |
 | 0x70015ffde0 | 0x1b0 | 0 | OpenSSL code | strings name the library |
 | 0x70015fff90 | 0x2d0 | 0 | OpenSSL code | strings name the library |
+
+</details>
+<details>
+<summary>0x7001600000 – 0x700163ffff · 509 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001600260 | 0x3c0 | 2 | uses "Registered ID" | string in the body |
 | 0x7001600620 | 0x220 | 5 | uses "IP Address:<invalid>" | string in the body |
 | 0x7001600840 | 0x110 | 1 | OpenSSL code | strings name the library |
@@ -1865,6 +1926,13 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x700163f790 | 0x100 | 1 | OpenSSL code | strings name the library |
 | 0x700163f890 | 0x5b0 | 1 | OpenSSL code | strings name the library |
 | 0x700163fe40 | 0x890 | 1 | OpenSSL code | strings name the library |
+
+</details>
+<details>
+<summary>0x7001640000 – 0x700167ffff · 169 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70016406d0 | 0x110 | 1 | OpenSSL code | strings name the library |
 | 0x70016407e0 | 0xd0 | 0 | OpenSSL code | strings name the library |
 | 0x70016408b0 | 0xbf0 | 1 | OpenSSL code | strings name the library |
@@ -2034,6 +2102,13 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x7001679b2c | 0x1a4 | 2 | scales +0x40 by 57.5, clamps at -4, then cos/sin | body read (batch 190) |
 | 0x700167bb7c | 0x4258 | 1 | uses " Foul Limit: Az %.1f -> %.1f (Limit %.1f, RampStart %.1f) " | string in the body |
 | 0x700167fe28 | 0xa48 | 1 | uses "HIT CUTOFF %f LOW CUTOFF %f " | string in the body |
+
+</details>
+<details>
+<summary>0x7001680000 – 0x70016bffff · 113 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001680870 | 0x2c4 | 2 | azimuth computation with sinf/cosf, returns 1 or 15 | body read (batch 190) |
 | 0x7001681314 | 0x1068 | 1 | uses "{HIT-DIAGNOSTICS} Extreme azimuth {Azimuth: %.0f, Timing: %.2f, MPHOld" | string in the body |
 | 0x70016829b0 | 0x740 | 1 | main update: memcpy plus f_7001687700/f_70016875b0, sets +0x7cc | body read (batch 190) |
@@ -2147,6 +2222,13 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x70016be1f4 | 0x1a0 | 1 | uses "LogoUploadWorkColor" | string in the body |
 | 0x70016bf824 | 0x240 | 1 | uses "LogoWorkColor" | string in the body |
 | 0x70016bfa64 | 0x2dc | 1 | uses "LogoUIWorkColor" | string in the body |
+
+</details>
+<details>
+<summary>0x70016c0000 – 0x70016fffff · 132 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70016c0f3c | 0x164 | 1 | uses "CameraLookAt" | string in the body |
 | 0x70016c2438 | 0x1e8 | 1 | uses "EASY" | string in the body |
 | 0x70016c26cc | 0x288 | 1 | uses "EasyPlayer RT" | string in the body |
@@ -2279,6 +2361,13 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x70016ff870 | 0xd0 | 2 | uses "<empty>" | string in the body |
 | 0x70016ff940 | 0xe0 | 2 | uses "FemaleHand_L1_fingerIn" | string in the body |
 | 0x70016ffbc0 | 0x7d0 | 2 | uses "glove part %d %s " | string in the body |
+
+</details>
+<details>
+<summary>0x7001700000 – 0x700173ffff · 150 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70017005e8 | 0x5d4 | 1 | parses a glove name with atoi across the +0xa48 table | body read (batch 193) |
 | 0x7001700bbc | 0x784 | 2 | uses "DG_WEBNIKET4" | string in the body |
 | 0x7001701340 | 0x2b4 | 1 | uses "$(PLATFORM)/Characters/MasterFiles/Accessories/%s.csv" | string in the body |
@@ -2429,6 +2518,13 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x700173f260 | 0x130 | 1 | uses "$(EXT_MOD)" | string in the body |
 | 0x700173f390 | 0x5e0 | 1 | loads a model asset by key with the .$(EXT_TEX) variant | body read (batch 194) |
 | 0x700173f970 | 0x788 | 2 | copies a name with strncpy and loads its .$(EXT_TEX) variant | body read (batch 194) |
+
+</details>
+<details>
+<summary>0x7001740000 – 0x700177ffff · 158 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x700174076c | 0x214 | 2 | builds a texture file name and loads it | body read (batch 195) |
 | 0x7001740980 | 0x6ac | 2 | uses "Generated %s.1" | string in the body |
 | 0x7001741040 | 0x1e0 | 1 | uses "Head Cache" | string in the body |
@@ -2587,6 +2683,13 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x700177d1a8 | 0x510 | 1 | uses "<empty>" | string in the body |
 | 0x700177d778 | 0x3a8 | 2 | uses "<empty>" | string in the body |
 | 0x700177eca0 | 0x220 | 1 | loads StandardFemale/BodyMeta via f_7001781dd0, clears +0x58 | body read (batch 196) |
+
+</details>
+<details>
+<summary>0x7001780000 – 0x70017bffff · 93 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x7001780690 | 0x46c | 1 | when the state at +0x28 is 4, draws with helmet-normal | body read (batch 196) |
 | 0x7001780c6c | 0x1e4 | 2 | maps a 0..7 type through +0x552 to SPFX Dissolve | body read (batch 196) |
 | 0x70017814f0 | 0x240 | 1 | uses "Input Answer for Question %d using Presentation > Send Answer widget" | string in the body |
@@ -2680,6 +2783,13 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x70017bd730 | 0x80 | 1 | scans array of names with strcasecmp to find a match | body read (batch 199) |
 | 0x70017bd958 | 0x24 | 0 | deleting destructor: calls f_70017bd8c0 then tail frees | body read (batch 199) |
 | 0x70017be360 | 0x410 | 1 | uses "$(PLATFORM)/stadiums/common/fieldlogos/fieldlogofont" | string in the body |
+
+</details>
+<details>
+<summary>0x70017c0000 – 0x70017fffff · 127 functions</summary>
+
+| Address | Bytes | Callers | Role | Basis |
+|---|---|---|---|---|
 | 0x70017c14f0 | 0x60 | 1 | uses "AAA_AFFILIATES" | string in the body |
 | 0x70017c19d0 | 0x350 | 1 | uses "S_WEAK_HITS_CPU" | string in the body |
 | 0x70017c1d20 | 0x1c0 | 1 | uses "s9Amp" | string in the body |
@@ -2807,6 +2917,8 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x70017fec20 | 0x284 | 1 | prints via puts, writes 16-byte pairs at +0x150..+0x1f0 | body read (batch 204) |
 | 0x70017feed0 | 0x794 | 1 | uses "AT_BATS_TMON_RHP" | string in the body |
 | 0x70017ff9d8 | 0x4638 | 1 | uses "LiveRosterEngine::ActivateRosterFile executing (%s) " | string in the body |
+
+</details>
 
 ## Functions by shape
 

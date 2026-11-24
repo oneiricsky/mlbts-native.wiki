@@ -2,6 +2,8 @@ _This page is generated from `work/map/index/` (and `work/map/saves/schema.json`
 
 A save is zlib-compressed and begins with a self-describing archive: the game writes the class and field names it uses, with a record size and a type descriptor per field. This page is that schema, read from the saves on the dev machine by `tools/save_schema.py`: **35 classes** and **903 field entries** (729 distinct field names). These are the game's own names, which makes them the cheapest way to name data and to search the code: `python -I tools/map_find.py str "D_USER_SETTINGS"` finds the functions that read or write a class.
 
+**The container is solved.** `SAVEINFO` is 168 bytes: display name (96, NUL padded), a Unix time at 128, and at 136 a SHA-256 over the *compressed* `SAVE_000` bytes. Changing the display name does not touch the hash; changing the archive does, and `tools/save_edit.py` recompresses and rehashes it (`recompress --write`), verified by decompressing the result back to the same bytes. The values themselves follow a `[DATA]` marker: class name, a u32, then that class's value bytes; strings are NUL-terminated. Per-field value sizes are not decoded yet, so value editing is not implemented.
+
 ## FRAN000000006DC0E6E7
 
 31 classes, schema ends at byte 22006 of 52359168.

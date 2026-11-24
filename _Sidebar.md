@@ -15,12 +15,31 @@ How it works
 - [Tracing playbook](Tracing-playbook)
 - [Dev harness and measuring](Dev-harness-and-measuring)
 
+Function map
+- [Function map](Function-map)
+- [Function census](Function-census)
+- [Functions A](Functions-A)
+- [Functions B](Functions-B)
+- [Functions C](Functions-C)
+- [Functions D](Functions-D)
+- [Functions E](Functions-E)
+- [Functions F](Functions-F)
+- [Functions SDK](Functions-SDK)
+
 Game flow
 - [Game state machine](Game-state-machine)
 - [Intro states](Intro-states)
 - [Batter up state](Batter-up-state)
 - [Play states](Play-states)
 - [End states](End-states)
+
+Subsystems
+- [Fielding](Fielding)
+- [Frontend](Frontend)
+- [Audio](Audio)
+- [AI actor API](AI-actor-API)
+- [Lighting](Lighting)
+- [Game modes](Game-modes)
 
 Game binary regions
 - [Region A](Region-A)

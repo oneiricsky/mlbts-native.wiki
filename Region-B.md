@@ -124,3 +124,5 @@ pattern, not a confirmed reflection system.
 - The generated C was not read for any function here. All readings rest on strings, callers, callees and vtable slots.
 - 1.0.15 addresses were not compared. This note covers 1.0.20 only.
 - No function was run, and no game code was changed.
+
+Every function in this range that carries a symbol, an import or a string is listed on [Functions B](Functions-B); the ones with no string or symbol are counted there by shape and on [Function census](Function-census).

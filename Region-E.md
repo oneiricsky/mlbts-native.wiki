@@ -111,3 +111,5 @@ The larger functions in this window do have readable strings, and they are the g
 - Generated C was read for only a few functions (f_70017d71ac, f_70017d71b0, f_70017d71c4, f_70017c1d20). Callees of the online-client and animation functions were not traced.
 - The index counts only direct calls. Calls through a vtable are invisible in `callers`, so "0 callers" for vtable methods means "not called directly", not "not used".
 - No game was run; all claims come from the static index and generated code.
+
+Every function in this range that carries a symbol, an import or a string is listed on [Functions E](Functions-E); the ones with no string or symbol are counted there by shape and on [Function census](Function-census).

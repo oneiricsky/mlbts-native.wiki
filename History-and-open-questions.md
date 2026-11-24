@@ -29,7 +29,8 @@ Read before reopening something. Sources: `docs/reports/*.md`, `docs/walkup-free
 | Frame timing | which screens use whole-vsync timing; MLB's lowest safe frame step | log the mode per screen |
 | Game state machine | slots 5, 6, 7 read as enter, exit and update in all 12 states (checked); still open: who owns and calls the states, what ends an inning or a game, how BATTER_UP hands over, what most event ids mean | find the caller through the vtable address, then the owner's loop |
 | Harness | where time of day and weather are stored; whether scenario code (Situation, Moment, Storyline) is callable | `MLB_WATCH` and state diffs |
-| Anonymous functions | about 95,000 `main` functions, about 12,800 with a string | the region notes list what is unexamined |
+| Anonymous functions | about 95,000 `main` functions. 13,539 carry a symbol, an import or a string; all 94,991 are classified by shape into `work/map/index/roles.jsonl` (getter, forwarder, empty stub, ...) and 60,603 have only a shape or a caller | read the bodies of one shape class at a time; the function map's region registers show where they sit |
+| Lighting bake stage count | `docs/walkup-freeze.md` says one step a frame for about 50 frames; the 1.0.20 stage code has 28 jump-table stages (counter at `+0x10`) and its bit-9 path loops all of them with a GPU wait. The frame counts were not reconciled (2026-11-23) | trace the stage counter and the bake flags through one batter-up |
 
 ## Out of scope
 Online play, Diamond Dynasty, DLC, other game versions.

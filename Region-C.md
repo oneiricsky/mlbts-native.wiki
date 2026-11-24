@@ -43,7 +43,7 @@ subsystem labels are [I]; the strings are [C] but the exact role of most functio
 
 | Address | Role | Tag | Evidence |
 |---|---|---|---|
-| 0x7000e0fb10 | Sets up the game-mode list: HR Derby, Retro, Demo, Spring Training, Moments, Playoffs, Season, Franchise, RTTS, Challenge of the Week, Non-DD Co-op | [I] | 21,030 generated lines; one caller; mode names are its own strings (`game_mode_description`) |
+| 0x7000e0fb10 | Builds the end-of-game telemetry record; its mode-name ladder (HR Derby, Retro, Demo, Spring Training, Moments, Playoffs, Season, Franchise, RTTS, Challenge of the Week, Non-DD Co-op) produces `game_mode_description` | [C] ladder and fields, [I] purpose | 21,030 generated lines; one caller (0x7000df7fc0); 334 record fields; the mode is read from option 0 and option 0x13 (2026-11-23) |
 | 0x7000e07820 | Builds the end-of-plate-appearance summary (play mode, event type, zone types such as "Fixed Zone", "Big Zone") | [I] | 8,700 lines; strings `MblEndPlateAppearanceSummary`, `EndPlateAppearanceSummary`, `batter_interface` |
 | 0x7000e03ea0 | Builds the end-of-game summary, including player counts, ping and home/away control fields | [I] | strings `MblEndOfGameSummary`, `average_ping`, `local_player_count`, `online_players`, `home_control` |
 | 0x7000e59c50 | Play-by-play ("PXP") driver: the largest function here by callees (124 direct, 16 indirect dispatch sites). Calls the leaders refresh (0x7000e5640c) | [I] | string `<PXP>`; 5,856 lines; no direct callers (entered by dispatch) |
@@ -107,3 +107,5 @@ Vtables are from `vtables.jsonl`. "In region" means the method is in 0x7000c0000
   strings. Their full meaning is not stated in the binary and is not guessed here.
 - Strings and function sizes were not checked against 1.0.15. Addresses are 1.0.20.
 - Windows 0x7000e00000 and 0x7000e40000 have few functions per window (265 and 506); they were scanned by theme only.
+
+Every function in this range that carries a symbol, an import or a string is listed on [Functions C](Functions-C); the ones with no string or symbol are counted there by shape and on [Function census](Function-census).

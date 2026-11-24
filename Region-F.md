@@ -133,3 +133,5 @@ Sum of groups: 19,260 (all named sdk functions) [C].
 - Not checked: the 1.0.15 addresses (the index is for 1.0.20), any runtime behaviour (the game was not run), and the
   libraries' exact versions.
 - Not checked: whether 0x7001c0cc50 is the Bink core itself. The strings near it are Bink's, but its own strings were not read.
+
+Every function in this range that carries a symbol, an import or a string is listed on [Functions F](Functions-F); the ones with no string or symbol are counted there by shape and on [Function census](Function-census).

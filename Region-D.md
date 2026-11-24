@@ -126,3 +126,5 @@ strings name them outright.
 - Whether "We're trying to crash 1." is a leftover test line was not established.
 - The meaning of "ture_V1" and "Chatter Registered By Tsunami" strings (0x700102b87c, 0x700134b8c0) was not checked.
 - The window at 0x70011a0000-0x70011c0000 (Camera and Method_Broadcaster strings) was seen only through neighbours.
+
+Every function in this range that carries a symbol, an import or a string is listed on [Functions D](Functions-D); the ones with no string or symbol are counted there by shape and on [Function census](Function-census).

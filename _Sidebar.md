@@ -15,6 +15,13 @@ How it works
 - [Tracing playbook](Tracing-playbook)
 - [Dev harness and measuring](Dev-harness-and-measuring)
 
+Game flow
+- [Game state machine](Game-state-machine)
+- [Intro states](Intro-states)
+- [Batter up state](Batter-up-state)
+- [Play states](Play-states)
+- [End states](End-states)
+
 Game binary regions
 - [Region A](Region-A)
 - [Region B](Region-B)

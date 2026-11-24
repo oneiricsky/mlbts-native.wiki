@@ -29,14 +29,14 @@ See `docs/map/coverage.md` for the last result.
 | `runtime/mlb` | 378 | `docs/map/source/runtime-mlb.md` |
 | `runtime/shaders` | 18 | `docs/map/source/runtime-shaders.md` |
 | `runtime/third_party` | 1859 | `docs/map/source/runtime-third_party.md` |
-| `tools` | 595 | `docs/map/source/tools.md` |
+| `tools` | 600 | `docs/map/source/tools.md` |
 | `tools/equipment` | 173 | `docs/map/source/tools-equipment.md` |
 | `tools/linktest` | 7 | `docs/map/source/tools-linktest.md` |
 | `tools/packages` | 195 | `docs/map/source/tools-packages.md` |
 | `tools/vendor` | 3421 | `docs/map/source/tools-vendor.md` |
 | `tools/xlate` | 35 | `docs/map/source/tools-xlate.md` |
 
-Total: 11325 source functions. C/C++ come from a libclang parse (a real compiler front end, same defines and include paths as the build), Python from `ast`, vendored C# and GLSL from a regex (lower fidelity).
+Total: 11330 source functions. C/C++ come from a libclang parse (a real compiler front end, same defines and include paths as the build), Python from `ast`, vendored C# and GLSL from a regex (lower fidelity).
 
 ## The game binary
 
@@ -46,7 +46,7 @@ the region pages holds one note per address range of `main` (A to F, with the `s
 
 ## Subsystem guide
 
-| Area | Purpose |
+| Area | What it is |
 |---|---|
 | `runtime/core` | Generic Switch-OS host: CPU state, memory, kernel services, audio, filesystem |
 | `runtime/gfx` | NVN-to-Vulkan graphics layer, shader handling, textures, upscalers, UI |

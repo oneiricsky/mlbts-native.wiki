@@ -1,4 +1,4 @@
-_This page is generated from `work/map/index/roles.jsonl` by `tools/map_functions_doc.py` (built from the game's own code with `tools/map_roles.py`). Edit the tool, not this page._
+_This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
 The `sdk` module holds 40,069 functions between `0x7004c00000` and `0x700524e230`: Nintendo's SDK (19.3.11) plus the NVN graphics driver. 25,656 carry evidence, 8,691 an inferred role and 5,722 only a caller or a shape. The 18,299 named functions are named by the SDK's own symbol table; the 7,961 import thunks are named by the relocation that fills their slot; the rest are unnamed.
 

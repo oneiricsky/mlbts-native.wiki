@@ -1,4 +1,4 @@
-_This page is generated from `work/map/index/roles.jsonl` by `tools/map_functions_doc.py` (built from the game's own code with `tools/map_roles.py`). Edit the tool, not this page._
+_This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
 Every class here is identified by its vtable; the rows are the offsets its own methods read and write through `this` (x0). The Users column names up to two functions that use the field, in plain words, so a field can be recognised before its meaning is known. The vtable-to-class link is provisional: the index finds tables of function pointers, and some are dispatch tables rather than one class's methods, so a group whose slots read unrelated things is probably not a class. Very large groups (150+ fields) and groups with no clear shape are left out. Built by `tools/map_fields.py` from the generated C plus the function roles; offsets are 1.0.20.
 

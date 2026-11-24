@@ -1,4 +1,4 @@
-_This page is generated from `work/map/index/roles.jsonl` by `tools/map_functions_doc.py` (built from the game's own code with `tools/map_roles.py`). Edit the tool, not this page._
+_This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
 These are the functions of `main` whose role was read from their own code, in address order. The evidence for each row is in `work/map/index/roles_read.jsonl`; the per-region register on [Functions A](Functions-A) to [Functions F](Functions-F) lists the ones with a symbol, import or string.
 

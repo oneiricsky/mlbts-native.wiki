@@ -27,6 +27,7 @@ Function map
 - [Functions SDK](Functions-SDK)
 - [Read roles](Read-roles)
 - [Class fields](Class-fields)
+- [Save schema](Save-schema)
 
 Game flow
 - [Game state machine](Game-state-machine)

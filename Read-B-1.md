@@ -1,4 +1,4 @@
-_This page is generated from `work/map/index/roles.jsonl` by `tools/map_functions_doc.py` (built from the game's own code with `tools/map_roles.py`). Edit the tool, not this page._
+_This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
 Region B, part 1 of 4: 3500 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
 

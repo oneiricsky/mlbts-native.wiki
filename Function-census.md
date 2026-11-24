@@ -1,4 +1,4 @@
-_This page is generated from `work/map/index/roles.jsonl` by `tools/map_functions_doc.py` (built from the game's own code with `tools/map_roles.py`). Edit the tool, not this page._
+_This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
 Every recompiled function belongs to exactly one 256 KB window of its module. The counts below add up to the whole binary, so a reader can see where the code is and how much of it carries evidence.
 

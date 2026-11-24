@@ -1,4 +1,4 @@
-_This page is generated from `work/map/index/roles.jsonl` by `tools/map_functions_doc.py` (built from the game's own code with `tools/map_roles.py`). Edit the tool, not this page._
+_This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
 This is the complete function map of MLB The Show 26 for Switch, version 1.0.20. It covers every recompiled function of both modules: 94,991 in `main` (the game) and 40,069 in `sdk` (Nintendo's SDK and the NVN driver). Each function has one row in a local index, and every one of them is counted on [Function census](Function-census) and in a region register ([A](Functions-A), [B](Functions-B), [C](Functions-C), [D](Functions-D), [E](Functions-E), [F](Functions-F), [SDK](Functions-SDK)).
 
@@ -29,6 +29,8 @@ An import thunk is nine lines of generated C that load a pointer from the import
 Every function with no string, symbol or shape was then read from its own code: the generated C was normalised to its meaningful operations and read in batches (47,308 functions). Those rows are on [Read roles](Read-roles); their tag says whether a string or symbol proved the role (C), the operations plainly showed it (I), or it is still a guess (H). They are leads to open a body, not verified statements; the audit on that page says how often they were right.
 
 Those roles also label the per-class field index on [Class fields](Class-fields): every field of a class, with the functions that read and write it, in plain words.
+
+The game's saves carry their own class and field names; [Save schema](Save-schema) lists them (35 classes, 903 field entries from the saves on this machine). They are exact names, not inferences, and searching one in the code finds the serializer that reads or writes it.
 
 ## What the bodies look like
 

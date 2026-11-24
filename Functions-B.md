@@ -1,4 +1,4 @@
-_This page is generated from `work/map/index/roles.jsonl` by `tools/map_functions_doc.py` (built from the game's own code with `tools/map_roles.py`). Edit the tool, not this page._
+_This page is generated from `work/map/index/` (and `work/map/saves/schema.json` for Save schema) by `tools/map_functions_doc.py`, built from the game's own code and saves with `tools/map_roles.py` and `tools/save_schema.py`. Edit the tool, not this page._
 
 Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 4,665 carry their own evidence: 1 is named by a symbol or an import, and the rest quote a string, a file name or a library. The other 17,061 are known only by their shape or their callers; they are counted at the foot of this page and per 256 KB window on [Function census](Function-census).
 

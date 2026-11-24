@@ -8,39 +8,39 @@ A save is zlib-compressed and begins with a self-describing archive: the game wr
 
 31 classes, schema ends at byte 22006 of 52359168.
 
-| Class | Bytes | Fields |
-|---|---|---|
-| D_AWARD_WINNERS | 4 | 0 |
-| D_AWARD_INFO | 4 | 0 |
-| D_AWARD_STRUCT | 292 | 9 |
-| D_GIP_DATA | 516 | 16 |
-| D_GAME_OPTIONS | 3204 | 100 |
-| D_ONE_INN_STATS | 612 | 19 |
-| D_LLEADER_INFO | 4 | 0 |
-| D_LEAGUE_LEADER | 260 | 8 |
-| D_MLB_RECORDS | 4 | 0 |
-| D_MLB_RECORD | 196 | 6 |
-| D_PLAYER_INFO | 36 | 1 |
-| D_PLAYER_ACC | 484 | 15 |
-| D_PLAYER_APP | 1092 | 34 |
-| D_PLAYER_ATTS | 2148 | 67 |
-| D_PITCHER_ATTS | 68 | 2 |
-| D_GAME_NOTABLE | 100 | 3 |
-| D_PLR_PROFILE | 580 | 18 |
-| D_PLYR_ANIMS | 228 | 7 |
-| D_PLYR_AUDIO | 196 | 6 |
-| D_PLYR_FLAGS | 36 | 1 |
-| D_QUIRKS | 36 | 1 |
-| D_PLYR_CONTRACT | 132 | 4 |
-| D_LINEUP | 68 | 2 |
-| D_ROSTER_HLPR | 164 | 5 |
-| D_PLAYER_STATS | 2692 | 84 |
-| D_PITCHER_STATS | 2564 | 80 |
-| D_TEAM_PROF | 452 | 14 |
-| D_TRADING_BLOCK | 4 | 0 |
-| D_TEAM_TRD_BLK | 132 | 4 |
-| D_TEAM_STATS | 5028 | 157 |
-| D_ROSTER_MOVES | 36 | 1 |
+| Class | Bytes | Fields | Values |
+|---|---|---|---|
+| D_AWARD_WINNERS | 4 | 0 | 0 |
+| D_AWARD_INFO | 4 | 0 | 0 |
+| D_AWARD_STRUCT | 292 | 9 | 70 |
+| D_GIP_DATA | 516 | 16 | 43 |
+| D_GAME_OPTIONS | 3204 | 100 | 236 |
+| D_ONE_INN_STATS | 612 | 19 | 19 |
+| D_LLEADER_INFO | 4 | 0 | 0 |
+| D_LEAGUE_LEADER | 260 | 8 | 42 |
+| D_MLB_RECORDS | 4 | 0 | 0 |
+| D_MLB_RECORD | 196 | 6 | 39 |
+| D_PLAYER_INFO | 36 | 1 | 2 |
+| D_PLAYER_ACC | 484 | 15 | 86 |
+| D_PLAYER_APP | 1092 | 34 | 241 |
+| D_PLAYER_ATTS | 2148 | 67 | 78 |
+| D_PITCHER_ATTS | 68 | 2 | 30 |
+| D_GAME_NOTABLE | 100 | 3 | 10 |
+| D_PLR_PROFILE | 580 | 18 | 89 |
+| D_PLYR_ANIMS | 228 | 7 | 12 |
+| D_PLYR_AUDIO | 196 | 6 | 9 |
+| D_PLYR_FLAGS | 36 | 1 | 4 |
+| D_QUIRKS | 36 | 1 | 4 |
+| D_PLYR_CONTRACT | 132 | 4 | 11 |
+| D_LINEUP | 68 | 2 | 19 |
+| D_ROSTER_HLPR | 164 | 5 | 388 |
+| D_PLAYER_STATS | 2692 | 84 | 103 |
+| D_PITCHER_STATS | 2564 | 80 | 102 |
+| D_TEAM_PROF | 452 | 14 | 64 |
+| D_TRADING_BLOCK | 4 | 0 | 0 |
+| D_TEAM_TRD_BLK | 132 | 4 | 53 |
+| D_TEAM_STATS | 5028 | 157 | 314 |
+| D_ROSTER_MOVES | 36 | 1 | 2 |
 
 | Class | Field | Type | Dims |
 |---|---|---|---|
@@ -717,12 +717,12 @@ No class schema in this save (empty or not yet written).
 
 4 classes, schema ends at byte 7758 of 17282.
 
-| Class | Bytes | Fields |
-|---|---|---|
-| D_CSTM_SETTINGS | 132 | 4 |
-| D_USER_SETTINGS | 7108 | 222 |
-| D_FRANOPTIONS | 388 | 12 |
-| D_ORTCOUNTERS | 36 | 1 |
+| Class | Bytes | Fields | Values |
+|---|---|---|---|
+| D_CSTM_SETTINGS | 132 | 4 | 19 |
+| D_USER_SETTINGS | 7108 | 222 | 237 |
+| D_FRANOPTIONS | 388 | 12 | 12 |
+| D_ORTCOUNTERS | 36 | 1 | 238 |
 
 | Class | Field | Type | Dims |
 |---|---|---|---|
@@ -966,6 +966,8 @@ No class schema in this save (empty or not yet written).
 | D_FRANOPTIONS | RENEWABLES | 1 | 1x1 |
 | D_ORTCOUNTERS | ORT_COUNTERS | 0 | 238x238 |
 
-The five u16 in a field descriptor are **[property id, type, dim1, dim2, 0]**, and that is verified, not guessed: each registration builder writes a 32-byte record per field, `[name][0][attr0][attr1]`, and `type = attr0.u16[2]`, `dim1 = attr0.u16[3]`, `dim2 = attr1.u16[0]`. Reconstructing the builders' tables from their own code and comparing them with the saves gives **18 exact matches in 19 field comparisons across three classes** (the one non-match is a name that is not a save field). For example `PROFILE_NAME` gives `type=1, dims=16x16` against the save's `[1,16,16]`, and `SCORES` gives `type=8, dims=1x8` against `[8,1,8]`. The type values seen so far (1, 2, 3, 4, 8) look like element widths in bytes. The property id comes from elsewhere; the fifth u16 is always 0. The value block lengths are measured (D_CSTM_SETTINGS 19, D_USER_SETTINGS 237, D_FRANOPTIONS 31, D_ORTCOUNTERS 238 bytes), but a size model from type and dimensions does not predict them yet, so value editing stays unimplemented. The writer side is located: `0x7000df270c` writes `[DESC]`, `0x7000df27d4` writes `[DATA]`, the per-class writer (e.g. `0x70018286f0` for the settings classes) emits one entry per property through `0x7000df1e90`, which builds a type word as `4 | (type << 5)` and passes a 16-byte packet to the archive writer `0x7000df1d30`.
+The five u16 in a field descriptor are **[property id, type, dim1, dim2, 0]**, and that is verified, not guessed: each registration builder writes a 32-byte record per field, `[name][0][attr0][attr1]`, and `type = attr0.u16[2]`, `dim1 = attr0.u16[3]`, `dim2 = attr1.u16[0]`. Reconstructing the builders' tables from their own code and comparing them with the saves gives **18 exact matches in 19 field comparisons across three classes** (the one non-match is a name that is not a save field). For example `PROFILE_NAME` gives `type=1, dims=16x16` against the save's `[1,16,16]`, and `SCORES` gives `type=8, dims=1x8` against `[8,1,8]`. The type values seen (1, 2, 3, 4, 8) are element widths in bytes, and the value model is **verified: value bytes = type × dim1, summed over the fields**, with dim2 a capacity/stride that does not affect the size. Four classes check exactly: D_CSTM_SETTINGS 19 (16+1+1+1), D_USER_SETTINGS 237 (221×1 + 16), D_FRANOPTIONS 12 (12×1), D_ORTCOUNTERS 238 (238×1). The Values column in the class table is that prediction. The property id comes from elsewhere; the fifth u16 is always 0.
 
-The metadata tables are not in the image: they are built at start-up into `.bss` (regions pointed to by globals around `0x70022a6000`) by the same builder functions, and reading their store sequence offline is what produced the matches above. One value block also decodes by hand: `D_CSTM_SETTINGS` is NUL-terminated string and three 4-byte scalars, matching its four fields.
+The writer side is located: `0x7000df270c` writes `[DESC]`, `0x7000df27d4` writes `[DATA]`, the per-class writer (e.g. `0x70018286f0` for the settings classes) emits one entry per property through `0x7000df1e90`, which builds a type word as `4 | (type << 5)` and passes a 16-byte packet to the archive writer `0x7000df1d30`.
+
+The metadata tables are not in the image: they are built at start-up into `.bss` (regions pointed to by globals around `0x70022a6000`) by the same builder functions, and reading their store sequence offline is what produced the matches above. One value block also decodes by hand: `D_CSTM_SETTINGS` is `CASUAL\0` followed by 12 bytes, i.e. a NUL-terminated string and three 4-byte scalars, matching its four fields.

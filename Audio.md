@@ -161,7 +161,7 @@ Grain kinds named by the binary: `'Start Stream Playlist'`, `'Playlist Configura
 
 * if the slot has a live handle, it loads the word at `+0x4c4` into `x0`, sets `x1 = 1`, `v0 = 0, v1 = 8, v2 = 0`,
   logs `'%010d, Manual fade: Issuing fade request to audio system.\n'` and calls Scream `snd_AutoGain`
-  (`0x7001aa3ba0`, the function's own string is `'snd_AutoGain'`), the ramp is issued on the voice, not on a mix bus;
+  (`0x7001aa3ba0`, whose own string is `'snd_AutoGain'`): the ramp is issued on the voice, not on a mix bus;
 * otherwise it logs `'%010d, Manual fade: Moving to STATE_WAITING_TO_ISSUE_STOP\n'`, stores state **6** and sets the
   stop-pending byte at `[manager+0x4e0] = 1`, returning 0.
 
@@ -201,7 +201,7 @@ The commentary engine is one class with a **129-entry vtable**; each play event 
 
 So the handler builds the event name in a 256-byte stack buffer and calls **vtable slot 9 (`+0x48`) with
 `(engine, name, 0, 0.5f)`** [C]. `0x18` off the engine holds the sound-system pointer that the next instructions load
-[`ldr x0, [x19, #0x18]` at `0xe37a44`] [C]. The engine then resolves that name against its pack's bank, the bank
+[`ldr x0, [x19, #0x18]` at `0xe37a44`] [C]. The engine then resolves that name against its pack's bank; the bank
 loader object references `'Audio\PXP.MRK'`, `'Audio\PXP.TBL'`, `'Audio\PXP.CTL'`, `'Audio\PXP.SKX'` (`0x7000ab7fa8`,
 vtable `0x70021a37d0` slot 10 of 11), i.e. markers, table, playlist control and sample bank, and the sound's
 playlist section picks the line, skipping anything in the global history (`0x7001ad69c4`) [C for the bank and the

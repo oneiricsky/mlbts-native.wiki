@@ -29,20 +29,24 @@ See `docs/map/coverage.md` for the last result.
 | `runtime/mlb` | 378 | `docs/map/source/runtime-mlb.md` |
 | `runtime/shaders` | 18 | `docs/map/source/runtime-shaders.md` |
 | `runtime/third_party` | 1859 | `docs/map/source/runtime-third_party.md` |
-| `tools` | 633 | `docs/map/source/tools.md` |
+| `tools` | 645 | `docs/map/source/tools.md` |
 | `tools/equipment` | 173 | `docs/map/source/tools-equipment.md` |
 | `tools/linktest` | 7 | `docs/map/source/tools-linktest.md` |
 | `tools/packages` | 195 | `docs/map/source/tools-packages.md` |
 | `tools/vendor` | 3421 | `docs/map/source/tools-vendor.md` |
 | `tools/xlate` | 35 | `docs/map/source/tools-xlate.md` |
 
-Total: 11363 source functions. C/C++ come from a libclang parse (a real compiler front end, same defines and include paths as the build), Python from `ast`, vendored C# and GLSL from a regex (lower fidelity).
+Total: 11375 source functions. C/C++ come from a libclang parse (a real compiler front end, same defines and include paths as the build), Python from `ast`, vendored C# and GLSL from a regex (lower fidelity).
 
 ## The game binary
 
 See [The game binary](The-game-binary): 135,060 recompiled functions in the `main` and `sdk` modules, address ranges, SDK namespaces and the functions the repo already names.
 
-the region pages holds one note per address range of `main` (A to F, with the `sdk` module in F): subsystem per 256 KB window and key functions, every claim tagged confirmed, inferred or guess. The `.claude/skills/mlbts-game-code` skill is the entry point for future sessions. the game flow pages holds notes from reading function bodies (the 12 game-state classes), each report spot-checked against the generated C.
+the region pages holds one note per address range of `main` (A to F, with the `sdk` module in F): subsystem per 256 KB window and key functions, every claim tagged confirmed, inferred or guess. The `.claude/skills/mlbts-game-code` skill is the entry point for future sessions. the game flow pages holds notes from reading function bodies (the 12 game-state classes and six subsystem passes), each report spot-checked against the generated C.
+
+A complete function map is generated from the same index: [Function map](Function-map) has the method and the totals, [Function census](Function-census) counts every function in every 256 KB window, and `Functions-A` to `Functions-F` plus `Functions-SDK` list every function that carries a symbol, an import or a string. `tools/map_roles.py` names the import thunks from the relocation table and classifies every body; `tools/map_functions_doc.py` writes the pages. Both read `work/map/index/`, so those pages are rebuilt locally like the index and are not committed.
+
+The functions with no string, symbol or simple shape are read from their own code. `tools/map_read_prep.py` normalises each generated body to its meaningful operations and writes dossiers in batches; the batches are read by subagents that write `out-<n>.jsonl`; `tools/map_read_merge.py` validates them into `work/map/index/roles_read.jsonl`; `tools/map_roles.py` applies that overlay, so the census and the `Read roles` pages carry what the read found.
 
 ## Subsystem guide
 

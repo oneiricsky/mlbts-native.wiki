@@ -6,10 +6,10 @@ A function's name *is* its address: `f_70012c54ec` is `main + 0x12c54ec`. Addres
 
 ## How much is known
 
-| Module | Functions | C | I | H | Named | Strings | In a vtable |
-|---|---|---|---|---|---|---|---|
-| main | 94,991 | 13,539 | 34,144 | 47,308 | 7,626 | 12,803 | 33,403 |
-| sdk | 40,069 | 25,656 | 8,691 | 5,722 | 26,777 | 2,015 | 5,424 |
+| Module | Functions | C | I | H | Read | Named | Strings | In a vtable |
+|---|---|---|---|---|---|---|---|---|
+| main | 94,991 | 18,195 | 76,463 | 333 | 47,308 | 7,626 | 12,803 | 33,403 |
+| sdk | 40,069 | 25,656 | 8,691 | 5,722 | 0 | 26,777 | 2,015 | 5,424 |
 
 Tags: C is confirmed by a symbol, an import name or a string inside the body; I is inferred from the shape of the generated C, a vtable slot or the call graph; H is a guess from the neighbours and the window's theme.
 
@@ -25,6 +25,10 @@ Tags: C is confirmed by a symbol, an import name or a string inside the body; I 
 | symbol | 39 | an exported function of `main` (malloc, operator new, nnMain...) |
 
 An import thunk is nine lines of generated C that load a pointer from the import table and jump through it. Its row names the function it reaches, so the 724 thunks of `main` and the 7,961 of `sdk` are named exactly.
+
+Every function with no string, symbol or shape was then read from its own code: the generated C was normalised to its meaningful operations and read in batches (47,308 functions). Those rows are on [Read roles](Read-roles); their tag says whether a string or symbol proved the role (C), the operations plainly showed it (I), or it is still a guess (H). They are leads to open a body, not verified statements; the audit on that page says how often they were right.
+
+Those roles also label the per-class field index on [Class fields](Class-fields): every field of a class, with the functions that read and write it, in plain words.
 
 ## What the bodies look like
 
@@ -51,7 +55,7 @@ python -I tools/map_find.py role 0x700108b628        # this page's row (tools/ma
 
 ## What is not known
 
-47,308 of the 94,991 `main` functions have no string and no simple shape. Their row says who calls them or which vtable slot they fill, and nothing about what they compute. Reading their bodies is the remaining work; the region notes list the biggest unknowns.
+333 of the 94,991 `main` functions have no string and no simple shape. Their row says who calls them or which vtable slot they fill, and nothing about what they compute. Reading their bodies is the remaining work; the region notes list the biggest unknowns.
 
 ## How to rebuild
 

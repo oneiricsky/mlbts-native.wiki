@@ -25,6 +25,8 @@ Function map
 - [Functions E](Functions-E)
 - [Functions F](Functions-F)
 - [Functions SDK](Functions-SDK)
+- [Read roles](Read-roles)
+- [Class fields](Class-fields)
 
 Game flow
 - [Game state machine](Game-state-machine)

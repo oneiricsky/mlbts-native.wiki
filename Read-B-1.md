@@ -1,0 +1,3506 @@
+_This page is generated from `work/map/index/roles.jsonl` by `tools/map_functions_doc.py` (built from the game's own code with `tools/map_roles.py`). Edit the tool, not this page._
+
+Region B, part 1 of 4: 3500 functions read from their own code. These are leads, not verified facts; the audit is on [Read roles](Read-roles).
+
+| Address | Role | Tag |
+|---|---|---|
+| 0x70006003a0 | walks the entries calling f_7000600980 for each one | I |
+| 0x7000600540 | iterates two ranges copying elements and freeing old storage | I |
+| 0x7000600730 | compares range sizes then dispatches the copy via f_7000600540 | I |
+| 0x7000600980 | calls f_7000600540 then advances the iterator at frame-0x8 | I |
+| 0x7000600d10 | looks up a registered class name in the map at +0x660 | I |
+| 0x7000600e64 | loads +0x8 from the object then tail f_7000600e70 | I |
+| 0x7000600e70 | hashes the key at +0x18 and tail f_70005e9c30 | I |
+| 0x7000600ff0 | builds an attribute object through f_70006104f0 Method_Attribute | I |
+| 0x7000601180 | initialises an attribute object: type 2 at +0x4, zero +0x50 | I |
+| 0x7000601320 | builds the attribute list via f_70006014a0 when the member is set | I |
+| 0x70006014a0 | initialises fields: sets +0x4 to 1, clears +0x50, calls f_7000602130 | I |
+| 0x700060163c | lazily initialises thread-local pool from +0xd08, stores result at +0x8 | I |
+| 0x70006016b4 | compares two objects' +0x0 pointers and forwards to f_7000602474 | I |
+| 0x7000601730 | compares keys, then tail-calls f_70006024d4 or f_7000605970 on +0x38 child | I |
+| 0x7000601760 | gets owner object at f_70005748e0 and dispatches f_70006017b0 when +0x38 set | I |
+| 0x70006017b0 | walks FluxGroup members at +0x40 through four helpers, then f_70005f6760 | I |
+| 0x7000601970 | walks group members from +0x40 with f_7000604c60, f_7000604ce0, f_7000604d30 | I |
+| 0x7000601bf4 | builds a Describe debug dump through f_7000607000 and f_70005e9c30 | C |
+| 0x7000601dc4 | resolves a broker entry then tail-calls f_70006031ac | I |
+| 0x7000601de8 | resolves a broker entry then tail-calls f_7000603958 | I |
+| 0x7000601e20 | walks members at +0x40 then tail-dispatches through [x0+0x540] | I |
+| 0x7000601fb0 | allocates a node with operator new, resolves class, tail-calls f_7000602eac | I |
+| 0x7000602154 | allocates and constructs object via operator new plus f_7000604d80 | I |
+| 0x70006022d4 | releases the +0x38 child list with f_7000604fe0 and free per entry | I |
+| 0x7000602474 | looks up child in map at +0x28 then recurses at +0x10 | I |
+| 0x70006024d4 | finds entry in map at +0x28 and returns its +0x38 pointer | I |
+| 0x7000602520 | empty stub, returns immediately with no operations | H |
+| 0x7000602530 | constructs node via f_7000601fb0 then fills vector with f_7000603a90 | I |
+| 0x70006026a0 | resizes vector of 8-byte elements with operator new, free and f_70005fb1d4 | I |
+| 0x70006027a0 | creates node then copies name with f_70005f2590 and operator new | I |
+| 0x7000602920 | resolves node then dispatches virtual method at vtable +0x20 | I |
+| 0x70006029c0 | initialises container fields and allocates its array with operator new[] | I |
+| 0x7000602af8 | tests flag bit 9 of +0x5c and dispatches through vtable +0x30 | I |
+| 0x7000602c10 | branches on flag bits 9, 10 and 12 of +0x5c before dispatch | I |
+| 0x7000602f90 | checks flag bit 10 then forwards to f_7000602c10 | I |
+| 0x700060303c | allocates and builds a registry node via f_70006029c0, tail-calls f_7000603958 | I |
+| 0x7000603958 | null-checks both arguments then tail-dispatches a virtual method | I |
+| 0x7000603a90 | grows a vector: counts elements, operator new, copies, frees old | I |
+| 0x70006046f0 | orders two entries by float key at +0xc8, swapping the pointers | I |
+| 0x7000604890 | median helper over five entries calling f_70006046f0, indexes +0x43c | I |
+| 0x7000604d80 | masks two words with 0xfffc0000 and sets flag bits from x1 | I |
+| 0x7000604dac | copies packed flag bits from x1+0x8 then tail-calls f_7000604de0 | I |
+| 0x7000604de0 | builds a string node via f_70006056d0 and f_7000604c60, tail f_7000605140 | I |
+| 0x7000605090 | resolves node then tail-dispatches virtual method at vtable +0x30 | I |
+| 0x7000605140 | allocates and zeroes a block with operator new[] and memset | I |
+| 0x70006056d0 | allocates zeroed buffer with operator new[] plus memset then fills it | I |
+| 0x7000605970 | looks up child and tail-dispatches method at vtable +0x20 | I |
+| 0x7000605ac0 | compares key with the +0x3b0 singleton, returning 0 on mismatch | I |
+| 0x7000605b40 | lookup that tail-dispatches virtual method at vtable +0x20 | I |
+| 0x7000605c20 | allocates an object with operator new and zeroes its first two words | I |
+| 0x7000605db0 | builds an asset object via f_7000605c20 and f_7000606570, tail f_7000606050 | I |
+| 0x7000606050 | constructs container with f_7000605c20 and allocates its array | I |
+| 0x7000606570 | copies an array of entries using operator new[] and f_700054a348 | I |
+| 0x70006067d0 | builds object via f_7000605c20 and f_7000606570, dispatches vtable +0x20 | I |
+| 0x70006068e0 | serialises a container into JSON through f_7000606a30 | I |
+| 0x7000606a30 | writes a JSON array using snprintf-formatted keys and f_70005dd430 | C |
+| 0x7000606d10 | second JSON writer path calling f_7000606a30 for the container | I |
+| 0x7000606e60 | matches a key against object +0x8 and checks flags at +0x4 | I |
+| 0x7000606f80 | constructs a descriptor: stores x1 at +0x0 and masked flags at +0x8 | I |
+| 0x7000607768 | null-checks the +0x0 pointer then tail-calls f_70005f71c4 | I |
+| 0x7000607778 | formats a message with vsnprintf then calls f_700055a490 for archive load | C |
+| 0x7000607e10 | loads the node graph from the +0x2f8 archive, freeing old entries | I |
+| 0x70006081f0 | passes a zero byte flag to f_7000609190 | I |
+| 0x7000608a30 | loads a .json archive node and walks its group members | I |
+| 0x7000608b20 | builds the archive path with strlen and f_700054b114 for loading | I |
+| 0x7000608e58 | calls FluxNodeArchive::Load on the archive held at +0x2f8 | C |
+| 0x7000609190 | recursively loads node children through four loader calls off +0x2f8 | I |
+| 0x7000609320 | frees the +0x310 tree via f_700060f360 and clears the field | I |
+| 0x70006094bc | constructs a loader object and calls f_70005f6bbc | I |
+| 0x7000609608 | forwards the +0x308 handle to f_70005fcf10 | I |
+| 0x7000609610 | loads the AutoUpdate node and calls f_70005ff0a0 on it | I |
+| 0x70006099e4 | allocates an object with operator new under the +0x310 root | I |
+| 0x7000609b60 | forwards the +0x308 handle to f_70005fda20 | I |
+| 0x7000609b70 | creates a child via f_70006099e4 and inserts it with f_700060f1f0 | I |
+| 0x7000609e30 | loads the FluxNodeArchive and posts Method_SceneAssociation | C |
+| 0x700060a3a0 | second archive load path posting Method_SceneAssociation after f_70005f7220 | C |
+| 0x700060a7a8 | parses JSON text into an object, logging pool address and destruction | C |
+| 0x700060a978 | parses a JSON document into the node tree via f_700060ab10 | C |
+| 0x700060b770 | applies loaded values and fires Method_PostLoadNotify | C |
+| 0x700060b980 | parses a .json file into an object using a strlen-sized buffer | I |
+| 0x700060bb6c | runs Method_NLjson on the node then calls f_7000600fbc | C |
+| 0x700060bd30 | tears down the archive: frees nodes and FluxNodeArchive handles | C |
+| 0x700060bf20 | guards a recursive traversal, logging RECURSION DETECTED on repeats | C |
+| 0x700060bfd0 | reads the byte flag at +0x12 then runs the archive load path | I |
+| 0x700060c2e8 | retargets sub-objects at +0xc0 and +0x168, tail-calls f_700060c320 | I |
+| 0x700060c320 | swaps and applies an environment changer via f_7001a50ff0 | C |
+| 0x700060d958 | allocates a 0x10-byte object holding a vtable-derived pointer | I |
+| 0x700060d994 | factory: allocates a 0x318-byte node when type is 0 or 1 | I |
+| 0x700060da0c | destructor thunk dispatching through +0x228 then freeing | I |
+| 0x700060da70 | allocates a 0x30-byte object and tail-calls f_7000607120 | I |
+| 0x700060dc60 | allocates a 0x50-byte object then compares via f_700060de20 | I |
+| 0x700060de20 | compares two objects' +0x20 pointers, freeing temporary storage | I |
+| 0x700060df64 | allocates a 0x10-byte object holding a vtable-derived pointer | I |
+| 0x700060dfb0 | destructor thunk dispatching +0x228 then tail f_70006075a0 | I |
+| 0x700060e014 | allocates a 0x30-byte copy holder with operator new | I |
+| 0x700060e0c4 | destructor thunk dispatching +0x228 then tail f_70006104f0 | I |
+| 0x700060e128 | allocates a 0x30-byte copy holder with operator new | I |
+| 0x700060e1d8 | constructs a collection via f_70005e9de0 and f_700060e550 | I |
+| 0x700060e394 | second collection constructor via f_70005e9de0 and f_700060e550 | I |
+| 0x700060e550 | allocates aligned storage, reporting MemAlign failure, then f_700060e6ac | C |
+| 0x700060e6c0 | destructor thunk dispatching +0x228 then tail f_700061cd50 | I |
+| 0x700060e724 | allocates a 0x30-byte copy holder with operator new | I |
+| 0x700060e7d4 | destructor thunk dispatching +0x228 then tail f_70006071b0 | I |
+| 0x700060e838 | allocates a 0x30-byte copy holder with operator new | I |
+| 0x700060e8e8 | destructor thunk dispatching +0x228 then tail f_700061ccc0 | I |
+| 0x700060e94c | allocates a 0x30-byte copy holder with operator new | I |
+| 0x700060e9fc | destructor thunk dispatching +0x228 then tail f_7000607090 | I |
+| 0x700060ea60 | allocates a 0x30-byte holder then runs a large copy loop | I |
+| 0x700060f198 | recursively frees a binary tree through +0x0 and +0x8 children | I |
+| 0x700060f1f0 | string-keyed lookup in the +0x8 tree using strcmp and operator new | C |
+| 0x700060f360 | recursively destroys a tree then calls f_7001c1fef0 | I |
+| 0x700060f5c0 | builds a node member by member from JSON values via f_70005ff210 | I |
+| 0x700060f7e0 | copies a member list through f_700060f940 and f_700060fa30 | I |
+| 0x700060f940 | grows a vector: operator new, copies entries, then f_70005eb5ec | I |
+| 0x700060fbf0 | rebuilds a slot array, relinking entries through f_700060fe60 | I |
+| 0x700060fe60 | inserts an entry into the table, growing it with operator new | I |
+| 0x700060ffe0 | constructs a node then copies two vectors via f_7000610150 and f_7000610260 | I |
+| 0x7000610150 | copies a vector of 8-byte elements with operator new and f_7000610248 | I |
+| 0x7000610260 | grows a vector: counts elements, operator new, copies, frees old | I |
+| 0x7000610580 | initialises a small struct, clearing +0x1 and +0x4 and its +0x10 vector | I |
+| 0x7000610930 | constructs a Lights collection through f_70006105f4 and operator new | I |
+| 0x7000610d20 | property walker over float, int32, bool, Vec2, Vec3 and Vec4 attributes | C |
+| 0x700061139c | visits an int32 property, reading the class at +0xd08 | C |
+| 0x7000611590 | walks all six attribute types and snaps values via f_70005f43e0 | C |
+| 0x7000611b80 | visits a float property through f_7000601320 | C |
+| 0x7000611d70 | editor property walker over the six attribute types | C |
+| 0x70006123bc | visits a bool property, reading the class at +0xd08 | C |
+| 0x70006125b0 | walks all attribute types when the +0x60 pointer is set | C |
+| 0x7000612c1c | visits a Vec2 property, reading the class at +0xd08 | C |
+| 0x7000612e10 | largest walker, 528 lines over the six attribute types | C |
+| 0x70006135fc | visits a Vec3 property, reading the class at +0xd08 | C |
+| 0x70006137f0 | property walker used by texture and asset loads, six types | C |
+| 0x7000613fcc | visits a Vec4 property with 136 inline ops | C |
+| 0x70006142a0 | largest walker: 585 lines over the six attribute types | C |
+| 0x7000614b7c | visits a Mat44 property through f_700061ad00 | C |
+| 0x7000614d70 | compares sixteen floats at +0x0 to +0x3c, returning 1 when equal | I |
+| 0x7000614e80 | property walker that exits early when +0x60 is null | C |
+| 0x70006155dc | visits a YOBB property through f_700061b1a0 | C |
+| 0x7000615840 | walks properties then writes back through f_70005f4380 | C |
+| 0x7000615e94 | visits a FluxHandle property through f_7000600dc0 | C |
+| 0x700061693c | visits a FluxLabel property via f_7000549e00 | C |
+| 0x7000616b30 | switches on the type at +0x4 then walks six attribute kinds | C |
+| 0x700061735c | destructor thunk dispatching +0x228 then tail f_700061ccc0 | I |
+| 0x70006173b0 | allocates a 0x28-byte copy of the +0x20 member | I |
+| 0x7000617460 | string-keyed label lookup using strcmp, inserting a new entry | C |
+| 0x7000617680 | attribute getter for an int32 member via f_700061ca00 | C |
+| 0x7000617a20 | attribute getter for a float member via f_700061ca00 | C |
+| 0x7000617dc0 | attribute getter for a bool member via f_700061ca00 | C |
+| 0x7000618160 | attribute getter for a Vec2 member via f_700061ca00 | C |
+| 0x7000618500 | attribute getter for a Vec3 member via f_700061ca00 | C |
+| 0x70006188b0 | attribute getter for a Vec4 member via f_700061ca00 | C |
+| 0x7000618c60 | attribute getter for a Mat44 member via f_700061ca00 | C |
+| 0x7000619040 | attribute getter for a YOBB member via f_700061ca00 | C |
+| 0x7000619450 | attribute getter for a FluxHandle member via f_700061ca00 | C |
+| 0x7000619860 | attribute getter for a FluxLabel member via f_7000549e00 | C |
+| 0x7000619b00 | guarded one-time initialisation of the static table at +0x410 | C |
+| 0x7000619c20 | reads a member from JSON through f_700061ba90 | I |
+| 0x7000619da0 | writes a member to JSON through f_700061b870, returns +0x428 | I |
+| 0x7000619fb0 | reads a member from JSON through f_700061ba90 | I |
+| 0x700061a150 | writes a member to JSON through f_700061b870, returns +0x438 | I |
+| 0x700061a380 | reads a member from JSON through f_700061ba90 | I |
+| 0x700061a540 | writes a member to JSON through f_700061b870 | I |
+| 0x700061a700 | reads a member through f_70005dd630 | I |
+| 0x700061a890 | writes a member through f_70005dd430, returns +0x498 | I |
+| 0x700061ab40 | reads a member through f_700061bda0 | I |
+| 0x700061ad90 | reads a member through f_700061c370 | I |
+| 0x700061af50 | writes a member through f_700061c1b0, returns +0x4c8 | I |
+| 0x700061b230 | reads a member using f_700061c780 and f_700061ba90 | I |
+| 0x700061b3d0 | writes a member using f_700061c5c0 and f_700061b870 | I |
+| 0x700061b570 | reads a member through f_700061bf60 | I |
+| 0x700061b6f0 | reads a member through f_700061bda0 with a formatted helper call | I |
+| 0x700061ba90 | numeric conversion using pow, then f_700061bc54 | C |
+| 0x700061bf60 | number formatter via f_700061c0d0 and f_700001331c | I |
+| 0x700061c370 | formatter variant calling f_700061c4e0 and f_700001331c | I |
+| 0x700061c780 | reads a thread-local int32 through tpidr and f_700061c8f0 | I |
+| 0x700061ca00 | builds a single-value attribute descriptor through Method_Attribute | C |
+| 0x700061cb60 | builds a two-value attribute descriptor through Method_Attribute | C |
+| 0x700061d514 | draws an ImGui editor row for a DELETED object | C |
+| 0x700061dfbc | zeroes a 0x18-byte sub-object then tail-calls f_70005f7220 | I |
+| 0x700061dfe8 | initialises a small object: vtable pointer at +0x0, zero byte at +0x8 | I |
+| 0x700061e0a4 | allocates a node with operator new and constructs it via f_700061e288 | I |
+| 0x700061e200 | destroys a small object: installs vtable then frees the +0x8 buffer | I |
+| 0x700061e288 | constructs a node: zeroes +0x0, calls f_700061efe0, clears +0x58 | I |
+| 0x700061e2e0 | walks and frees the node's child containers | I |
+| 0x700061e4d4 | allocates a 0x18-byte entry with f_70005f7a6c and registers it | I |
+| 0x700061e540 | copies an 18-byte record into the destination slot | I |
+| 0x700061e6d0 | frees and rebuilds the child list via f_700061e2e0 and f_700061f1a0 | I |
+| 0x700061ee2c | destructor: installs vtable+0x10 and frees the +0x8 buffer | I |
+| 0x700061eeb8 | constructor using the +0xd08 pool with a scoped lock at +0x8 | I |
+| 0x700061f1a0 | grows and reorders a buffer using memmove plus operator new | C |
+| 0x700061f6c0 | inserts an element: memmove tail then operator new | C |
+| 0x700061f850 | shift-and-insert using memmove and operator new | C |
+| 0x700061fb2c | allocates a node in the +0x660 region and calls f_700061fca4 | I |
+| 0x700061fca4 | starts a coroutine via f_70006406f0 and resets +0x98 | C |
+| 0x700061fe50 | releases a handle via f_70005fb050 after f_7000602130 | I |
+| 0x7000620054 | advances a timer through f_7000627790 and f_7000628540 | I |
+| 0x70006201d0 | converts two indices with f_7000624b60 and multiplies them | I |
+| 0x7000620220 | creates a two-element node array via f_7000624940 and f_700061fb2c | I |
+| 0x70006202c0 | releases the main handle via f_70005fb050 under the +0xd08 pool | I |
+| 0x70006204e0 | checks element count against 1 then appends via f_7000624940 | I |
+| 0x70006205c0 | rebuilds a sub-object through f_7000600e5c and f_70005f0df0 | I |
+| 0x70006208a0 | builds fifteen stack values then calls f_7000626820 | I |
+| 0x7000620d50 | large stack builder storing VS64 15 down to 8, then f_7000626820 | I |
+| 0x7000621350 | requires at least two elements then builds the pair | I |
+| 0x7000621440 | requires at least three elements then builds the triple | I |
+| 0x7000621580 | builds a two-element tuple via f_7000621350, freeing intermediate results | I |
+| 0x7000621680 | builds a three-element tuple via f_7000621440 then frees temporaries | I |
+| 0x7000621850 | converts a two-element tuple into a label pair via f_700061693c | I |
+| 0x7000621a90 | finds the timer object with FindFirstObject and advances it | C |
+| 0x7000621d84 | forwards the +0x0 object to f_7000627240 with a zero argument | I |
+| 0x7000621d94 | finds or inserts converter node, stores it at +0x18 | I |
+| 0x7000621f64 | twin converter get-or-insert through f_70006235a0, node at +0x18 | I |
+| 0x7000622134 | Vec2 attribute conversion via f_7000619b90, reads slot +0xd08 | C |
+| 0x7000622330 | Vec3 attribute conversion via f_7000619f20, reads slot +0xd08 | C |
+| 0x700062252c | Vec4 attribute conversion via f_700061a2f0, reads slot +0xd08 | C |
+| 0x7000622728 | Mat44 attribute conversion via f_700061ad00, reads slot +0xd08 | C |
+| 0x7000622924 | FluxLabel attribute conversion via f_7000549e00, slot +0xd08 | C |
+| 0x7000622b20 | bool attribute conversion via f_7000549fb0, reads slot +0xd08 | C |
+| 0x7000622d20 | hash-map lookup by key, returns 0 on miss | I |
+| 0x7000622e60 | inserts map entry: operator new, __next_prime, f_7000623200 | C |
+| 0x7000623200 | allocates bucket array; bad_array_new_length on bad size | C |
+| 0x7000623460 | second hash-map lookup, returns 0 when absent | I |
+| 0x70006235a0 | second map insert: operator new, __next_prime, f_7000623940 | C |
+| 0x7000623940 | second bucket allocation with operator new and size guard | C |
+| 0x70006244b0 | pushes a registry field, then tail-calls f_7000628be0 | I |
+| 0x70006244f0 | tests userdata metatable with f_7000627510, f_7000626ca0, f_7000626410 | I |
+| 0x7000624590 | checks userdata metatable, raises f_7000624650 typeerror on mismatch | I |
+| 0x7000624870 | resolves stack index, tests string, typeerror on failure | I |
+| 0x7000624940 | converts slot via f_7000627240, typeerror when null | I |
+| 0x70006249b0 | converts two slots then tails f_7000623f10 offset 0x3c5 | I |
+| 0x7000624a60 | reads slot, formats via f_7000626fa0, restores vector state | I |
+| 0x7000624ad0 | converts slot to number via f_7000626820 and f_7000626fa0 | I |
+| 0x7000624ec0 | bounds a copy with f_7000624cd0 then memcpy | C |
+| 0x7000624f10 | strlen, bounds check, then memcpy into buffer | C |
+| 0x7000624f70 | reads +0x0/+0x10, pushes via f_70006277d0, f_7000629630 | I |
+| 0x7000625010 | adds x1 to field +0x10 then tails f_7000624f70 | I |
+| 0x7000625020 | loads +0x18, looks up via f_7000627240, copies result | I |
+| 0x70006250e0 | initialises buffer: base +0x20, size 0x2000, owner +0x18 | I |
+| 0x7000625100 | same buffer init, then tails f_7000624cd0 | I |
+| 0x70006253a0 | reads stream +0x8 with getc, resets loader fields | C |
+| 0x70006254c0 | reads count from +0, fread into buffer, checks feof | C |
+| 0x7000625570 | detaches pointer at +0x8 and returns stored +0x0 | I |
+| 0x7000625590 | measures string with strlen then calls f_70006290e0 | C |
+| 0x70006255e0 | tests metatable chain via f_7000628360, f_7000627850, f_7000628000 | I |
+| 0x7000625680 | gets __tostring via f_70006263b0, f_7000628360, f_7000627850 | I |
+| 0x7000625d20 | builds lookup name: strlen, strstr, memcpy, f_70006277d0 | C |
+| 0x7000625ef0 | calls f_7000635e60 then stores via f_7000626380 | I |
+| 0x7000625f40 | branches on x3: allocator f_70005b2da0 else tail f_70005b2f20 | I |
+| 0x7000626080 | checks key via f_7000626820, f_7000627770, f_70006293d0 | I |
+| 0x70006261d0 | calls f_7000629630 and f_7000627510, returns zero | I |
+| 0x7000626230 | reads ci/top/func fields and calls f_7000629e60 | I |
+| 0x7000626310 | loads 32-bit value and tails f_700062a030 (stack overflow) | C |
+| 0x7000626320 | moves stack top down by x2 slots | I |
+| 0x7000626380 | swaps field +0xc0 through object at +0x18, returns old | I |
+| 0x7000626390 | reads +0xd0 of object at +0x18, adds 0x4b0 | I |
+| 0x70006263b0 | maps 1-based index x1 to a stack slot | I |
+| 0x70006263f0 | computes stack slot count: top minus ci->func | I |
+| 0x7000626470 | index2value variant restoring stack via f_7000626410 | I |
+| 0x70006265b0 | writes slot at top, advances +0x10 by 0x10 | I |
+| 0x7000626820 | index2value: ci->func + idx*16, else nilvalue | I |
+| 0x7000626900 | loads 8-byte entry from table at x8+0x80 | I |
+| 0x7000626920 | index2value then tag compared with 0x16 and 0x66 | I |
+| 0x7000626a10 | index2value then tag == 0x13 (float) test | I |
+| 0x7000626ae0 | index2value then numeric conversion via f_700062fb30 | I |
+| 0x7000626bb0 | index2value, tag&0xf, tests range 3..5 | I |
+| 0x7000626ca0 | raw equality of two slots via f_7000630800 | I |
+| 0x7000626df0 | orders two values: equal/less/less-equal dispatch | I |
+| 0x7000626f60 | parses string with f_7000633800 (luaO_str2num), pushes result | C |
+| 0x7000626fa0 | index2value then in-place number conversion f_700062fb30 | I |
+| 0x7000627090 | index2value then conversion through f_700062fc10 | I |
+| 0x7000627180 | index2value then long 223-op type dispatch | I |
+| 0x7000627510 | index2value leaf returning slot or nilvalue (touserdata) | I |
+| 0x70006275e0 | index2value leaf used by thread-checking callers | I |
+| 0x7000627690 | index2value leaf used by __tostring conversion | I |
+| 0x7000627770 | pushes nil: tag 0 at +0x8, top += 0x10 | I |
+| 0x7000627790 | pushes integer-zero slot with tag 3 | I |
+| 0x70006277b0 | pushes float x1 with tag 0x13, top += 0x10 | I |
+| 0x70006277d0 | creates or finds table entry via f_700062bb00/f_700062bd70 | I |
+| 0x70006278e0 | forwards six arguments then calls f_7000633c60 and f_700062cd80 | C |
+| 0x7000627940 | spills arguments to stack, calls f_7000633c60 and f_700062cd80 | C |
+| 0x7000627ac0 | pushes boolean x1 (tag 1), advances top | I |
+| 0x7000627af0 | pushes light userdata x1 (tag 2), advances top | I |
+| 0x7000627b10 | pushes thread value (tag 0x48), compares +0xc8 | I |
+| 0x7000627b40 | takes function at +0x40, calls f_700062f4c0/f_700062f590 | I |
+| 0x7000627c20 | index2value then __index chain f_700062f690/f_700062fdc0 | I |
+| 0x7000627d50 | index2value then field lookup following __index chain | I |
+| 0x7000627eb0 | index2value then f_700062f4c0 lookup with __index chain | I |
+| 0x7000628000 | index2value then raw get via f_700062f690 | I |
+| 0x70006281c0 | index2value then f_700062f690 with 84 hidden ops | I |
+| 0x7000628360 | index2value leaf that returns or pushes a metatable | I |
+| 0x7000628470 | index2value leaf used by a single caller | I |
+| 0x7000628540 | fetches function +0x40, f_700062f4c0(2), tails f_7000628580 | I |
+| 0x7000628580 | walks __newindex chain (tag 0x45), recurses | I |
+| 0x7000628720 | index2value then assignment via f_700062f4c0/f_700062c1f0 | I |
+| 0x70006288a0 | index2value then 276-op set path f_700062ed70/c1f0 | H |
+| 0x7000628d50 | index2value then calls f_700062c070 | I |
+| 0x7000628e60 | builds slot from top and x1, calls f_700062abb0/ab10 | I |
+| 0x70006290d0 | loads value/tag pair then tails f_700062abb0 | I |
+| 0x70006290e0 | calls f_7000639000, f_700062b3f0, f_700062c210 | I |
+| 0x70006291c0 | tests tag 0x46 at ci-8, tails f_700063fe50 | I |
+| 0x7000629200 | compares x1 with 9 then f_7000635980/f_700062cf00 | I |
+| 0x70006293c0 | calls f_7000635040 and returns | I |
+| 0x70006293d0 | index2value then f_700062e630 (invalid key to next) | C |
+| 0x70006294b0 | checks two arguments, guards length with f_7000630ab0 | C |
+| 0x7000629560 | index2value then length via f_7000630db0 (get length of) | C |
+| 0x7000629630 | reads +0x18 then +0x8, stores into x1 | I |
+| 0x7000629650 | calls f_700062be40 then pushes tagged 0x47 value | I |
+| 0x70006299f0 | index2value then reads upvalue entry x2*8 | I |
+| 0x7000629b80 | index2value then f_700062c2c0 and f_700062c210 | I |
+| 0x7000629e60 | protected execution: setjmp, swaps errorJmp at +0x58 | C |
+| 0x7000629ee0 | grows stack, recurses, reads +0xb8 and +0x38 | I |
+| 0x700062a0c0 | calls f_7000635a00/5a70 then f_7000629ee0, tails f_700062a370 | I |
+| 0x700062a370 | 795-op frame routine, reads +0xc8/+0x40, tails f_7000631130 | H |
+| 0x700062b070 | checks frame +0x40, calls f_700062a370, stores +0xc4 | I |
+| 0x700062b3f0 | reads +0xc4/+0x38/+0xb0, calls f_700062b260/f_70006340d0 | I |
+| 0x700062b620 | compares string objects: lengths at +0x10 then memcmp | C |
+| 0x700062b670 | string hash loop: rotate, xor, add over length | I |
+| 0x700062b6c0 | reads flag +0xa, fills +0xc index, sets +0xa | I |
+| 0x700062b730 | allocates object sized from +0x3c via f_700062bfb0 | I |
+| 0x700062b8b0 | scans 0x350-byte records, stores pointer at +0x530 | I |
+| 0x700062bb00 | allocates small block; memcpy/memcmp; f_700062c050 on failure | C |
+| 0x700062bcd0 | allocates x1+0x19 bytes of type 0x14 | I |
+| 0x700062bd20 | unlinks hash node and decrements +0x38 count | I |
+| 0x700062bd70 | interns string: strcmp/strlen then f_700062bb00 | C |
+| 0x700062be40 | allocates x1+0x28 bytes via f_700062c270/c050 | C |
+| 0x700062c070 | reads flags +0x55/+0x54, tails f_700062c0a0 | I |
+| 0x700062c0a0 | walks table at +0x8 using flags +0x9, stores +0x20 | I |
+| 0x700062c1f0 | links object into free-list head at +0x78 | I |
+| 0x700062c210 | checks +0x55 flag then tails f_700062c0a0 | I |
+| 0x700062c240 | links object into +0xa0 list, sets +0x58 | I |
+| 0x700062c270 | allocates x1 bytes with type x1&0xf via f_700062bfb0 | I |
+| 0x700062c2c0 | decrements refcount +0x8, frees via f_700062bfb0 | I |
+| 0x700062c2f0 | tests udata flag +0xa, runs __gc via f_700062c4a0 | I |
+| 0x700062c3d0 | walks +0x98 finalizer list, tails f_700062c4a0 | I |
+| 0x700062c4a0 | frees object graph via f_700062bd20/ee40/5db0/5860 | I |
+| 0x700062c670 | 536-op collector pass, calls f_700062d220/d940/dc30/dea0 | H |
+| 0x700062cf00 | sweeps strings, sets +0x56, calls f_700062c4a0/c670 | I |
+| 0x700062d210 | loads top-0x20, tails f_700062abb0 (C stack overflow) | C |
+| 0x700062d220 | barrier pass: flags +0x9, strchr scan, recurses | C |
+| 0x700062d940 | reads +0x1a0 pointer, tests tag&3, calls f_700062c0a0 | I |
+| 0x700062da60 | reads flags +0xb, walks grey object fields | I |
+| 0x700062dc30 | iterates fields from +0x88, recurses f_700062d220 | I |
+| 0x700062dea0 | iterates object fields comparing with x2 via f_700062c0a0 | I |
+| 0x700062e050 | scans table +0x55c by index, f_700062bd70/c240 | I |
+| 0x700062e0c0 | resolves metamethod via f_700062f530, sets +0xa bit | I |
+| 0x700062e120 | dispatches on tag values 7 and 5 via f_700062f530 | I |
+| 0x700062e240 | metamethod call setup under f_700062abb0/ab10 guards | I |
+| 0x700062e310 | bitwise operation: tag&0xf dispatch, f_700062f530, f_7000634ef0 | I |
+| 0x700062e5c0 | calls f_700062e310 with x3, returns result | I |
+| 0x700062e820 | table set: allocates via f_700062bfb0, f_700062ee40/eaf0 | I |
+| 0x700062eaf0 | resizes hash array from +0xc count via f_700062bfb0 | I |
+| 0x700062eca0 | array growth: compares x2-1 with +0xc, tails f_700062eeb0 | I |
+| 0x700062ede0 | computes mask 1<<(+0xb), tails f_700062e820 | I |
+| 0x700062ee00 | creates 0x38-byte table type 5, zeroes fields | I |
+| 0x700062ee40 | grows array part: reads +0x20/+0xb/+0x18, f_700062bfb0 | I |
+| 0x700062f320 | metamethod slot: tag&0x3f, index x8*0x20, uses frexp | C |
+| 0x700062f4c0 | index2value then returns array slot x1-1 | I |
+| 0x700062f530 | computes key mask from +0xb, clears bits in +0xc | I |
+| 0x700062f590 | tests key tag 4, calls f_700062f320/f_7000630800 | I |
+| 0x700062f690 | tag&0x3f range check then f_700062fc10/f_700062f320 | I |
+| 0x700062f8a0 | walks array part from +0xc/+0x10 looking for value | I |
+| 0x700062fb30 | numeric conversion via f_7000633800, tag 0x13 path | C |
+| 0x700062fc10 | string/number conversion: tag 3 path, f_7000633800 | C |
+| 0x7000630130 | string less-than: strcoll/strlen, f_700062e5c0 fallback | C |
+| 0x7000630480 | string less-equal: strcoll/strlen, f_700062e5c0 fallback | C |
+| 0x7000630f60 | shifts x0 by x1 with negative-direction handling | I |
+| 0x7000630f90 | concatenation: reads +0x20/+0x28, f_7000630ab0 length guard | C |
+| 0x7000633360 | classifies byte value against 8 and 0x80 bounds | I |
+| 0x70006333e0 | rounds x0 up to a multiple of 8 | I |
+| 0x7000633400 | indexes byte table at +0x770 by x0-1 | I |
+| 0x7000633450 | arithmetic dispatch on tag 0xd using pow and fmod | C |
+| 0x70006340d0 | spills four args then calls f_7000633c60 (Lua) | C |
+| 0x70006342b0 | restores frame +0x28 from flag +0x42, sets +0xc8 | I |
+| 0x7000634320 | error raise: builds message, compares +0x20 with self | I |
+| 0x7000634e80 | converts tag 3 value and calls f_7000634ba0 | C |
+| 0x7000635040 | computes error site from +0xb0 and call stack | I |
+| 0x70006350a0 | traceback builder: reads +0xc0/+0xc8, calls f_700062a240 | I |
+| 0x70006355b0 | allocates upvalue object, type 0x26, sets +0xa | I |
+| 0x70006355f0 | allocates stack object with memset, type 6 | C |
+| 0x7000635650 | returns early unless +0xa set, else frees via f_700062bfb0 | I |
+| 0x70006356d0 | checks +0x40 list head against x20, calls f_700062bfb0 | I |
+| 0x7000635790 | walks call frames from +0x40, frees via f_700062bfb0/c210 | I |
+| 0x7000635860 | frees object data at +0x38 sized from +0x18 | I |
+| 0x7000635920 | returns savedpc from frame +0x50 when +0x24 set | I |
+| 0x7000635980 | moves a TValue pair between stack regions | I |
+| 0x70006359b0 | allocates 0x48-byte object, sets tag +0xa | I |
+| 0x7000635a00 | detaches +0x18 pointer and frees it | I |
+| 0x7000635a70 | detaches pointer +0x18 from object at +0x20 | I |
+| 0x7000635af0 | checks +0x18 refcount, calls f_700062cd80/bfb0/5bf0 | I |
+| 0x7000635bf0 | allocates 0x280-byte state, links at +0x8 | I |
+| 0x7000635db0 | calls f_7000635790 then frees +0x38 via f_700062bfb0 | I |
+| 0x7000635e60 | seeds from time(), locks via f_700062b670, f_7000629e60 | C |
+| 0x7000635fd0 | state init: calls f_7000635bf0, ee00, e820, eca0, e050 | I |
+| 0x70006360b0 | calls f_7000635790/c3d0, tails f_70006340d0 | I |
+| 0x7000636580 | reads +0x10 and tails f_7000636590 (lexical element too long) | C |
+| 0x70006366d0 | creates token object, stores pointer at +0x10 | I |
+| 0x7000636800 | token/parser step, 1972 hidden ops, calls f_7000636860 | H |
+| 0x7000638530 | calls f_7000636860 with x0+0x28, stores +0x20 | I |
+| 0x7000639010 | copies text block with memcpy | C |
+| 0x7000639b60 | parses function body: f_70006355f0, a190, ee00, 5820 | I |
+| 0x7000639ea0 | parses statement list, 2105 hidden ops, f_700063d5d0/b320 | H |
+| 0x700063c3c0 | parses expression: f_7000636800/daf0/e490/e4b0/d440 | I |
+| 0x700063c660 | looks up instruction: +0x34 index into +0x50 table | I |
+| 0x700063c690 | parses expression statement: f_700063e470/6800/daf0/edc0 | I |
+| 0x700063c930 | checks token 0x124 then f_7000636800/ca00/daf0/edc0 | I |
+| 0x700063ca00 | closes upvalue list via f_7000639d70 (upvalues) | C |
+| 0x700063cb70 | parses call arguments: f_700063b660/6800/df50 | I |
+| 0x700063cd50 | resets token index +0x10, calls f_7000636580/cd60 | I |
+| 0x700063cda0 | parses block, tracks labels via f_700063a080/b320 | I |
+| 0x700063d080 | parses assignment/expression: f_700063dce0/daa0/df50/d3a0 | I |
+| 0x700063d3a0 | builds instruction word (x1<<6)/0x800000 and tail-calls emitter f_700063d8e0 | I |
+| 0x700063d5f0 | copies line number +0x20 into +0x24, tail-calls f_700063d880 | I |
+| 0x700063d880 | packs jump instruction (x2<<6)+0x40 and stores it at +0x20 | I |
+| 0x700063d9e0 | checks constant index against 0x40000, emits (x1<<6) operand | I |
+| 0x700063daf0 | sets tag bit 0x40 on an expression copy, calls f_700063db30 | I |
+| 0x700063dca0 | fills expression descriptor (kind 2, 0x13) and calls f_700063db30 | I |
+| 0x700063dda0 | maps token kind 0xe/0xd to 0xc and stores sub-opcode 7 | I |
+| 0x700063de10 | switches on expression kind (x8-8 <= 6) and emits opcodes | I |
+| 0x700063e470 | compares token kind 9 and +0x10 fields, then tails f_700063e360 | I |
+| 0x700063e490 | compares +0x10 fields and tails f_700063de10 or f_700063e360 | I |
+| 0x700063e4b0 | calls f_700063de10 when +0x10 matches, returns flag 0x100 | I |
+| 0x700063e5f0 | switches on token kinds 0xa/0x9 calling f_700063dff0 and f_700063e4b0 | I |
+| 0x700063edc0 | copies byte +0x8 to +0xa, calls f_700063e4b0, writes +0x8 | I |
+| 0x700063f1a0 | compares descriptors at +0x10 then calls f_700062fc10 and f_7000633450 | I |
+| 0x700063fa60 | calls f_700063e4b0 then stores x4 at [x8-4] | I |
+| 0x700063fb90 | stores x1 into the 32-bit array at [x0]+0x48 index +0x20 | I |
+| 0x700063fbb0 | divides x2-1 by 100 (magic 0x51eb851f), stores byte +0x3c | I |
+| 0x700063fc60 | packs B operand (x11<<23) into the code array [x8+(x9<<2)] | I |
+| 0x700063fe50 | loads a record based at +0x24 and calls f_7000640050 | I |
+| 0x7000640050 | iterates records while [x2+0x18] is set, calling f_70006405b0 | I |
+| 0x70006405b0 | returns 1 when LD8[x0+0x8] equals 4, else 0 | I |
+| 0x7000640a80 | checks arg 1 via f_7000624870, fileresult f_7000625120, returns count-1 | I |
+| 0x7000640b10 | checks integer arg 2 via f_7000624c10, returns 1 | I |
+| 0x7000640c00 | checks arg 1, calls f_70006279e0 and f_70006277b0, returns 3 | I |
+| 0x7000640c60 | arg checks then f_7000624870 and the error helper f_7000625120 | I |
+| 0x7000640ee0 | checks args 1-2 and returns 3 values via f_7000626410 | I |
+| 0x7000640ff0 | checks arg 1 then pushes through f_7000627ac0 and f_7000628f00 | I |
+| 0x7000641230 | checks args 1 and 2, pushes via f_7000627ac0, returns 1 | I |
+| 0x70006412e0 | f_70006249b0(1,5) with arg 2 check, then f_7000628000 | I |
+| 0x7000641330 | f_70006249b0(1,5) then pushes via f_70006288a0 | I |
+| 0x7000641720 | converts arg 1 to a string with luaL_tolstring (f_70006257d0) | C |
+| 0x70006417c0 | reads arg count then f_70006249b0(2,6), returns count-2 | I |
+| 0x7000641880 | returns f_70006263f0() minus 1 | I |
+| 0x70006418a0 | checks integer arg 2, pushes x0+1 via f_70006277b0, returns 0 | I |
+| 0x70006419e0 | branches on arg count vs 2, pushes via f_7000627ac0, returns 1 | I |
+| 0x7000641d50 | gets object length via luaL_len (f_7000625760), compares with 1 | C |
+| 0x7000641e70 | wraps f_7000642030 after a f_7000624940 argument-range check | I |
+| 0x7000642030 | builds a package path string with strlen, strchr and f_7000627240 | C |
+| 0x7000642a10 | validates Lua 5.4 core via luaL_checkversion_(127.0, 0x88) | C |
+| 0x7000642a70 | f_70006249b0(1,6) then f_7000635af0, returns 1 | I |
+| 0x7000642b80 | converts via f_7000627b10 then pushes with f_7000627ac0 | I |
+| 0x7000642c90 | f_70006249b0(1,6), f_7000635af0 and f_70006279e0, returns 1 | I |
+| 0x7000642d00 | coroutine.yield: tails lua_yield (f_700062b1d0) with arg count | C |
+| 0x7000642d30 | calls f_700062b1c0 then pushes its result with f_7000627ac0 | I |
+| 0x7000642e80 | coroutine.resume: pushes key 0xffff0000b9d7 and tails f_70006293c0 | I |
+| 0x7000642f20 | version-checked wrapper that tails f_7000624030 | I |
+| 0x7000643240 | wrapper over f_7000628720 and f_7000628680 after f_70006263f0 | I |
+| 0x7000643e60 | sort comparator helper: f_7000627180 after f_7000626820 type check | I |
+| 0x70006450f0 | scans a decimal number with getc into a size-checked buffer | C |
+| 0x7000645230 | scans a hex numeral with isxdigit and getc | C |
+| 0x70006464a0 | checks args at frame +0x18 then calls f_7000629650 | I |
+| 0x7000646a60 | checks arg 1 at +0x18 and pushes it with f_70006277b0 | I |
+| 0x7000646aa0 | lowercases a string through tolower and f_7000625010 | C |
+| 0x7000646cb0 | copies arg 1 into the buffer at +0x18 via f_7000625100 | I |
+| 0x7000646d40 | checks two integers with f_7000624b60 and f_7000624c10, pushes result | I |
+| 0x7000646e30 | uppercases a string through toupper and f_7000625010 | C |
+| 0x7000647e40 | calls f_7000624ec0 and returns 0 | I |
+| 0x7000648cc0 | classifies a pattern char with tolower, isalnum, ispunct, iscntrl | C |
+| 0x70006498d0 | checks arg 1 through f_7000627090 and pushes with f_70006277b0 | I |
+| 0x7000649950 | math.acos: acos(arg 1) pushed by f_7000627790 | C |
+| 0x7000649990 | math.asin: asin(arg 1) pushed by f_7000627790 | C |
+| 0x70006499d0 | math.atan: atan2(arg1, arg2 defaulting to 1.0) | C |
+| 0x7000649a30 | integer fast path (f_7000626a10) else pushes number, returns 1 | I |
+| 0x7000649ad0 | math.cos: cos(arg 1) pushed by f_7000627790 | C |
+| 0x7000649b10 | math.deg: multiplies arg 1 by 57.29577951308232 (180/pi) | C |
+| 0x7000649b60 | math.exp: exp(arg 1) pushed by f_7000627790 | C |
+| 0x7000649ba0 | integer fast path via f_7000627090 at +0x1c, else pushes float | I |
+| 0x7000649c10 | integer fast path (f_7000626a10) then numeric push via f_7000627790 | I |
+| 0x7000649db0 | math.fmod: checks two integers and pushes the remainder | I |
+| 0x7000649e00 | math.log: chooses log2, log or log10 from the base argument | C |
+| 0x700064a020 | returns two numeric results after integer test (f_7000626a10) | I |
+| 0x700064a0e0 | math.rad: multiplies arg 1 by 0.017453292519943295 (pi/180) | C |
+| 0x700064a260 | math.randomseed: converts arg 1 and calls srand then rand | C |
+| 0x700064a290 | math.sin: sin(arg 1) pushed by f_7000627790 | C |
+| 0x700064a2d0 | math.sqrt: fp_op_d SQRT on arg 1 then push | C |
+| 0x700064a330 | math.tan: tan(arg 1) pushed by f_7000627790 | C |
+| 0x700064a410 | math.cosh: cosh(arg 1) pushed by f_7000627790 | C |
+| 0x700064a450 | math.sinh: sinh(arg 1) pushed by f_7000627790 | C |
+| 0x700064a490 | math.tanh: tanh(arg 1) pushed by f_7000627790 | C |
+| 0x700064a4d0 | pow: computes pow(arg1, arg2) and pushes it | C |
+| 0x700064a530 | frexp: returns mantissa and exponent from frexp | C |
+| 0x700064a580 | ldexp: ldexp(arg1, checked integer arg2) | C |
+| 0x700064a5d0 | log10: computes log10(arg 1) and pushes it | C |
+| 0x700064ad90 | checks arg 1 then pushes zero via f_70006279e0 | I |
+| 0x700064af80 | version-checked wrapper computing a double then pushing it | I |
+| 0x700064b160 | checks tag 7 on arg 1 then calls f_7000628470 | I |
+| 0x700064b950 | pushes one value via f_7000626730 and returns 1 | I |
+| 0x700064b970 | checks arg 1 then truth-tests via f_7000628360, returns 1 | I |
+| 0x700064b9c0 | checks integers then calls f_70006296b0 with a string buffer | I |
+| 0x700064bbe0 | f_70006249b0(1,7) then f_7000628d50, returns 1 | I |
+| 0x700064c030 | checks 3 args then f_7000629800 for the debug name | I |
+| 0x700064c0c0 | debug traceback: type check then f_7000623ba0 'stack traceback:' | C |
+| 0x700064c1a0 | pushes registry key 0xffff0000b9d8 via f_70006281c0 | I |
+| 0x700064c410 | zeroes +0x0, constructs the +0x20 sub-object via f_700064ea60 | I |
+| 0x700064c470 | destroys the +0x20 sub-object then releases the pointer at +0x18 | I |
+| 0x700064c6c0 | when flag +0xcd and pointer +0x8 set, calls f_70005f6480 and LookAt | I |
+| 0x700064d100 | compares two objects and swaps the pointer stored at +0x0 | I |
+| 0x700064d230 | looks up the object at +0xf48 then calls f_7000609b70 and f_700064d100 | I |
+| 0x700064d314 | registers four Method_Broadcaster callbacks and builds object at +0xe0 | C |
+| 0x700064de28 | vtable factory allocating a 0x10-byte object with vptr 0x...bf8 | I |
+| 0x700064de64 | vtable method: allocates 0xd0 bytes and constructs via f_700064c410 | I |
+| 0x700064e014 | vtable method allocating a 0x50-byte object (f_700054aabc/a338/a348) | I |
+| 0x700064e1d4 | compares objects at +0x20 and frees on mismatch | I |
+| 0x700064e318 | vtable factory allocating a 0x10-byte object with vptr 0x...c78 | I |
+| 0x700064e36c | deleting destructor: releases +0x10 then tails f_70006071b0 | I |
+| 0x700064e3d0 | vtable method allocating a 0x30-byte object | I |
+| 0x700064e480 | deleting destructor: releases +0x10 then tails f_70006104f0 | I |
+| 0x700064e4e4 | vtable method allocating a 0x30-byte object | I |
+| 0x700064e594 | deleting destructor: releases +0x10 then tails f_7000607510 | I |
+| 0x700064e5f8 | vtable method allocating 0x30 bytes and copying from x22+0x8 | I |
+| 0x700064ec20 | strcmp lookup that allocates and returns the object at +0x7d0 | C |
+| 0x700064ef80 | guarded lazy singleton init that tails f_700064f120 | I |
+| 0x700064f034 | guarded lazy init that tails f_700064f134 | I |
+| 0x700064f134 | constructs the +0x90 object with allocator f_7000551f78, tails f_700064f1e0 | I |
+| 0x700064f1e0 | destroys containers owned through +0x88 and frees their memory | I |
+| 0x700064f3e0 | destructor: clears +0x90 via f_70006519cc and frees | I |
+| 0x700064f5d8 | deleting destructor: calls f_700064f3e0 then frees this | I |
+| 0x700064f600 | builds a name with strlen and fills the container at +0x88 | I |
+| 0x700064f8f0 | resizes the +0x88 container through f_700064fb38 under a guard | I |
+| 0x700064fb38 | reallocates a buffer with operator new[] sized from [x0+0x14] | I |
+| 0x700064fcd8 | loads binding data through f_700064fb38 and f_7000650010 | I |
+| 0x7000650010 | copies a block with memcpy while growing the f_7000651b30 vector | C |
+| 0x7000650d70 | searches the +0x90 list, returns entry+0x10 and entry+8 into x2 | I |
+| 0x7000650dc0 | resets state: zeroes +0x10 and clears bit 0 of +0x98 | I |
+| 0x700065112c | constructor: installs vptr at +0x0, zeroes +0x18 and +0xe | I |
+| 0x700065118c | vtable slot 0: sets vptr at +0x0 then tails f_70006511a0 | I |
+| 0x70006511a0 | destroys the object and frees the pointer at +0x0 | I |
+| 0x700065131c | deleting destructor: calls f_700065118c then frees this | I |
+| 0x7000651348 | copies the object into a new[] buffer via f_70006511a0 | I |
+| 0x70006514b8 | resets +0x18 and +0x15 then rebuilds from +0x8 under a guard | I |
+| 0x70006515e8 | when +0x18 is set, releases the +0x30 object via f_70005477d0 | I |
+| 0x700065163c | rebuilds arrays with operator new[] and memcpy, resets +0x18/+0x15 | I |
+| 0x70006519cc | frees the arrays at +0x0 and +0x8 and clears them | I |
+| 0x7000651b30 | vector reallocation: operator new, memset, bad_array_new_length guard | C |
+| 0x7000651f40 | tests f_7001825e00 and returns 0x3e8 or a byte flag | I |
+| 0x7000651f98 | tests a flag via f_700185bc80/f_7001825e00, returns 0x3e8 | I |
+| 0x700065236c | clears structs at +0x0, +0x4b4 and +0x968, zeroes +0x12d0 | C |
+| 0x70006523a8 | validates a value <= 3 into *x2, returns 1 | I |
+| 0x70006523dc | validates a value <= 3 into *x2, returns 1 | I |
+| 0x7000652410 | validates a value <= 3 into *x2, returns 1 | I |
+| 0x7000652444 | validates a value <= 3 into *x2, returns 1 | I |
+| 0x7000652480 | walks a list calling f_70017c26c0 and f_70018443e8 per entry | I |
+| 0x70006526ac | clears *x1 then tail-calls f_70017c26c0 | I |
+| 0x70006526d0 | loops up to 0x21c entries, clearing each via f_70017c26c0 | I |
+| 0x700065272c | clears *x1 then tail-calls f_70017c2674 | I |
+| 0x7000652740 | walks entries via f_70017c257c testing their byte flags | I |
+| 0x70006529e0 | returns 1 unless the f_70017c257c byte is zero | I |
+| 0x7000652a00 | returns 1 when (f_70017c254c()-1)&0xff exceeds 2 | I |
+| 0x7000652a28 | returns 1 when (f_70017c254c()&0xfe) equals 2 | I |
+| 0x7000652a4c | reads flag byte +0x337 then runs the large rebuild path | I |
+| 0x7000654314 | calls f_70018c1870 then loads floats 1.6 and 0.4 | I |
+| 0x7000655210 | loops over entries through f_70017c25ac and f_70017c25dc accessors | I |
+| 0x70006552a8 | loops clearing entries with f_70017c2568 and f_70017c26c0 | I |
+| 0x7000655334 | validates a player position, calls f_7000655210 and f_7000655430 | C |
+| 0x7000655430 | walks the list hanging off +0xda8 calling f_70018263f8 | I |
+| 0x7000655670 | sets the attribute at +0x200 with bounds 0x0a..0x63 | C |
+| 0x7000655870 | queries an attribute value using flag +0xa2 and f_70006b3cd0 | I |
+| 0x7000655990 | reads byte +0x334 and dispatches to f_7000655b5c or f_7000655ccc | I |
+| 0x7000655af0 | indexes byte tables at +0xf14 for x0<=7, else +0x210 | I |
+| 0x7000655b5c | loads constants 0xf, 4 and 2 around f_70018c16b0 | I |
+| 0x7000655c5c | compares two values via f_70017c2534 and returns min or max | I |
+| 0x7000655e50 | builds a large record: memset then f_7000663230 and f_7000662f70 | I |
+| 0x700065638c | tests 16-bit field +0x27c against 0xc8, calls f_7000715b9c | I |
+| 0x7000656490 | returns 1 when LD16[x0+0x27c] is at least 0xc8 | I |
+| 0x70006564b0 | divides by 100 (magic 0xc28f5c29) after f_70018c1360 | I |
+| 0x7000656600 | counts up to 0x21c entries through f_70017c26c0 | I |
+| 0x7000656670 | appends an entry at [x19+(x24<<2)+4] when index <= 3 | I |
+| 0x70006567c0 | large driver of f_70018c16b0 and f_70018c1870 attribute updates | I |
+| 0x7000657028 | computes a table delta from byte +0x334 through the +0xf44 table | I |
+| 0x7000657100 | memsets the 0x21c0-byte table then rebuilds entries via f_7000652740 | I |
+| 0x7000657318 | reads 7-bit field +0x76, multiplies by a float, truncates | I |
+| 0x70006573bc | compares float fields at +0x8 of two objects, returns an ordering | I |
+| 0x7000657410 | clears flags at +0xc20 then calls f_70006575c0 | I |
+| 0x70006575c0 | guards x0<=0x1d then memsets and rebuilds entries | I |
+| 0x7000657800 | loads a record set via f_700076c360 and f_70018c1870 | I |
+| 0x7000657ad0 | iterates and clears entries via f_70017c26c0 and f_70017c257c | I |
+| 0x7000657b9c | returns 16-bit table value at [x8+(x9<<1)], default 0xffff | I |
+| 0x7000657be0 | computes an index into the +0xc40 table for x1<=0x1d | I |
+| 0x7000657c50 | tests a +0xc40 table value against 0xc8, returns 0 or 1 | I |
+| 0x7000657cc4 | indexes byte tables at +0xf54 (x0<=7) else +0x20f | I |
+| 0x7000657d30 | resolves a record via f_7000658704/f_7000658730 and f_7001863a4c | I |
+| 0x7000657ea0 | fetches a record with f_7000657d30 and clamps negative to 0 | I |
+| 0x7000657f88 | like f_7000657ea0: fetches with f_7000657d30 and clamps at 0 | I |
+| 0x7000658044 | subtracts the byte at [+0xca8] from f_7000658080, clamps at 0 | I |
+| 0x7000658080 | computes a rating via f_7001843d4c, f_700183bacc, f_7001844250 | I |
+| 0x7000658174 | wraps f_70006581cc and clamps the result at 0 | I |
+| 0x70006581cc | computes a clamped rating using f_7000657d30 and f_700065885c | I |
+| 0x70006582e0 | fills a player record: name at +0x50, strcmp lookups, +0x8c store | I |
+| 0x7000658668 | maps a value in 0xf..0x16 to 2 using f_7000658730 | I |
+| 0x7000658704 | bitmask test on 0x80000000003fffff shifted by x0&63 | I |
+| 0x7000658720 | returns 1 when x0 is in 0x0c..0x0e | I |
+| 0x7000658730 | range test returning 0 only for a small range above 0x16 | I |
+| 0x7000658768 | bitmask test on a 64-bit pattern shifted by x0&63 | I |
+| 0x700065878c | bitmask test: 1 when x0>=0x40 and the high bit is set | I |
+| 0x70006587a8 | reads the pointer at +0x0 and resolves it via f_70017d2cc8 | I |
+| 0x700065885c | derives a value from f_700183bb44 and f_700183bb94 | I |
+| 0x7000658994 | computes a score through six f_700183b* helpers | I |
+| 0x7000658af0 | reads LD16 at +0x98 and resolves the player via f_70017d2cc8 | I |
+| 0x7000658ba0 | early-outs via f_70006b3748 then resolves the pointer at +0x0 | I |
+| 0x7000658c4c | large routine calling f_70006ba398, f_70006ba424 and f_700185a080 | I |
+| 0x70006591b8 | classifies x0 by three range tests, returning x9, x10 or x11 | I |
+| 0x70006591e8 | null-guarded call to f_700183aad4 with out-slot, returns 0 | I |
+| 0x7000659254 | guarded helper forwarding to f_700180ef20, f_700180f368, f_70018450e8 | I |
+| 0x70006592fc | text parse loop writing byte 0xb to +0x22 via f_700185be70 | I |
+| 0x700065993c | calls f_700183e8e0 with 0xb then truncates a float | I |
+| 0x70006599b0 | parse loop using f_700185be70, multiplies a float then truncates | I |
+| 0x7000659d0c | guarded routine calling f_7000745e04(9), f_7000744e84, f_7000744ef0 | I |
+| 0x7000659f2c | large text parser looping via f_700183aad4 and f_70006599b0 | I |
+| 0x700065a750 | guarded parse step calling f_700183aad4 and f_700185be70 | I |
+| 0x700065a980 | parses text via f_70018260f0, f_7000745e04 and f_7001824b74 | I |
+| 0x700065af70 | dispatches to f_70006592fc and f_7000659f2c after setup | I |
+| 0x700065b36c | calls f_700180eef0 then f_700180ef50 when a flag is set | I |
+| 0x700065b3a0 | large parser calling f_700065a980 and f_700065de6c | I |
+| 0x700065bb64 | table lookup on x1, returns byte at result+0x2d | I |
+| 0x700065bddc | table lookup on x1 range, returns 16-bit field at +0x42 | I |
+| 0x700065c03c | null-guarded wrapper calling f_700183aa1c then f_700065bb64 | I |
+| 0x700065c088 | null-guarded wrapper calling f_700183aab0 then f_700065bddc | I |
+| 0x700065c0e0 | loops a container calling f_700183aa1c and f_700065bb64 | I |
+| 0x700065c1f0 | counts entries by looping f_700183aa1c over a container | I |
+| 0x700065c26c | builds records via f_700076d884, f_700076d904 and f_700076d980 | I |
+| 0x700065c824 | large record builder calling f_700076d884, f_700076d930 and f_700183aab0 | I |
+| 0x700065d0e0 | copies fields from byte table +0x52a into +0x0 and +0x54 | I |
+| 0x700065d250 | guarded string parse via f_700183ac6c and f_700183e8e0 | I |
+| 0x700065d354 | formats a float through f_700183e8e0 and f_700183eafc | I |
+| 0x700065d89c | formats a value via f_700183e8e0 and f_700183eafc | I |
+| 0x700065ddf0 | iterates a container counting entries via f_700183aa1c | I |
+| 0x700065de6c | passes obj+0x760 to f_700181a7e8 then f_700065dec0 | I |
+| 0x700065dec0 | guarded field copy calling f_700183aa1c with a stack slot | I |
+| 0x700065dfc0 | reads count at obj+0x798, loops calling f_700183aa1c | I |
+| 0x700065e0dc | builds text in a stack buffer via f_700065e484, returns length | I |
+| 0x700065e484 | writes 16-bit terminator at x3 then fills via f_700183aa1c | I |
+| 0x700065e5c0 | checks flag byte at +0x990, tail-calls f_700183aa1c with 0x13 | I |
+| 0x700065e664 | reads setting 0x13 via f_7001824b74, tests it against 1 | I |
+| 0x700065e6c8 | calls f_7001813b04 then f_700065d354, returns empty flag | I |
+| 0x700065e708 | accumulates 16-bit fields at +0x4 and +0x8 into +0x52 | I |
+| 0x700065e9e4 | table lookup on x0, returns 32-bit entry from table +0x583 | I |
+| 0x700065eadc | table lookup on x0-0x4, returns 32-bit entry | I |
+| 0x700065ebb4 | table lookup on x0, returns 32-bit field at +0x4 | I |
+| 0x700065ebd8 | table lookup on x0-0x18, returns 32-bit field at +0xc4 | I |
+| 0x700065ec00 | loops calling f_7001819dc0 and returns its result | I |
+| 0x700065ec80 | loops f_7001819dc0 and returns a comparison flag | I |
+| 0x700065ecf0 | iterates calling f_7001819dc0, returns accumulated count | I |
+| 0x700065ed58 | switches on x0 and 0xfc, calls f_7001825110, table +0x578 | I |
+| 0x700065efb0 | byte table lookup at +0xdc8 for x0 at most 3, compares 0x1e | I |
+| 0x700065eff0 | reads setting 1, then copies via f_700185c420 and f_700076bd10 | I |
+| 0x700065f120 | calls f_7001819dc0 then f_700181a678 with a stack slot | I |
+| 0x700065f168 | reads pointer at +0x970 then calls f_7001819dc0 | I |
+| 0x700065f1b4 | calls f_7001819dc0 and returns byte at result+0x10 | I |
+| 0x700065f1f4 | reads +0x970 byte, calls f_7001819dc0 and f_700181a678 | I |
+| 0x700065f248 | tests mode 0x18, tail-calls f_700065f590 with a byte | I |
+| 0x700065f2e0 | iterates a container via f_7000deb60c and f_7000deab40 | I |
+| 0x700065f590 | reads table at +0x518, iterates with f_7001819dc0 | I |
+| 0x700065f868 | calls f_7000d74ba4 then reads table at +0xdd0 | I |
+| 0x700065f8e0 | loops calling f_7000d74ba4 and f_7000d7e58c, accumulating | I |
+| 0x700065f9a0 | compares byte x1 with x2, memcpy copies matching record | C |
+| 0x700065fa2c | clears byte at +0x518, tail-calls f_700065f590 with +0x578 | I |
+| 0x700065fa4c | broadcasts byte x0 four times into a 32-bit store | I |
+| 0x700065fa68 | stores byte x1 into table +0xdc8 when x0 at most 3 | I |
+| 0x700065fa88 | calls f_7001819d80 then f_700181a680 on the found entry | I |
+| 0x700065fad0 | reads +0x970 byte, calls f_7001819d80 and f_700181a680 | I |
+| 0x700065fb30 | range-checks x0 at most 0x1d then iterates via f_7000deb60c | I |
+| 0x700065feb0 | tries f_7001819d80 lookups, then f_700065fb30 and f_700065f2e0 | I |
+| 0x700065ffe0 | scans a container via f_7000deb60c comparing strings with strcmp | C |
+| 0x7000660498 | table lookup for x0 at most 0x99, returns masked 16-bit | I |
+| 0x7000660548 | table lookup for x0 at most 0x99, returns the entry | I |
+| 0x7000660600 | copies a record via f_70004b4840 and f_70016aa518 | I |
+| 0x700066086c | returns whether byte at +0x4a is within 1..4 | I |
+| 0x7000660884 | copies a record then calls six per-field copy helpers | I |
+| 0x7000660b10 | looks up obj+0x998 via f_700181c8f8, returns 0 on miss | I |
+| 0x7000660b6c | calls f_700181c8f8 at obj+0x998 then f_700181adb8 | I |
+| 0x7000660c54 | lookup at obj+0x998 via f_700181c8f8, default 0xffff | I |
+| 0x7000660ca4 | lookup at obj+0x998 via f_700181c8f8, default 0xffff | I |
+| 0x7000660cf4 | lookup at obj+0x760 via f_700181aeec, default 0xffff | I |
+| 0x7000660d40 | lookup at obj+0x760 via f_700181aeec, default 0 | I |
+| 0x7000660d8c | lookup at obj+0x760 via f_700181aeec, default 0 | I |
+| 0x7000660de0 | loops calling f_700185d334, accumulating a count | I |
+| 0x7000660e58 | copies three 32-bit fields, zeroes +0x48, calls f_70017cdc24 | I |
+| 0x7000660f68 | copies 16-bit fields then calls f_70017cdc24 | I |
+| 0x7000661000 | field-by-field struct copy zeroing +0x44 and +0x48 | I |
+| 0x70006610fc | copies 16-bit and byte fields from x1 into x0 | I |
+| 0x7000661180 | copies record fields from x1 through +0x1e into x0 | I |
+| 0x7000661234 | copies record fields from x1 through +0x32 into x0 | I |
+| 0x7000661358 | byte-by-byte struct copy from x1 through +0x32 | I |
+| 0x70006614f4 | copies fields then tail-calls f_7001858eec with 0x17 | I |
+| 0x700066172c | copies record then stores f_7001858ecc result at +0x33 | I |
+| 0x70006619ac | copies record fields from x1 through +0x1f into x0 | I |
+| 0x7000661a68 | copies record fields from x1 through +0x1f into x0 | I |
+| 0x7000661b1c | copies record fields from x1 through +0x24 into x0 | I |
+| 0x7000661bf8 | copies fields including 16-bit at +0x1b and byte +0x1d | I |
+| 0x7000661c9c | large record copy through +0x167 using f_7000661358 and f_700066172c | I |
+| 0x70006624c0 | copies record and fills at +0x6b via f_70017cf478 | I |
+| 0x7000662770 | memsets a buffer sized from x1, then calls f_700181ae6c | C |
+| 0x7000662830 | reads pointer at +0x6c0, calls f_700076d18c and f_700076d234 | I |
+| 0x7000662934 | lookup at obj+0x760 via f_700181aeac with out-slot | I |
+| 0x70006629b8 | stores 16-bit x0 into table +0x28e if x0 at most 0x5e | I |
+| 0x70006629d0 | looks up at +0x760 then stores 16-bit at +0x14 | I |
+| 0x7000662a64 | combines values via f_7000711b1c and f_700185bc80 | I |
+| 0x7000662bac | initialises output to 0xffff then fills via f_7000742c70 | C |
+| 0x7000662d4c | range-checks x1 in 1..5 then tail-calls f_7000742c70 | I |
+| 0x7000662da0 | sorts records with qsort then rebuilds via f_7000662a64 | C |
+| 0x7000662f70 | memsets then qsorts 0x10-byte records, calling f_7000742c70 | C |
+| 0x7000663190 | range-checks x1, calls f_70006b9da4 and f_7000742c70 | I |
+| 0x7000663230 | qsorts records then calls f_700181ac8c and f_7000742c70 | C |
+| 0x7000663470 | returns x0 when it equals 5, otherwise 0 | I |
+| 0x7000663480 | converts values via f_7000def834 and f_7000742f4c | I |
+| 0x7000663620 | memsets and qsorts a table, calling f_7000742b70 | C |
+| 0x700066373c | reads count at +0x50 then calls f_7000663830 | I |
+| 0x7000663830 | stores x0 through pointer at +0x50, inserts via f_7001838b6c | I |
+| 0x7000663a20 | reads list pointer at +0x68 then calls f_7000663af0 | I |
+| 0x7000663af0 | inserts into list at +0x68 via f_700184e4bc and f_700185c230 | I |
+| 0x7000663cb4 | range-checks entry index and compares 16-bit field at +0x32 | I |
+| 0x7000663d54 | loads pointer at +0x6e0 into out slot, returns nonzero flag | I |
+| 0x7000663d84 | zeroes fields behind pointers at +0x50, +0x68 and +0x58 | I |
+| 0x7000663de0 | iterates list at +0x90, calls f_700185c2a0 and f_700185bc10 | I |
+| 0x7000663ebc | resets three arrays at +0x700, +0x7a8, +0x850 via f_7000663fd0 | I |
+| 0x7000663fd0 | builds record array via f_70007677fc and f_70007679b4 | I |
+| 0x7000664a40 | fills a list via f_700076790c and formats with f_700185bc80 | I |
+| 0x7000664cd8 | checks two pointers then tail-calls f_7000664a40 | I |
+| 0x7000664df0 | compares 32-bit fields at +0xc, else tail-calls f_7000664a40 | I |
+| 0x7000664e3c | writes x1 into x2 when below byte at +0xa0 | I |
+| 0x7000664e70 | writes index x1 into x2 when below byte at +0xa0 | I |
+| 0x7000664ea4 | range check at +0xa0 then tail-calls f_700185d9b0 | I |
+| 0x7000664ee0 | iterates entries calling f_70006ecd80 over the object | I |
+| 0x7000665010 | lookup at obj+0x760 via f_700181aeec, returns 0 if missing | I |
+| 0x70006650b0 | writes pointer from table +0x90 into x1 when x0 at most 0x13 | I |
+| 0x70006650e4 | writes pointer from table +0x90 into x1 when x0 at most 0x13 | I |
+| 0x7000665120 | formats text via f_700185be70 and f_700185c9b0 | I |
+| 0x70006651f0 | zeroes a 0x18-stride array at +0x1380 then memsets 0x1384 | C |
+| 0x7000665230 | large loader calling f_7000665a50 and f_70018491d0 | I |
+| 0x7000665bdc | switches on x0 0/1/2 calling f_70003ff064 and f_700040ce50 | I |
+| 0x7000665cd4 | resets tables via f_70006651f0 then calls f_7000665230 | I |
+| 0x7000665d34 | maps x0 in three ranges to 0, 1 or 2 | I |
+| 0x7000665d70 | memsets the table at +0xe148 then fills it via f_70017d4034 | C |
+| 0x7000665fc0 | initialises +0x4, +0xc, +0x14 then tail-calls f_700183dda0 | I |
+| 0x7000666170 | sums 16-bit counters from tables at +0xfb10 and +0x12000 | I |
+| 0x7000666200 | validates packed word at +0x8 against 0x5c and 0xb7c | I |
+| 0x7000666280 | parses an id into a 16-bit slot via f_7000717a00 | I |
+| 0x700066662c | returns LD32 at x0+0x90+x1*4 when x1 at most 0x1d | I |
+| 0x7000666648 | writes table entry x1 into out slot x3 when in range | I |
+| 0x70006666b0 | returns singleton at +0x350 or constructs it via f_70018263f8 | I |
+| 0x70006666d8 | checks bytes at +0x10f..+0x121 for zero, returns masked | I |
+| 0x70006667dc | returns address x8+0x708 in x2 when x1 at most 0xc7 | I |
+| 0x7000666818 | validates via f_70006666d8 then tail-calls f_70007aa010 | I |
+| 0x70006669a0 | compares byte at +0xa2 between two records | I |
+| 0x7000666a80 | returns LD32 at x0+0x128+x1*4 when x1 at most 0x5c | I |
+| 0x7000666aa0 | qsorts a table at +0x1c000 via f_7001824b74 | C |
+| 0x7000666c50 | switches on LD32[x0+0x10] 1 or 2, calls f_7000715110 | I |
+| 0x7000666d38 | range-checks x1 at most 0x5c then calls f_7001824b74 | I |
+| 0x7000666de0 | fills bytes at +0x108 with 0x01 when x2 equals 0x1e | I |
+| 0x7000667294 | writes index x1 into table +0x128 when x3 equals 0x1e | I |
+| 0x7000667440 | range-checks x1 at most 0x5c and writes table value to x3 | I |
+| 0x70006674f4 | returns LD32 at x0+0x18+x1*4 when x1 at most 0x1d | I |
+| 0x7000667510 | returns whether byte at x0+0x108+x1 is nonzero | I |
+| 0x7000667540 | scans entries comparing 16-bit ids at +0x130 | I |
+| 0x70006675f4 | selects index x1+2 or x2 and writes result to x4 | I |
+| 0x7000667654 | reads 16-bit table entry at +0xfb10 for index at most 0xb | I |
+| 0x7000667688 | validates index against 0x5c then tail-calls f_7000666818 | I |
+| 0x7000667728 | forwards to f_7000666280 and f_7000666818 | I |
+| 0x700066778c | conditionally repairs via f_7000666aa0, then tail-calls f_7000666c50 | I |
+| 0x70006677b8 | compares two records, then calls f_7001843da0 and f_700183bb94 | I |
+| 0x70006678c0 | compares records then tail-calls f_7000665d70 on +0x420 | I |
+| 0x70006679e0 | calls f_70017cd080 then f_7000667aac and f_700181fa4c | I |
+| 0x7000667aac | clamps a value to 0xff while iterating with f_70017cd108 | I |
+| 0x7000667bd0 | calls f_70017cd0c4 then f_7000667aac on the result | I |
+| 0x7000667c10 | sums f_7000667da8(0) and f_7000667da8(1) | I |
+| 0x7000667da8 | looks up an element via f_70017cd0c4 and returns its count | I |
+| 0x7000667fb0 | computes a modulo from the singleton at +0x350 | I |
+| 0x7000668000 | calls f_70017cd080 then f_7000667aac and f_70017cd128 | I |
+| 0x7000668090 | compares name strings at +0x1d8 using strcmp and f_70018bace8 | C |
+| 0x7000668480 | iterates via f_70017cd108 and f_70017cd128 | I |
+| 0x7000668584 | reads 16-bit id at +0x1d6 and calls f_7000715b9c | I |
+| 0x7000668680 | iterates entries via f_70017cd0c4 comparing ids with f_7000715b9c | I |
+| 0x7000668a40 | reads id at +0x1d6, calls f_700065272c and f_7000715b9c | I |
+| 0x7000668ac0 | range-checks x1 at most 0x1d then calls f_700065272c | I |
+| 0x7000668c40 | compares 32-bit fields at +0x8, returns ordering | I |
+| 0x7000668c90 | searches entries via f_70017cd0c4 comparing with f_70017c25c0 | I |
+| 0x7000668ef0 | reads list at +0xd0, iterates with f_70017cd0c4 | I |
+| 0x7000669074 | reads id at +0x1d6 and resolves via f_70018c1360 and f_70018c16b0 | I |
+| 0x70006692b8 | stores x2 at +0x1cc then resolves via f_70006526ac | I |
+| 0x7000669784 | reads id at +0x1d6 and looks up via f_700065272c | I |
+| 0x700066983c | reads id at +0x1d6, calls f_700065272c and f_70017c254c | I |
+| 0x7000669890 | reads id at +0x1d6 then expands a long list via f_70006526ac | I |
+| 0x700066bfac | reads id at +0x1d6 and returns f_700065272c lookup | I |
+| 0x700066c000 | loops entries via f_70017cd0c4 using thresholds 0x5 and 0x9 | I |
+| 0x700066c370 | resets +0x870, stores f_70005748ac result, clears +0x2b6 | I |
+| 0x700066c3a8 | stores f_70005748ac result at +0x878 and clears +0x2b6 | I |
+| 0x700066c3e4 | sets byte to 1 at the pointer held in +0x128 | I |
+| 0x700066c3f8 | multiplies float from +0x118 and truncates to 64-bit | I |
+| 0x700066c46c | calls f_700181a81c on obj+0x998 with a stack buffer | I |
+| 0x700066c4f0 | reads mode 0x13 then formats via f_700185bc80 and f_7001812590 | I |
+| 0x700066c6bc | tests setting 1 for values 0x1e to 0x1f | I |
+| 0x700066c6e0 | tests setting 1 for values 0x81 to 0x83 | I |
+| 0x700066c704 | compares setting 0x13 to 1 then formats via f_700076760c | I |
+| 0x700066c794 | reads setting 0x13, formats via f_70007679b4, returns 1 | I |
+| 0x700066c834 | parses text via f_700183ac6c and compares with f_700185dcb0 | I |
+| 0x700066c9b4 | returns 1 when LD16[x0+0x130] is at least 0x28 | I |
+| 0x700066c9d0 | returns 1 when LD16[x0+0x130] exceeds 0x27 | I |
+| 0x700066c9f0 | null-guarded copy of a string via f_700181a7e8 | I |
+| 0x700066cad0 | copies from table +0xda0 into out via f_700181a7e8 | I |
+| 0x700066cba0 | copies from table +0xda0 into out via f_700181a7e8 | I |
+| 0x700066cc70 | clears field at +0x0 then walks list at +0xda0 | I |
+| 0x700066cdf0 | clears field at +0x0 then walks list at +0xda0 | I |
+| 0x700066cf68 | returns bit 0 of byte at +0x0 via f_7001823640 | I |
+| 0x700066cfac | returns low nibble of byte at +0x0 | I |
+| 0x700066d008 | returns bit 0 of byte at +0x2 | I |
+| 0x700066d04c | returns top two bits of byte at +0x0 | I |
+| 0x700066d090 | returns bits 2-3 of byte at +0x0 | I |
+| 0x700066d0d4 | returns bits 4-5 of byte at +0x0 | I |
+| 0x700066d118 | reads a field through f_7001823610 then f_7001823704 | I |
+| 0x700066d17c | returns 15-bit field at bits 17-31 of +0x0 | I |
+| 0x700066d1c4 | returns 16-bit field at +0x2 | I |
+| 0x700066d204 | looks up value with f_7001823800 into stack slot | I |
+| 0x700066d24c | builds a formatted ordinal string for its caller | H |
+| 0x700066e18c | sets bit 0 in dword at +0x0 | I |
+| 0x700066e1c4 | copies looked-up dword into second object at +0x0 | I |
+| 0x700066e254 | parses text with f_7001824b44 into buffer x1, returns bool | I |
+| 0x700066e340 | returns f_7000651f40(0) count minus one | I |
+| 0x700066e35c | forwards x1..x3 to f_700066e400 after null check | I |
+| 0x700066f1a0 | reads count at +0xc and rebuilds the array | I |
+| 0x700066f324 | resolves pointer at +0x6c0 then calls f_700066f390 | I |
+| 0x700066f390 | validates mode value, raising error 0xd when out of range | I |
+| 0x700066fd04 | calls f_700066cc70 then checks 4-entry range | I |
+| 0x7000670008 | reads a byte via f_700076d18c and dispatches | I |
+| 0x70006700f0 | ensures pointer at +0x350 is allocated, returns 1 | I |
+| 0x7000670200 | tests f_700043b2d8 then updates object via f_70006b3c70 | I |
+| 0x7000670a50 | zeroes 0x2d0 bytes then fills the record | I |
+| 0x7000670ea0 | zeroes 0x2d0 bytes then fills the record | I |
+| 0x700067119c | resolves object at +0xf38 and writes out-param x2 | I |
+| 0x7000671208 | finds entry in container at +0xf38 via f_7000d254e0 | I |
+| 0x7000671270 | loops over list at +0x730 calling f_7000d25870 | I |
+| 0x70006713a0 | scans list at +0x730 with f_7000d25470 lookups | I |
+| 0x70006714b0 | compares name strings with strcmp while scanning entries | C |
+| 0x7000671620 | zeroes buffer then copies strings with f_700184e4bc | I |
+| 0x7000671c80 | maps byte range 0x1d-0x2a to a small code | I |
+| 0x7000671d04 | compares dwords at +0x10 of two objects | I |
+| 0x7000671d20 | zeroes buffer then copies fields from source object | I |
+| 0x7000671ebc | looks up entry in map at +0x760 then f_7000671ef8 | I |
+| 0x7000671ef8 | tests flags 0 and 2, then calls f_7000671fb0 | I |
+| 0x7000671fb0 | builds a record via f_7000671d20 and f_7000672140 | I |
+| 0x70006720c0 | checks two objects, then resolves pointer via f_7000672140 | I |
+| 0x7000672ed0 | walks list via f_700182e374 and f_700182ddb0 | I |
+| 0x7000673210 | clears subobjects with f_70006745d8 then f_70017cee44 | I |
+| 0x7000673660 | clears subobjects via f_7000674694 then rebuilds strings | I |
+| 0x7000673e70 | zeroes 0x1900 bytes then sorts the table with qsort | C |
+| 0x70006745d8 | resets subobjects at +0x48c in 0x30-byte steps | I |
+| 0x7000674694 | resets subobjects at +0xc0c and +0x84c | I |
+| 0x70006747f8 | validates out-param x2 then calls f_700182e278 | I |
+| 0x7000674870 | loops calling f_700182e278, filling a stack array | I |
+| 0x7000674c50 | parses input and writes out-params x2, x3, x4 | I |
+| 0x7000674f9c | parses input and writes out-params x2, x3, x4 | I |
+| 0x7000675318 | validates x2 and stores a pointer into it | I |
+| 0x700067536c | validates x3 and stores index when under limit | I |
+| 0x70006753d0 | compares value with 0x546 then builds result via f_700185bfa0 | I |
+| 0x7000675970 | builds a card record and clears its subobjects | H |
+| 0x7000676320 | collects entries via f_700065272c then sorts with qsort | I |
+| 0x7000676540 | bounds-checks value 0x1e then fills via f_700185ed0c | I |
+| 0x70006767d0 | loops 0x1e entries calling f_700185ecc8 | I |
+| 0x7000676828 | checks bound 0x1d then calls f_700185ecc8 and f_700185ecbc | I |
+| 0x7000676864 | checks bound 0x1 then calls f_700185ed0c | I |
+| 0x7000676b84 | checks bound 0x1d, returns 0 when out of range | I |
+| 0x7000676bf8 | checks bound 0x2 then calls f_700185ed0c | I |
+| 0x7000676edc | checks bound 0x1d then calls f_700185ed0c | I |
+| 0x7000676f50 | checks bound 0x1e then calls f_700185ed0c | I |
+| 0x70006772b0 | zeroes buffer then stores computed fields via f_7001838ed4 | I |
+| 0x70006776b8 | resolves record f_700067e670 then formats via f_7000def834 | I |
+| 0x70006777b4 | resolves record f_700067e670 then fills via f_700067fdc4 | I |
+| 0x7000677860 | checks bound 0x1d then calls f_700185ecc8 | I |
+| 0x70006778bc | checks bound 0x1d then calls f_700185ecc8 | I |
+| 0x7000677920 | iterates x1 array of x2 dwords, returning 0x10 | I |
+| 0x7000678d44 | computes modulo via magic 0x2493 multiply | I |
+| 0x7000678d9c | checks bound 0x1d then calls f_700185ed0c | I |
+| 0x7000679070 | zeroes buffer then fills from f_700067f004 and f_7000691cdc | I |
+| 0x700067933c | maps values 1 to 3 as minus one, else zero | I |
+| 0x7000679350 | compares x0 with 1 then reads via f_700067f004 | I |
+| 0x7000679540 | compares x0 with 1 then reads via f_700067f004 | I |
+| 0x7000679768 | resolves x1 and x2 via f_70006798a0 and f_700067f240 | I |
+| 0x70006798a0 | calls f_7000679350 then walks table with f_700067f004 | I |
+| 0x7000679d9c | maps byte below 3 to x plus 1, else 0 | I |
+| 0x7000679db0 | switches on x0 1 or 2, reads via f_700067db0c | I |
+| 0x7000679f60 | handles x0 equal 2 case via f_700067db0c | I |
+| 0x700067a168 | reads uint16 at [object+0x250] then tail f_700065272c | I |
+| 0x700067a184 | reads uint16 at +0x250 and calls f_700181a81c | I |
+| 0x700067b168 | tail-calls f_700067c2e4 on child at +0x8 | I |
+| 0x700067b170 | tail-calls f_700067c864 on child at +0x8 | I |
+| 0x700067b180 | copies keys with operator new, strncpy and memcpy | C |
+| 0x700067b7a0 | checks dword at +0xfd8 then formats a calendar date | I |
+| 0x700067bdb8 | inserts a tree node via operator new and f_700067bee0 | I |
+| 0x700067bee0 | scans tree comparing keys with memcmp from +0x8 | C |
+| 0x700067c2e4 | recursively frees both tree children then the node | C |
+| 0x700067c334 | inserts a tree node via operator new and f_700067c460 | I |
+| 0x700067c460 | scans tree comparing keys with memcmp from +0x8 | C |
+| 0x700067c864 | recursively frees both tree children then the node | C |
+| 0x700067c8c0 | looks up a key in the tree with memcmp | C |
+| 0x700067d1a0 | checks byte at +0x9 then computes via f_7000437c18 | I |
+| 0x700067d2b8 | compares floats at +0x8, returning -1, 0 or 1 | I |
+| 0x700067d310 | loops 0x1e entries calling f_70017cd2c8 | I |
+| 0x700067d35c | ensures pointer at +0x350 then dispatches on a value | I |
+| 0x700067d900 | clears out dwords x1 and x2, then parses | I |
+| 0x700067db0c | clears out-param then reads through f_70017cd2c8 | I |
+| 0x700067db80 | scans table with f_700185a080 and f_700067f30c | I |
+| 0x700067df30 | compares tag bits 0xf80000000000 then calls f_700067d900 | I |
+| 0x700067e240 | reads container at +0xda8 then calls f_700067d900 | I |
+| 0x700067e500 | reads uint16 at +0x34 of object at +0x350 | I |
+| 0x700067e56c | tests bits 7-8 of uint16 at +0x0 | I |
+| 0x700067e580 | walks entries with f_70017cd2c8, writes via f_700185c420 | I |
+| 0x700067e670 | clears out-param and copies entry fields, 21 callers | I |
+| 0x700067e73c | divides float at +0x8 by 10.0f then compares | I |
+| 0x700067e7d0 | looks up kind 7 and builds record via f_700067eca0 | I |
+| 0x700067eab0 | clears out-param x2 then reads via f_70017cd2c8 | I |
+| 0x700067eb70 | iterates entries calling f_70017cd2c8 and f_70017cd298 | I |
+| 0x700067ec24 | reads uint16 at +0x4 then looks up at +0x760 | I |
+| 0x700067eca0 | compares dword at x1 then resolves via f_700067f7cc | I |
+| 0x700067ede0 | stores uint16 at sp+0x14 then maps via f_700067933c | I |
+| 0x700067f004 | clears out-param x1 then reads via f_70017cd2c8 | I |
+| 0x700067f080 | iterates up to 0x1ff entries in container at +0x6c0 | I |
+| 0x700067f180 | iterates entries via f_70017cd2c8 and f_70017cd26c | I |
+| 0x700067f240 | clears out-param x1 then reads entry fields | I |
+| 0x700067f30c | builds a value with f_7001860228 and f_70018602d8 | I |
+| 0x700067f488 | copies data via f_700068aa30 and f_700073d260 | I |
+| 0x700067f610 | walks entries via f_70017cd2c8, falls back to code 4 | I |
+| 0x700067f7cc | bounds-checks value 0x1d then reads via f_7000772b00 | I |
+| 0x700067f93c | sets uint16 out to 0xffff then scans entries | I |
+| 0x700067fb0c | reads entry via f_7000676b84 then calls f_700067fdc4 | I |
+| 0x700067fdc4 | reads uint16 at +0x4 then builds text via f_700181a7e8 | I |
+| 0x7000680150 | switches on x2 equal 2, fills via f_700067fb0c | I |
+| 0x7000680348 | bounds-checks 0x1d then reads via f_7000773da0 | I |
+| 0x7000680420 | iterates entries via f_70017cd2c8 and f_70017cd26c | I |
+| 0x7000680500 | iterates entries via f_70017cd2c8, counting in x22 | I |
+| 0x70006805b0 | sets bit 0x1000 in dword at x23 | I |
+| 0x7000680890 | iterates entries via f_70017cd2c8, counting in x21 | I |
+| 0x7000680960 | scans entries and reports whether one matched | I |
+| 0x7000680a20 | clears out-param x2 then reads entry fields | I |
+| 0x7000680ad8 | resolves entry at +0x760 then writes via f_700185a080 | I |
+| 0x7000680c20 | memset then scattered dword stores via f_700067eca0 | I |
+| 0x7000681280 | iterates entries calling f_7000681380 per element | I |
+| 0x7000681380 | iterates entries with f_700067fb0c and f_70017cd2c8 | I |
+| 0x700068156c | decodes 7-bit type at bits 24-30, returns 2 for 8 or 0x10 | I |
+| 0x70006815c0 | collects pointers into a stack array, growing it | I |
+| 0x7000681b90 | large scan using f_7000679db0 and f_7000676828 | I |
+| 0x7000682360 | counts entries, returning the count in x20 | I |
+| 0x70006823f0 | builds record via f_7000681380 and f_700067eca0 | I |
+| 0x7000682700 | iterates entries via f_70017cd2c8, calls f_70018c1360 | I |
+| 0x7000682940 | reads container at +0xda8 then resolves entry fields | I |
+| 0x7000682b0c | gets value f_700067eca0 then sets via f_7000680ad8 | I |
+| 0x7000682b80 | packs dword low bits with x8 shifted 17 into x23 | I |
+| 0x7000682f00 | reads entry via f_7000676b84 then calls f_700067fdc4 | I |
+| 0x70006831c0 | ors several flag bits into dword at x19 | I |
+| 0x70006838f0 | reads container at +0xda8 then builds via f_700077a380 | I |
+| 0x70006839f8 | looks up entry f_700067e670 then reads one field | I |
+| 0x7000683a50 | looks up entry f_700067e670 then reads one field | I |
+| 0x7000683ab0 | builds record via f_700067f240 and f_7001837a00 | I |
+| 0x7000683e9c | parses text with f_700183aa74 into a temp slot | I |
+| 0x7000683f54 | computes expf ratio between two looked-up values | C |
+| 0x7000684260 | large record build via f_700076c360 and f_700067eab0 | I |
+| 0x7000684810 | reads entry f_700067e670 then chains f_7000680960 and f_7000682b0c | I |
+| 0x7000684954 | compares an entry field then updates via f_7000682b0c | I |
+| 0x7000684c90 | reads entry and writes via f_7000682b0c with optional x2 | I |
+| 0x7000684e3c | initialises two 0xffff outputs then reads via f_700067e500 | I |
+| 0x7000684ed0 | switches on mode 0x13 then fills via f_7000684e3c | I |
+| 0x70006850a8 | returns a flag from a float compare after f_700076c360 | I |
+| 0x7000685638 | looks up entry and formats via f_7000706648 | I |
+| 0x70006856a8 | resolves via f_700067f240 then tail f_7000685780 with 1 | I |
+| 0x7000685780 | large formatting routine over entries, calls f_70007404f8 | H |
+| 0x700068903c | dispatches through f_700071047c and builds strings with f_700185bf60 | I |
+| 0x7000689310 | switch dispatch to four record handlers | I |
+| 0x70006893c4 | reads byte at +0xa2 then computes via f_700183acb4 | I |
+| 0x70006896d4 | reads byte at +0xa2 then compares byte at +0x2a | I |
+| 0x700068997c | checks pointer then resolves via f_700183acb4 | I |
+| 0x7000689a48 | reads byte at +0xa2 then byte at +0x83 | I |
+| 0x7000689c00 | reads a byte at +0x4 through f_700070d3f0 | I |
+| 0x7000689db0 | reads dword at +0x7c then dispatches f_700068a770 | I |
+| 0x7000689ef4 | builds value via f_7000711dcc then writes f_700185c230 | I |
+| 0x700068a054 | switches on mode 0x13 then updates via f_700068f4dc | I |
+| 0x700068a440 | indexes table at +0x570 and reads byte at +0x3 | I |
+| 0x700068a650 | formats two-value text via f_700071047c | H |
+| 0x700068aa30 | bounds-checks 0x1d then resolves via f_700181ac8c | I |
+| 0x700068ab28 | checks pointer then writes via f_700185be70 | I |
+| 0x700068ac70 | large update over container at +0xeb4 | I |
+| 0x700068b4bc | looks up entry into a temp then calls f_7001825c20 | I |
+| 0x700068b554 | bounds-checks 0x1d and stores pointer into x2 | I |
+| 0x700068b5a0 | reads mode 0x13, calls f_7001825c20 when 3 | I |
+| 0x700068b5ec | returns byte at table+0x13b indexed by x0 | I |
+| 0x700068b614 | reads byte at +0x27, compares with 1 | I |
+| 0x700068b65c | stores bool into byte array at +0x200 indexed by x0 | I |
+| 0x700068b678 | looks up entry then writes via f_70007cf998 and f_70007cf9dc | I |
+| 0x700068b6f0 | starts mode 6 then runs f_700068b7a8 and f_700068bed0 | I |
+| 0x700068b7a8 | sorts collected entries with qsort comparator f_700077a414 | C |
+| 0x700068bed0 | zeroes buffers then runs f_7000888a48 and f_70008b84b0 | I |
+| 0x700068c674 | writes a byte field after f_70007cf940 lookup | I |
+| 0x700068c6f4 | large routine over entries using f_70007cf940, f_70007454f4 | I |
+| 0x700068d130 | bounds-checks 0x1d and 0x20 then calls f_70007cf940 | I |
+| 0x700068d1c8 | calls f_7000745e04 then f_7000744e84 and f_7000744ef0 | I |
+| 0x700068d4f0 | updates entry via f_700076acb0 and f_70007cf9ac | I |
+| 0x700068d780 | writes 3 to byte at +0x27 | I |
+| 0x700068d7b4 | looks up entry then writes via f_70007cf998 | I |
+| 0x700068d8e0 | gathers entries and calls f_700068b7a8 and f_700068bed0 | I |
+| 0x700068db80 | builds list via f_70007cf96c then calls f_700068b7a8 | I |
+| 0x700068e2e0 | maps byte via offsets 0x12, 0xc and 0x6 | I |
+| 0x700068e320 | reads entry then writes via f_70007cfa98 and f_70007cfa68 | I |
+| 0x700068e6a4 | builds record via f_7000770c60 and f_70007711b0 | I |
+| 0x700068e9ac | zeroes a stack pair then calls f_700068ea20 with one arg | I |
+| 0x700068ea20 | large create-player record builder calling f_7000770c60 and f_70007711b0 | H |
+| 0x700068f3e0 | null-checks both arguments then compares strings with strncmp | C |
+| 0x700068f4dc | tests flag from f_70007cf96c and clears object via f_70007cfa30 | I |
+| 0x700068f530 | walks the list at +0x6c0 calling f_70007cf940/998/9dc per entry | I |
+| 0x700068f7d8 | processes two objects through f_70006b682c and f_70006b7f54 | H |
+| 0x700068fa00 | recursively releases a list through children at +0x0 and +0x8 | I |
+| 0x700068fad0 | destroys a vector: (end-begin)/8 count then calls f_700068fc40 | I |
+| 0x700068fc60 | erases vector elements, shifting 0x28-byte records with memmove | I |
+| 0x700068ff20 | loops over entries storing bytes and calling f_70006900d4 | I |
+| 0x70006900d4 | bounds-checks the byte index against 0x11 then tails f_7000691a80 | I |
+| 0x700069061c | calls f_7000770a90 twice then stores the resulting byte | I |
+| 0x7000690700 | memsets the record and fills fields from the table at +0x5f0 | I |
+| 0x70006909d0 | memsets then populates records via f_70006abb1c and f_7000def868 | I |
+| 0x7000690f90 | sorts an array with qsort and logs duplicate assignments | C |
+| 0x700069148c | resets the record at +0x6a0 and stores a byte at +0xa | I |
+| 0x7000691570 | updates a record, calling f_70006b8048 and f_70007404f8 | H |
+| 0x7000691780 | loads two sub-objects by id and appends via f_7001844170 | H |
+| 0x70006918e0 | memsets 0x620 bytes then initialises the sub-tables | I |
+| 0x7000691a80 | reads table pointers at +0x6d0 through +0x6e8 and indexes them | I |
+| 0x7000691bb0 | returns a byte from the table at +0x590, else 9 | I |
+| 0x7000691bd8 | formats a string via f_700068ff20 then returns its length | I |
+| 0x7000691cdc | tests a flag then compares the uint16 from f_70007695b8 | I |
+| 0x7000691d2c | looks up a pointer in the table indexed by the byte | I |
+| 0x7000691ec0 | returns a byte from the table at +0x6a0, else 0 | I |
+| 0x7000691ee8 | calls f_700068ff20 and compares the result with 0x11 | I |
+| 0x7000691f88 | returns a byte from the table at +0x648 for small index | I |
+| 0x7000691fb0 | returns a byte from the table at +0x5f0 for small index | I |
+| 0x7000691fd8 | returns a byte from the table at +0x5f8 for small index | I |
+| 0x7000692000 | compares the counter at +0xf52 and reads the byte table at +0x690 | I |
+| 0x7000692030 | compares the +0xf52 counter and returns an int from +0x698 | I |
+| 0x7000692060 | returns a uint16 from the table at +0x6b0 for small index | I |
+| 0x7000692088 | when the flag is set, tails f_700183b4bc on object+0x490 | I |
+| 0x7000692138 | forwards the child list at +0x8 to destroy helper f_70006aacb0 | I |
+| 0x7000692140 | forwards the child list at +0x8 to destroy helper f_70006aacf0 | I |
+| 0x7000692148 | forwards the child list at +0x8 to destroy helper f_70006aad30 | I |
+| 0x7000692150 | forwards the child list at +0x8 to destroy helper f_70006aad70 | I |
+| 0x7000692158 | forwards the child list at +0x8 to destroy helper f_70006aadb0 | I |
+| 0x7000692160 | destroys sub-objects of the record at +0x708 then tails f_70000001d0 | I |
+| 0x70006922c8 | constructs the object at +0x118 clearing +0x28 and +0x440 | I |
+| 0x700069245c | sets the vtable from +0x710+0x10 and releases members | I |
+| 0x7000692500 | deleting destructor: calls f_700069245c then frees the object | C |
+| 0x7000692524 | returns a non-null flag and the pointer stored at +0x718 | I |
+| 0x7000692550 | huge create-player options constructor using operator new and f_70006922c8 | H |
+| 0x70006998b0 | tears down the list at +0x4d0 with the destroy helpers | I |
+| 0x7000699b8c | copies the pointer at +0x110 to an out param, returns non-null | I |
+| 0x7000699bb0 | duplicate getter: copies the pointer at +0x110 to an out param | I |
+| 0x7000699bd4 | assigns the player at +0x110 and copies its fields with memcpy | I |
+| 0x7000699ec4 | picks a random attribute and reports an unknown index | C |
+| 0x700069a050 | iterates the +0x110 player's attributes calling f_7000dea860 | H |
+| 0x700069a3f0 | sets an attribute by index, error path through f_700183c0c8 | C |
+| 0x700069a498 | sets an attribute when index is at most 0x63, else logs error | C |
+| 0x700069a500 | validates the player at +0x110 then copies fields with memcpy | I |
+| 0x700069a5fc | computes base plus signed index times stride into an out param | I |
+| 0x700069a670 | maps ids 0x1cb..0x1e8 through f_70006aafe0, returns a byte | I |
+| 0x700069a7a8 | indexes the 4-byte array at +0xc8 and calls f_70006aaeec | I |
+| 0x700069abb4 | maps ids 0x1dc..0x1e5 to the int table at +0x304, default 3 | I |
+| 0x700069abd8 | returns bit 0 of the player at +0x110 via f_70006aba54 | I |
+| 0x700069ae90 | validates the +0x110 player then calls f_70018bace8 and f_70018bad80 | I |
+| 0x700069af50 | validates the +0x110 player then calls f_70018bace8 and f_70018badf0 | I |
+| 0x700069b004 | sets the byte flag at +0x381 and forwards to a player setter | I |
+| 0x700069b0e8 | sets the byte flag at +0x382 and forwards to a player setter | I |
+| 0x700069b1cc | maps ids 0x1ea and 0x1eb against the +0x110 player | I |
+| 0x700069b2b4 | tests mask 0x103e of the uint16 at +0x38a | I |
+| 0x700069b2c8 | tests bit 48 of x2 masked by x1 | I |
+| 0x700069b2e0 | tests mask 0x4900000000 of the 64-bit field at +0x388 | I |
+| 0x700069b2f8 | conditionally XORs x2 into the 64-bit value at [x1] | I |
+| 0x700069b318 | returns 0 | I |
+| 0x700069b320 | forwards to f_700069b384 with the int at +0x390 | I |
+| 0x700069b384 | looks up an attribute via f_700069d234 then builds a string | I |
+| 0x700069b4e0 | forwards to f_700069b384 with the int at +0x390 | I |
+| 0x700069b550 | resets the object: clears +0x380 and registers sub-objects | I |
+| 0x700069b6b0 | iterates the children of the container at +0x730 | I |
+| 0x700069b838 | rebuilds the container, setting +0x380=1 after f_700069b550 | I |
+| 0x700069cbbc | allocates from the UI Engine Mem Pool and copies two fields | C |
+| 0x700069cce0 | builds an INV_ANON inventory entry and registers it | C |
+| 0x700069cf34 | releases the member at +0xe8 then calls f_7000d25870 | I |
+| 0x700069cfb0 | iterates the list at +0x4d0 calling f_7000412650 | I |
+| 0x700069d234 | central attribute getter: bounds-checks id against 0x25 on +0x110 | I |
+| 0x700069d5bc | gets an attribute via f_700069d234, substituting constant 0x225 | I |
+| 0x700069d644 | gets an attribute then returns a boolean from f_7000de9cd0 | I |
+| 0x700069d730 | returns whether the attribute from f_700069d234 equals 0x2b | I |
+| 0x700069d7b8 | reads an attribute then converts it through f_7000dea860 | I |
+| 0x700069d8d0 | reads an attribute and converts it with f_7000dea860, default 0 | I |
+| 0x700069da08 | combines two attribute lookups then calls f_7000dec320 | I |
+| 0x700069daec | reads an attribute, branches on value 3, calls f_7000dea860 | I |
+| 0x700069dc40 | maps ids 0x1e4..0x1e6 to items via f_7000d210e4 | I |
+| 0x700069dd90 | maps ids 0x1e4..0x1e6 to items, returning 0 otherwise | I |
+| 0x700069ded8 | resets the output string then formats via f_700069df90 | I |
+| 0x700069df90 | formats a value into the caller's string using f_700047b7c4 | I |
+| 0x700069e10c | forwards to f_7000dea814 when the child at +0x18 exists | I |
+| 0x700069e124 | builds a display string into a buffer, copying with memcpy | I |
+| 0x700069e52c | combines an attribute getter and boolean test, then f_700069e600 | I |
+| 0x700069e600 | copies a name with strncpy into the record at +0x18 | I |
+| 0x700069e8a0 | writes two out-params from an attribute lookup then f_700069e600 | I |
+| 0x700069ea30 | reads the child pointer at +0x428 after an attribute lookup | I |
+| 0x700069eb50 | builds two records from an attribute lookup via f_700069e600 | I |
+| 0x700069ed40 | reads the child pointer at +0x440 after an attribute lookup | I |
+| 0x700069ee64 | bounds-checks the id against 0x25 then calls f_7000deca50 | I |
+| 0x700069ef30 | reads the table at +0xcf0 and drives the player UI setters | I |
+| 0x700069f1b0 | formats text with snprintf after strlen and strncpy | C |
+| 0x700069f3d4 | zeroes two out-params then forwards to f_7000dea814 | I |
+| 0x700069f444 | tests a boolean via f_700069d644 then tails f_700069f510 | I |
+| 0x700069f510 | large switch on id 0xd for the +0x110 player | I |
+| 0x700069fd90 | compares the counter at [x0] with 0xf4240 and 0x2710 | I |
+| 0x700069fe98 | sets an attribute on the +0x110 player via f_7001844340 | I |
+| 0x70006a00d0 | builds an item from the player via f_7000de9b70/94/b8 | I |
+| 0x70006a020c | gets the child at +0x18 then tests it via f_7000dec550 | I |
+| 0x70006a03c4 | jump-table dispatch over ids 0x134..0x183 via byte table +0x143 | I |
+| 0x70006a2960 | clears the byte at +0x48 and branches on id 2 | I |
+| 0x70006a2a70 | sums a float column of 0x20-byte records at +0x790 into an int | I |
+| 0x70006a2b94 | forwards the +0x110 player's first child to f_70017c2fb8 | I |
+| 0x70006a2bdc | forwards the +0x110 player's child to f_70017c64a4 | I |
+| 0x70006a2c30 | forwards the +0x110 player's child to f_70017c6444 | I |
+| 0x70006a2c90 | calls f_70017c1404 then formats the result via f_700069f1b0 | I |
+| 0x70006a2cec | returns the +0x110 player string or an empty string | I |
+| 0x70006a2d38 | validates the +0x110 player then calls f_7001843d4c | I |
+| 0x70006a2dfc | validates the player and forwards a byte to f_70018442f0 | I |
+| 0x70006a2e58 | validates the player and forwards an out-param to f_7001844250 | I |
+| 0x70006a2ea8 | validates the player then calls f_70018442a0 | I |
+| 0x70006a68c8 | computes an integer difference and divides it as a float | I |
+| 0x70006a69e8 | negates a computed player value and tails f_70017c2d28 | I |
+| 0x70006a6c7c | bounds-checks the index against 0x64 then tails f_70017c313c | I |
+| 0x70006a6ce0 | bounds-checks the index against 0x6d then tails f_70017c60c0 | I |
+| 0x70006a6d44 | bounds-checks the index against 2 then tails f_70017c60d8 | I |
+| 0x70006a6db0 | joins two strings via f_70017c1404/1448 and formats them | I |
+| 0x70006a6f10 | packs a small flag into the state words at +0x0 and +0x8 | I |
+| 0x70006a7010 | merges 8 index bits into the state word at +0x8 | I |
+| 0x70006a70c4 | clamps a value against the entry at +0xd70 | I |
+| 0x70006a7134 | gets a value from the child at +0x18 and writes it back | I |
+| 0x70006a73a4 | reads the +0x110 player and writes it via f_7001844388 | I |
+| 0x70006a7538 | validates the player then calls f_70018443c8 with two args | I |
+| 0x70006a75bc | selects a uint16 field at +0x18 then calls f_70006aa310 | I |
+| 0x70006a76ac | range-checks id-0x12 against 0x117 | I |
+| 0x70006a76bc | formats the player's text field into the caller's buffer | I |
+| 0x70006a8134 | returns a bool for ids 0x134..0x183 from table +0xc38 | I |
+| 0x70006a8190 | maps the byte index 0..0xd through the table at +0x2cc | I |
+| 0x70006a8280 | handles ids from 0x10 up using the attribute getters | I |
+| 0x70006a84e8 | switches on id-1 and builds a display string | I |
+| 0x70006a8810 | reads an attribute via f_700069d234 and branches on value 0x2b | I |
+| 0x70006a89d0 | large appearance builder keyed by the int at +0x390 | I |
+| 0x70006a9530 | builds a request object and calls f_70017578b0 | I |
+| 0x70006a976c | returns 0 | I |
+| 0x70006a9774 | gets the child at +0x18 and calls f_70006a97f4 | I |
+| 0x70006a97f4 | reads the +0x110 player value and passes it to f_70018442f0 | I |
+| 0x70006a9a6c | same child getter, applying f_70006a97f4 with CC_GE | I |
+| 0x70006a9aec | reads and restores a value on the +0x110 player | I |
+| 0x70006a9d44 | validates the player then calls f_700069fe98 | I |
+| 0x70006a9e64 | clears the 0x20-byte list header at +0x820 then sorts it | C |
+| 0x70006aa0d0 | gets the child at +0x18 then applies f_70006a97f4 | I |
+| 0x70006aa26c | compares two objects by strcmp on the strings at +0x40 | C |
+| 0x70006aa2c8 | compares the leading int of two objects | I |
+| 0x70006aa310 | builds a display node list, allocating with operator new | I |
+| 0x70006aaad0 | indexes 0x18-byte records in the table at +0x708 | I |
+| 0x70006aaba0 | walks 0x18-byte records at +0x708 looking for a match | I |
+| 0x70006aac80 | initialises a descriptor at +0x28 and returns 1 | I |
+| 0x70006aacb0 | recursively frees a two-child tree, then the node | I |
+| 0x70006aacf0 | recursively frees a two-child tree, then the node | I |
+| 0x70006aad30 | recursively frees a two-child tree, then the node | I |
+| 0x70006aad70 | recursively frees a two-child tree, then the node | I |
+| 0x70006aadb0 | recursively frees a two-child tree, then the node | I |
+| 0x70006aadf0 | recursively frees nodes via f_70008b8530 then free | I |
+| 0x70006aae40 | recursively releases children then continues at f_70006aae94 | I |
+| 0x70006aaea8 | indexes 0x2c-byte records by byte and uint16, reads +0x4 | I |
+| 0x70006aaeec | indexes 0x2c-byte records by byte and uint16, reads +0x0 | I |
+| 0x70006aaf30 | returns a uint16 from the table at +0x5c0 | I |
+| 0x70006aaf54 | copies an entry name into the caller's string with strncpy | I |
+| 0x70006aafe0 | large per-index builder producing a record for the caller | H |
+| 0x70006ab93c | resolves the object pointer then builds a display string | I |
+| 0x70006ab9dc | returns bit 6 of the byte at +0x25 | I |
+| 0x70006aba04 | returns bit 7 of the byte at +0x24 | I |
+| 0x70006aba2c | returns bit 2 of the byte at +0x24 | I |
+| 0x70006aba54 | returns bit 1 of the byte at +0x25 | I |
+| 0x70006aba7c | returns bit 0 of the byte at +0x25 | I |
+| 0x70006abaa4 | returns bit 5 of the byte at +0x24 | I |
+| 0x70006abacc | returns bit 4 of the byte at +0x24 | I |
+| 0x70006abaf4 | returns bit 2 of the byte at +0x26 | I |
+| 0x70006abb1c | returns bit 1 of the byte at +0x24 | I |
+| 0x70006abb44 | returns bit 3 of the byte at +0x24 | I |
+| 0x70006abb6c | returns bit 2 of the byte at +0x25 | I |
+| 0x70006abb94 | returns bit 0 of the byte at +0x24 | I |
+| 0x70006abbbc | returns bit 3 of the byte at +0x25 | I |
+| 0x70006abbe4 | returns bit 5 of the byte at +0x25 | I |
+| 0x70006abc0c | returns bit 4 of the byte at +0x25 | I |
+| 0x70006abc34 | validates via f_700183b3c0 then returns bit 7 of +0x25 | I |
+| 0x70006abc90 | returns bit 3 of the byte at +0x26 | I |
+| 0x70006abcb8 | returns bit 4 of the byte at +0x26 | I |
+| 0x70006abce0 | returns bit 5 of the byte at +0x26 | I |
+| 0x70006abd08 | returns bit 7 of the byte at +0x26 | I |
+| 0x70006abd30 | returns bit 1 of the byte at +0x27 | I |
+| 0x70006abd58 | returns bit 2 of the byte at +0x27 | I |
+| 0x70006abd80 | sets the flags word at +0x24 from x1 | I |
+| 0x70006abdc8 | sets the flags word at +0x24, second setter variant | I |
+| 0x70006abe10 | sets the flags word at +0x24, third setter variant | I |
+| 0x70006abe58 | sets the flags word at +0x24, fourth setter variant | I |
+| 0x70006abea0 | sets the flags word at +0x24, fifth setter variant | I |
+| 0x70006abee8 | sets the flags word at +0x24, sixth setter variant | I |
+| 0x70006abf30 | scans the list at +0x6c0 for an entry matching +0x24 | I |
+| 0x70006abfac | validates a position then writes +0x70 of the record at +0x830 | I |
+| 0x70006ac1a4 | reads the table at +0x870 and tails f_7001844f94 | I |
+| 0x70006acd70 | player-gene builder; calls f_70006affec and f_70006b05d0 | I |
+| 0x70006ad360 | player record builder branching on value 3 into f_70006aec70 | I |
+| 0x70006adc2c | sets player attribute; reads +0x840, tail f_700183b9fc | I |
+| 0x70006ae05c | tests object+0x5c8 pointer then calls f_70017d32e0 | I |
+| 0x70006aec70 | writes several player attributes through f_700183c0c8 | I |
+| 0x70006af0f0 | validates player then calls f_70006af570 | I |
+| 0x70006af570 | converts float with toint and calls f_70018443a8 | I |
+| 0x70006affec | player setup calling f_700185a080 and f_7000692524 | I |
+| 0x70006b05d0 | dispatches sub-updates from field +0x848, tail f_70017c2d80 | I |
+| 0x70006b0e30 | reads +0x848 record and calls f_70017cf184 | I |
+| 0x70006b1110 | returns early when player+0x5d8 pointer is null | I |
+| 0x70006b12c0 | walks list at +0x5d8, tail f_70017c1448 | I |
+| 0x70006b1600 | counts entries in +0x5d8 list, tail f_70017c1448 | I |
+| 0x70006b1ac0 | iterates +0x5d8 list calling f_700183bb94 | I |
+| 0x70006b1eb8 | scans +0x5d8 array with 0x18000 stride | I |
+| 0x70006b21f0 | list update calling f_7000692524 and f_700069e10c | I |
+| 0x70006b28d0 | guards +0x5d8 pointer then calls f_70017c1448 | I |
+| 0x70006b2c00 | updates then tail-calls f_70006b05d0 or f_70017c4a00 | I |
+| 0x70006b3164 | formats player string with snprintf, calls f_70018bae60 | C |
+| 0x70006b3360 | byte range check then strcmp name lookup | C |
+| 0x70006b3500 | builds key with snprintf then strcmp matches entry | C |
+| 0x70006b3684 | guards null, reads +0x830, tail f_70006b3040 | I |
+| 0x70006b3748 | resolves object and returns bool from field +0x98 | I |
+| 0x70006b3774 | checks player field +0x98 equals 0xd06 | I |
+| 0x70006b3788 | tests f_70006abb1c and returns its flag | I |
+| 0x70006b3804 | validates player then calls f_70006b3f64 and f_70006ba424 | I |
+| 0x70006b39f8 | lookup via f_700183b3c0 then f_700183aab0 | I |
+| 0x70006b3ac0 | resolves via f_700183b3c0, returns found flag | I |
+| 0x70006b3b10 | tests byte at player+0x50 against zero | I |
+| 0x70006b3b24 | sign-extends 9-bit field at +0x70, tail f_700185bc80 | I |
+| 0x70006b3b60 | out-parameter lookup via f_700183b3c0 | I |
+| 0x70006b3bb0 | tests f_700183acb4 then calls f_70007696f4 | I |
+| 0x70006b3bfc | extracts signed 9-bit field, tail f_700185c420 | I |
+| 0x70006b3c70 | returns signed 9-bit field at inner object+0x70 | I |
+| 0x70006b3c90 | lookup then predicate f_70006b3cd0, returns bit 0 | I |
+| 0x70006b3cd0 | predicate calling f_7001844d48 with x2=1 | I |
+| 0x70006b3e04 | extracts 6-bit field from bits 42..47 at +0x74 | I |
+| 0x70006b3e84 | lookup then f_70006b3f64 and f_7000def844 | I |
+| 0x70006b3f00 | calls f_70006b3f64 with count 9 | I |
+| 0x70006b3f64 | zeroes buffer with memset then fills via f_7001844d48 | C |
+| 0x70006b42d0 | bulk attribute assignment loop via f_700183c0c8 | I |
+| 0x70006b4ee4 | copies player data with memcpy after null checks | C |
+| 0x70006b532c | increments byte counter at +0xa8 after lookup | I |
+| 0x70006b53b4 | checks +0xa7 against 0xab, writes +0x74, tail f_70006abe10 | I |
+| 0x70006b54e4 | calls f_70006abe58 then writes +0x70 | I |
+| 0x70006b5524 | clamps argument against 0x1d then calls f_70006abe58 | I |
+| 0x70006b5570 | lookup then f_7001843d08, returns zero | I |
+| 0x70006b55c8 | lookup then f_7001843ce8 with out slot | I |
+| 0x70006b5634 | tests bit 5 at object+0x40 then calls f_70008e0510 | I |
+| 0x70006b56c0 | strcmp-matching a name and writing count to x3 | C |
+| 0x70006b585c | wraps f_70006b56c0 and f_70006b58b8, returns bool | I |
+| 0x70006b58b8 | out-parameter lookup calling f_700180ef20 and f_700185be70 | I |
+| 0x70006b59d8 | same wrapper storing int result at x29-4 | I |
+| 0x70006b5a44 | reads +0x760 subobject and calls f_700181a81c | I |
+| 0x70006b5b3c | compares int fields at +0x8 of two objects | I |
+| 0x70006b5b78 | twin comparator of int fields at +0x8 | I |
+| 0x70006b5bb4 | aggregates player records, calls f_70006b5f1c and f_70006b60b4 | I |
+| 0x70006b5f1c | resolves record then calls f_70006b3c90 | I |
+| 0x70006b606c | range-checks x1 in 0x25..0x5c and builds bit masks | I |
+| 0x70006b60b4 | copies stat fields calling f_700185c420 and f_700074554c | I |
+| 0x70006b6330 | sums stat entries through f_70006b60b4 into accumulator | I |
+| 0x70006b681c | tests whether x0 lies in 2..6 | I |
+| 0x70006b682c | memset buffer then fills via f_70006b6900 and f_70006b6c10 | C |
+| 0x70006b6900 | collects entries, memcpy copies then qsort sorts | C |
+| 0x70006b6c10 | loops records calling f_70006b60b4 per entry | I |
+| 0x70006b6f9c | memset then fill via f_70006b7070 and f_70006b6c10 | C |
+| 0x70006b7070 | builds record list with f_70006b5bb4 and memcpy | C |
+| 0x70006b7370 | memset then qsort with f_70006b65e0 comparator | C |
+| 0x70006b7560 | reads stack byte x29+0x68, calls f_70006b5f1c | I |
+| 0x70006b7a30 | collects via f_70006b5bb4 then qsort sorts | C |
+| 0x70006b7cf0 | computes totals via f_70006b6330 then qsort | C |
+| 0x70006b7e60 | clears out pointer then searches via f_700066c46c | I |
+| 0x70006b7f54 | hot out-pointer lookup via f_700066c46c | I |
+| 0x70006b8048 | maps f_7001824b74(0x13) result into small index | I |
+| 0x70006b80e0 | returns OR of f_70006abc34 and f_70007a0718 tests | I |
+| 0x70006b8134 | float out-parameter lookup via f_700076daa4 | I |
+| 0x70006b8228 | float out-parameter lookup via f_700076db08 | I |
+| 0x70006b831c | float out-parameter lookup via f_700076e004 | I |
+| 0x70006b8410 | float out-parameter lookup via f_700076daec | I |
+| 0x70006b8504 | float lookup via f_700076d89c with extra regs | I |
+| 0x70006b8644 | float out-parameter lookup via f_700076dcd4 | I |
+| 0x70006b8738 | float lookup falling back through f_700183e8e0 | I |
+| 0x70006b8860 | aggregates stats for display, calls f_7000658c4c | I |
+| 0x70006b8abc | same aggregation with f_70007697c4 conversion added | I |
+| 0x70006b8d0c | lookup then f_700076d980 stat read | I |
+| 0x70006b8e88 | lookup then f_700076d994 with out at x29+0x18 | I |
+| 0x70006b8fa8 | wraps f_70006b8d0c then marks via f_700076e028 | I |
+| 0x70006b9048 | lookup then f_700076df98 with out slot | I |
+| 0x70006b9130 | large routine calling f_700181c7f8 and f_700184e4bc | I |
+| 0x70006b95a0 | reads manager at +0xda0, calls f_70006b96a0 | I |
+| 0x70006b96a0 | queries record field via f_700183e8e0 with index 5 | I |
+| 0x70006b9840 | resolves player then calls f_70006b7e60 | I |
+| 0x70006b9aa8 | lookup plus policy tests f_70006abc34 and f_70007a0718 | I |
+| 0x70006b9b80 | tests whether x0 lies in 6..9 | I |
+| 0x70006b9b90 | resolves player then tests byte +0xa2 | I |
+| 0x70006b9bc0 | compares two objects through f_7001844d30 and f_700184d440 | I |
+| 0x70006b9ce8 | maps index above 11 to 9, writes two outs | I |
+| 0x70006b9d90 | tests byte at player+0xa2 for equal zero | I |
+| 0x70006b9da4 | dereferences player and compares byte +0xa2 | I |
+| 0x70006b9dd0 | for x0 up to 10, looks up via f_7000def844 | I |
+| 0x70006b9e54 | indexes table at +0xa0c when x0 not above 7 | I |
+| 0x70006b9e94 | loops table lookups via f_7000def844 | I |
+| 0x70006ba398 | dereferences player then tests byte +0xa2 | I |
+| 0x70006ba3c4 | checks player byte +0xa2 nonzero with null guards | I |
+| 0x70006ba424 | tests player byte +0xa2 above a threshold | I |
+| 0x70006ba454 | tests whether x0 lies in 2..6 | I |
+| 0x70006ba464 | checks player byte +0xa2 with null guard | I |
+| 0x70006ba4c4 | walks player then tail-calls f_7001844d48 | I |
+| 0x70006ba530 | lookup then f_7001844d48, returns low bit | I |
+| 0x70006ba5a0 | bitmask range test on x0 requiring x1 nonzero | I |
+| 0x70006ba610 | tests bit of 0x3a selected by x0 plus x1 | I |
+| 0x70006ba638 | installs vtable pointers at this+0 and +0x320 | I |
+| 0x70006ba71c | destructor freeing members, tail f_70018c34b4 | I |
+| 0x70006ba78c | deleting destructor calling f_70006ba71c then free | I |
+| 0x70006ba7b0 | deleting destructor for adjusted base pointer, frees | I |
+| 0x70006ba7d8 | copies pointer from +0x5f8 into out slot | I |
+| 0x70006ba808 | same +0x5f8 pointer copy helper | I |
+| 0x70006ba838 | checks nested pointers of +0xa80 singleton for null | I |
+| 0x70006ba910 | large virtual method allocating and freeing arrays | I |
+| 0x70006bc3f4 | returns int field from singleton chain +0xa80 | I |
+| 0x70006bc46c | reads int from +0xa80 chain into out | I |
+| 0x70006bc53c | getter int +0x160 through singleton +0x600 | I |
+| 0x70006bc560 | getter byte +0x272 through singleton +0x600 | I |
+| 0x70006bc580 | clamps singleton +0x778 int minus 3 into 8 | I |
+| 0x70006bc5a0 | reads +0xf60 int combined with +0xa80 lookup | I |
+| 0x70006bc640 | getter extracting rotated bits from +0x600 record | I |
+| 0x70006bc6c8 | getter for +0x600 record via f_70006b3c50 | I |
+| 0x70006bc72c | getter byte +0x273 through singleton +0x600 | I |
+| 0x70006bc74c | reads +0xa80 singleton member into out | I |
+| 0x70006bc7b4 | stores low byte of f_7000443c04 result | I |
+| 0x70006bc7dc | getter int +0x150 through singleton +0x600 | I |
+| 0x70006bc800 | getter +0x600 via f_7000651f98 with f_70018263f8 fallback | I |
+| 0x70006bc8a8 | getter int +0x12c through singleton +0x600 | I |
+| 0x70006bc8cc | getter int +0xc through singleton +0x600 | I |
+| 0x70006bc8f0 | stores low byte of f_7000443c8c result | I |
+| 0x70006bc918 | stores low byte of f_7000443cd0 result | I |
+| 0x70006bc940 | stores low byte of f_7000443d14 result | I |
+| 0x70006bc968 | getter +0x600 record with rotated bit extract | I |
+| 0x70006bc9e8 | same rotated-bit getter via f_700185be70 | I |
+| 0x70006bca60 | getter +0x600 calling f_700040f860 | I |
+| 0x70006bcadc | calls f_700044b304 with out slot, stores result | I |
+| 0x70006bcb20 | getter +0x600 via f_700183bacc | I |
+| 0x70006bcb7c | second +0x600 getter via f_700183bacc | I |
+| 0x70006bcbd4 | getter int +0x160 through singleton +0x600 | I |
+| 0x70006bcbf8 | getter +0x600 calling f_70004ab140 | I |
+| 0x70006bcc68 | getter byte +0x27a through singleton +0x600 | I |
+| 0x70006bcc88 | returns 1 after f_70006ee5e0 side call | I |
+| 0x70006bcd20 | reads +0x5b0 int then overwrites out with 1 | I |
+| 0x70006bcd40 | getter byte +0x194 through singleton +0x600 | I |
+| 0x70006bcd64 | getter +0x600 calling f_70004ab140 | I |
+| 0x70006bcdd0 | selects f_70006b8d0c or f_70006b8e88 with arg 3 | I |
+| 0x70006bcebc | selects f_70006b8860 or f_70006b8fa8 by flag | I |
+| 0x70006bcfa8 | tests whether all 8 bits of result are set | I |
+| 0x70006bcfe0 | calls f_7001812c90 with 0xffff limits, stores bit | I |
+| 0x70006bd014 | calls f_700044b304 then f_700044b1e0 into out | I |
+| 0x70006bd090 | same pair plus f_700065c26c conversion | I |
+| 0x70006bd140 | returns 1 with f_70006ee5e0 side effect | I |
+| 0x70006bd1dc | getter +0x600 via f_700181adb8 and f_7001862594 | I |
+| 0x70006bd268 | indexed getter byte +0x49a through +0x600 | I |
+| 0x70006bd2bc | indexed getter byte +0x4ee through +0x600 | I |
+| 0x70006bd310 | getter +0x600 via f_700181ab84 and f_7001862594 | I |
+| 0x70006bd3a0 | container lookup by byte key at +0xda0 | I |
+| 0x70006bd420 | same +0xda0 lookup, zeroes out slot first | I |
+| 0x70006bd4a0 | getter +0x600 calling f_70006b7f54 | I |
+| 0x70006bd510 | getter byte +0x278 through singleton +0x600 | I |
+| 0x70006bd530 | f_700044b304 and f_700044b1e0 pair with f_700183eafc | I |
+| 0x70006bd5ac | same pair plus f_700065c26c conversion | I |
+| 0x70006bd65c | combines f_70006b8860 and f_70006b9048 for +0xa80 | I |
+| 0x70006bd720 | getter +0x600 via f_7001862710 | I |
+| 0x70006bd7b4 | passes int key and cleared byte slot to f_700040f264 | I |
+| 0x70006bd7ec | container lookup by byte key at +0xda0 | I |
+| 0x70006bd86c | getter +0x600 via f_7001862710 | I |
+| 0x70006bd8fc | getter +0x600 with f_70006ec4d8 transform | I |
+| 0x70006bd9c4 | getter +0x600 calling f_7000455668 | I |
+| 0x70006bda1c | container lookup by byte key at +0xda0 | I |
+| 0x70006bda9c | stores result of f_7001824b74(0xd) into out | I |
+| 0x70006bdadc | stores f_70004393e0 result into out int | I |
+| 0x70006bdb00 | calls f_700043b2d8 with key 0x13 on stack slot | I |
+| 0x70006bdb80 | getter byte +0x275 through singleton +0x600 | I |
+| 0x70006bdba0 | getter byte +0x276 through singleton +0x600 | I |
+| 0x70006bdbc0 | getter +0x600 calling f_7000455668 | I |
+| 0x70006bdc18 | combines f_7001860228 and f_7001860324 through +0x600 | I |
+| 0x70006bdd3c | larger combine of the same +0x600 getters | I |
+| 0x70006bdeb8 | getter int +0x138 through singleton +0x600 | I |
+| 0x70006bdedc | getter int +0x140 through singleton +0x600 | I |
+| 0x70006bdf00 | getter int +0x13c through singleton +0x600 | I |
+| 0x70006bdf24 | getter word +0x26c through singleton +0x600 | I |
+| 0x70006bdf48 | getter int +0x148 through singleton +0x600 | I |
+| 0x70006bdf6c | getter +0x600 with f_70006ec4d8 transformation | I |
+| 0x70006be054 | getter +0x600 via f_7000766a10 with bit extract | I |
+| 0x70006be0d0 | returns f_7001824f80 of +0xda8 object as 16-bit | I |
+| 0x70006be124 | getter +0x600 with f_700074554c conversion | I |
+| 0x70006be19c | getter byte +0x279 through singleton +0x600 | I |
+| 0x70006be1bc | sign-extends low byte of f_7000424ee8 result | I |
+| 0x70006be1e4 | getter byte +0x271 through singleton +0x600 | I |
+| 0x70006be204 | combines +0xa80 record via f_70006b3c50 and f_7000663cb4 | I |
+| 0x70006be278 | composite lookup keyed by x1 int and x2 byte | I |
+| 0x70006be31c | getter +0x600 via f_70007677fc | I |
+| 0x70006be370 | getter +0xa80 via f_70006b3c50 and f_7000663cb4 | I |
+| 0x70006be3f4 | stores low byte of f_700043e63c(5) result | I |
+| 0x70006be420 | clears result then reads pointer at +0x350 via f_70018260f0 | I |
+| 0x70006be464 | calls f_70007695f8 and stores low bit of result | I |
+| 0x70006be48c | guards child at this+0x600 then calls f_700074554c and f_7000767844 | I |
+| 0x70006be558 | guards child at this+0x600 then calls f_7000455668 | I |
+| 0x70006be5b4 | guarded getter via +0x600 calling f_7000455668, f_700181a7e8, f_700077fd00 | I |
+| 0x70006be6f8 | reads child at +0xa80 then calls f_70006df2d0 | I |
+| 0x70006be78c | double-guarded getter through child pointer at this+0x600 | I |
+| 0x70006be7dc | reads +0xa80 child, calls f_70006b3c50 and f_7000663cb4 | I |
+| 0x70006be860 | returns dword field +0x164 of child at this+0x600 | I |
+| 0x70006be884 | calls f_7001812190 with two stack pointers and 0xffff | I |
+| 0x70006be8c4 | calls f_7001812190 with stack pair and 0xffff, stores result | I |
+| 0x70006be904 | calls f_7001812590 with two 0xffff arguments | I |
+| 0x70006be930 | returns byte field +0x27c of child at this+0x600 | I |
+| 0x70006be950 | returns byte field +0x27d of child at this+0x600 | I |
+| 0x70006be970 | returns byte field +0x27e of child at this+0x600 | I |
+| 0x70006be990 | returns byte field +0x27f of child at this+0x600 | I |
+| 0x70006be9b0 | indexes dword table +0x100 by argument byte minus 8 | I |
+| 0x70006be9e4 | indexes dword table +0x100 by argument byte minus 8 | I |
+| 0x70006bea18 | returns dword field +0x168 of child at this+0x600 | I |
+| 0x70006bea3c | reads +0xa80 child, calls f_70006db9fc, stores low bit | I |
+| 0x70006bea9c | returns byte field +0x282 of child at this+0x600 | I |
+| 0x70006beabc | returns byte field +0x283 of child at this+0x600 | I |
+| 0x70006beadc | returns byte field +0x284 of child at this+0x600 | I |
+| 0x70006beafc | guarded getter through +0xa80 child calling f_70006ec4d8 | I |
+| 0x70006beba8 | guarded getter through +0xa80 child calling f_70006ec4d8 | I |
+| 0x70006bec54 | calls f_700043e210(value, 0), stores low bit | I |
+| 0x70006bec84 | calls f_700043e0d0(value), stores low bit | I |
+| 0x70006becb0 | calls f_70003fed6c(value), stores low bit | I |
+| 0x70006becdc | guarded getter calling f_70004374d4 and f_7000663a20 | I |
+| 0x70006bed58 | guarded getter calling f_70006b3c50, f_70004374d4, f_7000663a20 | I |
+| 0x70006bedc8 | returns dword field +0x144 of child at this+0x600 | I |
+| 0x70006bedec | returns dword field +0x25c of child at this+0x600 | I |
+| 0x70006bee10 | returns dword field +0x130 of child at this+0x600 | I |
+| 0x70006bee34 | returns dword field +0x124 of child at this+0x600 | I |
+| 0x70006bee58 | returns byte field +0x277 of child at this+0x600 | I |
+| 0x70006bee78 | returns byte field +0x274 of child at this+0x600 | I |
+| 0x70006bee98 | calls f_700043e210(value, 1), stores low bit | I |
+| 0x70006beec8 | guarded getter via +0x600 calling f_700181ab84 and f_7001862710 | I |
+| 0x70006befb0 | double-guarded read at +0x600, then calls f_7000767960 | I |
+| 0x70006bf008 | returns dword field +0x154 of child at this+0x600 | I |
+| 0x70006bf02c | guarded getter calling f_70006ee5e0 and f_70018263f8, defaults 1 | I |
+| 0x70006bf0c8 | calls f_70006c67e0 and tests low bit of result | I |
+| 0x70006bf124 | calls f_70003fddc4, stores low 16 bits | I |
+| 0x70006bf150 | returns byte field +0x280 of child at this+0x600 | I |
+| 0x70006bf170 | returns byte field +0x285 of child at this+0x600 | I |
+| 0x70006bf190 | returns byte field +0x281 of child at this+0x600 | I |
+| 0x70006bf1b0 | reads +0xa80 child, calls f_70006e2b10 | I |
+| 0x70006bf22c | double-guarded getter through child pointer at this+0x600 | I |
+| 0x70006bf27c | double-guarded read via f_70018450e8, defaults zero | I |
+| 0x70006bf2d0 | returns byte field +0x286 of child at this+0x600 | I |
+| 0x70006bf2f0 | returns 16-bit value at +0x5e0 plus one | I |
+| 0x70006bf308 | guarded getter through +0x600 via f_70018450e8 | I |
+| 0x70006bf360 | large guarded getter over +0xa80 calling f_70006b3c90 and f_70006b9ce8 | I |
+| 0x70006bf4c0 | reads +0xda8 child, else calls f_70018263f8 | I |
+| 0x70006bf500 | returns byte field +0x287 of child at this+0x600 | I |
+| 0x70006bf520 | double-guarded getter through child at this+0x600 | I |
+| 0x70006bf578 | double-guarded read calling f_7001843da0 and f_700183bb94 | I |
+| 0x70006bf5d8 | guarded call f_70006abb1c on child at +0x600 | I |
+| 0x70006bf61c | returns byte field +0x2fc | I |
+| 0x70006bf630 | calls f_70006c67e0 with stack out-param, tests low bit | I |
+| 0x70006bf670 | calls f_70003fedc0, stores low bit | I |
+| 0x70006bf698 | calls f_70003fd848, stores low bit | I |
+| 0x70006bf6c0 | calls f_70003ff01c and maps result offset by 0x87 | I |
+| 0x70006bf6f8 | calls f_70003ff01c then f_70003fdc78, stores low bit | I |
+| 0x70006bf724 | walks child pointer chain from +0xa80, calls f_7000406340 | I |
+| 0x70006bf7b0 | returns byte field +0xe12 | I |
+| 0x70006bf7c4 | returns field +0xe98 clamped to four | I |
+| 0x70006bf7e4 | calls f_7000467bb0, stores low byte | I |
+| 0x70006bf80c | calls f_7000467690 with stack out-param, stores result | I |
+| 0x70006bf850 | returns byte field +0x195 of child at this+0x600 | I |
+| 0x70006bf874 | returns byte field +0x196 of child at this+0x600 | I |
+| 0x70006bf898 | guarded getter calling f_70006ec4d8 and f_700077a0e4 | I |
+| 0x70006bf968 | calls f_700040a9d4, stores low byte | I |
+| 0x70006bf994 | guarded getter calling f_70006ec4d8 and f_70018263f8 | I |
+| 0x70006bfa64 | returns dword field +0x134 of child at this+0x600 | I |
+| 0x70006bfa88 | reads +0xa80 child, calls f_70003fe8a8 | I |
+| 0x70006bfb00 | branches on argument 2 or 1 to f_70003feea4 or f_70003fef3c | I |
+| 0x70006bfb54 | calls f_700043e75c, stores low byte | I |
+| 0x70006bfb7c | calls f_700041a700, stores result | I |
+| 0x70006bfba0 | calls f_700041a86c, stores low byte | I |
+| 0x70006bfbc8 | calls f_700041a748, stores low 16 bits | I |
+| 0x70006bfbf0 | calls f_700041b36c with two int args, stores low bit | I |
+| 0x70006bfc20 | calls f_700041f218(arg+6, arg2), stores low byte | I |
+| 0x70006bfc54 | calls f_70004212ac(arg+6, arg2), stores low bit | I |
+| 0x70006bfc88 | indexes byte table +0x1c5 by argument minus 2 | I |
+| 0x70006bfcd0 | branches on key, extracts 7-bit field at +0x84 | I |
+| 0x70006bfd38 | calls f_70003fe8f0 or f_700040fa90, stores byte | I |
+| 0x70006bfd80 | reads +0xa80 child, calls f_70006587a8 | I |
+| 0x70006bfe00 | calls f_700042a840 with three int args and zero | I |
+| 0x70006bfe38 | guarded getter calling f_70006ed220 and f_70006ec4d8 | I |
+| 0x70006bff20 | indexes byte table +0x418 by argument and 0xfe | I |
+| 0x70006bff6c | indexes byte table +0x426 by argument and 0xfe | I |
+| 0x70006bffc0 | hash lookup at +0xda0 via f_700181c7f8 with byte key | I |
+| 0x70006c0058 | hash lookup at +0xda0 with byte and int keys | I |
+| 0x70006c00e0 | returns byte +0x1cd indexed by the two int arguments | I |
+| 0x70006c0128 | guarded call f_70007108d0 on child at +0x600 | I |
+| 0x70006c016c | returns byte field +0x27b of child at this+0x600 | I |
+| 0x70006c018c | guarded call f_70006aba54 on child at +0x600 | I |
+| 0x70006c01d0 | calls f_700043e7e0, stores low byte | I |
+| 0x70006c01f8 | calls f_700042a840 with three int args, stores zero | I |
+| 0x70006c022c | compares floats at +0x450 and +0x4a0, returns +0x454 | I |
+| 0x70006c0390 | guarded getter calling f_700185bf90 and f_700185bf80 | I |
+| 0x70006c0430 | indexes byte table +0x51e by argument and 0xfe | I |
+| 0x70006c0484 | calls f_700042c610 with three int args, stores result | I |
+| 0x70006c04bc | calls f_700043e63c(4), returns whether result is 0x63 | I |
+| 0x70006c04f0 | double-guarded read calling f_7001843da0 and f_700183bb44 | I |
+| 0x70006c0550 | calls f_700042c610, then stores zero | I |
+| 0x70006c0584 | if argument is 6 calls f_700041f7f0 else f_700041dae0 | I |
+| 0x70006c05d0 | reads +0xa80 child, calls f_7000def844 and f_700043f22c | I |
+| 0x70006c0698 | for argument up to 0xa calls f_7000def844, f_700043f22c | I |
+| 0x70006c06e8 | indexes byte table +0x296 by argument minus 2 | I |
+| 0x70006c0718 | double-guarded call to f_700040f390 | I |
+| 0x70006c075c | reads +0xa80 child, calls f_70006b7f54 and f_700183e8e0 | I |
+| 0x70006c0854 | reads +0xa80 child, calls f_70006b7f54 and f_700183e8e0 | I |
+| 0x70006c0948 | reads +0xa80 child, calls f_70006b7f54 and f_700183eafc | I |
+| 0x70006c0a40 | reads +0xa80 child, calls f_70006b7f54 and f_700183eafc | I |
+| 0x70006c0b34 | large +0xa80 dispatch calling six f_70006e5xxx and f_70006e6xxx helpers | I |
+| 0x70006c1240 | large +0xa80 dispatch calling f_70006e8350 through f_70006e85f8 | I |
+| 0x70006c1448 | reads +0xa80 child, calls f_7001843da0 and f_700183bb94 | I |
+| 0x70006c1510 | guarded read through +0x600 calling f_7001843da0 and f_700183bb94 | I |
+| 0x70006c15b8 | guarded read through +0x600 calling f_700040f21c | I |
+| 0x70006c1648 | calls f_70006d69a0, stores low bit | I |
+| 0x70006c1674 | calls f_70004082d0, returns whether result is 9 | I |
+| 0x70006c16a4 | combines f_700041b36c and f_70004210f8 from int args | I |
+| 0x70006c1728 | calls f_700041ed94, stores result | I |
+| 0x70006c174c | if argument non-negative calls f_700041ee20 | I |
+| 0x70006c1780 | double-guarded read through child at this+0x600 | I |
+| 0x70006c17d4 | rotates a value by 9 to test pointer bits, calls f_7000663a20 | I |
+| 0x70006c1858 | guarded call f_70006b3c50 and f_7000663a20 at +0x600 | I |
+| 0x70006c18b8 | indexes byte table +0x1f2 by argument and 0xfc | I |
+| 0x70006c1908 | guarded +0xa80 query via six f_7001859xxx helpers | I |
+| 0x70006c1a6c | guarded +0xa80 query calling f_7001859f80 and f_70006b7f54 | I |
+| 0x70006c1bb4 | guarded +0xa80 query via six f_7001859xxx helpers | I |
+| 0x70006c1d18 | guarded +0xa80 query calling f_7001859fc0 and f_70006b7f54 | I |
+| 0x70006c1e60 | indexes byte table +0x242 by argument through +0xa80 child | I |
+| 0x70006c1e94 | calls f_7000443c48, stores low byte | I |
+| 0x70006c1ebc | returns dword field +0x14c of child at this+0x600 | I |
+| 0x70006c1ee0 | calls f_700042a700, sign-extends low byte | I |
+| 0x70006c1f0c | large guarded dispatch calling six f_70006e5xxx and f_70006e6xxx helpers | I |
+| 0x70006c2144 | returns byte field +0xf93 | I |
+| 0x70006c2158 | guarded dispatch calling six f_70006e83xx and f_70006e86ax helpers | I |
+| 0x70006c2218 | calls f_70006cda04 with stack out-param, tests low bit | I |
+| 0x70006c225c | calls f_7000443d58, stores low byte | I |
+| 0x70006c2284 | double-guarded getter through child at this+0x600 | I |
+| 0x70006c22d8 | double-guarded read through this+0x600, defaults zero | I |
+| 0x70006c2328 | double-guarded call to f_700040f9c0 | I |
+| 0x70006c2370 | double-guarded read calling f_700040f9c0, 13 more ops | I |
+| 0x70006c23d8 | guarded read through +0x600 calling f_70018450e8 | I |
+| 0x70006c2488 | calls f_70003fef88, stores low bit | I |
+| 0x70006c24b0 | indexes dword table +0xb40 by argument and 0xfe | I |
+| 0x70006c24f8 | guarded +0x600 query calling f_70006e948c and f_700183e8e0 | I |
+| 0x70006c25dc | guarded query calling f_70006e948c and f_700065e9e4 | I |
+| 0x70006c2688 | guarded query calling f_70006e959c and f_700183eafc | I |
+| 0x70006c276c | if argument non-zero calls f_70003fe938 else f_700040fa04 | I |
+| 0x70006c27b0 | returns dword field +0x18c of child at this+0x600 | I |
+| 0x70006c27d4 | guarded query calling f_70006e959c and f_700065eadc | I |
+| 0x70006c2880 | combines f_70004210f8, f_700041fa3c, f_7000420c0c from args | I |
+| 0x70006c28ec | reads pointer at +0x350 when f_7001825e40 true | I |
+| 0x70006c295c | calls f_7001824b74(0x13), returns whether result is 4 | I |
+| 0x70006c2990 | calls f_7001824b74(0x13), returns whether result is 3 | I |
+| 0x70006c29c4 | guards child at +0xb88 then reads through it | I |
+| 0x70006c2a20 | reads +0xb88 inside +0xa80 child via f_70018450e8 | I |
+| 0x70006c2ac0 | guards +0xb88 child, calls f_7001843da0 and f_700183bb94 | I |
+| 0x70006c2b18 | returns byte field +0xba0 of child at this+0x600 | I |
+| 0x70006c2b38 | guarded call f_70006abc34 on child at +0x600 | I |
+| 0x70006c2b7c | indexes byte table +0x60a by argument and 0xfe | I |
+| 0x70006c2bc8 | two-byte-key property lookup via f_700181c7f8 and f_700184aca0 | I |
+| 0x70006c2c70 | guarded call f_700040ffdc on child at +0x600 | I |
+| 0x70006c2cc0 | large +0xa80 getter calling f_70006b3c50 and f_700184e4bc | I |
+| 0x70006c2e44 | two-byte-key property lookup via f_700181c7f8 and f_70004ab140 | I |
+| 0x70006c2ef0 | two-byte-key lookup via f_700181c7f8, query via f_70006ea7bc | I |
+| 0x70006c301c | three-byte-key lookup via f_700181c7f8, value via f_700183e8e0 | I |
+| 0x70006c30e8 | returns xor-1 of rotated 16-bit field +0x410 indexed by argument | I |
+| 0x70006c3128 | indexed guarded read calling f_700181a81c and f_7001843da0 | I |
+| 0x70006c31c0 | indexes byte table +0x61c by argument and 0xfe | I |
+| 0x70006c3210 | indexes byte table +0x61c by argument and 0xfe | I |
+| 0x70006c3260 | hash lookup at +0xda0 via f_700181c8f8 with byte key | I |
+| 0x70006c32c4 | hash lookup at +0xda0 via f_700181c8f8 with stack out-param | I |
+| 0x70006c331c | if argument is 1 calls f_700076ba2c else f_700076b9e8 | I |
+| 0x70006c3370 | if argument is 1 calls f_700076b9e8 else f_700076ba2c | I |
+| 0x70006c33c4 | hash lookup at +0xda0 with key 1, then f_700185bcf0 | I |
+| 0x70006c344c | hash lookup at +0xda0 with two byte keys via f_7000767820 | I |
+| 0x70006c34b4 | hash lookup at +0xda0 with byte key via f_7000768334 | I |
+| 0x70006c3520 | indexes byte table +0x46a by argument minus 1 | I |
+| 0x70006c3554 | indexes byte table +0x644 by argument low byte | I |
+| 0x70006c358c | hash lookup at +0xda0 with byte key via f_7000768334 | I |
+| 0x70006c35f0 | calls f_700076b9a4, stores low byte | I |
+| 0x70006c3618 | indexes 16-bit table +0x3c0 by argument and 0xfe | I |
+| 0x70006c366c | indexes 16-bit table +0x3c0 by argument and 0xfe | I |
+| 0x70006c36c0 | indexes 16-bit table +0x3e8 by argument and 0xfe | I |
+| 0x70006c3714 | hash lookup at +0xda0 with two byte keys via f_700183eafc | I |
+| 0x70006c37a0 | indexes dword table +0x648 by argument and 0xfe | I |
+| 0x70006c37f4 | hash lookup at +0xda0, parses result text with atof | C |
+| 0x70006c38ac | indexes dword table +0x9f8 by argument and 0xfe | I |
+| 0x70006c38f8 | uses f_7001824b74(0x14) and hash lookup via f_70007697c4 | I |
+| 0x70006c39ac | returns byte +0x494 indexed by the two int arguments | I |
+| 0x70006c39f4 | indexes byte table +0x46c by argument and 0xfe | I |
+| 0x70006c3a48 | indexes byte table +0x46c by argument and 0xfe | I |
+| 0x70006c3a9c | hash lookup at +0xda0, then f_70006ba464 and f_70006ba3c4 | I |
+| 0x70006c3b20 | hash lookup at +0xda0 via f_700181c8f8 with stack out-param | I |
+| 0x70006c3b6c | initializes presentation state, calls f_70000a7f40 and four helpers, returns 0xb | I |
+| 0x70006c3c84 | reads byte at +0x4ca indexed by arg through pointer at +0x600 | I |
+| 0x70006c3cc0 | reads byte at +0x4ce indexed by arg through +0x600 pointer | I |
+| 0x70006c3cfc | reads 16-bit value at +0x414 indexed by arg | I |
+| 0x70006c3d34 | reads byte at +0x4d0 indexed by arg | I |
+| 0x70006c3d70 | reads byte at +0x498 indexed by arg | I |
+| 0x70006c3da8 | reads byte at +0x4d2 indexed by arg | I |
+| 0x70006c3de4 | reads byte at +0x4d4 indexed by arg | I |
+| 0x70006c3e30 | reads a byte argument and forwards it to f_700181c8f8 with helpers | I |
+| 0x70006c3fa8 | reads three byte args and calls f_700181c7f8 and f_70006b7f54 | I |
+| 0x70006c4054 | compares byte arg with 0x1e then calls f_70004ab140 | I |
+| 0x70006c40fc | compares byte arg with 0x60 then calls f_700183eafc | I |
+| 0x70006c4194 | compares byte arg with 0x60, calls f_70006b7f54 and f_700183eafc | I |
+| 0x70006c4230 | reads three int args, calls f_7001834ac0 and f_70006d6b04 | I |
+| 0x70006c431c | reads three int args, calls f_7001834ac0 then f_70006d6b04 | I |
+| 0x70006c440c | reads byte at +0x4cb indexed by arg | I |
+| 0x70006c4448 | walks object at +0xa80, calls f_70018450e8, returns 0xb | I |
+| 0x70006c46bc | walks object at +0xa80, calls f_70018450e8, returns 0xb | I |
+| 0x70006c4930 | reads byte at +0x197 indexed by arg | I |
+| 0x70006c496c | checks pointers under +0x600 then calls f_7001860228 and f_7001860324 | I |
+| 0x70006c4a38 | loads pointer at +0x600 and calls f_70006b56c0 | I |
+| 0x70006c4ab0 | tests state flag then calls f_700043b308 and f_7000452c5c | I |
+| 0x70006c4c0c | reads 32-bit field at +0x15c | I |
+| 0x70006c4c30 | checks +0x600 pointer then calls f_700074554c and scene helpers | I |
+| 0x70006c4d54 | calls f_70003ff400 with int arg, stores zero result | I |
+| 0x70006c4d7c | guards two pointers at +0x600 then calls f_70018450e8 | I |
+| 0x70006c4dd0 | range-checks (arg-1)<=7 then calls f_7000405808 | I |
+| 0x70006c4ec8 | clamps f_70004082d0 result into 0..7 range | I |
+| 0x70006c4f10 | loops index 0x87 upward calling f_700040a9d4 and f_70003fece0 | I |
+| 0x70006c4fb0 | loads pointer at +0x600 and calls f_70007139f4 | I |
+| 0x70006c4ff0 | loads pointer at +0x600 and calls f_7000713a20 | I |
+| 0x70006c5044 | checks nested pointers at +0x600 then calls f_70018450e8 | I |
+| 0x70006c5094 | resumes at saved pc and sets state word 4 | I |
+| 0x70006c5128 | passes field +0xb98 to f_7000660b6c | I |
+| 0x70006c5168 | reads byte at +0x1cb indexed by arg | I |
+| 0x70006c51a4 | checks nested pointers then calls f_7001824b74 | I |
+| 0x70006c526c | reads 32-bit field at +0x158 | I |
+| 0x70006c5290 | reads +0x600 pointer and forwards to f_7000651f40 and f_7000701f94 | I |
+| 0x70006c539c | passes pointer at +0x600 to f_70006b3c50 | I |
+| 0x70006c53e8 | looks up key 0x40c2 in field +0x6c0 via f_700181a81c | I |
+| 0x70006c543c | passes pointer at +0x600 to f_700079bfa0 | I |
+| 0x70006c5480 | reads byte at +0x1bf indexed by arg minus 2 | I |
+| 0x70006c54c8 | reads 32-bit field at +0x128 | I |
+| 0x70006c54ec | returns field +0x8 unless it equals minus one | I |
+| 0x70006c5518 | walks +0x600 pointer chain and calls f_70018450e8 | I |
+| 0x70006c5594 | returns f_700040f21c result masked to boolean | I |
+| 0x70006c55bc | allocates type 2 via f_7001824b74 and calls f_700076c200 | I |
+| 0x70006c5650 | returns +0xb90 only when value is at most 5 | I |
+| 0x70006c567c | returns +0xb94 only when value is at most 1 | I |
+| 0x70006c56a8 | reads 32-bit field at +0xb9c | I |
+| 0x70006c56cc | returns f_700043f9b0 result as boolean | I |
+| 0x70006c56f4 | allocates type 2 and calls f_700076c200, f_700076f7b8 | I |
+| 0x70006c5788 | reads byte at +0x288 | I |
+| 0x70006c57a8 | indexes pointer by arg-1 then reads first int | I |
+| 0x70006c57e8 | indexes pointer by arg-2 then reads first int | I |
+| 0x70006c582c | sign-extends f_7000437030 result from 16 bits | I |
+| 0x70006c5854 | sign-extends f_7000436f4c result from 16 bits | I |
+| 0x70006c587c | sign-extends f_7000436f98 result from 16 bits | I |
+| 0x70006c58a4 | sign-extends f_700043707c result from 16 bits | I |
+| 0x70006c58cc | sign-extends f_7000436fe4 result from 16 bits | I |
+| 0x70006c58f4 | sign-extends f_7000443d9c result from 16 bits | I |
+| 0x70006c591c | passes int arg to f_700043f430 and returns bit 0 | I |
+| 0x70006c5948 | sign-extends byte result of f_70003fec90 | I |
+| 0x70006c5974 | returns f_70003fee0c result as boolean | I |
+| 0x70006c599c | compares f_700045f498 result with 0xd06, calls f_700042fbf4 | I |
+| 0x70006c59e0 | calls f_7000430eec, returns 1 when bit 0 set | I |
+| 0x70006c5a14 | reads byte at +0x295 | I |
+| 0x70006c5a34 | passes pointer at +0x600 to f_70006e8edc | I |
+| 0x70006c5a80 | checks pointer chain then calls f_7000767580 | I |
+| 0x70006c5aec | indexes byte by arg-2 and returns it | I |
+| 0x70006c5b3c | looks up key 0xd06 in map at +0x760 then reads it | I |
+| 0x70006c5bfc | calls f_70003ff400 with 5 and returns zero | I |
+| 0x70006c5c24 | maps state byte +0x28c to value 6 or 7 | I |
+| 0x70006c5cb0 | indexes int array by arg-2 and returns element | I |
+| 0x70006c5d00 | reads byte +0x289, returns 0xfe default | I |
+| 0x70006c5d44 | calls f_70000a9f50 with 1 and stores result | I |
+| 0x70006c5d70 | lazily builds object at +0xda8, returns 0xfe default | I |
+| 0x70006c5de4 | reads byte at +0x28a | I |
+| 0x70006c5e04 | tests flag at +0x998+0x44 then calls f_700066cc70 | I |
+| 0x70006c5e74 | checks nested pointers at +0x600 then calls f_70018450e8 | I |
+| 0x70006c5ec8 | reads byte at +0x28b | I |
+| 0x70006c5ee8 | reads byte at +0x193 | I |
+| 0x70006c5f0c | indexes byte at +0x1d1 by arg minus 0x10 | I |
+| 0x70006c5f40 | walks two +0x600 pointers, returns 0xfe default | I |
+| 0x70006c5fb0 | reads byte at +0x293 | I |
+| 0x70006c5fd0 | returns f_700040cda4 result | I |
+| 0x70006c5ff4 | returns f_70003fde14 result as boolean | I |
+| 0x70006c601c | indexes byte at +0x1e2 by arg minus 0xf | I |
+| 0x70006c6050 | gated by f_70003fde14, calls f_7000405fe8 and f_7000406b30 | I |
+| 0x70006c6194 | sign-extends f_70004370c8 result from 16 bits | I |
+| 0x70006c61bc | indexes byte at +0x1b9 by arg minus 2 | I |
+| 0x70006c6204 | reads byte at +0x294 | I |
+| 0x70006c6224 | reads byte at +0x608 | I |
+| 0x70006c623c | destroys object at +0x600 via f_70006df2cc and frees it | I |
+| 0x70006c6278 | stores pending id at +0x4a0 and runs step f_70018c4830 | I |
+| 0x70006c6380 | scans table at +0x454 for entry matching +0x450 | I |
+| 0x70006c64a4 | maps arg to 24-bit id and tail-calls f_70006c6278 | I |
+| 0x70006c65f0 | stores arg at +0xb88 then calls f_70018c16b0 and f_70006c6278 | I |
+| 0x70006c6684 | releases object at +0xa80 then tail-calls f_70006c6278 | I |
+| 0x70006c66f4 | builds pointer pair +0x4f8 and +0x6b0, stores backreference | I |
+| 0x70006c6734 | destructor: releases +0x10 object, frees, tails f_700177df60 | I |
+| 0x70006c6794 | calls destructor f_70006c6734 then frees this | I |
+| 0x70006c67b8 | adjusts this by -8, calls f_70006c6734, frees | I |
+| 0x70006c67e0 | copies pointer from +0x6c0 into caller out slot | I |
+| 0x70006c6878 | destroys object at +0x10 with f_700178a5a4 | I |
+| 0x70006c6990 | formats bytes at +0x34c..+0x34e with std::to_string | C |
+| 0x70006c6bdc | reads pointer at +0x20 then runs long per-entry loop | I |
+| 0x70006c7660 | allocates category 0x13, drives f_70006c7bc0 and four helpers | I |
+| 0x70006c7bc0 | large table builder calling f_70004800f4 and f_70006c9230 | I |
+| 0x70006c9178 | maps record type at +0x10 to 6 or 9 | I |
+| 0x70006c9230 | allocates type 0x13 then tail-calls f_7000445e20 | I |
+| 0x70006c9310 | grows vector at +0x8 using operator new and f_70006c9fe4 | I |
+| 0x70006c9420 | rebuilds vector at +0x8 with f_70006c9518 team-league objects | C |
+| 0x70006c9b68 | compares key at +0x6c8 then parses value with atoi | C |
+| 0x70006c9ea0 | copies vector range with memcpy and memmove, tails f_70018a38a0 | I |
+| 0x70006ca190 | large handler reading +0x258 calling f_70006ba7d8 and f_70006c6380 | I |
+| 0x70006ca9d8 | looks up map at +0x760 and copies result to caller buffer | I |
+| 0x70006cacec | range-checks (x0-0x8f)<=0xe1 then calls f_700174c5a0 | I |
+| 0x70006caf30 | range-checks (x0-0xb0)<=0x28 then calls f_700045f498 | I |
+| 0x70006caff4 | indexes jump table at +0x798 by id, tails f_7001843bc4 | I |
+| 0x70006cb534 | clears +0x3a0 and returns pointers +0x740 and +0xdd0 | I |
+| 0x70006cb578 | loads +0xa18 and +0xa20 pointers, tails f_700178dea8 | I |
+| 0x70006cb5a4 | calls f_70006cb578 then frees this | I |
+| 0x70006cb5c8 | adjusts this by -8, calls f_70006cb578, frees | I |
+| 0x70006cb5f0 | guards +0xa20 object then calls f_7001c1fb20 on +0xc80 | I |
+| 0x70006cb8b4 | on event 0x239 with id 0x36 copies int to +0x3a8 | I |
+| 0x70006cb8d4 | posts event 0x239 from +0xa28 via f_70005e69d0 | I |
+| 0x70006cca20 | stores this at +0xb0 and pointer pair from +0xa30 | I |
+| 0x70006cca64 | clears +0xa38 slot and tails f_700179e340 | I |
+| 0x70006cca84 | calls f_70006cca64 then frees this | I |
+| 0x70006ccaa8 | posts event 0x144 from +0xa40 when +0xa38 set | I |
+| 0x70006ccb18 | allocates and zeroes 0x120 bytes, stores at +0x108 | I |
+| 0x70006ccb7c | allocates 0x30-byte zeroed object and calls f_700179fc04 | I |
+| 0x70006ccbc8 | on event 0x144 dispatches through vtable slot +0x100 | I |
+| 0x70006cd5bc | allocates 0x120-byte object then reads counter at +0x674 | I |
+| 0x70006cd7f4 | calls f_70017a0744 then frees this | I |
+| 0x70006cd8e0 | adjusts this by -8, calls f_70017a0744, frees | I |
+| 0x70006cd924 | adjusts this by -0x10, calls f_70017a0744, frees | I |
+| 0x70006cd968 | adjusts this by -0x108, calls f_70017a0744, frees | I |
+| 0x70006cd990 | calls f_700179fc20 then frees this | I |
+| 0x70006cda04 | returns pointer from +0xad0 with success flag | I |
+| 0x70006cda2c | initializes score and reward record at +0xad8 | C |
+| 0x70006ce300 | releases object at +0xad0 via f_700143b5e8 then frees | I |
+| 0x70006ce3bc | calls f_70006ce300 then frees this | I |
+| 0x70006ce3e0 | allocates object and initializes it with f_70006cfdc8 | I |
+| 0x70006ce770 | gets object via f_70006c67e0 then calls f_7001878f48 | I |
+| 0x70006ce7ac | maps id via f_70006caff4 then looks up f_70006cfbf8 | I |
+| 0x70006ce7f0 | handles Complete Alt path, reads flag +0x1c, calls f_70006cfb54 | C |
+| 0x70006cf0fc | range-checks type byte then requests 0x39 via f_70004365f8 | I |
+| 0x70006cf3c4 | returns whether (id-1) is below 14 | I |
+| 0x70006cf3d8 | returns whether id is below 4 | I |
+| 0x70006cf3e8 | reads float at +0x44, or +0x24 when +0x10 null | I |
+| 0x70006cf404 | indexes byte +0x46 in two-dimensional table at +0x10 | I |
+| 0x70006cf4e4 | returns table byte +0x46 for row and column, else 0 | I |
+| 0x70006cf520 | returns 0x54-stride record at +0xae0 when in range | I |
+| 0x70006cf544 | range-checks type then virtual-dispatches via vtable +0x18 | I |
+| 0x70006cf5a0 | rebuilds client list with operator new[] and f_700143b274 | I |
+| 0x70006cfad0 | frees array elements via f_700143b5e8 then frees buffer | I |
+| 0x70006cfb54 | clears pointer at +0x8 through f_70006cfdb0 | I |
+| 0x70006cfbf8 | returns element x20 of the array at +0x8 | I |
+| 0x70006cfcd4 | looks up object at +0x8 and calls f_700138641c | I |
+| 0x70006cfdb4 | stores parent at +0x118 and notifies f_700143bf34 | I |
+| 0x70006cfdc8 | initializes record with pointer from +0xac0 and zero fields | I |
+| 0x70006cfdf0 | destructor: clears owner via f_70006cfdb4 and frees | I |
+| 0x70006cfe88 | calls f_70006cfdf0 then frees this | I |
+| 0x70006cfeac | resets state at +0x8 then calls f_7000ab8344 and f_700133fcc0 | I |
+| 0x70006cfee8 | sends command 0x14/2 via f_7001340040 then f_700133fcc0 | I |
+| 0x70006cff20 | validates +0x38 and +0x10 then tails f_7000ab9840 | I |
+| 0x70006cff98 | reads byte at +0x680 and calls f_70018688e4 with 0x25 | I |
+| 0x70006cfffc | stores arg at +0xd0 then processes f_7001443f10 data at +0x4b0 | I |
+| 0x70006d0cd8 | copies a string with strncpy and calls f_70005e6b40 | C |
+| 0x70006d0f00 | state update: allocates, calls f_70006cfffc then f_70006d1370 | I |
+| 0x70006d1370 | update pass calling f_70013f1050 and f_7000ab9bc8, sets 0x1e | I |
+| 0x70006d1a28 | seeds choice with rand then virtual-dispatches via +0x20 | I |
+| 0x70006d1f7c | reads type +0x18 and flag +0x48 then tails f_7000ab9794 | I |
+| 0x70006d2be0 | large update over +0x38 object calling f_70013f1130 and f_70013f0100 | I |
+| 0x70006d3108 | destructor thunk: calls f_70006cfdf0 then frees this | I |
+| 0x70006d312c | destructor thunk: calls f_70006cfdf0 then frees this | I |
+| 0x70006d3160 | destructor thunk: calls f_70006cfdf0 then frees this | I |
+| 0x70006d3184 | destructor thunk: calls f_70006cfdf0 then frees this | I |
+| 0x70006d31a8 | destructor thunk: calls f_70006cfdf0 then frees this | I |
+| 0x70006d31cc | destructor thunk: calls f_70006cfdf0 then frees this | I |
+| 0x70006d31f0 | destructor thunk: calls f_70006cfdf0 then frees this | I |
+| 0x70006d33f4 | virtual call through +0x48 then long processing, calls f_7000ab9f14 | I |
+| 0x70006d4fd0 | reads counter pair at +0x68 and updates index from arg bit | I |
+| 0x70006d6100 | formats state with snprintf and calls f_7000ab9a3c | C |
+| 0x70006d6828 | destructor thunk: calls f_70006cfdf0 then frees this | I |
+| 0x70006d684c | destructor thunk: calls f_70006cfdf0 then frees this | I |
+| 0x70006d6870 | destructor thunk: calls f_70006cfdf0 then frees this | I |
+| 0x70006d68b4 | destructor thunk: calls f_70006cfdf0 then frees this | I |
+| 0x70006d68e0 | destructor thunk: calls f_70006cfdf0 then frees this | I |
+| 0x70006d690c | destructor thunk: calls f_70006cfdf0 then frees this | I |
+| 0x70006d6938 | destructor thunk: calls f_70006cfdf0 then frees this | I |
+| 0x70006d6964 | allocates x1-byte buffer with operator new[] and zeroes header | I |
+| 0x70006d69a0 | calls f_70017cd1dc on buffer at +0x1a07ac | I |
+| 0x70006d69e0 | reads 16-bit count at +0x1a07ac | I |
+| 0x70006d6a08 | zeroes buffer at +0x1a07ac with memset | I |
+| 0x70006d6a28 | copies into buffer at +0x1a07ac via f_70017cd1fc | I |
+| 0x70006d6a50 | copies with memcpy then tails f_7000574c40 after callbacks | I |
+| 0x70006d6fb4 | clears +0xba4 and refetches resource 0xd06 from +0x760 | I |
+| 0x70006d7284 | zeroes PresEngine block at +0x760 and clears fields near +0xba4 | I |
+| 0x70006d7558 | stores mode at +0xba8, resets engine, runs six sub-initialisers | I |
+| 0x70006d7a30 | clears pointer list at +0x13c and rebuilds entries at +0x14c | I |
+| 0x70006d7da0 | clears counters at +0x138 and +0x283, rebuilds children | I |
+| 0x70006d7f74 | clears pointer at +0x12c then rebuilds via f_70007697c4 | I |
+| 0x70006d8098 | clears counter at +0x134 and walks child list | I |
+| 0x70006d8160 | clears +0x15c then runs five geometry sub-builders | I |
+| 0x70006d850c | clears +0x27c and stores argument at +0x164 | I |
+| 0x70006d8678 | stores argument at +0x16c and clears halfword +0x288 | I |
+| 0x70006d87cc | reads halfword at +0x32 and sets flag at +0x294 | I |
+| 0x70006d8a04 | clears +0x18c and tests f_70003fece0 result against 0xffff | I |
+| 0x70006d8d6c | zeroes 16 bytes at +0x1e2 then calls f_700065e0dc | I |
+| 0x70006d8e98 | clears flags at +0x296 and compares halfword at +0x98 | I |
+| 0x70006d90b0 | memsets block from +0x2a0 and compares 64-bit values | C |
+| 0x70006d9320 | zeroes twelve 16-byte slots at +0xa0 through +0xf8 | I |
+| 0x70006d96e0 | rebuilds the geometry list at +0x1f2 via f_70006abc34 | I |
+| 0x70006d9c60 | clears block at +0x242 and sets flag at +0x25a | I |
+| 0x70006d9de8 | zeroes dword at +0x28c and byte at +0x28f | I |
+| 0x70006d9f80 | visits scene nodes calling f_70007677d8 and f_7000767820 | I |
+| 0x70006da3e0 | stores argument at +0x174 then calls f_700042fd20 | I |
+| 0x70006da4e0 | loads a named asset through f_70007703f0 and caches it | C |
+| 0x70006da840 | stores 24 bytes at +0x1b9 and rebuilds sub-objects | I |
+| 0x70006dac90 | writes 0xffff and 0xff sentinels at +0x190 and +0x192 | I |
+| 0x70006dae00 | clears flag at +0x272 and walks list via f_700072e7e0 | I |
+| 0x70006daee0 | clears flag at +0x273 and rebuilds via f_700077b838 | I |
+| 0x70006daff0 | clears halfword +0x28a and rebuilds two lists | I |
+| 0x70006db150 | clears +0x295 and scans records at +0x195 | I |
+| 0x70006db9fc | allocates 0x14 bytes and tests selector byte against 4 | I |
+| 0x70006dbad0 | clears block at +0x418 and tests flag at +0x9dc | I |
+| 0x70006dbc60 | clears 0x40 bytes at +0x426 and loads an asset | C |
+| 0x70006dc290 | stores dword at +0x410 and 0xffff at +0x4ce | I |
+| 0x70006dc760 | walks records at +0x61c calling f_7000674870 | I |
+| 0x70006dcc00 | zeroes 16 bytes at +0x46c and calls f_7000674870 | I |
+| 0x70006dcf80 | clears record at +0x4ca and calls getter f_70006e39a8 | I |
+| 0x70006dd560 | stores value at +0x3e0 and maps index via f_70006ea7bc | I |
+| 0x70006dd8d0 | stores value at +0x408 and maps index via f_70006ea7bc | I |
+| 0x70006ddc00 | memsets a 0x1d8-byte block and rebuilds records | C |
+| 0x70006de080 | memsets a block then parses text numbers with atof | C |
+| 0x70006de710 | clears +0x414 and stores dword at +0x4d0 | I |
+| 0x70006de8c0 | clears record at +0x49a and calls f_7001843da0 | I |
+| 0x70006ded60 | walks table at +0xb40 calling f_70006d6b04 | I |
+| 0x70006df1c8 | runs the full preset loader as nine fixed sub-builders | I |
+| 0x70006df2d0 | returns handle cached by f_70007696a4, else zero | I |
+| 0x70006df338 | zeroes out-parameter x2 and returns bit 0 | I |
+| 0x70006df400 | tests predicate f_70018113ec then returns 0 | I |
+| 0x70006df448 | scans nodes via f_700075a844 when the pointer is non-null | I |
+| 0x70006df6b0 | clamps index x1 against 1.0 then calls f_7000764a20 | I |
+| 0x70006df7a0 | clamps third argument x2 against 1.0 then calls f_7000764a20 | I |
+| 0x70006df880 | clamps third argument x2 against 1.0 then calls f_7000764cb0 | I |
+| 0x70006df95c | forwards x2 with a zero first argument to f_7000764580 | I |
+| 0x70006dfa04 | calls f_70006ed0a0 and tests the sign bit before f_70007639d0 | I |
+| 0x70006dfa8c | looks up an object with f_700183cb84 then applies f_700183cb00 | I |
+| 0x70006dfabc | dispatches on byte x2 up to 2 to f_700183cb84 | I |
+| 0x70006dfcf0 | walks three node levels via f_70006dfabc, f_70006dff1c, f_70006e0134 | I |
+| 0x70006dff1c | allocates via f_7001824b74 and loads node data | I |
+| 0x70006e0134 | copies the node at +0x8 into the target via f_700183eafc | I |
+| 0x70006e02a8 | range-tests byte argument 3..8 then calls f_700183cb84 | I |
+| 0x70006e0374 | zeroes out-parameter x3 and returns result of f_700183cbac | I |
+| 0x70006e0428 | stores dword at +0x740 and clears byte at +0xa58 | I |
+| 0x70006e0448 | looks up via f_70006ba7d8 then virtual-calls slot +0x18 | I |
+| 0x70006e0480 | resolves the singleton via f_70006ba838 then calls f_70006d7284 | I |
+| 0x70006e04b0 | allocates and initialises the presentation engine singleton | I |
+| 0x70006e05f0 | creates the presentation object and runs init f_70006d7558 | I |
+| 0x70006e072c | sets the show flag then calls f_70006fe6b4 ShowPresentation | C |
+| 0x70006e0770 | creates presentation object and runs init f_70006d7558 | I |
+| 0x70006e0864 | clears the +0x310 slot then calls f_70006c67e0 | I |
+| 0x70006e0998 | reads +0x310 flags and tail-calls f_700076cea0 with 0x19 | I |
+| 0x70006e0af8 | allocates 0x13 bytes and compares selector with 4 | I |
+| 0x70006e0bd4 | creates and initialises a presentation object | I |
+| 0x70006e0cbc | zeroes the slot then calls f_70006ba838 | I |
+| 0x70006e0d0c | returns dword field +0xb90 of the presentation singleton | I |
+| 0x70006e0d4c | returns dword field +0xb9c of the presentation singleton | I |
+| 0x70006e0d8c | returns dword field +0xb98 of the presentation singleton | I |
+| 0x70006e0dd8 | loads a Texture resource into +0x768 then calls f_70006e0e80 | C |
+| 0x70006e0e80 | walks a +0x3c8 node chain and relinks it into +0x98 | I |
+| 0x70006e1850 | range-checks byte against 0x12 and stores the value at x1 | I |
+| 0x70006e18a0 | copies pointer field +0x328 into the out-parameter | I |
+| 0x70006e19e0 | compares byte argument against table at +0x328 via f_70017d31cc | I |
+| 0x70006e1bd4 | releases +0x768 and +0x780 resources, tail-calls f_70000001d0 | I |
+| 0x70006e1d48 | generic getter: resolves handle via f_700183aa50 then f_70017d34c0 | I |
+| 0x70006e1dc0 | calls f_70006e1df0 with 1 and tests result 0xa | I |
+| 0x70006e1df0 | iterates a container and sums 2-bit flag fields | I |
+| 0x70006e2194 | iterates a container calling f_70006e2644 per element | I |
+| 0x70006e2644 | resolves an element via f_700183aa50 and applies f_7001855210 | I |
+| 0x70006e28c0 | reads table at +0xda0 and iterates via f_70006e2194 | I |
+| 0x70006e2adc | resolves object via f_700183aa50 and forwards to f_70017d3444 | I |
+| 0x70006e2b10 | generic field getter via f_700183aa50 and f_70017d34c0 | I |
+| 0x70006e2c40 | returns the pointer stored at the given record or null | I |
+| 0x70006e2ce0 | searches the container for a matching entry, else 0 | I |
+| 0x70006e2e00 | scans the container and returns 0xff when nothing matches | I |
+| 0x70006e2f54 | getter: returns the low nibble of the byte at +0x4 | I |
+| 0x70006e3068 | getter: extracts 21-bit field spanning +0x0 and +0x8 | I |
+| 0x70006e31a0 | getter: tests bit 25 of the qword at +0x0 | I |
+| 0x70006e32b8 | getter: tests bit 22 of the qword at +0x0 | I |
+| 0x70006e33d0 | getter: extracts 18-bit field spanning +0x0 and +0x8 | I |
+| 0x70006e3508 | getter: returns 4 bits at offset 10 of +0x0 | I |
+| 0x70006e3630 | getter: returns 2 bits at offset 28 of +0x0 | I |
+| 0x70006e3748 | getter: extracts 28-bit field spanning +0x0 and +0x8 | I |
+| 0x70006e3880 | getter: returns 5 bits at offset 5 of +0x0 | I |
+| 0x70006e39a8 | getter: extracts 12-bit field spanning +0x0 and +0x8 | I |
+| 0x70006e3ae0 | getter: returns 4 bits at offset 18 of +0x0 | I |
+| 0x70006e3c08 | getter: extracts 1 bit spanning +0x0 and +0x8 | I |
+| 0x70006e3d40 | getter: returns 5 bits at offset 22 of +0x0 | I |
+| 0x70006e3e68 | packs four keyed getters into one record read | I |
+| 0x70006e3ee4 | getter: extracts 9-bit field spanning +0x0 and +0x8 | I |
+| 0x70006e401c | getter: resolves the record with f_700183aa50 and copies a field out | I |
+| 0x70006e413c | getter: extracts 6-bit field spanning +0x0 and +0x8 | I |
+| 0x70006e4274 | getter: returns byte at +0x5 when the index matches | I |
+| 0x70006e43a0 | getter: returns 4 bits at offset 14 of +0x0 | I |
+| 0x70006e44c8 | getter: returns bit 0 of the byte at +0xb | I |
+| 0x70006e45dc | getter: tests bit 23 of the qword at +0x0 | I |
+| 0x70006e46f4 | getter: returns bit 31 of the dword at +0x0 | I |
+| 0x70006e4810 | keyed getter: returns the byte field at +0x4 | I |
+| 0x70006e49a8 | packs four keyed getters into one record | I |
+| 0x70006e4a40 | getter: extracts 28-bit field spanning +0x0 and +0x8 | I |
+| 0x70006e4c00 | getter: extracts 18-bit field spanning +0x0 and +0x8 | I |
+| 0x70006e4dc0 | getter: extracts 15-bit field spanning +0x0 and +0x8 | I |
+| 0x70006e4f80 | getter: extracts 12-bit field spanning +0x0 and +0x8 | I |
+| 0x70006e5140 | getter: extracts 21-bit field spanning +0x0 and +0x8 | I |
+| 0x70006e5300 | getter: extracts bits at offset 25 of dword +0x8 | I |
+| 0x70006e5498 | packs four keyed getters into one record | I |
+| 0x70006e5520 | getter: extracts 54-bit field at offset 10 of +0x0 | I |
+| 0x70006e56d0 | getter: returns the byte at +0x8 | I |
+| 0x70006e5860 | getter: extracts 46-bit field at offset 18 of +0x0 | I |
+| 0x70006e5a10 | getter: extracts 1 bit spanning +0x0 and +0x8 | I |
+| 0x70006e5bd0 | getter: returns the dword at +0x0 | I |
+| 0x70006e5d60 | getter: extracts 42-bit field at offset 22 of +0x0 | I |
+| 0x70006e5f10 | getter: extracts low bits at offset 5 of dword +0x8 | I |
+| 0x70006e60b0 | getter: extracts 6-bit field spanning +0x0 and +0x8 | I |
+| 0x70006e6270 | getter: returns the byte at +0x5 | I |
+| 0x70006e6420 | getter: extracts 50-bit field at offset 14 of +0x0 | I |
+| 0x70006e65d0 | getter: extracts 34-bit field at offset 30 of dword +0x8 | I |
+| 0x70006e6770 | getter: returns the byte at +0xb | I |
+| 0x70006e6910 | getter: extracts 41-bit field at offset 23 of dword +0x8 | I |
+| 0x70006e6ab0 | getter: extracts 63-bit field at offset 1 of dword +0x8 | I |
+| 0x70006e6c50 | getter: extracts 42-bit field at offset 22 of dword +0x8 | I |
+| 0x70006e6df0 | getter: sums 2-bit counts stored at offset 28 | I |
+| 0x70006e6f60 | getter: extracts 59-bit field at offset 5 of +0x0 | I |
+| 0x70006e7110 | getter: returns the byte at +0x0 | I |
+| 0x70006e72b0 | getter: extracts 9-bit field spanning +0x0 and +0x8 | I |
+| 0x70006e7470 | getter: returns the dword at +0x0 | I |
+| 0x70006e7610 | getter: extracts 2-bit field spanning +0x0 and +0x8 | I |
+| 0x70006e77c8 | getter: extracts 15-bit field spanning +0x0 and +0x8 | I |
+| 0x70006e7900 | getter: returns 4 bits at offset 27 of dword +0x0 | I |
+| 0x70006e7a14 | getter: extracts 2-bit field spanning +0x0 and +0x8 | I |
+| 0x70006e7b4c | getter: returns low 5 bits of the byte at +0x0 | I |
+| 0x70006e7c60 | getter: reads a byte-indexed entry via f_700183aa50 | I |
+| 0x70006e7e44 | combines two keyed getters then tail-calls f_700076d884 | I |
+| 0x70006e7ea0 | getter: copies a multi-field record via f_700183aa50 | I |
+| 0x70006e8084 | combines two keyed getters then tail-calls f_700076d8cc | I |
+| 0x70006e80e0 | getter: returns 0.0 unless the float lookup matches | I |
+| 0x70006e81e8 | combines two float getters then tail-calls f_700076d930 | I |
+| 0x70006e823c | getter: returns 0.0 unless matched, via f_700076d980 | I |
+| 0x70006e8350 | combines two keyed getters then tail-calls f_700076d884 | I |
+| 0x70006e83ac | combines two keyed getters then tail-calls f_700076d8cc | I |
+| 0x70006e8408 | packs five keyed getters and tail-calls f_700076d904 | I |
+| 0x70006e84b0 | packs four keyed getters and tail-calls f_700076d930 | I |
+| 0x70006e85f8 | packs four keyed getters and tail-calls f_700076e028 | I |
+| 0x70006e86a4 | packs three keyed getters and tail-calls f_700076df98 | I |
+| 0x70006e8714 | getter: returns 0.0 unless the f_700185c230 lookup matches | I |
+| 0x70006e881c | getter: returns bit 26 of the dword at +0x8 | I |
+| 0x70006e8900 | getter: resolves the record via f_700183aa50 and returns a field | I |
+| 0x70006e8a10 | copies 0x410 bytes into +0x250 and registers the record | C |
+| 0x70006e8ab0 | matches a record by name with strcmp and byte +0x26 | C |
+| 0x70006e8e8c | guards with f_700040f3d8 then tail-calls f_70006e8edc | I |
+| 0x70006e8edc | looks up a record by name and compares halfword at +0x4 | C |
+| 0x70006e8fbc | walks and validates the table, registering via f_70018355c8 | I |
+| 0x70006e948c | maps handle in 5..0x28 to a table byte, else 0 | I |
+| 0x70006e9534 | maps handle in 5..0x28 to 3, else 0 | I |
+| 0x70006e959c | maps handle in 0xc..0x2e to a table byte, else 0 | I |
+| 0x70006e9624 | maps handle in 0xc..0x2e to 8 or 9 | I |
+| 0x70006e9670 | loads the whole record table, calling f_70018355c8 per entry | I |
+| 0x70006ea334 | looks up a record keyed by roster_player_id | C |
+| 0x70006ea424 | looks up a player record keyed by roster_player_id | C |
+| 0x70006ea560 | matches table entries by name against the list at +0x6c0 | C |
+| 0x70006ea7bc | maps index 0..5 to the dword table at +0x660 | I |
+| 0x70006ea7dc | maps index 6..9 to the dword table at +0xdb0 | I |
+| 0x70006eacc8 | forwards attribute set to f_700183c0c8 after f_7001843d80 | C |
+| 0x70006ead18 | clears +0x5ac and +0x5b0 then tail-calls f_7001824c18(0x45) | I |
+| 0x70006eae54 | returns whether f_700076cf48 returns 2 | I |
+| 0x70006eae70 | compares the buffers at +0xc80 and +0xc88 | I |
+| 0x70006eb1b4 | returns byte at +0x8 of the looked-up singleton | I |
+| 0x70006eb1f4 | applies schedule_constants.bin to the looked-up object | C |
+| 0x70006eb224 | loads schedule_constants.bin and tripleA.bin, builds the schedule | C |
+| 0x70006eb2a0 | builds the schedule table with memset and per-entry builders | C |
+| 0x70006ec0e0 | allocates 0x14 bytes and applies weekly schedule entries | I |
+| 0x70006ec250 | forwards the looked-up object to f_700180d5f4 and returns 0 | I |
+| 0x70006ec290 | forwards to f_700180d5f4 and returns the result plus 1 | I |
+| 0x70006ec2d4 | returns byte at +0x9 of the looked-up object | I |
+| 0x70006ec314 | forwards the looked-up object to f_700180d61c | I |
+| 0x70006ec354 | forwards the looked-up object to f_700180d648 | I |
+| 0x70006ec394 | forwards the looked-up object to f_700180d700 | I |
+| 0x70006ec3d4 | forwards the looked-up object to f_700180d674 | I |
+| 0x70006ec414 | forwards the looked-up object to f_700180d6a0 | I |
+| 0x70006ec454 | tests a flag of the looked-up object against 0x2fc24 | I |
+| 0x70006ec49c | calls f_7001851080 and zeroes the stack out-slot | I |
+| 0x70006ec4d8 | decodes a record into the out-struct, byte +0x9 low 6 bits | I |
+| 0x70006ec6c0 | builds a stack key from x1+1 and calls f_70006ec4d8 | I |
+| 0x70006ec7f0 | builds a key with 0xffff default and calls f_70006ec4d8 | I |
+| 0x70006ec8f0 | loops key values from 1 and calls f_70006ec4d8 | I |
+| 0x70006ec990 | tests x0 against 1, clears byte at x2, calls three scene helpers | I |
+| 0x70006eca60 | loads code 0x13, stores 0 at sp-0xc, calls six helpers | I |
+| 0x70006ecbf0 | saves eight vector registers and calls six presentation helpers | I |
+| 0x70006ecd80 | saves ten registers, calls f_700076635c after two helpers | I |
+| 0x70006eceb0 | zeros stack halfword at sp+0xe then calls six helpers | I |
+| 0x70006ed018 | reads field +0x350, loads halfword +0x32, divides by it | I |
+| 0x70006ed0a0 | compares x0 with 0x5e, stores 0xffff halfword, calls three helpers | I |
+| 0x70006ed220 | moves x1,x2 into saved registers and calls three helpers | I |
+| 0x70006ed370 | stores 0xffff and clears stack dword before three helper calls | I |
+| 0x70006ed490 | clears stack halfword and calls f_70018510a8 with a stack temp | I |
+| 0x70006ed570 | passes a stack temp to f_70018510a8, then three more helpers | I |
+| 0x70006ed6b0 | calls f_7000759cd4 and adds the masked return into a pointer | I |
+| 0x70006ed780 | loads pointer at +0xda8, walks a list adding a stride | I |
+| 0x70006ed8d0 | reads the pointer at +0xda8 and its first field | I |
+| 0x70006eda20 | calls f_70018510a8 and branches on its low return bit | I |
+| 0x70006edb40 | calls f_70018510a8 and branches on the returned low bit | I |
+| 0x70006edc60 | calls f_70018510a8, tests low bit, calls two helpers | I |
+| 0x70006eddc0 | calls f_70018510a8 and returns early on a low-bit test | I |
+| 0x70006edf20 | calls f_70018510a8 then returns 0 from both exits | I |
+| 0x70006ee080 | calls f_70018510a8 then returns 0 on both branch exits | I |
+| 0x70006ee1e0 | calls f_70018510a8 and runs 110 omitted ops on the result | I |
+| 0x70006ee3e0 | calls f_70018510a8 over a caller stack buffer, 118 ops omitted | I |
+| 0x70006ee5e0 | clears two stack temps, calls f_70006ec4d8, returns byte at sp+0xa | I |
+| 0x70006ee610 | clears stack dword at sp+0xa and calls six presentation helpers | I |
+| 0x70006ee720 | clears stack halfword and passes sp-0xc as third argument | I |
+| 0x70006ee860 | calls f_7000651f98 first, then three helpers with saved args | I |
+| 0x70006ee9a0 | clears stack halfword then calls f_70007696a4 and f_7001825e70 | I |
+| 0x70006eeb60 | reads pointer at +0xda8 then calls five helpers over 132 ops | I |
+| 0x70006eed90 | saves eight vector registers then forwards to six helpers | I |
+| 0x70006eef9c | calls f_70018510a8 then five container helpers on x0,x1 | I |
+| 0x70006ef0ac | calls f_70018260f0, sets mode 7, tests the sign bit | I |
+| 0x70006ef3a4 | calls two container getters and returns the difference x8-x9 | I |
+| 0x70006ef44c | constructs an intrusive list: self-pointers at +0 and +0x18, clears +0x50 | I |
+| 0x70006ef4a0 | tests global at +0x5b8, stores it through x0, returns 0/1 | I |
+| 0x70006ef4d0 | tests global at +0x5b8, stores it through x0, returns 0/1 | I |
+| 0x70006ef500 | allocates a 0xd0-byte object with operator new, caches at +0x7e0 | I |
+| 0x70006f0134 | calls f_700076c680, queries mode 0x13, adds 1 to x20 | I |
+| 0x70006f0200 | tests pointer at +0x5b8 then frees it with f_70005b19d0 | I |
+| 0x70006f02e4 | reads 32-bit stack argument at sp+0x50 and calls two helpers | I |
+| 0x70006f03b4 | loads code 0x13 and forwards six arguments to six helpers | I |
+| 0x70006f04c8 | returns when x1 is null, else checks state and memsets buffers | I |
+| 0x70006f10d0 | tests byte at +0x810 then calls f_70006f1360 when set | I |
+| 0x70006f1360 | zeros a stack byte, saves x8, calls five string helpers | I |
+| 0x70006f1540 | queries mode 6 via f_70006e04b0 and branches on the result | I |
+| 0x70006f19c8 | compares the mode-0x13 byte against 4 then memcpys into a buffer | I |
+| 0x70006f1a20 | memsets a stack buffer and calls the EMPTY-string helpers | I |
+| 0x70006f1ba4 | returns early on null x1, else compares mode byte with 4 | I |
+| 0x70006f1c6c | memsets then snprintfs into a buffer using args x1,x2 | I |
+| 0x70006f1e48 | tests byte at +0xc5 after the state check, then logs | I |
+| 0x70006f1f54 | looks up field 0xd06 in the table at +0x6c0 | I |
+| 0x70006f2144 | memsets a stack buffer and formats with the ,00%d string | I |
+| 0x70006f22dc | state check then fills a buffer through the EMPTY-string helper | I |
+| 0x70006f2410 | memsets a stack buffer, looks up 0xd06, formats ,00%d | I |
+| 0x70006f25e4 | state check then fills an EMPTY-string buffer via memset | I |
+| 0x70006f270c | state check then reads table field 0xd06 at +0x6c0 | I |
+| 0x70006f2908 | state check then fills an EMPTY-string buffer via memset | I |
+| 0x70006f2a30 | fills two EMPTY-string buffers after the state check | I |
+| 0x70006f2b6c | memsets and snprintfs a stack buffer after the state check | I |
+| 0x70006f2d04 | memsets and formats two arguments with the ,00%d string | I |
+| 0x70006f2e84 | memsets and formats two arguments with the ,00%d string | I |
+| 0x70006f3004 | reads table field 0xd06 at +0x6c0 after the state check | I |
+| 0x70006f3154 | state check, 0xd06 lookup and memset in one pass | I |
+| 0x70006f32c8 | increments the counter at +0x5c8 when the state check passes | I |
+| 0x70006f3450 | long body: state check, 0xd06 lookup, mode 6 query | I |
+| 0x70006f37ec | selects mode index 4 then calls f_70008a7d30 over 442 ops | I |
+| 0x70006f3ff8 | allocates 0x30 bytes via f_70008b84b0 and clears its first field | I |
+| 0x70006f4484 | 0xd06 field lookup at +0x6c0 plus memset over 260 ops | I |
+| 0x70006f493c | state check then calls f_7000889164 and the string helpers | I |
+| 0x70006f4a58 | calls f_70018c16b0 and scales by the 0x8889 magic constant | I |
+| 0x70006f4c3c | schedules RTTS amateur celebration 0x2d when the state check passes | C |
+| 0x70006f4c74 | schedules RTTS amateur celebration 0x2e when the state check passes | C |
+| 0x70006f4cac | schedules RTTS amateur celebration 0x2f when the state check passes | C |
+| 0x70006f4ce4 | returns on null x1, else snprintfs a formatted string into a buffer | I |
+| 0x70006f4fd4 | large EMPTY-string body ending in snprintf with width 0x1f | I |
+| 0x70006f5520 | 688-op EMPTY-string builder guarded by the state check | I |
+| 0x70006f62a0 | reads halfword at +0x152 and snprintfs with width 5 | I |
+| 0x70006f72f8 | loads code 0x13, memsets and snprintfs a formatted entry | I |
+| 0x70006f7520 | passes a 0x100-byte stack buffer to f_700183b3c0 when x1 non-null | I |
+| 0x70006f774c | returns on null x1, else reads its first pointer and memsets | I |
+| 0x70006f7a08 | zeroes a large stack buffer then calls f_700183b3c0 on x1 | I |
+| 0x70006f7bf8 | formats two strings with the %s. %s template and EMPTY fallback | I |
+| 0x70006f7e20 | builds a 0x7-tagged entry with snprintf and memset | I |
+| 0x70006f7fbc | passes field +0x760 as an out pointer into the snprintf path | I |
+| 0x70006f8164 | builds a 0x8-tagged entry using the EMPTY string and snprintf | I |
+| 0x70006f82d4 | builds a 0xa-tagged entry with snprintf into a stack buffer | I |
+| 0x70006f850c | builds a 0xb-tagged entry with the EMPTY string fallback | I |
+| 0x70006f86d8 | dispatches entry type 0xc and calls f_7000000f10 | I |
+| 0x70006f89c8 | builds a 0xd-tagged entry with the EMPTY string fallback | I |
+| 0x70006f8b90 | entry type 0xe: zeroes fields, calls f_7000000f10 | I |
+| 0x70006f8d8c | entry type 0xf with 754 omitted ops, the largest of the family | I |
+| 0x70006f9bec | state-guarded body of 629 ops, zeroes a large stack block | I |
+| 0x70006fa71c | memsets 0x200 bytes after the state check, then 907 ops | I |
+| 0x70006fb7cc | stores x1 at +0xc1 and size 0x24, long body | I |
+| 0x70006fbfa4 | state-guarded helper ending in string and log calls | I |
+| 0x70006fc09c | schedules ManuallySimmedAmateurDraft when the state check passes | C |
+| 0x70006fc204 | zeroes three stack slots then snprintfs a formatted string | I |
+| 0x70006fc350 | requires non-null x19 and a passing state check before memset | I |
+| 0x70006fc470 | builds a 0x12-tagged entry with memset and snprintf | I |
+| 0x70006fc59c | queries f_700076c320 and branches on its low bit | I |
+| 0x70006fc728 | adds 0x581 to a pointer offset after two state checks | I |
+| 0x70006fc89c | dispatches tag 0x14 into the shared buffer builder | I |
+| 0x70006fcae8 | reads x1's first field and zeroes two stack slots | I |
+| 0x70006fcd48 | applies a 4-byte alignment mask to a pair of fields | I |
+| 0x70006fd0b0 | requires non-null x1 and x2, sets code 0x1a, clears x19 | I |
+| 0x70006fd118 | clamps argument x2 against 2 and selects code 0x9d | I |
+| 0x70006fd290 | returns on null x1, else calls f_7000713714 and f_70006fd118 | I |
+| 0x70006fd5a4 | memsets 0x200 bytes then builds an entry via f_70006fd118 | I |
+| 0x70006fd830 | tag 0x17 entry builder ending in f_70008a0b00 | I |
+| 0x70006fdc38 | tag 0x18 entry builder with memset and snprintf | I |
+| 0x70006fde80 | stores x1 at +0x60 and tag 0x1d on the stack | I |
+| 0x70006fe0a0 | stores x1 at +0x60, checks its first field, builds EMPTY text | I |
+| 0x70006fe780 | virtual dispatch: stores +0x68 when flag +0xc0 set, then calls vtable slot | I |
+| 0x70006fe7c4 | advances base by +0x5d0 and installs the pointer from +0xa80 | I |
+| 0x70006fe830 | resets fields +0x5f4/+0x368/+0x370 then memsets 0x6838 bytes | I |
+| 0x70006fe8d0 | reads count at +0x36c, tail-calls f_700181a970 after three sub-calls | I |
+| 0x70006fea30 | clears a stack dword then walks a container through six helpers | I |
+| 0x70006fece0 | walks entries, converting a float and storing halfword at entry+6 | I |
+| 0x70006fee60 | clamps index between fields +0x370 and +0x374, wrapping at 0x81 | I |
+| 0x70006fefc0 | memsets 0x6838 bytes then rebuilds the table via f_70006ff410 | I |
+| 0x70006ff410 | sorts the list with qsort after masking bits 0xfc00 | I |
+| 0x70006ff9d0 | memsets 0x140 bytes and qsorts a secondary list | I |
+| 0x70006ffc04 | qsort comparator on halfwords at +0x6, returns their difference | I |
+| 0x70006ffc50 | memsets 0x6838 bytes then rebuilds via f_70006ff410 | I |
+| 0x7000700110 | rebuilds a sorted table: f_70006fee60 then f_70006ff410 | I |
+| 0x7000700860 | calls f_70006fee60 then f_70006ff410 to refresh the table | I |
+| 0x7000700a20 | qsorts the container after a callback and a string lookup | I |
+| 0x7000700c80 | largest table rebuild: 936 ops ending with the +0x374 bound test | I |
+| 0x7000701bc0 | tags the request 0x14 with subtype 2 and calls six builders | I |
+| 0x7000701e5c | stores the count from x1+0xc at +0x36c and rebuilds all tables | I |
+| 0x7000701ee4 | looks up x1 through the pointer at x0, guarded twice | I |
+| 0x7000701f94 | looks up by the 16-bit id at +0x98, guarded on nulls | I |
+| 0x70007020c8 | looks up by the 16-bit id at +0x98, guarded on nulls | I |
+| 0x70007021fc | clears the table with f_70006fe830, compares x0 with 1, rebuilds | I |
+| 0x7000702770 | large rebuild routine with 568 omitted ops, calls f_70007021fc | I |
+| 0x7000702fc0 | walks the container, memsets a scratch buffer, six helper calls | I |
+| 0x7000703314 | qsort comparator on 16-bit keys at +0x6, returns the difference | I |
+| 0x7000703360 | dispatches a roster action through five f_700077xxxx helpers, tail f_7000703cb0 | I |
+| 0x70007034f0 | reads the counter at base+0x798 and compares it with 1 | I |
+| 0x70007035d0 | rejects index above 0x1d, then queries f_70007695f8 | I |
+| 0x7000703768 | rejects index above 0x1d then runs 179 omitted ops | I |
+| 0x7000703a30 | checks f_70007695f8 then builds and inserts a row | I |
+| 0x7000703fa0 | decrements the index x1 and rebuilds two tables | I |
+| 0x7000704310 | returns a byte from f_70006ec3d4 when f_70007695f8 is true, else forwards | I |
+| 0x7000704338 | returns a byte via f_70006ec3d4 with mode 0x14 fallback | I |
+| 0x70007043c4 | index guard 0x1d then inserts a row via f_7000704e50 | I |
+| 0x70007045bc | index guard 0x1d then counts via f_70007631c4 | I |
+| 0x7000704768 | returns the sum of f_7000705d5c and f_70007631c4 for x0 | I |
+| 0x7000704798 | index guard 0x1d then builds a row with f_70007055b0 | I |
+| 0x7000704990 | looks up via f_700077a414 then calls f_70007049f0 | I |
+| 0x70007049f0 | ends by tail-calling f_7000704b34 with code 0xf4 | I |
+| 0x7000704e50 | shared row inserter: 208 omitted ops with a signed bound test | I |
+| 0x7000705194 | index guard 0x1d then inserts via f_7000704e50 over 278 ops | I |
+| 0x70007055b0 | index guard 0x1d, saves 16 vector registers, converts a float | I |
+| 0x70007058c0 | builds a row then calls f_700070ffc4 with a zero argument | I |
+| 0x7000705aa0 | index guard 0x1d then calls f_70007058c0 and f_700070cf04 | I |
+| 0x7000705bac | returns one of two pointers selected by a bit test on x0 | I |
+| 0x7000705d5c | calls f_700185c110 then f_700070cf04 and returns x20 | I |
+| 0x7000705ef0 | reads the 32-bit id at +0x4c and dispatches row building | I |
+| 0x7000706100 | reads from base+0x760 and builds an entry with f_700073a5b0 | I |
+| 0x70007062f4 | builds a row with mode 0x14 and calls f_70007457b0 | I |
+| 0x7000706534 | negates the byte returned by f_70006ec3d4, guarded by f_70007695f8 | I |
+| 0x70007065dc | queries mode 0x24 for x1 and returns a less-or-equal flag | I |
+| 0x7000706648 | mode 0x24 lookup then a row build with three arguments | I |
+| 0x70007066ec | inserts row type 0x23 with x2=1 and returns a bound flag | I |
+| 0x7000706740 | seeds 0xffff bounds into a stack temp then calls f_7000706790 | I |
+| 0x7000706790 | 457-op row builder ending with f_700077aa90 and tail f_700077ab20 | I |
+| 0x7000706e90 | row builder that tail-calls f_7000707158 after f_700077a88c | I |
+| 0x7000707158 | looks up via f_700076ab04 then tail-calls f_700077ab20 | I |
+| 0x7000707250 | builds the 64-bit constant 0x4c00004b40 then inserts rows | I |
+| 0x7000707304 | sort predicate comparing the leading floats of two objects | I |
+| 0x7000707330 | looks up an object via f_700183aa74 and walks its first pointer | I |
+| 0x7000707480 | large builder saving 16 vector registers, ends with a null check | I |
+| 0x7000707e64 | double null guard then calls f_70018c16b0 and f_7000711e1c | I |
+| 0x7000708018 | passes an out-pointer at sp+0x18 into f_7000707e64 | I |
+| 0x7000708150 | memsets 0x14a0 bytes then calls four section builders | I |
+| 0x7000708230 | section builder initialising 3 elements, reads a stack byte at 0x319 | I |
+| 0x7000708450 | stores the third argument on the stack and calls four helpers | I |
+| 0x7000708620 | large section builder saving vector regs, calls f_70006ba5a0 | I |
+| 0x7000708a20 | byte-selects a section and rebuilds its entries over 177 ops | I |
+| 0x7000708cf4 | calls f_7000708d18 then tail-calls f_7000708e40 on the same object | I |
+| 0x7000708d18 | queries two container bounds then rebuilds entries | I |
+| 0x7000708e40 | clears two stack slots then walks the container over 229 ops | I |
+| 0x7000709210 | clears the out slot, reads table +0x6c0, returns a bounds flag | I |
+| 0x70007092f0 | guarded entry rebuild with memset and 216 omitted ops | I |
+| 0x7000709690 | null-guards x0 and x1 then looks up through x0's first field | I |
+| 0x70007097d0 | branches on mode 0x14 being 4, then calls both builders | I |
+| 0x7000709848 | rebuilds entries with three container queries and f_70006ed220 | I |
+| 0x7000709c28 | iterates the container calling f_7000709e30 and f_700070a080 per item | I |
+| 0x7000709e30 | guarded rebuild writing x20 to the out slot and returning 1 | I |
+| 0x700070a080 | same rebuild as above but guarded on the third argument x3 | I |
+| 0x700070a290 | returns whether the 64-bit field at +0x74 is above a threshold | I |
+| 0x700070a2d0 | returns early on null x0, else runs a 129-op rebuild | I |
+| 0x700070a530 | RTTS celebration handler calling f_700071e730 and f_700073d5b0 | I |
+| 0x700070a840 | memsets 0x1680 bytes at +0x90 then formats with %s %s | I |
+| 0x700070ab70 | memsets and qsorts a table, 305 omitted ops | I |
+| 0x700070b0c0 | iterates a table with a wrapped index, 481 omitted ops | I |
+| 0x700070b890 | table walk saving vector regs, calls f_700070cf84 and f_700070bf30 | I |
+| 0x700070bbfc | returns on null x0, then tests the byte at +8 against 0xff | I |
+| 0x700070bf30 | queries mode 0x24 and builds entries with f_700070d07c | I |
+| 0x700070c38c | returns when x1 is null, else passes byte +8 as an index | I |
+| 0x700070c4ac | queries a roster record via f_700070cd50 then dispatches to f_700070c59c | I |
+| 0x700070c59c | formats a '%s %s' label when f_700070cd50 succeeds via f_70006f6118 | I |
+| 0x700070c7a0 | reads manager+0x760 float at +0x40 then calls f_700070d07c | I |
+| 0x700070c920 | forwards the saved argument to f_700070d07c then tail-calls f_700070bbfc | I |
+| 0x700070c96c | validates x1 then calls f_700070d374 and f_700070c38c, returns bool | I |
+| 0x700070ca64 | forwards object+0x80 to f_700070ab70 then f_700070b0c0 | I |
+| 0x700070cab0 | indexes the 0x978 byte table by an id clamped to 5 | I |
+| 0x700070cb38 | serialises a record keyed by 16-bit +0x154 into a buffer | I |
+| 0x700070cd50 | writes the 16-bit key at +0x154 into the caller buffer | I |
+| 0x700070cdc8 | clears byte +0x19c and dword +0x14c on a player, returns 0 | I |
+| 0x700070ce04 | lookup storing a 64-bit result at the caller pointer | I |
+| 0x700070ce84 | lookup storing a result via f_700181ad34, returns a success bit | I |
+| 0x700070cf04 | lookup storing a result via f_700181adb8, returns a success bit | I |
+| 0x700070cf84 | writes the +0x154 key and a second field through f_700183605c | I |
+| 0x700070d064 | returns bit 0 of byte +0x19f, else 1 | I |
+| 0x700070d07c | large serialiser writing the +0x154 key and fields via f_7001835bac | I |
+| 0x700070d374 | calls f_7001819798 then returns 0x71b0 or a computed value | I |
+| 0x700070d3f0 | calls f_700070d47c on the index then f_7001819648 | I |
+| 0x700070d47c | reads 16-bit id +0x152 and walks team rosters via f_700185c420 | I |
+| 0x700070da60 | switch-dispatched state machine calling f_70018199c0 and memset | I |
+| 0x700070de78 | iterates records with f_700183b3c0 and f_7001844250 | I |
+| 0x700070e470 | maps x0 through float compares to a value 0..3 | I |
+| 0x700070e4a0 | resets fields +0x38 and +0x40 then rebuilds via f_700070d47c | I |
+| 0x700070e620 | reads +0x760+0x40 then calls f_700070e4a0 and f_7000672140 | I |
+| 0x700070e6f0 | calls f_700070e4a0 then keys on the 16-bit field +0x152 | I |
+| 0x700070e760 | counts up to 0x2d0 calling f_7001835fa8 per item | I |
+| 0x700070e7ac | calls f_700070e7dc then tail-calls f_70017cc704 | I |
+| 0x700070e7dc | resets +0x14c and re-registers the player keyed by +0x152 | I |
+| 0x700070e89c | forwards manager+0x760 through f_700070e7dc and f_70018189e8 | I |
+| 0x700070e92c | compares the item nibble +0x8 with the index, calls f_700070e9a0 | I |
+| 0x700070e9a0 | prologue-heavy helper saving v8-v15 around one f_700185a080 call | I |
+| 0x700070eb3c | tests flag bit 11 of +0x8 then tail-calls f_700070ec54 | I |
+| 0x700070ec54 | copies the 16-bit field +0x76 and tail-calls f_700070f038 | I |
+| 0x700070ed74 | stores x0 at +0 and patches state via f_700070e9a0 | I |
+| 0x700070edd8 | splits packed x0 into two nibbles then calls f_700070e9a0 | I |
+| 0x700070ee58 | writes +0 and byte +0xa, then tail-calls f_700070ec54 | I |
+| 0x700070eee8 | copies dword +0, 16-bit +0x8 and byte +0xa of an item | I |
+| 0x700070efe0 | copies the blob at +0x8a0 into x19 with memcpy | I |
+| 0x700070f038 | switches on x0-0x33 over 0x44 and calls f_700073d260 | I |
+| 0x700070f44c | classifies x0 by compares against 0x44, 0x4d and 0x54 | I |
+| 0x700070f478 | range-checks x0 against 0x1d then calls f_700077aa00 | I |
+| 0x700070f624 | compares two nibbles of +0x8 and tests the 0x300 bits | I |
+| 0x700070f650 | returns the +0x8 value when nibble and 0x300 tests pass | I |
+| 0x700070f680 | tests the high bits of player record field +0x74 | I |
+| 0x700070f720 | clears a structure then builds it via f_700073d4d0 and f_70018388f0 | I |
+| 0x700070fc64 | calls f_700076c360 with 8 then f_7000777800 | I |
+| 0x700070fd50 | checks record field +0x20 against 0x300 then calls f_70007aa010 | I |
+| 0x700070fe04 | guards on the record pointer then calls f_700070ec54 and f_70007aa010 | I |
+| 0x700070fe8c | checks field +0x20 against 0x300 then calls f_70007aa010 | I |
+| 0x700070ff40 | guards on the record then calls f_700070ec54 and f_70007aa010 | I |
+| 0x700070ffc4 | gates on a flag bit then tail-calls f_7000710d60 with zero args | I |
+| 0x7000710034 | calls f_70007100f4 then f_700071029c with the forwarded arguments | I |
+| 0x70007100f4 | calls f_70007104ec and f_70007105f0, clamps to 0xea60 | I |
+| 0x700071029c | walks linked records via f_7001844170 and sets a flag word | I |
+| 0x700071047c | tests bits 0xfc0000000000 of the record field +0x74 | I |
+| 0x70007104ec | clamps a computed value between 0x14 and the limit | I |
+| 0x70007105f0 | dispatches to f_7000710710 then f_70007107e4 and f_70007108d0 | I |
+| 0x7000710710 | tests bit 0 of dword +0x70 after f_70007695f8 | I |
+| 0x70007107e4 | masks dword +0x70 with 0x1ff and validates via f_70018260f0 | I |
+| 0x70007108d0 | looks up via f_700183aa74 then f_70018260f0, returns 1 | I |
+| 0x70007109cc | reads the low nibble of +0x20 and calls f_700071228c | I |
+| 0x7000710acc | calls f_7000710bfc and f_7000710d60 for a roster action | I |
+| 0x7000710bfc | calls f_7000680960 with 0x96 then averages two values | I |
+| 0x7000710d60 | main roster action: resolves via f_700183aa74 then updates via f_700071228c | I |
+| 0x70007111fc | advances the counter at +0 by a fixed step, stores it back | I |
+| 0x7000711274 | aggregates stats by calling f_70007114f4 and f_700071166c | I |
+| 0x70007114f4 | accumulates a float from f_7000767844 and f_700182037c | I |
+| 0x700071166c | collects via f_700070d3f0 then maps through f_700070e470 | I |
+| 0x70007117b4 | reads a dword from the +0x1c0 table as the float result | I |
+| 0x700071191c | loads dword +0 and 16-bit +0x8 then serialises via f_7001843da0 | I |
+| 0x7000711a30 | resolves via f_7001844170 and sets float registers v3 and v4 | I |
+| 0x7000711b1c | common stat lookup keyed on +0x20, calls f_7000711c48 | I |
+| 0x7000711c48 | compares values from f_70007696a4 and f_70007695f8, returns bool | I |
+| 0x7000711d60 | reads id at +0x1d6 then calls f_700065272c and f_70017c2534 | I |
+| 0x7000711dcc | calls f_7000710d60 with flags 1, 1, 0 and returns 60000 | I |
+| 0x7000711e1c | calls f_7000711b1c then clamps the f_7000742c70 result | I |
+| 0x7000712018 | returns 0x2ae0a540 unless f_7000def868 returns 10 | I |
+| 0x7000712064 | branches on record dword +0x1c then calls f_7000711e1c | I |
+| 0x7000712114 | derives a 1..3 step from f_70018c16b0 times 0x51eb851f | I |
+| 0x70007121e0 | calls f_7000711b1c then f_7000742c70 and f_7000711ef8 | I |
+| 0x700071228c | validates via f_70007108d0 then compares via f_7000711c48 | I |
+| 0x70007124e0 | clears a 0xd070 buffer then qsorts the collected records | I |
+| 0x7000712694 | builds one sort entry via f_7000710d60 and f_70007177cc | I |
+| 0x7000712820 | compares keys from f_70007177cc and calls f_7000710d60 | I |
+| 0x70007129f0 | adds or removes a record at manager+0x760 via f_700181ac54 | I |
+| 0x7000712ae0 | activates a roster file, walking players through f_700070ec54 | I |
+| 0x7000712fa4 | returns 0 unless byte +0x392 is clear and x1 passes 3 | I |
+| 0x700071300c | returns byte +0xa5 of the resolved record | I |
+| 0x7000713058 | gates on f_7001825f60 then calls f_70007130e8 | I |
+| 0x70007130e8 | inserts into manager+0x760 using f_70018387f8 and f_7001838600 | I |
+| 0x7000713450 | removes a player, logging through f_700073c700 on failure | C |
+| 0x7000713714 | returns whether byte +0xa2 is set, else calls f_70006abc34 | I |
+| 0x7000713778 | evaluates f_700184a7f0 and f_7001849974 then gates on f_70006abc34 | I |
+| 0x70007139f4 | returns 1 when byte +0xa6 is non-zero | I |
+| 0x7000713a20 | ANDs the +0xa6 flag with the inverse of f_70006abc34 | I |
+| 0x7000713ad0 | reads dword +0x63c and rebuilds a list via f_7001838ed4 | I |
+| 0x7000713d5c | removes a player keyed at +0x98, error-logs via f_700073c700 | C |
+| 0x7000713e1c | sort comparator on floats at +0x4, returns -1, 0 or 1 | I |
+| 0x7000713e60 | tests the count at +0x6c0+0x38 then calls f_70006b3ac0 | I |
+| 0x7000713f20 | walks records at +0xef8 with f_7000741fc0 and f_70006667dc | I |
+| 0x70007140d0 | links container +0x6c0 with list +0xef8 via f_700181ac54 | I |
+| 0x70007141a0 | allocates a node with operator new and memmoves elements | I |
+| 0x7000714460 | large stats parse over the f_70017ccc58 stream calling f_7000666de0 | I |
+| 0x7000715084 | reads an integer from stream f_70017ccc58 through f_70017cce60 | I |
+| 0x70007150c4 | reads a byte from the stream then returns constant 4 | I |
+| 0x7000715110 | reads from stream f_70017ccc58 then calls f_70017cccf0 | I |
+| 0x7000715150 | reads a byte from the stream then returns constant 3 | I |
+| 0x700071519c | reads a byte from the stream then returns constant 1 | I |
+| 0x70007151e8 | collects and qsorts records via f_700073d800 and f_7000766314 | I |
+| 0x7000715590 | clears and fills the +0x420 table, reading dword +0x278 | I |
+| 0x7000715b9c | bounds-checks x0-1 against 0xc7 then reads the 0xc9c table | I |
+| 0x7000715bc0 | encodes one row via f_7000667654 and f_70006675f4 | I |
+| 0x7000715d5c | stream reader validating x0<=0x1d then reading via f_70017ccc58 | I |
+| 0x7000716690 | clears and fills rows via f_700066662c and f_7000666648 | I |
+| 0x7000716fd0 | iterates the +0x420 table with f_7001838abc and f_70018389a0 | I |
+| 0x70007170f4 | maps x0 below 10 through f_7000667654 then f_7000667728 | I |
+| 0x70007171cc | looks up the 0xb80 table indexed by byte x0 up to 0x11 | I |
+| 0x70007171f0 | loads a pair from +0xef8 and calls f_70007172c0 | I |
+| 0x70007172c0 | encodes rows after memset using f_700073d800 and f_7000667688 | I |
+| 0x7000717744 | reads a stream value into the caller out pointer | I |
+| 0x70007177cc | reads the first 32-bit field of the stream record | I |
+| 0x7000717810 | looks up via f_7001825e00 and returns the count minus one | I |
+| 0x7000717914 | sums a size via f_7001811df0 then adds 0x12 | I |
+| 0x7000717984 | adds two sizes from f_7001811df0 and returns the total | I |
+| 0x7000717a00 | reads stream fields for a positive index, returns a clamped value | I |
+| 0x7000717bb8 | reads three stream fields into the caller array | I |
+| 0x7000717d50 | tests byte +0x420+0x14 then calls f_70007171f0 | I |
+| 0x7000717d8c | checks the +0x14 flag then retries f_70007171f0 | I |
+| 0x7000717f8c | dispatches a stats page to f_70007151e8 and f_7000714460 | I |
+| 0x700071802c | stores the f_7000718060 result at +0x722 | I |
+| 0x7000718060 | fills a row via f_7000717a00 and f_7000717bb8 | I |
+| 0x7000718190 | reads byte +2 of a 3-byte row at +0x8c8 for index<=9 | I |
+| 0x70007181c0 | reads byte +0 of the 3-byte row at +0x8c8 for index<=9 | I |
+| 0x70007181f0 | clears the +0x6c0 container and appends via f_700073bd90 | I |
+| 0x70007183b0 | reads the count at +0x6c0+0x38 then calls f_70007aa010 | I |
+| 0x7000718538 | writes byte from +0x420+0xc to the caller byte pointer | I |
+| 0x7000718640 | reads a stats section via f_70017ccc28 and f_70017e33a0 | I |
+| 0x7000718f60 | large section reader over f_70017ccc28 with f_70017ccff0 | I |
+| 0x7000719e00 | reads a stream section then rebuilds via f_700077b6a0 | I |
+| 0x700071a340 | qsorts the loaded rows then calls f_7000718f60 | I |
+| 0x700071a7d0 | largest stream parser reading sections via f_70017cd008 and f_70017cd03c | I |
+| 0x700071bb10 | copies and checksums a block with memcpy and f_70018c1360 | I |
+| 0x700071c6e0 | finds the row for id x0&0xffff then calls f_7000715bc0 | I |
+| 0x700071c780 | treats a 0xffff id as wildcard, calls f_7000667540 | I |
+| 0x700071c830 | returns 1 when count +0x420+0x8 is zero and byte +0xc>=3 | I |
+| 0x700071c850 | converts the f_7000718060 row value to a fixed-point int | I |
+| 0x700071c900 | converts a row then tail-calls f_700071d040 | I |
+| 0x700071d040 | builds a 0x28-entry list via f_7001838ed4 | I |
+| 0x700071d340 | appends records via f_700071d730 and f_7001838f08 | I |
+| 0x700071d730 | adds or removes at manager+0x760 then calls f_700073f854 | I |
+| 0x700071d850 | container insert via f_700181ac54 then f_700183acb4 | I |
+| 0x700071d970 | same insert path as f_700071d850, calls f_700183acb4 | I |
+| 0x700071da90 | inserts both d850 and d970 variants, calls f_700184e4bc | I |
+| 0x700071e4b0 | builds a record then calls f_700071da90 and f_7000574c40 | I |
+| 0x700071e730 | compares two limits then inserts via f_700071d850 and f_700071d970 | I |
+| 0x700071ea90 | lookup and insert at manager+0x760 with f_7001838580 | I |
+| 0x700071ebb0 | gates on f_70007695f8 then calls f_700071ec10 and f_700071e730 | I |
+| 0x700071ec10 | calls f_700071ea90 for ids 0, 1, 2 and 0x1d | I |
+| 0x700071ed10 | clears mode 2 then calls f_700071e730 and f_700071e4b0 | I |
+| 0x700071f170 | sets mode 2 then calls f_700071d340 | I |
+| 0x700071f8d0 | starts with float 1.0 and reports removal errors via f_70007a77a0 | I |
+| 0x700071fef0 | guards on f_7000755064 then edits the player record | I |
+| 0x70007200e0 | builds a player entry via f_700077a2e0 then calls f_7000720f80 | I |
+| 0x70007208d0 | creates a 3-part container via f_700073d4d0 and fills it | I |
+| 0x7000720f80 | allocates via f_70007208d0 and fills via f_700073d800 | I |
+| 0x7000721390 | scores a player, mapping x21 below 10 to 2 or 3 | I |
+| 0x70007215f8 | validates the player then reports through f_70007a77a0 | I |
+| 0x7000721768 | fetches a container via f_700076c360 then moves the player | I |
+| 0x70007218dc | updates a player record and copies fields via f_700070eee8 | I |
+| 0x7000721c30 | validates the player position, error-logging through f_70006ac344 | C |
+| 0x7000721db0 | tests the f_7001824b74(0x24) result against zero | I |
+| 0x7000721de8 | calls f_7000721e30 and compares the returned handle with x19 | I |
+| 0x7000721e30 | retires a player via f_7000773514 and removes it with f_700181ac54 | I |
+| 0x7000722290 | retires via f_7000721e30 then reports through f_70007215f8 | I |
+| 0x7000722314 | keys a retirement on an int at sp-4 and calls f_7000722374 | I |
+| 0x7000722374 | switches over player types calling f_7000722800, f_7000722928 and f_7000722c90 | I |
+| 0x7000722540 | checks f_7001824b74(0x13) equals 4 then calls f_700076c200 | I |
+| 0x70007225c0 | sorts players into hall-of-fame slots using f_70018265ac | I |
+| 0x7000722800 | compares a score with 0xa40 and calls f_700183aab0 | I |
+| 0x7000722928 | reads 16-bit +0x8 then calls f_700076d884 and f_70006e948c | I |
+| 0x7000722a28 | reads +0x40 and +0 then calls f_700076d8cc and f_70006e959c | I |
+| 0x7000722ad8 | reads 16-bit +0x40 then calls f_700076d8cc and f_70006e959c | I |
+| 0x7000722bb0 | same +0x40 read as f_7000722ad8, calls f_700076d8cc | I |
+| 0x7000722c90 | bulk helper calling f_700065e0dc after saving v8 and x19-x28 | I |
+| 0x7000722e00 | clears and qsorts a table using f_700065c1f0 and f_700065c26c | I |
+| 0x7000722f40 | tallies votes per player via f_70007696a4 and f_700183aab0 | I |
+| 0x7000723860 | counts entries while f_7001826560 holds, returns the count | I |
+| 0x70007238d0 | clears and qsorts via f_700065c1f0 with comparator f_700183aa1c | I |
+| 0x7000723a50 | loops 0x32 times calling f_70018265ac and f_70018264f0 | I |
+| 0x7000723a9c | initialises a 0x20e-byte object with memset, zeroing +0x3c and +0x60 | I |
+| 0x7000723b68 | uses f_7001824b74(0x13) then reads the +0x970 table | I |
+| 0x7000723bc0 | destroys the +0x730 object via f_700182d870 and f_70008dc780 | I |
+| 0x7000723c10 | builds a 0x13-keyed record via f_700181a6fc and f_700185be70 | I |
+| 0x70007240e0 | clears 0x508 bytes at +0x318 and zeroes +0x820 | I |
+| 0x7000724130 | tests whether f_7001824b74(0x13) equals 3 and returns bool | I |
+| 0x7000724190 | builds a player name string with strncpy and strncat | C |
+| 0x7000724870 | tail-calls f_700072dbc8 with the field at +0x8 | I |
+| 0x7000724878 | initialises the object with memset and zeroes +0x70 and +0x80 | I |
+| 0x7000724990 | allocates a stats view with operator new then calls f_7000724878 | C |
+| 0x7000724b90 | bounds-checks x0<=0x21 then indexes the 0x1f8 table | I |
+| 0x7000724df0 | id 0x2dc check, then memset and snprintf text build | I |
+| 0x7000724f34 | id 0x2dc lookup into [x1+0x9a8], frees and unlocks mutex | I |
+| 0x7000725020 | reads [x8+0x998] pointer, copies to out, returns found flag | I |
+| 0x7000725048 | reads [x8+0x998] pointer, copies to out, returns found flag | I |
+| 0x7000725070 | tail memcpy of 0xbe0 bytes from the [+0x9a0] buffer | C |
+| 0x70007252c4 | formats a date through f_70004d274c with %.2d pattern | C |
+| 0x7000725380 | resets +0x3c then calls string helpers f_700185c0f0/f_700180f368 | I |
+| 0x7000725630 | stores type at +0x0 then runs a long init loop | I |
+| 0x7000728c94 | gets the id 0xc label and appends it with strcat | C |
+| 0x7000728ce0 | iterates entries appending their text into a buffer with strcat | C |
+| 0x7000728e90 | appends the 'EMPTY' placeholder text via strcat | C |
+| 0x7000728ecc | appends a sub-object string or empty fallback via strcat | C |
+| 0x7000728fa0 | gets the id 0xe label and appends it with strcat | C |
+| 0x7000728fe4 | appends the 'EMPTY' placeholder text via strcat | C |
+| 0x700072901c | appends the 'EMPTY' placeholder text via strcat | C |
+| 0x7000729054 | gets the id 0x10 label and appends it with strcat | C |
+| 0x7000729554 | fetches manager id 0x13 and forwards the call | I |
+| 0x7000729604 | fetches manager id 0x13, byte-decodes result, forwards onward | I |
+| 0x700072a420 | indexes the roster array by stride and reads field +0x5c0 | I |
+| 0x700072aee0 | manager 0x13 pass over records calling f_7000659254 | I |
+| 0x700072b0e0 | loads the 'Y057' row and updates through the setters | C |
+| 0x700072b334 | looks up manager 0x13 then tails the two-arg setter | I |
+| 0x700072b388 | looks up manager 0x13 then tails the one-arg setter | I |
+| 0x700072b3e0 | sets flag bits at +0x157, then tests +0x156 against 0xff | I |
+| 0x700072b520 | checks argument <= 0x21 then loads the 'Y057' row | C |
+| 0x700072b690 | linear search of the list at +0x740 returning field +0x20 | I |
+| 0x700072b6f4 | clears +0x40..+0x60 and stores a packed descriptor at +0x20 | I |
+| 0x700072b85c | writes constant 64-bit descriptor quads at +0x0 and +0x20 | I |
+| 0x700072b89c | initialises a 0x20e-byte record, sets +0x0/+0x38, tails actor | I |
+| 0x700072b9a0 | initialises a 0x20e-byte record, sets +0x0/+0x38, tails actor | I |
+| 0x700072baa4 | initialises a 0x20e-byte record, sets +0x0/+0x38, tails actor | I |
+| 0x700072bba8 | initialises a 0x206-byte record and tails the shared actor init | I |
+| 0x700072bca8 | initialises a 0x20e-byte record then tails the shared actor init | I |
+| 0x700072bd98 | initialises a 0x20e-byte record, sets +0x0/+0x38, tails actor | I |
+| 0x700072be9c | initialises a 0x20e-byte record with an extra f_700040f8a4 call | I |
+| 0x700072bfec | initialises a 0x20e-byte record, sets +0x0/+0x38, tails actor | I |
+| 0x700072c0f0 | initialises a 0x20e-byte record, sets +0x0/+0x38, tails actor | I |
+| 0x700072c1f4 | initialises a 0x20e-byte record, sets +0x0/+0x38, tails actor | I |
+| 0x700072c2f8 | initialises a 0x20e-byte record, sets +0x0/+0x38, tails actor | I |
+| 0x700072c3fc | initialises a 0x20e-byte record, sets +0x0/+0x38, tails actor | I |
+| 0x700072c500 | initialises a 0x20e-byte record keeping the third argument | I |
+| 0x700072c614 | clears a record, writes 0xff to +0xbd8, tails actor init | I |
+| 0x700072c700 | memset record, manager lookup, sets +0x38, tails actor init | I |
+| 0x700072c870 | memset record, manager lookup, sets +0x38, tails actor init | I |
+| 0x700072c9e0 | clears record, runs two-arg helpers, tails the shared actor init | I |
+| 0x700072cb00 | clears record, runs two-arg helpers, tails the shared actor init | I |
+| 0x700072cc20 | reads the [x8+0xda8] object then builds the record and tails | I |
+| 0x700072cd80 | clears a record, sets +0x0/+0x38, tails the shared actor init | I |
+| 0x700072ce94 | calls f_700072cf00 with mode 2 and returns 2 | I |
+| 0x700072cf00 | switches on mode x1 to the field setter trio | I |
+| 0x700072d0b0 | stores the byte argument at [object+0x730]+0x25c | I |
+| 0x700072d0c4 | manager 0x13 query, compares the field with 4, tails setter | I |
+| 0x700072d100 | manager 0x13 query, compares the field with 4, tails setter | I |
+| 0x700072d13c | manager 0x13 query then two follow-up subsystem calls | I |
+| 0x700072d1bc | manager 0x13 query then tails the delete-message handler | C |
+| 0x700072d200 | manager 0x13 query then tails the delete-all handler | C |
+| 0x700072d244 | returns field +0x10, copies it out when non-null | I |
+| 0x700072d25c | creates a 'New Message' notification under Notification System | C |
+| 0x700072d6a4 | virtual destructor resetting vtable at +0x0 and releasing +0xa0 | I |
+| 0x700072d980 | adds x2 to the counter at +0x0, tests byte +0x29 | I |
+| 0x700072db30 | recursively descends tree children at +0x0 and +0x8 | I |
+| 0x700072dbc8 | recursively frees tree nodes, clears links, tails the deallocator | C |
+| 0x700072dc40 | large state pass over manager 0x13 with bit-test loop | I |
+| 0x700072e7e0 | queries manager 0x13 and returns a byte comparison flag | I |
+| 0x700072e860 | long routine over manager 0x13 data, branches on mode == 2 | I |
+| 0x700072f728 | queries record kind 3 index 1 then inverts the result | I |
+| 0x700072f780 | looks up the +0x760 entry then calls f_70007545c8 | I |
+| 0x700072f808 | tests the +0x760 entry with f_7001849974 and returns zero | I |
+| 0x700072f864 | iterates the +0x760 table calling f_7000754ae8 per entry | I |
+| 0x700072fa58 | predicate test then manager 0x13 lookup, returns one | I |
+| 0x700072fb0c | tests the +0x760 entry then calls f_7000753cbc | I |
+| 0x700072fc00 | manager 0x13 scan applying per-entry updates via f_70018189b8 | I |
+| 0x7000730360 | very large roster insertion routine with many field checks | I |
+| 0x7000731f3c | type test then compares kind with 3 and fetches a record | I |
+| 0x7000731fe4 | compares floats at +0x8 of two objects and selects one | I |
+| 0x7000732050 | collects entries into an array and sorts them with qsort | C |
+| 0x7000732518 | walks the list head at [x0] and dispatches with id 0x1f | I |
+| 0x7000733a50 | collects records and sorts them with qsort | C |
+| 0x7000735640 | type test then builds a scoring float constant 0x3e990000 | I |
+| 0x7000735980 | calls the keyed record routine f_70007325c0 and returns a bit | I |
+| 0x70007359f0 | when the flag is set runs the add-player path and updates | I |
+| 0x7000735d00 | collects records into an array, sorts, then fetches by key | C |
+| 0x7000735ef0 | multi-branch roster update walking player records | I |
+| 0x7000736690 | walks the +0x760 table applying f_700184e3f0 range updates | I |
+| 0x7000736a20 | zero-fills 0x620 bytes and initialises the +0x640 count fields | I |
+| 0x7000736a64 | allocates and constructs the +0x780 object when absent | I |
+| 0x7000736aac | frees the +0x780 object and clears the pointer | C |
+| 0x7000736ae0 | fills 0x341c bytes with 0xff and reports duplicate assignment | C |
+| 0x7000736be0 | walks records setting bit 31 in a flags word | I |
+| 0x7000736e48 | stores the new id at +0x640 and refreshes dependent records | I |
+| 0x7000737040 | large record routine reading many fields through getter helpers | I |
+| 0x7000737754 | visits each child record and calls f_700067f240 | I |
+| 0x7000737a10 | manager 0x24 lookup, writes packed flags word at +0x10 | I |
+| 0x7000737cd0 | stores a child entry at an index and bumps the count | I |
+| 0x7000737e50 | returns the string at [x0] or an empty fallback | I |
+| 0x7000737e70 | manager 0x14 lookup comparing a byte with 9 | I |
+| 0x7000737ef0 | resolves the child entry and forwards it to f_7000738410 | I |
+| 0x7000737fac | dispatches by record kind with four arguments | I |
+| 0x7000738100 | resolves a record and walks its children | I |
+| 0x7000738190 | iterates all records reading fields f_70007107e4/f_70007108d0 | I |
+| 0x7000738410 | copies child entries into a buffer cleared by memset | I |
+| 0x7000738614 | tails f_7000738190 with the object at +0xa18 | I |
+| 0x7000738634 | dispatches one record via f_700067f240 and f_7000682b0c | I |
+| 0x700073873c | tails f_7000737754 through the object at +0xa18 | I |
+| 0x7000738758 | walks children reading the byte at +0x4 of each record | I |
+| 0x70007389e0 | clears a buffer, copies record fields, then walks children | I |
+| 0x7000739480 | bulk record import: manager lookup, memset, per-record dispatch | I |
+| 0x7000739d14 | when kind equals 7 calls f_70007104ec and f_7000678d44 | I |
+| 0x7000739de0 | record tree walk keyed on the _XMLLODSLRIGLMAPUDTA field | C |
+| 0x700073a5b0 | resolves a record through an out-parameter | I |
+| 0x700073a680 | iterates records by kind and updates via f_700073d5b0 | I |
+| 0x700073aa50 | validates record id 0x24f8 and returns one | I |
+| 0x700073ab74 | resolves a child record through an out-parameter | I |
+| 0x700073ac40 | uses the +0x780 object then dispatches two record routines | I |
+| 0x700073ae8c | tails the validator through the +0x780 object pointer | I |
+| 0x700073aea4 | adds a record: resolves it, fills fields, calls f_7000711274 | I |
+| 0x700073afb4 | tails f_7000737fac through the object at +0xa18 | I |
+| 0x700073afd4 | checks the +0x780 object then passes id 0xd06 onward | I |
+| 0x700073b030 | checks the +0x38 count then walks records with f_700183aa1c | I |
+| 0x700073b19c | returns byte +0x47 of the record found by f_700183aa74 | I |
+| 0x700073b1e0 | clears the 0xd070-byte table and sorts it with qsort | C |
+| 0x700073b34c | validates two records and returns status 1 or 2 | I |
+| 0x700073b88c | returns int field +0xc of the nested object, else zero | I |
+| 0x700073b8c4 | updates the +0x760 entry, tests kind, calls f_7000754ba0 | I |
+| 0x700073bc38 | resolves a record then collects ids via f_70007aa010 | I |
+| 0x700073bd90 | checks record kind then calls the two-record validator | I |
+| 0x700073bf20 | iterates the collection resolved by f_70018387f8, collecting entries | I |
+| 0x700073c078 | resolves a record then releases it via f_7000def8c8 | I |
+| 0x700073c1f8 | removes a player then reports the failing removal | C |
+| 0x700073d204 | looks up the +0x760 entry then calls f_70018387f8 | I |
+| 0x700073d260 | bounds-checks index <= 0x1d and copies a table word | I |
+| 0x700073d284 | resolves a reference via f_700182037c then f_70018203ac | I |
+| 0x700073d2cc | finds the +0x760 entry, clears the out-param, returns flag | I |
+| 0x700073d354 | finds the +0x760 entry, clears the out-param, returns flag | I |
+| 0x700073d3dc | returns int field +0xc of the record resolved by f_700183862c | I |
+| 0x700073d420 | manager 0x13 query; returns 0x2e when the field equals 3 | I |
+| 0x700073d478 | manager 0x13 query; returns 0x2e when the field equals 3 | I |
+| 0x700073d4d0 | finds a record by key in the +0x760 table | I |
+| 0x700073d5b0 | finds a +0x760 entry then updates it via f_70006abc34 | I |
+| 0x700073d730 | removes a +0x760 table entry via f_7001838f08 | I |
+| 0x700073d800 | looks up a +0x760 entry and returns f_70006abb1c result | I |
+| 0x700073d8c0 | looks up a +0x760 entry and clears it | I |
+| 0x700073d9c0 | finds an entry and stores it via f_700183acb4 | I |
+| 0x700073dab0 | rebuilds the lookup table: memset, iterate, reinsert | I |
+| 0x700073ea50 | walks entries calling f_700073f65c and f_700073f4c4 | I |
+| 0x700073ee60 | walks entries calling f_700073f65c and f_700073f4c4 | I |
+| 0x700073f1c0 | iterates entries via f_700073f4c4 and returns a flag | I |
+| 0x700073f4c4 | maps records to ids via f_7000753f10 and f_700184d440 | I |
+| 0x700073f65c | reads the +0x50 sub-object, tests kind 7, calls f_7000754530 | I |
+| 0x700073f7a8 | computes a float ratio from fields at +0x0/+0xc/+0x14 | I |
+| 0x700073f854 | walks records computing a weighted float with divide and fma | I |
+| 0x700073fa60 | walks a list accumulating a floating-point total | I |
+| 0x700073fc20 | aggregates stats, converting floats to ints, reads string fields | I |
+| 0x7000740480 | tests the record with f_70006b9da4 then calls f_70007404f8 | I |
+| 0x70007404f8 | clamps a computed rating float and stores via f_700183aad4 | I |
+| 0x7000740a60 | iterates the list at +0x6c0 calling f_700073f854 | I |
+| 0x7000740ae0 | iterates the +0x6c0 list calling f_7000780ad8 | I |
+| 0x7000740c04 | combines several stat getters into one computed value | I |
+| 0x7000740fc8 | computes a scaled float using constant 0x3c230000 | I |
+| 0x7000741174 | divides two stat values and stores the ratio | I |
+| 0x7000741468 | reads the 16-bit field +0x4 and returns a boolean | I |
+| 0x7000741584 | dereferences the record then tail-calls f_7000740c04 | I |
+| 0x700074160c | returns 10.0 or 8.0 based on a float comparison | I |
+| 0x7000741630 | computes a float from three getters and stores it | I |
+| 0x7000741c88 | range-checks index (1..0x3b) and returns a table float | I |
+| 0x7000741d58 | range-checks index and sets one in the +0x424 bit table | I |
+| 0x7000741ef8 | range-checks index and clears a word through a pointer table | I |
+| 0x7000741f40 | reads the entry count at +0x38 and calls f_7000741fc0 | I |
+| 0x7000741fc0 | walks child records calling f_70006abaf4 and f_70006abc0c | I |
+| 0x70007421fc | reads field +0x70 of the child record then tails f_70006747f8 | I |
+| 0x700074241c | extracts a 5-bit field from the nested pointer +0x7c | I |
+| 0x700074244c | computes and clamps a stat from battle getters | I |
+| 0x70007426f0 | returns 0 or 2 from a float comparison after stat getters | I |
+| 0x7000742870 | resolves a record, walks children, calls f_7001844170 | I |
+| 0x7000742b70 | returns 0 unless the list exists, then calls f_7000742c70 | I |
+| 0x7000742c70 | walks the child array counting entries with default 12 | I |
+| 0x7000742f4c | reads the 16-bit field +0x76 and tails f_7000742fb0 | I |
+| 0x7000742fb0 | interpolates between two integer inputs over a range | I |
+| 0x7000743200 | checks the +0x38 count then iterates calling f_7000743310 | I |
+| 0x7000743310 | resolves a record via f_70006587a8 and returns a byte | I |
+| 0x70007433d0 | walks entries calling f_7000742870 and f_70007a064c | I |
+| 0x700074443c | sets an attribute by index or logs a no-attribute error | C |
+| 0x70007444f0 | loads the player file via f_7000743840 then deserialises it | C |
+| 0x7000744704 | resolves a record then stores computed stats through f_700183aad4 | I |
+| 0x70007448fc | stores stats via f_700183e8e0 and updates the byte table | I |
+| 0x7000744b30 | updates byte and flag tables via f_7000741630 and f_7000741c88 | I |
+| 0x7000744cc8 | forwards to f_7000658af0 then tails f_7000658ba0 | I |
+| 0x7000744da4 | range-checks index 0x16 then resolves via f_70017d2b00 | I |
+| 0x7000744e84 | resolves an object into a stack out-param and returns it | I |
+| 0x7000744ef0 | resolves an object into a stack out-param and returns it | I |
+| 0x7000744f5c | range-checks index 0x16 then resolves via f_70017d2b00 | I |
+| 0x700074503c | range-checks index and indexes the +0x7cc table, default 0xd | I |
+| 0x7000745060 | indexes the 3-entry table at +0x6b0 then resolves it | I |
+| 0x7000745114 | manager 0x13 state query gated by f_7001825e40 | I |
+| 0x70007454f4 | resolves a reference via f_7001824b44 and manager 0x13 | I |
+| 0x700074554c | resolves a reference then calls f_7000745114, returns a bit | I |
+| 0x7000745600 | loops 0x16 times resolving each entry via f_70017d2b00 | I |
+| 0x7000745a0c | range-checks index and returns the table word at +0x6c8 | I |
+| 0x7000745a30 | resolves an object into a stack out-param, returns zero | I |
+| 0x7000745aa0 | resolves an object into caller out-param x1, returns flag | I |
+| 0x7000745b10 | zeroes stack temp at x29+0x18, calls f_70017d2b00 and f_70017d2b64 | I |
+| 0x7000745b84 | clears stack temp x29+0x18, calls the two helpers, returns 0 | I |
+| 0x7000745bf0 | returns 1 when (x0 & 0xff) is 4 or more | I |
+| 0x7000745c00 | returns 1 when (x0 & 0xfc) is 4 or more | I |
+| 0x7000745c10 | bounds-checks byte arg 0x16, loads LD32 from table +0x724 | I |
+| 0x7000745c34 | zeroes stack temp, calls f_70017d2b00, f_70017d2b64, f_70017d26f8 | I |
+| 0x7000745cd0 | zeroes stack temp, calls the same three helpers, returns value | I |
+| 0x7000745d6c | zeroes stack temp, calls f_70017d2b00, f_70017d2b64, f_70017d26f8 | I |
+| 0x7000745e04 | temp-init wrapper around f_70017d2b00/f_70017d2b64, returns 0 | I |
+| 0x7000745e70 | temp-init wrapper around f_70017d2b00/b64, returns 0; 19 callers | I |
+| 0x7000745edc | zeroes +0x18 temp, calls f_70017d2b00/b64, returns 0; 41 callers | I |
+| 0x7000745f48 | zeroes +0x18 temp, calls f_70017d2b00/b64, returns 0; 41 callers | I |
+| 0x7000745fb4 | clears *x1 then calls f_70017d2ad0 and f_70017d2b30 | I |
+| 0x7000746024 | tests helper result bit then loads byte at +0x4 | I |
+| 0x70007461b0 | loops with counters x19/x21 calling f_70017d2b00/f_70017d2b64 | I |
+| 0x7000746330 | guards arg >=1 then tail-calls f_70018263c0, returning 1 | I |
+| 0x7000746510 | walks a list starting at index 0x16 (66 ops) | I |
+| 0x7000746638 | reads byte table at +0x5d7, returns (count>>1)+1 | I |
+| 0x70007466f4 | reads byte table at +0x5ee inside a 198-op loop | I |
+| 0x7000746a30 | assembles constants 0x101..0x103 and writes them to x2 | I |
+| 0x7000746df0 | large setup routine calling f_7000746a30 and f_70007696a4 | I |
+| 0x70007470f0 | compares two args, branches, returns 0 on unequal path | I |
+| 0x7000747258 | scans entries below 0x16 calling f_7001826340/380/3c0 | I |
+| 0x7000747440 | switch-dispatched 519-op routine calling f_7000747258 | I |
+| 0x7000747870 | builds a list, stores at +0x8, calls f_7000747df0(7,1) | I |
+| 0x7000747df0 | 390-op container setup calling f_70017d2ad0/f_70017d2b30 | I |
+| 0x7000748430 | tests f_700183564c bit then calls f_70007aa010 | I |
+| 0x7000748690 | mid-level builder calling f_7000746df0 and f_7000747440 | I |
+| 0x700074894c | sorts entries with qsort then calls f_7000748e64 | C |
+| 0x7000748e64 | guards x1==0xc then calls f_7000748690 with x2 | I |
+| 0x70007490c0 | collects and sorts records with qsort, then walks them | C |
+| 0x7000749a08 | builds a 6-entry list, sorts it, calls f_7000748690 | C |
+| 0x7000749b3c | builds an 8-entry list, sorts it, calls f_7000748690 | C |
+| 0x7000749c70 | reads field +0x6c0 and tests f_700181ad34 result | I |
+| 0x700074a08c | large sorted record builder calling f_7000767898 and f_700185bcf0 | C |
+| 0x700074adb4 | setup routine calling f_70007aa010 and f_7000747fe0 | I |
+| 0x700074b080 | sorts a list with qsort then walks it via f_700185bcf0 | C |
+| 0x700074b750 | loops up to 0xff entries, tail-calls f_700076c990(0x20) | I |
+| 0x700074bad0 | forwards selector 0x20 to f_7001824b74 | I |
+| 0x700074bae8 | six-argument setup forwarding to f_70017d2ad0/f_70017d2b30 | I |
+| 0x700074bbc0 | switch-dispatched 339-op routine calling f_700185bc80 | I |
+| 0x700074bea0 | clears *x1 then tests f_700185bc80 result bit | I |
+| 0x700074c0b0 | returns 1 when the arg is 0xb or more | I |
+| 0x700074c0bc | indexes by byte arg + 2, calls f_70006eb1b4 and f_7001813730 | I |
+| 0x700074c10c | schedule routine calling f_70008dc780 twice and f_70008e1738 | I |
+| 0x700074c4b0 | very large builder calling f_700076c6b0 and f_70018c16b0 | I |
+| 0x700074cc90 | clears output slots and writes +0x8 from helper walk | I |
+| 0x700074d09c | validates then calls f_700072e7e0 and f_700185c820 | I |
+| 0x700074d178 | null guard, tests f_700183b3c0, then calls f_70006b3748 | I |
+| 0x700074d290 | 1640-op memset-and-fill routine calling f_700074d178 | C |
+| 0x700074eba0 | 801-op memset builder calling f_700184a540/f_7001849974 | C |
+| 0x700074f7e4 | null-guarded three-call helper returning f_700183acb4 result | I |
+| 0x700074f8a0 | 1660-op builder storing pointers into array [x9+(x8<<3)] | C |
+| 0x70007511b0 | allocates selector 0x13 then fills via f_700185c230 | I |
+| 0x7000751370 | huge dispatcher branching on LD8[x8] calling f_7000752894 | I |
+| 0x70007522b0 | null-guarded copy calling f_70006b3748 and f_700183bb94 | I |
+| 0x7000752550 | reads record at +0x998 and rebuilds several fields | I |
+| 0x7000752894 | looks up record then tests byte +0xa2 against 8 | I |
+| 0x7000752be4 | null-guarded lookup via f_700184ac24 with args 1 and 4 | I |
+| 0x7000752f70 | iterates up to 0xb calling f_700073d5b0/f_700073d9c0 | I |
+| 0x7000753274 | null-guarded routine calling f_700184d440 and f_700076c360 | I |
+| 0x70007534a0 | team lookup via f_700076c360 then calls f_70006b9da4 | I |
+| 0x7000753540 | queries map at +0x760 then calls f_7001838580 with 3 | I |
+| 0x7000753628 | double null guard then copies via f_70007695f8/f_700073d800 | I |
+| 0x7000753880 | reads counter at +0x760+0x3c and compares with 1 | I |
+| 0x7000753960 | clears flag byte +0x364 then calls f_700072e7e0 | I |
+| 0x70007539f0 | null-guarded bulk copy calling f_70007679b4 and f_7001849974 | I |
+| 0x7000753cbc | tests byte +0x363 for byte arguments 0..4 | I |
+| 0x7000753d14 | null guard then team lookup via f_700184a7f0 | I |
+| 0x7000753f10 | clears output pointer, memsets, then calls f_700074f8a0 | C |
+| 0x7000754148 | looks up key in map at +0x760, returns 0 | I |
+| 0x7000754194 | maps f_700075442c result 0x1c/0x28 to 0xd, 0xe, 0x1e | I |
+| 0x70007541d0 | memsets output then tail-calls f_700075442c after f_700074d290 | C |
+| 0x7000754544 | reads object at +0x350 and its 16-bit field +0x32, returns 5 | I |
+| 0x70007545c8 | map lookup at +0x760 then calls f_700184a540 | I |
+| 0x7000754620 | copies 0xd fields at +0x50 via f_700184e4bc | I |
+| 0x70007546d0 | copies 0xd fields at +0x50, then f_700184cb80/f_700183acb4 | I |
+| 0x7000754780 | map lookup at +0x760 then copy via f_700184e4bc | I |
+| 0x700075487c | double null guard then three-field copy via f_700184c3ec | I |
+| 0x70007549c0 | tests f_7001825f60 bit and returns 1 on hit | I |
+| 0x7000754ae8 | queries selector 0x13 and compares the result with 5 | I |
+| 0x7000754ba0 | map lookup at +0x760 then calls f_700184a9c0/f_700075442c | I |
+| 0x7000754ca8 | range-checks state 0x1d then dispatches via f_7000754ae8 | I |
+| 0x7000754fbc | checks f_700185bc80 then calls f_7001812610(0xffff,0xffff) | I |
+| 0x7000755064 | maps f_7001812610(0xffff,0xffff) results below 8 to 0x14 | I |
+| 0x70007550ac | null guard then forwards to f_7000754ca8 | I |
+| 0x7000755100 | returns whether config value 7 is non-zero | I |
+| 0x7000755120 | large state builder branching on f_70018385b0 and f_700181ac54 | I |
+| 0x7000755c70 | large copy routine calling f_700184aca0 and f_700076c360 | I |
+| 0x70007565a0 | bit-flag guard then calls f_70007567f0 and f_7000757230 | I |
+| 0x70007567f0 | big schedule walker calling f_7000752f70 and f_70018260f0 | I |
+| 0x7000757230 | collects two references via f_70018388f0/f_7001838948 | I |
+| 0x7000757380 | memsets 0xe00 bytes then initialises via f_700184e4bc | C |
+| 0x7000757610 | huge roster builder driving f_70018385d0 and f_7001838580 | I |
+| 0x7000758714 | loops f_7000757610 over teams then tail-calls it with 0x1d | I |
+| 0x700075890c | team lookup then calls f_700075a844 and f_7000764cb0 | I |
+| 0x70007589d0 | calls f_700073d4d0(3,1) and compares the result | I |
+| 0x7000758a70 | memsets then reports duplicate assignment via f_7000720980 | C |
+| 0x7000758e50 | range-checks byte arg <=0x11 then calls f_700184d41c | I |
+| 0x7000758fc0 | lookup with arg 1 then tests flag byte +0x364 | I |
+| 0x7000759044 | walks list at +0xda8 calling f_700184c3ec | I |
+| 0x7000759210 | guarded record copy via f_700184e4bc then f_700183bb94 | I |
+| 0x7000759390 | guards x3 then tail-calls f_7000759210 | I |
+| 0x70007595cc | guard x2 then long walk reading LD32[x8+0x74] | I |
+| 0x7000759bc8 | returns whether f_70018450e8 finds the object | I |
+| 0x7000759c10 | scans list at +0x6c0 with 0xff/0xffff sentinels | I |
+| 0x7000759cc0 | tests byte +0x9 in range 1..0x17 | I |
+| 0x7000759cd4 | validates id <=0x99 then tail-calls f_70007663cc | I |
+| 0x7000759e00 | checks f_7000759cd4 then calls f_7000745d6c with byte +0x9 | I |
+| 0x7000759f40 | checks f_7000759cd4 then calls f_7000745d6c with byte +0x9 | I |
+| 0x700075a080 | checks f_7000759cd4 then calls f_7000745cd0 | I |
+| 0x700075a188 | checks f_7000759cd4 then calls f_7000745cd0 (8 callers) | I |
+| 0x700075a290 | checks f_7000759cd4 then calls f_7000745c34 | I |
+| 0x700075a398 | checks f_7000759cd4 then calls f_7000745c34 (4 callers) | I |
+| 0x700075a4a0 | compares f_7000759f40 and f_7000759e00 results | I |
+| 0x700075a4e4 | compares f_7000759f40 and f_7000759e00 results, reversed order | I |
+| 0x700075a528 | dispatches on byte +0x7 to f_7000759e00 or f_7000759f40 | I |
+| 0x700075a538 | dispatches on byte +0x7 to f_7000759f40 or f_7000759e00 | I |
+| 0x700075a548 | dispatches on byte +0x7 to f_700075a080 or f_700075a188 | I |
+| 0x700075a558 | dispatches on byte +0x7 to f_700075a188 or f_700075a080 | I |
+| 0x700075a568 | dispatches on byte +0x7 to f_700075a290 or f_700075a398 | I |
+| 0x700075a578 | dispatches on byte +0x7 to f_700075a398 or f_700075a290 | I |
+| 0x700075a588 | dispatches on x3==0x17 and x2 <= 0x87 | I |
+| 0x700075a6a4 | map lookup at +0x760 then f_70007461b0, returns count-1 | I |
+| 0x700075a724 | indexes by byte +0x9 minus 1, calls f_7000746330 | I |
+| 0x700075a844 | validates index 1..0x16 then calls f_7000746330 | I |
+| 0x700075a8f8 | range-tests x0 in 0x7d..0x86 and 0x87..0x99, tail f_7000766d94 | I |
+| 0x700075a92c | range-tests x0 with mask 0x3cf, tail-calls f_7000766dfc | I |
+| 0x700075a960 | initialises 0x398-byte block and pointers +0x398/+0x3a0/+0x400 | C |
+| 0x700075a9e0 | assigns x1 into null-checked pointers +0x400/+0x410/+0x418 | I |
+| 0x700075aa34 | or-tests f_700058a850 and f_70008898c4, calls f_70007aa1d0 | I |
+| 0x700075aaac | loads pointer at +0x7d8 into *x0, returns null test | I |
+| 0x700075aadc | loads pointer at +0x7d8 into *x0, returns null test | I |
+| 0x700075ab0c | large routine testing bitmask (x9 >> x23) & flag | I |
+| 0x700075ae84 | tests bit x8 of a mask for x1 in 0x7d..0x86 | I |
+| 0x700075af48 | reads pointer +0xda0, looks up f_700181c83c, scans +0x50 | I |
+| 0x700075b46c | builds two byte flags and queries f_700181a6bc | I |
+| 0x700075b63c | large dispatcher using f_7000759cc0 and f_70007663cc | I |
+| 0x700075ba1c | reads state +0x3b4 and range-checks 0x87..0x99 | I |
+| 0x700075bc1c | allocates selector 0x14 and calls f_7000651f40 | I |
+| 0x700075bdbc | scans records at +0x70 comparing against f_70007697f4 | I |
+| 0x700075c300 | clears view-state bytes and calls f_70007aa010 with 0x47 | I |
+| 0x700075c35c | sets byte +0x3ce and caches pointer +0x350 at +0x3b0 | I |
+| 0x700075c3b0 | clears byte +0x3ca then calls f_700075c59c | I |
+| 0x700075c59c | if byte +0x3c9 set, calls f_700075c684 | I |
+| 0x700075c644 | returns field +0x3e8 of the object at +0x7d8 | I |
+| 0x700075c684 | stores mode +0x3b4 then drives f_700075de84/f_700075cd34 | I |
+| 0x700075c8d0 | returns field +0x3e8 from the +0x7d8 singleton | I |
+| 0x700075c910 | resets 16-bit +0x3ca and increments counter at +0x3c0 | I |
+| 0x700075ccd0 | compares f_700076c7e0 result and stores at +0xa1f0 | I |
+| 0x700075cd34 | walks list at +0xda8 comparing ids via f_70007697f4 | I |
+| 0x700075cf94 | allocates selector 0x13 then calls f_700075c3b0 | I |
+| 0x700075d200 | tests sign bit of +0x398 then memsets and rebuilds | C |
+| 0x700075d8d0 | classifies f_700075cd34 result then calls f_700075d200 | I |
+| 0x700075dc50 | reads +0x3a4 and list +0xda8 then calls f_700075dd50 | I |
+| 0x700075dd50 | calls f_7001812190 with 0xffff sentinels then f_7001812470 | I |
+| 0x700075de84 | validates mode +0x3b4 via f_700185bc90 and f_7000651f40 | I |
+| 0x700075dfb0 | tests state word +0x3b8 in range 1..4 | I |
+| 0x700075e19c | clears view flags then calls f_700075c910 | I |
+| 0x700075e2fc | initialises six view-state fields at +0x398..+0x3cf | I |
+| 0x700075e324 | resets flags, stores list at +0x3ac, checks +0x3d8 | I |
+| 0x700075e3b0 | stores mode bytes +0x3c6/+0x3c9 after f_7001341060 | I |
+| 0x700075e4c8 | sets state +0x3b8=1 and resets container at +0x7a8 | I |
+| 0x700075e514 | allocates object with operator new and stores at +0x7d8 | C |
+| 0x700075e55c | frees object at +0x7d8 and clears the pointer | C |
+| 0x700075e58c | stores callbacks +0x3e0/+0x3f8 then tail-calls f_700075e3b0 | I |
+| 0x700075e5ac | stores x3 at +0x3e0 of object +0x7d8, calls f_70018263f8 | I |
+| 0x700075f000 | reads list +0xda8 and resolves via f_700076c7e0 | I |
+| 0x700075f06c | returns the byte arg when 0xc or less, else 0 | I |
+| 0x700075f080 | queries f_7001823640 then copies via f_700184abb4 | I |
+| 0x700075f184 | builds a stage record from configs 0x4f, 0x51 and 0x52 | I |
+| 0x700075f3e0 | forwards six fields of the struct to f_70000a99e0 | I |
+| 0x700075f414 | stores a boolean byte in array +0xdb8 for index <= 0xb | I |
+| 0x700075f430 | reads a boolean from array +0x7e4 for index <= 0xb | I |
+| 0x700075f458 | tests x0 in range 4..9 | I |
+| 0x700075f468 | tests x0 in range 1..3 | I |
+| 0x700075f478 | scales a float by 10 and maps the remainder to 3..5 | I |
+| 0x700075f4c0 | reads config 0x51, compares with 9, returns bumped value | I |
+| 0x700075f4e4 | maps config 0x52 to value+7 when <= 3 | I |
+| 0x700075f50c | converts config 0x4f to float and multiplies by 0.1 | I |
+| 0x700075f538 | writes 0xa2 type tag then fills record via f_700076bc80 | I |
+| 0x700075f804 | sets configs 0x51/0x52 from object at +0x350 | I |
+| 0x700075f8d0 | guarded builder reading LD32[x20+8], calls f_70018263f8 | I |
+| 0x700075fa40 | large formatting routine calling f_70007603b0 and f_7000655af0 | I |
+| 0x70007600fc | queries f_700180e0ec(2) and returns 2 or 3 | I |
+| 0x7000760140 | accumulates the f_7000677920 result into x21 | I |
+| 0x70007603b0 | range-checks 0x1d then forwards to f_7000655c5c | I |
+| 0x7000760550 | large formatter calling f_70007608c8 and f_70017cd080 | I |
+| 0x70007608c8 | adds 1.0 or 2.0 to a float then converts to int | I |
+| 0x70007609f4 | descriptor builder for small type ids (x1-1 <= 2) | I |
+| 0x7000760e34 | classifies the value against 0x55 into 1 or 2 | I |
+| 0x7000760f5c | range-checks 0x1d then calls f_7000760e34 | I |
+| 0x700076100c | decodes bitfield at +0x8c (bits 14..20) into 3 or -1 | I |
+| 0x7000761070 | guarded copy calling f_7000657ad0 and f_7000656670 | I |
+| 0x7000761260 | calls f_7001812190 with 0xffff sentinels and inverts result | I |
+| 0x7000761320 | builds and sorts a table with qsort, calls f_700079ed40 | C |
+| 0x700076194c | initialises a small descriptor from four arguments | I |
+| 0x7000761968 | guarded comparison calling f_700180e560 and f_700180e0a0 | I |
+| 0x7000761a44 | formats record via f_700180e0ec(3) and f_7000655af0 | I |
+| 0x7000761c10 | guarded query via f_700180e51c returning the low bit | I |
+| 0x7000761c84 | validates x2, zeroes *x2, calls f_700180e51c, returns boolean | I |
+| 0x7000761cf8 | returns bool: byte at +0x7 of x0 is non-zero | I |
+| 0x7000761d0c | converts byte arg to float, clamps to 0x14..0x6e2d | I |
+| 0x7000761d60 | calls f_70018c16b0 and five helpers, no dominant operation | H |
+| 0x7000761eb0 | loops index 0..0x95 calling f_7000761d60 each pass | I |
+| 0x7000761f04 | converts byte arg to float, divides then fma | I |
+| 0x7000761f38 | reads byte +0x6, calls f_7000761260, tail f_7000760550 | I |
+| 0x7000762090 | guards x0 <= 0x1d, calls f_7000773da0 with x2=3 | I |
+| 0x7000762240 | calls f_70007695b8, f_7000717810, f_7000717984 in sequence | I |
+| 0x70007622a0 | copies record via memset and helpers, stores byte to +0xa | I |
+| 0x70007626c8 | computes power-based formula using pow and f_7000761d60 | C |
+| 0x7000762840 | loads pointer at this+0x350, tests halfword +0x30, calls f_70007626c8 | I |
+| 0x700076294c | clears fields +0x7, +0x9, +0xc and sets +0x0 to 0xffff | I |
+| 0x7000762968 | looks up via f_700180e51c, folds in 0x40000, calls f_7000762ae8 | I |
+| 0x7000762a40 | clears buffer with memset, then compares byte arg x1 to zero | I |
+| 0x7000762ae8 | sign-extends a returned byte and multiplies by a scale | I |
+| 0x7000762c3c | saves x1/x2 then calls f_700180e560 and f_700180e580 | I |
+| 0x7000762ccc | calls f_700180e560, clears stack slot +0x18, calls f_700180e580 | I |
+| 0x7000762e20 | conditional-negates a computed difference, no callers | I |
+| 0x7000762f00 | zeroes struct with memset then fills it via f_7000652a4c | I |
+| 0x70007631c4 | lookup f_700180e51c, returns 0 when bit0 of result clear | I |
+| 0x700076329c | adds halfword from f_70007695b8 to (x0+0x9e)&0xff, plus one | I |
+| 0x7000763300 | if f_7000769680 true, reads halfword via f_70007695b8 and combines | I |
+| 0x7000763388 | guards x0 <= 0x1d, then sorts array with qsort | C |
+| 0x7000763510 | loops to 0xffff calling f_7000762ccc per entry | I |
+| 0x7000763630 | guards x2, builds record through f_70018113ec/f_7001811478/f_7001811944 | I |
+| 0x7000763860 | same shape as 0x7000763630 but calls f_7001811970 variant | I |
+| 0x7000763a90 | parses record into out param, stores byte +0x7 to x19 | I |
+| 0x7000763c40 | parses record into out params, writes byte +0x7 | I |
+| 0x7000763dec | zeroes out params x3, x4, x5 then parses record | I |
+| 0x7000763f14 | clears *x3 then reads fields via f_7001811970/f_700181a81c | I |
+| 0x7000763fe0 | guards x2, calls f_70018450e8 and parse helpers, returns bit | I |
+| 0x7000764250 | clears vector 8 then parses record through f_70018450e8 | I |
+| 0x7000764580 | parses record then divides two floats (FOP_DIV) | I |
+| 0x7000764830 | extracts 4-bit field from record+0x8 (bits 58-61) | I |
+| 0x7000764cb0 | adds 4-bit field of LD32[x8] into accumulator x21 | I |
+| 0x7000764f30 | tests bit 61 and masks low 12 bits of result | I |
+| 0x70007650c0 | parses record via f_7001811944 into output at sp+0x18 | I |
+| 0x7000765210 | large omitted body around f_7001811944, restores 0x150-byte frame | H |
+| 0x70007662e4 | calls f_70018113c4, forwards popped value to f_7001810f1c | I |
+| 0x7000766314 | clears out params x1 and stack+0x18, then looks up | I |
+| 0x700076635c | lookup via f_7001852118 into *x2, then f_700185220c | I |
+| 0x70007663cc | resolves item into stack slot then calls f_700185220c | I |
+| 0x7000766450 | reads setting 0x13, compares to 3, fetches stats via f_700185e864 | I |
+| 0x70007665b0 | queries f_70005398c0 with 0x94ca0ea1, stores bytes +0x0/+0x8 | I |
+| 0x7000766680 | branches when setting 0x13 equals 3, then refetches it | I |
+| 0x7000766730 | tests counter at this+0x798 then calls f_700183f14c | I |
+| 0x70007668a0 | same test of LD32[this+0x798], calls f_700183ed58 | I |
+| 0x7000766a10 | walks list via f_7001852c50 clearing entries, returns 0 | I |
+| 0x7000766b50 | iterates lookup list calling f_7001852c50 with x1 | I |
+| 0x7000766be8 | walks list from f_7001852118, calls f_7001852c50 per entry | I |
+| 0x7000766d00 | same list walk with f_7001852c50, returns 0 | I |
+| 0x7000766d94 | resolves via f_7001852118, clears slot, calls f_700185219c | I |
+| 0x7000766dfc | same lookup and clear pattern calling f_700185219c | I |
+| 0x7000766e64 | same three-step lookup with f_700185219c, returns 0 | I |
+| 0x7000766ecc | reads bytes at +0x6 and +0xe of looked-up record | I |
+| 0x7000766f14 | reads bytes at +0x7 and +0xf of looked-up record | I |
+| 0x7000766f5c | bounds-checks f_700185be70 result minus 5 against range | I |
+| 0x7000766fb4 | reads bytes at +0x1 and +0x9 of looked-up record | I |
+| 0x7000766ffc | returns looked-up field plus offset x20 | I |
+| 0x7000767094 | reads bytes at +0x0 and +0x8 of looked-up record | I |
+| 0x70007670dc | returns byte at +0x9 of looked-up record | I |
+| 0x700076711c | returns byte at +0xf of looked-up record | I |
+| 0x700076715c | reads bytes at +0x8 and +0x9 of looked-up record | I |
+| 0x70007671a4 | returns byte at +0xe of looked-up record | I |
+| 0x70007671e4 | resolves row via f_70018520cc, writes with f_70018521d4 | I |
+| 0x7000767248 | identical body, another f_70018521d4 write target | I |
+| 0x70007672ac | identical body, third f_70018521d4 write target | I |
+| 0x7000767310 | identical body, fourth f_70018521d4 write target | I |
+| 0x7000767374 | identical body, fifth f_70018521d4 write target | I |
+| 0x70007673d8 | identical body, sixth f_70018521d4 write target | I |
+| 0x700076743c | resolves row, calls f_7001852164 on success | I |
+| 0x7000767490 | same row lookup, another f_7001852164 target | I |
+| 0x70007674e4 | same row lookup, third f_7001852164 target | I |
+| 0x7000767538 | reads signed halfword at +0x1a of looked-up record | I |
+| 0x7000767580 | returns halfword at +0x1a of looked-up record | I |
+| 0x70007675c0 | sign-extends halfword +0x1a then masks high bits | I |
+| 0x700076760c | returns byte at +0x2 of looked-up record | I |
+| 0x700076764c | returns looked-up field plus offset x20, 23 ops | I |
+| 0x70007676e4 | reads bytes at +0x2 and +0xa of looked-up record | I |
+| 0x700076772c | reads bytes at +0x8 and +0xa of looked-up record | I |
+| 0x7000767774 | returns byte at +0xa of looked-up record | I |
+| 0x70007677b4 | returns float at team table[x0*0x18 + 0xc] | I |
+| 0x70007677d8 | returns float at team record +0x8, index <= 0x5e | I |
+| 0x70007677fc | returns float at offset 0 of team record index x0 | I |
+| 0x7000767820 | returns float at team record +0x4, 0x5e bound | I |
+| 0x7000767844 | returns a float only if byte +0x0 is set | I |
+| 0x7000767898 | converts f_700185be70 result minus 5 into floats | I |
+| 0x700076790c | returns float when byte +0x6 non-zero, else 0 | I |
+| 0x7000767960 | returns float when byte +0x7 non-zero, else 0 | I |
+| 0x70007679b4 | returns byte at +0x0 of looked-up record | I |
+| 0x70007679f4 | sums f_700185be70 and halfword via f_70007695b8, calls f_7000651f98 | I |
+| 0x7000767adc | returns byte at +0x8 of looked-up record | I |
+| 0x7000767b1c | returns byte at +0x24 of looked-up record | I |
+| 0x7000767b5c | writes seven args into table rows via f_7000767e08 | I |
+| 0x7000767e08 | row lookup then f_7001852c50 and f_7001852c70 on team stats | I |
+| 0x7000767f50 | resolves row, clears stack slot, returns via f_70018520cc | I |
+| 0x7000767f8c | same row resolve and clear, second target | I |
+| 0x7000767fc8 | checks row exists via f_70018520cc, 2-op body | I |
+| 0x7000767ffc | same row resolve body, third target | I |
+| 0x7000768038 | resolves row then looks up record via f_7001852118 | I |
+| 0x70007680c4 | same row resolve body, fourth target | I |
+| 0x7000768100 | zeroes float at team record offset 0 for index x0 | I |
+| 0x7000768120 | zeroes float at team record +0x4 | I |
+| 0x7000768140 | zeroes float at team record +0x8 | I |
+| 0x7000768160 | clamps x1 to 0xff and stores byte at record+0x10 | I |
+| 0x7000768190 | clamps x1 to 0xff and stores byte at record+0x11 | I |
+| 0x70007681c0 | returns byte at team record +0x13, index <= 0x5e | I |
+| 0x70007681e8 | returns byte at team record +0x10 for index x0 | I |
+| 0x7000768210 | returns byte at team record +0x11 for index x0 | I |
+| 0x7000768238 | guards f_700185bc80, composes stat via f_70007697c4 and f_70007679f4 | I |
+| 0x70007682ec | returns byte at team record +0x12, default 1 | I |
+| 0x7000768314 | stores x1 byte at team record +0x12 | I |
+| 0x7000768334 | returns byte at team record +0x14, default 0 | I |
+| 0x700076838c | checks f_70007695f8 then calls f_7000778790 with two zeros | I |
+| 0x7000768400 | initialises 0x8e8-byte table: zeroes 0x18 and sets +0x14 | I |
+| 0x7000768434 | computes percentage by dividing and adding floats via f_7000770a90 | I |
+| 0x7000768500 | large standings computation: qsort plus f_7000768434 per team | H |
+| 0x7000769390 | memset then fills table rows from f_70006650e4 results | I |
+| 0x70007694f8 | compares setting 0x13 with 1 and branches, returns 1 | I |
+| 0x70007695b8 | returns halfword at +0x32 of the active record | I |
+| 0x70007695f8 | tests setting 0x14 for values 2 or 3, returns bool | I |
+| 0x700076963c | compares setting 0x14 with 9, returns derived bool | I |
+| 0x7000769680 | returns true when setting 0x14 equals 4 | I |
+| 0x70007696a4 | branches on setting 0x14, returns byte from f_70006ec3d4 | I |
+| 0x70007696f4 | returns difference of two f_70006ec3d4 reads | I |
+| 0x70007697a0 | indexes 5-entry int table at +0x9b4 with x0-2 | I |
+| 0x70007697c4 | returns f_70006ec414 byte when f_7001825e00 equals 1, else 0xa2 | I |
+| 0x70007697f4 | dispatches to f_70006ec314/f_70006ec354 for modes 5 and 6 | I |
+| 0x7000769814 | divides (halfword+1) from +0x32 by constant, returns int | I |
+| 0x7000769874 | looks up record via f_7001824b14, reads stack result +0x18 | I |
+| 0x70007698d8 | resolves record through f_7001824b14 into cleared out-param | I |
+| 0x7000769910 | starts from pointer at this+0xda0, calls f_700181c7b4 chain | I |
+| 0x7000769aa0 | variant of 0x7000769910 with f_700183eafc and 88 ops | I |
+| 0x7000769c30 | loads this+0xda0 and calls f_700181c7b4 with out-param | I |
+| 0x7000769db0 | large record build via f_700181a850 and f_700183e8e0 | I |
+| 0x700076a1e0 | builds record via f_7001838b6c/f_7001838ed4 and f_700074554c | I |
+| 0x700076a530 | walks list at this+0x998, calls f_700183b3c0 per entry | I |
+| 0x700076a8a0 | uses pointer at +0x6c0, calls f_7000721768 and f_70018377fc | I |
+| 0x700076ab04 | returns halfword at +0x0 after f_700183567c guard | I |
+| 0x700076ac74 | calls f_700183564c, forwards result to f_7001835648 | I |
+| 0x700076acb0 | memset plus f_700076b310 build a large table | I |
+| 0x700076b310 | formats text via f_700074554c, terminates with ST8[x8+x9] | I |
+| 0x700076b87c | row lookup then writes through f_70018530e4 | I |
+| 0x700076b8e8 | row lookup, another f_7001853104 write target | I |
+| 0x700076b958 | extracts 3-bit field (bits 11-13) of halfword +0x0 | I |
+| 0x700076b9a4 | returns low 3 bits of byte at +0x0 | I |
+| 0x700076b9e8 | returns bits 11-13 of halfword at +0x0 | I |
+| 0x700076ba2c | returns low 3 bits of byte at +0x1 | I |
+| 0x700076ba70 | row lookup, adds 0xc29 to f_70018530bc result | I |
+| 0x700076bae0 | row lookup, adds 0xc29 to f_70018530d4 result | I |
+| 0x700076bb50 | builds bitmask 1<<(x0-0xb2) for x0 up to 0xce | I |
+| 0x700076bb90 | tests bit (x0-0xb2) of a 0x17d mask | I |
+| 0x700076bbe0 | reads setting 0x3d when f_7001824b44 succeeds | I |
+| 0x700076bc20 | queries f_7001820b68 then f_7001820b98 with x0/x1 | I |
+| 0x700076bc80 | fills out-param with f_7001825004 when f_7001824b44 succeeds | I |
+| 0x700076bcd0 | reads setting 0x44, returns 1 fallback | I |
+| 0x700076bd10 | reads setting 0x13, returns 0 fallback | I |
+| 0x700076bd50 | reads setting 0 with f_7001824b74, returns 0 | I |
+| 0x700076bd90 | reads setting 0x43, returns 3 fallback | I |
+| 0x700076bdd0 | reads byte at config+0x970, calls f_7001819dc0/f_700181a688 | I |
+| 0x700076be30 | maps x0 in 0..0x1d to x0+5, else -1 | I |
+| 0x700076be80 | reads setting 0x53, maps to 0x1e or value-5 | I |
+| 0x700076beb0 | dispatches on x0 in 1..3, tail-sets setting 0x53 | I |
+| 0x700076bf50 | handles x0 <= 3 using f_7001824b44 and f_7001824b74 | I |
+| 0x700076bfb0 | queries f_70008e0510 and f_70008e1848, returns boolean | I |
+| 0x700076c010 | resolves f_7001819d80 into a cleared out-param | I |
+| 0x700076c060 | combines f_7001826310 value with setting read via f_7001824b44 | I |
+| 0x700076c100 | reads setting 0x3e after f_7001824b44 check, returns bool | I |
+| 0x700076c150 | compares setting 0x13 with 4, else reads 0x18, returns 1 | I |
+| 0x700076c1e0 | returns true when setting 0x14 is zero | I |
+| 0x700076c200 | guards x0 <= 0x1d then calls f_7001824b44 with out-param | I |
+| 0x700076c260 | reads index via f_700185c420 then loads record with f_7001824b44 | I |
+| 0x700076c2c0 | same index load through f_700185c420 then f_7001824b44 | I |
+| 0x700076c320 | returns 0xe when setting 0x13 is not 3 | I |
+| 0x700076c360 | reads setting 0x26 then fills record via f_70018199e4/f_7001820d00 | I |
+| 0x700076c4d0 | reads setting 0x13 then f_7001819dc0/f_700181a688 lookups | I |
+| 0x700076c5c0 | indexes int table at +0x9d4 by x0, index <= 0x1d | I |
+| 0x700076c5e0 | calls f_70018688e4 with x1 = 0, returns low byte | I |
+| 0x700076c600 | calls f_70018688e4 with x1 = 1, returns low byte | I |
+| 0x700076c620 | returns setting 0x1c when (value & 0xfc) is zero, else -1 | I |
+| 0x700076c650 | returns setting 0x1a when <= 0x1e, else -1 | I |
+| 0x700076c6f0 | reads byte at config+0x970 then calls f_7001819dc0 | I |
+| 0x700076c740 | creates entry via f_7001819d80 and stores byte at +0x10 | I |
+| 0x700076c7e0 | compares settings 0x1b and 0x1c, calls f_700185c600 | I |
+| 0x700076c850 | reads settings 0x1b/0x1c and computes via f_70018252a0 and f_700073b19c | I |
+| 0x700076c930 | discards result of setting 0x14 read, returns 0 | I |
+| 0x700076c950 | writes x0 through f_7001824c18 after f_7001824b14 check | I |
+| 0x700076c990 | writes x0 and x1 through f_7001824c18 | I |
+| 0x700076c9e0 | iterates entries at config+0x970 with f_7001824ff0 | I |
+| 0x700076ca50 | calls f_7001824ff0 with x0 and x1 | I |
+| 0x700076caa0 | guards x0 <= 0x99 then writes setting via f_7001824c18 | I |
+| 0x700076cae0 | guards byte x0 <= 0x99 then sets setting via f_7001824c18 | I |
+| 0x700076cb20 | same 0x99 guard, second setter variant | I |
+| 0x700076cb60 | byte 0x99 guard, second setter variant | I |
+| 0x700076cba0 | guards x0 <= 0x1d then f_7001819d80/f_700181a690 lookup | I |
+| 0x700076cc40 | sets settings 0xf to 0x12 by re-entering f_7001824c18 | I |
+| 0x700076cd00 | calls f_7001825c20 when setting 0x13 differs from 3 | I |
+| 0x700076cd4c | copies string with strncpy, sets +0x40 zero and +0x44 = 6 | C |
+| 0x700076ce28 | zeroes 0x28 bytes at x0 then strncpy of 0x27 | C |
+| 0x700076ce44 | zeroes +0x8, +0x10, +0x28 then strncpy 0x13 bytes | C |
+| 0x700076cea0 | guards x0-0xd9, reads word +0x3c of 0x50-stride record | I |
+| 0x700076cec8 | guards x0-0xd9, reads 16-bit +0x44 of 0x50-stride record | I |
+| 0x700076cef0 | guards x0-0xd9, reads 16-bit +0x42 of 0x50-stride record | I |
+| 0x700076cf18 | tests bit 0x8 of byte +0x40, returns 0 or 1 | I |
+| 0x700076cf48 | extracts bits 1-2 of byte +0x40 in 0x50-stride record | I |
+| 0x700076cf74 | guards index then calls f_70005398c0 on record | I |
+| 0x700076d01c | returns pointer +0x10 of record plus 0xc29 | I |
+| 0x700076d0b8 | returns pointer +0x18 of record plus 0xc29 | I |
+| 0x700076d0e4 | returns pointer +0x20 (else +0x8) plus 0xc29 | I |
+| 0x700076d13c | guards x0-0xd9, reads word +0x28 of 0x50-stride record | I |
+| 0x700076d164 | guards x0-0xd9, reads 16-bit +0x30 of 0x50-stride record | I |
+| 0x700076d234 | range-checks x0-0x23 against 0x3b then calls f_7000660498 | I |
+| 0x700076d2a4 | calls two helpers then indexes table at +0xa4c | I |
+| 0x700076d2e0 | saves x19-x27 and calls f_70005398c0 with 0x101 | I |
+| 0x700076d3c0 | builds packed constant 0x21100000 then calls two helpers | I |
+| 0x700076d570 | saves six callee registers then calls f_70005398c0 | I |
+| 0x700076d66c | returns zero | I |
+| 0x700076d674 | returns zero | I |
+| 0x700076d67c | returns zero | I |
+| 0x700076d69c | returns zero | I |
+| 0x700076d6a4 | zeroes 16 bytes at x0 and initialises thread-local pools | I |
+| 0x700076d7ac | null-tests pointer at x0+0 before thread-local pool access | I |
+| 0x700076d86c | returns v1/v2 when v2 positive, else zero | I |
+| 0x700076d884 | returns v1/v2 when v2 positive, else zero | I |
+| 0x700076d89c | guarded divide of combined v2-v3-v1+v4 float expression | I |
+| 0x700076d904 | returns x0 over x1+x2+x3+x4, zero guarded | I |
+| 0x700076d930 | calls f_700185a230 then scales by 0x3a83126f constant | I |
+| 0x700076d980 | returns x0+x1+2*x2+4*x3 integer sum | I |
+| 0x700076d994 | returns x0+x1+x2 integer sum | I |
+| 0x700076d9a0 | converts two integer ranges to floats, zero when empty | I |
+| 0x700076da34 | guards x0 then builds floats from x1 and x3+x4 | I |
+| 0x700076da7c | guards x0 then divides int x0 by 3.0 | I |
+| 0x700076daa4 | returns x1*60/x0 as float, zero guarded | I |
+| 0x700076dac8 | returns x1*60/x0 as float, zero guarded | I |
+| 0x700076daec | returns x0/x1 as float, zero guarded | I |
+| 0x700076db08 | returns x1*60/x0 as float, zero guarded | I |
+| 0x700076db2c | returns (x1+x2)*x3 and x0+x2 as floats | I |
+| 0x700076db54 | returns float difference v0-v1 | I |
+| 0x700076db5c | computes x1-x2+x3+x4-x5 as float, x0 guarded | I |
+| 0x700076db88 | maps (x0-x3)-(x1+x2) to float with FMA bias | I |
+| 0x700076dc10 | returns doubled x0 and x1 when x0+x1 exceeds 1 | I |
+| 0x700076dc40 | applies affine map with -0.598 constant to ints | I |
+| 0x700076dc6c | guards x0 then divides by 3 and scales 9*(x1+x2) | I |
+| 0x700076dc98 | returns x1/x0 as float, zero guarded | I |
+| 0x700076dcb4 | returns x0/(x0+x1) as float, zero guarded | I |
+| 0x700076dcd4 | divides x0 by x1 then multiplies by constant | I |
+| 0x700076dcfc | normalises x0/x1 then rescales, zero guarded | I |
+| 0x700076dd54 | vector computation via f_700185a080 comparing two floats | I |
+| 0x700076dfe4 | adds v0+v1 then guarded divide, else zero | I |
+| 0x700076e004 | returns x1*60/x0 as float, zero guarded | I |
+| 0x700076e028 | divides integer x0 by float v0, zero guarded | I |
+| 0x700076e04c | returns (x0+x1)/(x0+x1+x2), zero guarded | I |
+| 0x700076e070 | returns sum of five integers | I |
+| 0x700076e084 | loads pointers +0x6d0/+0x6d8/+0x6e0 then calls five helpers | I |
+| 0x700076e1f8 | clears counters reached via +0x6d0, +0xd28, +0xd38, +0xd40 | I |
+| 0x700076e254 | guards x0 then stores x1 in word table +0x108 | I |
+| 0x700076e26c | stores x1 in +0xd38 table, clears +0xd40 slot | I |
+| 0x700076e290 | clears slot x1 then loads pointer table at +0xf8 | I |
+| 0x700076e2f8 | queries f_700185a89c then f_700185a9c4, returns 1 | I |
+| 0x700076e368 | reads byte +0x190 of object from f_700185a8e0 | I |
+| 0x700076e3b0 | clears stack slot +0x18 then runs six-helper query | I |
+| 0x700076e4e0 | reads byte +0x192 of object from f_700185a8e0 | I |
+| 0x700076e520 | reads byte +0x193 of object from f_700185a8e0 | I |
+| 0x700076e560 | guards x2, three helper calls, returns low bit | I |
+| 0x700076e640 | guards x2, opens via f_700185a8e0, stores result | I |
+| 0x700076e7c0 | zeroes out param, guarded helper chain returns bool | I |
+| 0x700076e8b0 | queries f_700185a8e0 then f_700185a978 on stack temp | I |
+| 0x700076e970 | queries f_700185a8e0 then f_700185a978 | I |
+| 0x700076ea30 | clears +0x18 then queries f_700185a8e0 and f_700185a978 | I |
+| 0x700076eb00 | clears +0x18 then queries f_700185a8e0 and f_700185a978 | I |
+| 0x700076ebd0 | clears +0x18 then queries f_700185a8e0 and f_700185a9a4 | I |
+| 0x700076ec60 | clears +0x18 then queries f_700185a8e0 and f_700185a978 | I |
+| 0x700076ed30 | clears +0x18 then queries f_700185a8e0 and f_700185a978 | I |
+| 0x700076edf0 | stack temp query via f_700185a8e0 and f_700185a978 | I |
+| 0x700076eeb0 | zeroes out param, guarded chain returns bool bit | I |
+| 0x700076ef98 | large routine, six helpers, early out when x1 null | I |
+| 0x700076f53c | range-checks x0-0x1d then two helpers, returns 0 | I |
+| 0x700076f5b8 | range-checks x0-0x1d then two helpers, returns 0 | I |
+| 0x700076f634 | range-checks x0-0x1d, zeroes local, calls two helpers | I |
+| 0x700076f6b8 | range-checks x0-0x1d then two helpers, returns 0 | I |
+| 0x700076f738 | range-checks x0-0x1d then two helpers, returns 0 | I |
+| 0x700076f7b8 | range-checks x0-0x1d then two helpers, returns 0 | I |
+| 0x700076f840 | large body over f_70018c1870 plus three helpers | I |
+| 0x700076fb30 | loops with counters 0/5/9 calling f_7000744e84 family | I |
+| 0x700076ff70 | recursive walker tail-calling itself over helper chain | I |
+| 0x70007700ec | compares +0x4 ints then strcmp, zero when null | C |
+| 0x70007701c0 | large parser writing bytes through ST8[x14] | I |
+| 0x7000770840 | advances +0x3b8/+0xc23 pointers then calls f_7000574c40 | I |
+| 0x7000770a90 | builds array with f_7000771b10 then sorts with qsort | C |
+| 0x7000770c2c | passes stack int to f_7000768334 and returns it | I |
+| 0x7000770c60 | allocates 0x14 then runs six-helper lookup chain | I |
+| 0x7000770f20 | tests f_700185be70 result then calls five helpers | I |
+| 0x70007711b0 | allocates 0x14 then five helpers incl f_7000744e84 | I |
+| 0x70007712c0 | calls f_70007695f8 then builds and compares record | I |
+| 0x7000771590 | queries six accessors and assembles a record | I |
+| 0x7000771890 | loads list at +0x6c0 and sorts it with qsort | C |
+| 0x70007719f8 | calls f_70007701c0 twice, the second as tail | I |
+| 0x7000771a20 | clears stack slot then f_700185d27c and four helpers | I |
+| 0x7000771b10 | memsets a buffer, fills it, then qsorts | C |
+| 0x7000772054 | range-checks x0-6 then three helpers | I |
+| 0x7000772250 | fills candidate list from f_700181c8f8 and qsorts | C |
+| 0x7000772510 | guarded list build using safe divide f_700076d884 | I |
+| 0x70007727f0 | guarded list build then qsort | C |
+| 0x7000772ac4 | 2D range check then lookup via pointer +0xd58 | I |
+| 0x7000772b00 | guards x0-0x1d then qsorts built table | C |
+| 0x7000772d60 | two loaders, builds table via f_7000771b10, qsorts | C |
+| 0x7000773084 | queries f_700182037c then f_70018203d4, returns 0 | I |
+| 0x70007730cc | bounded word lookup at +0xfc0, defaults 1 | I |
+| 0x70007730ec | bounded word lookup at +0x38, defaults 2 | I |
+| 0x7000773110 | stores id and flag, zeroes 0x4368-byte table | I |
+| 0x7000773180 | large initialiser calling six helpers including f_7000def868 | I |
+| 0x7000773514 | builds list via f_7000def868 and five helpers | I |
+| 0x70007737d8 | comparator on int at +0x8, greater-than, 0 if null | I |
+| 0x7000773800 | loads count at +0 then sorts list with qsort | C |
+| 0x7000773ae0 | qsorts 0x4368-byte table using f_7000def868 | C |
+| 0x7000773da0 | very large dispatcher over six helpers, guarded by x1 | I |
+| 0x70007747f0 | comparator on int at +0, less-than, 0 if null | I |
+| 0x7000774820 | memsets a record then fills it via five helpers | C |
+| 0x7000774a80 | reads count at +0 then queries six helpers | I |
+| 0x7000774c30 | memsets and allocates then calls f_70007750e0 | C |
+| 0x70007750e0 | large routine indexing the table at +0x4368 | I |
+| 0x7000776d74 | bounded dispatch on x0<4 through table +0xab0 | I |
+| 0x7000776e10 | builds record via f_7000774a80 and five helpers | I |
+| 0x700077722c | guarded f_700077a298, f_7000774c30 and f_7000773514 | I |
+| 0x70007773d0 | builds via f_7000774c30 then f_7000773514 | I |
+| 0x7000777750 | seeds table via f_7000773110 then f_7000774820 | I |
+| 0x70007777a8 | seeds table via f_7000773110 then f_7000776e10 | I |
+| 0x7000777800 | seeds table, qsort helper, then f_700077722c | I |
+| 0x700077785c | seeds table via f_7000773110 then f_700077722c | I |
+| 0x70007778a4 | seeds table, sorts, then f_700077722c with x3 | I |
+| 0x7000777918 | seeds table then sorts and rebuilds via three helpers | I |
+| 0x70007779e8 | seeds table via f_7000773110 then f_7000774c30 | I |
+| 0x7000777aa4 | comparator on int at +0x8, less-than, 0 if null | I |
+| 0x7000777ad0 | clears stack slot then queries five helpers | I |
+| 0x7000777cd4 | bounded float lookup in table at +0x110 | I |
+| 0x7000777cf0 | guarded f_700183aa1c then two helpers, zero if null | I |
+| 0x7000777df8 | allocates 0x14 then five-helper build | I |
+| 0x7000777f00 | guarded call of f_7000777df8 then four helpers | I |
+| 0x7000777fa4 | reads pointer at +0 then three helpers | I |
+| 0x70007780a4 | guarded call of f_7000777df8 then four helpers | I |
+| 0x7000778148 | guarded build via f_7000777df8 with stack temp +0x1c | I |
+| 0x7000778224 | guarded f_7000777cf0 then four helpers | I |
+| 0x7000778320 | guarded f_7000777cf0 then four helpers, returns flag | I |
+| 0x70007783cc | guarded f_7000777cf0 then four helpers, bit result | I |
+| 0x70007784b4 | reads pointer at +0, compares kind 8, six helpers | I |
+| 0x70007786b8 | reads id at +0xc, resolves then calls f_7000778790 | I |
+| 0x7000778790 | large ranking routine over six accessors | I |
+| 0x7000778c5c | compares ids at +0xc then calls f_7000778db0 | I |
+| 0x7000778db0 | computes rank via six helpers incl f_7000779450 | I |
+| 0x70007792fc | compares ids at +0xc then calls f_7000778db0 | I |
+| 0x7000779450 | large loop collecting ranked entries via six helpers | I |
+| 0x7000779b50 | resolves id via f_7000767094 then five helpers | I |
+| 0x7000779ccc | calls f_7000779f30 and five accessors | I |
+| 0x7000779d6c | passes object+0x998 into f_7000768334 and f_70007786b8 | I |
+| 0x7000779e70 | reads +0x998 then four helpers and allocation | I |
+| 0x7000779f30 | reads id at +0xc, resolves, ranks via f_7000778790 | I |
+| 0x700077a054 | 2D bounded lookup indexed by x0 and low byte x1 | I |
+| 0x700077a08c | range-checked two-helper call, returns 0 | I |
+| 0x700077a0e4 | indexes 0xc-stride table, returns x8 equal x1 | I |
+| 0x700077a150 | guarded lookup then stores byte at x0 | I |
+| 0x700077a248 | queries f_7001863740 then f_7001863794 | I |
+| 0x700077a298 | queries f_7001863740 then f_7001863794, 0 on miss | I |
+| 0x700077a2e0 | queries f_7001863740 then f_7001863794 | I |
+| 0x700077a330 | queries f_7001863740 then f_7001863794 | I |
+| 0x700077a380 | queries f_7001863740 then f_7001863770 | I |
+| 0x700077a3cc | queries f_7001863740 then f_7001863814 | I |
+| 0x700077a414 | queries f_7001863740 then f_70018637bc | I |
+| 0x700077a45c | queries f_7001863740 then f_7001863aac with x1 | I |
+| 0x700077a4b8 | queries f_7001863740 then f_7001863844 | I |
+| 0x700077a500 | queries f_7001863740 then f_7001863aac, 44 ops | I |
+| 0x700077a5dc | queries f_7001863740 then f_7001863888 | I |
+| 0x700077a624 | queries f_7001863740 then f_70018638e0 | I |
+| 0x700077a680 | reads byte +0xa14 of object from f_7001863740 | I |
+| 0x700077a6d0 | sorts via f_7000771890 then reads byte +0xa14 | I |
+| 0x700077a88c | opens via f_7001863710 then two accessors | I |
+| 0x700077a8ec | opens via f_7001863710 then f_70018637ec | I |
+| 0x700077a9b0 | loops index 0..0x1e querying f_7001863874 | I |
+| 0x700077aa00 | opens via f_7001863710 then two accessors | I |
+| 0x700077aa60 | opens via f_7001863710 then memsets via f_70018639e4 | C |
+| 0x700077aa90 | opens via f_7001863710 then f_7001863830 | I |
+| 0x700077aad8 | opens via f_7001863710 then f_70018637d8 | I |
+| 0x700077ab20 | opens via f_7001863710 then f_7001863860 | I |
+| 0x700077ab68 | opens via f_7001863710 then f_7001863874 | I |
+| 0x700077abb0 | opens via f_7001863710 then f_70018638a4 | I |
+| 0x700077abf8 | opens via f_7001863710 with no further calls | I |
+| 0x700077ac2c | calls f_700077a240 then f_700077a6d0 on stack temp | I |
+| 0x700077ac58 | comparator on int at +0x8, greater-than, 0 if null | I |
+| 0x700077ac7c | comparator on int at +0x8, less-than, 0 if null | I |
+| 0x700077aca0 | compares +0x8 values then strcmp, zero when null | C |
+| 0x700077ad10 | memsets, fills via f_7000771b10, then qsorts | C |
+| 0x700077af40 | reads id at +0xc then calls f_700077ad10 | I |
+| 0x700077afd0 | computes float rate x22/x21 through six helpers | I |
+| 0x700077b160 | computes scaled rate x22/x21 via f_700183eafc | I |
+| 0x700077b2f0 | stores x8 into +0xd80 object then memsets 0x320 bytes | C |
+| 0x700077b3c0 | if non-null sorts records with qsort and five helpers | C |
+| 0x700077b6a0 | tests f_70006abce0 then calls five more helpers | I |
+| 0x700077b7a0 | guarded f_700183b3c0 then compares result flags | I |
+| 0x700077b838 | guarded f_700183b3c0 then three helpers, compares | I |
+| 0x700077b90c | reads pointer at +0 then five-helper chain | I |
+| 0x700077ba94 | guards two pointers, reads [x20], calls f_700077cfc0 | I |
+| 0x700077bcb0 | large 0x100-frame initialiser calling f_700181ac54 and f_700183b3c0 | H |
+| 0x700077c350 | compares float fields at +0x4 of two objects | I |
+| 0x700077c38c | looks up entry via f_700183b3c0, returns index plus one | I |
+| 0x700077c534 | builds stack temporaries then calls f_700077bcb0 and f_700182034c | I |
+| 0x700077c790 | reads count at +0x798, branches below 1, calls f_70006abce0 | I |
+| 0x700077c820 | zeroes 0x320-byte buffer with memset then sets 0x64 | I |
+| 0x700077c8a8 | 0x130-frame wrapper that calls roster builder f_700077bcb0 | I |
+| 0x700077cba0 | clears object with memset then calls f_7001825e40 and f_7001825f60 | I |
+| 0x700077ccf0 | reads count at +0x798 and calls f_70006abcb8 below 1 | I |
+| 0x700077cd80 | looks up entry via f_700183b3c0 out-param and tests bit 0 | I |
+| 0x700077cee0 | walks list at +0xda8 calling f_7001824f80 and f_7000742c70 | I |
+| 0x700077cfc0 | loads pointer at +0x0 then tail-calls f_700183bb94 with 0xa | I |
+| 0x700077cff4 | tests index <= 0x1d and value <= 0xa via f_700077d024 | I |
+| 0x700077d024 | scans container under lock f_7001864c78/f_7001864ca8, returns element | I |
+| 0x700077d22c | scans trade container under lock, calls f_7001864098 | I |
+| 0x700077d478 | iterates container, stores two ints at +0x4c and +0x50 | I |
+| 0x700077d6f0 | reads field +0x40 then calls f_700077da5c and f_700077d860 | I |
+| 0x700077d7b0 | reads field +0x40 then calls f_700077da5c | I |
+| 0x700077d860 | reads fields +0x40 and +0x44, drives f_7001864028/f_7001864040 | I |
+| 0x700077da5c | long locked container scan calling f_7001864028 and f_7001864710 | I |
+| 0x700077dea0 | loops list at +0x6c0 comparing entries via f_700181a81c | I |
+| 0x700077e0e8 | scans container under lock and returns state 9 | I |
+| 0x700077e420 | builds list via f_7001812190/f_700076c680 under lock | H |
+| 0x700077e6cc | looks up entry by id under lock f_7001864c78/f_7001864cfc | I |
+| 0x700077e74c | scans container under lock, calls f_700186412c, returns 0 | I |
+| 0x700077e944 | reads [x0], resolves via f_70007808a0/f_7000711b1c, tail f_700183bb94 | I |
+| 0x700077eae4 | marks a 0x18-byte struct invalid with 0xff08 pattern | I |
+| 0x700077eb00 | tests bit (byte +0x14 minus 6) of mask 0x31 | I |
+| 0x700077eb1c | returns halfword at table+x1*2 for index <= 3 else 0xffff | I |
+| 0x700077eb3c | returns halfword from table+0x8 when index <= 3 | I |
+| 0x700077eb60 | reads +0x4c and calls f_7001863f8c/f_7001863ff4 | I |
+| 0x700077eccc | initialises three 0x18-byte entries and clears flag +0xf2 | I |
+| 0x700077ed3c | initialises entry, adds one via f_700077eb60, stores count +0xf1 | I |
+| 0x700077edec | indexes 0x18-byte array by byte +0xf0, max 9 | I |
+| 0x700077ee38 | validates index <= 9 and writes result pointer out | I |
+| 0x700077ee6c | compares halfword at +0x98 with a value, returns 0 or 1 | I |
+| 0x700077efb8 | bounds-checks byte +0xf0 then calls f_70018646f0/f_7001864710 | I |
+| 0x700077f0a8 | bounds-checks index then calls f_700079f8e4/f_700079f9e8 | I |
+| 0x700077f140 | reads count at +0xf0 and walks entries when non-zero | I |
+| 0x700077f200 | collects entries then qsorts with comparator f_700077ee6c | C |
+| 0x700077f468 | tail qsorts entries of size 0x18 using comparator at +0xd98 | C |
+| 0x700077f47c | compares bytes at +0x14 of two entries against 3 | I |
+| 0x700077f56c | clears a 0x2e-byte record and stores x8 at +0x8 | I |
+| 0x700077f590 | compares 32-bit fields at +0x0 of two objects | I |
+| 0x700077f5a8 | queries globals 0x1e and 0x26 via f_7001824b74, compares | I |
+| 0x700077f640 | fills bytes +0x1c to +0x29 with 0x01 pattern | I |
+| 0x700077f8dc | collects entries via f_700079b240 then qsorts them | C |
+| 0x700077fd00 | range-checks two indices <= 0x1d then calls f_700073b19c | I |
+| 0x700077fe14 | queries f_70018260f0, else calls f_7001812610(0xffff,0xffff) | I |
+| 0x700077fe7c | looks up entry then tests bit 6 of byte +0x26 | I |
+| 0x7000780058 | resolves an id via f_7001812610 and calls f_700077fe7c | I |
+| 0x70007800f4 | reads id at +0x40 and calls f_7000754620/f_70007546d0 on +0x760 | I |
+| 0x7000780454 | calls f_7000780470 and tests result plus one | I |
+| 0x7000780470 | fetches global 0x24, iterates calling f_7000712064/f_7000705aa0 | I |
+| 0x70007807a4 | table lookup returning int at +0x2f4 plus index*4 | I |
+| 0x70007807c4 | compares two table ints at +0xdb0 against 2 | I |
+| 0x700078084c | returns whether table[+0x2f4][index] minus 3 >= 2 | I |
+| 0x7000780878 | returns whether table[+0x2f4][index] >= 2 | I |
+| 0x70007808a0 | dereferences [x0] and compares halfword +0x98 with 0xd06 | I |
+| 0x70007808f0 | classifies two ints at +0x2f4/+0x2f8, returning 2 | I |
+| 0x7000780ab4 | reads byte at +0x36c indexed by id at +0x98 | I |
+| 0x7000780ad8 | validates type <= 2 then calls f_70017d1c28/f_70017d1c64 | I |
+| 0x7000780b50 | walks list at +0xda8, converts ints to floats, tail f_700185a080 | I |
+| 0x7000780c70 | divides an int by 10.0f after type <= 2 check | I |
+| 0x7000780cf8 | loads 0x0000000200000002 constant then calls f_7000780e30/f_70007815f0 | I |
+| 0x7000780dfc | fills 0x80 bytes at +0xdb0 with 0x0000000200000002 | I |
+| 0x7000780e30 | builds list via f_7001812190 then calls f_700079ea78 | I |
+| 0x7000781054 | reads count at +0x6f8 and calls f_70007815f0 | I |
+| 0x7000781110 | builds array via f_700181ac54 then qsorts it | C |
+| 0x7000781388 | calls f_70018c1a40(3,x1) and stores result at +0xdf8+0x74 | I |
+| 0x700078158c | validates id at +0x98 then calls f_70007815f0 with out-param | I |
+| 0x70007815f0 | large builder calling f_70007a0718 and f_700183dd60 | H |
+| 0x7000781e7c | returns 0 unless byte at +0x734 set; calls f_7000742c70 | I |
+| 0x7000781ffc | checks f_7000781e7c then calls f_7000710d60 and tail f_700185a080 | I |
+| 0x70007821f0 | builds entries via f_700077eccc/f_700077f0a8 under f_7001864fe4 | I |
+| 0x70007825e8 | null-guards two pointers then calls f_7001863f8c/f_7001863ff4 | I |
+| 0x7000782750 | clears record then qsorts via f_7000782974 | C |
+| 0x7000782974 | large builder calling f_7000711b1c/f_7000742b70 and f_70007808f0 | H |
+| 0x7000782e98 | compares ints at +0x8 of two entries | I |
+| 0x7000782f5c | clears fields then tail f_700185a080, stores ints at +0x14 | I |
+| 0x70007830d0 | dispatches trade logic with constants 2 and 0x10 to f_7000783330 | I |
+| 0x7000783330 | fetches global 0x23 then calls f_7000794920/f_70007944e0 | I |
+| 0x70007834c8 | scores candidates via f_7000794790 and f_7000794920 | H |
+| 0x7000783884 | reads id at [x1], calls f_700076c360(6) then f_7000791dac | I |
+| 0x7000783d90 | main trade evaluation loop calling f_70007830d0 and f_700076c200 | H |
+| 0x7000784e28 | looks up team table at +0x2f4 then calls f_7000770a90 | I |
+| 0x7000784e80 | bounds-checks index against 0xa then calls f_700079b180/f_700079af90 | I |
+| 0x7000784f00 | evaluates offers via f_70007800f4 and f_7000780470 | H |
+| 0x70007852e4 | builds a list in stack slots then qsorts it | C |
+| 0x70007859b0 | very large routine calling f_7000799520 and f_700077a298 | H |
+| 0x70007871e0 | memsets trade state then calls f_7000788008/f_70007882a0 | H |
+| 0x7000788008 | checks flags, reads bytes +0x0 and +0x2a, calls f_70007852e4 | I |
+| 0x70007882a0 | builds candidate array, qsorts it, calls f_700079ae2c | C |
+| 0x7000788514 | reads [x1] and field +0x70, calls f_700185c230 | I |
+| 0x7000788670 | indexes container at x1-1 via f_7001863f8c/f_7001863ff4 | I |
+| 0x7000788720 | trade evaluation via f_700078bed0 and container helpers | H |
+| 0x7000788c40 | memsets state then calls f_7000789580 and f_70007815f0 | H |
+| 0x7000789580 | builds list via f_700079ae2c/f_700079b0f4 and f_700077fd00 | H |
+| 0x700078bc08 | forwards arguments to f_7000788514 and f_700077fd00 | I |
+| 0x700078bcf4 | formats two strings through f_7001844144 after null check | C |
+| 0x700078bd40 | null-guards then container operations f_7001863f8c/f_7001863f04 | I |
+| 0x700078be64 | calls f_7001863f8c with a cleared out-param slot | I |
+| 0x700078bed0 | large trade valuation loop calling f_7000437c18 | H |
+| 0x700078c868 | adds user team to the trade list via f_700079c178 | H |
+| 0x700078cb4c | compares ints at +0x5c of two entries, returns -1/0/1 | I |
+| 0x700078cba0 | stores +0x4c value and resolves via f_7001863f8c | I |
+| 0x700078ccfc | checks type via f_700076c360(6) then calls f_700077cff4 | I |
+| 0x700078cfbc | builds key via f_7001863cd8 then calls f_70007aa5a0 | I |
+| 0x700078d0ac | team-index bounds check then f_700185c110 and f_7000767844 | I |
+| 0x700078d4d0 | iterates via f_700185c110/f_700185d27c and formats strings | I |
+| 0x700078d6bc | clears record then calls CPU trade logic f_7000789970 | C |
+| 0x700078d6f0 | resolves teams via f_700181a6fc(0xd06) then calls f_700078cba0 | I |
+| 0x700078dcf4 | memsets state then calls f_70007871e0 and f_7000788c40 | I |
+| 0x700078de80 | scans trade list under lock, calls f_700077da5c | H |
+| 0x700078e438 | validates type <= 2 then tests player id +0x98 | I |
+| 0x700078e4b4 | validates type <= 2 then calls f_70017d1c48/f_70017d1c64 | I |
+| 0x700078e540 | clears record via f_700077f56c then calls f_70007852e4 | I |
+| 0x700078e580 | fetches global 0x1f then builds list via f_7001812190 | H |
+| 0x700078ebf0 | fetches global 0x1f then calls f_700078d6f0 | H |
+| 0x700078f354 | validates selector <= 3 then container ops f_7001864028/f_7001864040 | I |
+| 0x700078f658 | walks list at +0x350 via f_700078f9b4 | I |
+| 0x700078f9b4 | validates team index then calls f_700184f534/f_70006abee8 | I |
+| 0x700078faf0 | stores key at +0x0, memsets table, calls f_700073d284 | I |
+| 0x700078fddc | validates id <= 0x12b and resolves it via f_7001863f8c | I |
+| 0x700078feac | clears out-param and calls f_7001863f8c | I |
+| 0x700078ff40 | processes list at +0x79e0 calling f_70007907c0 | H |
+| 0x70007907c0 | copies record with memcpy then calls f_70007825e8 | I |
+| 0x7000790910 | computes a value via f_7000793d70 and f_7000791830 | H |
+| 0x7000790c34 | looks list up at +0x350 via f_70018260f0, returns x8-0xa | I |
+| 0x7000790cc0 | resolves player via f_70006abd30, compares id 0xd06 | I |
+| 0x7000790dc0 | iterates list at +0x79e0 calling f_7000790ee0 | I |
+| 0x7000790ee0 | copies entry with memcpy then calls f_7000790910 | I |
+| 0x7000791440 | iterates container calling f_7000790cc0 | H |
+| 0x7000791830 | returns 1.0f by default, else f_7000793808/f_7000793d70 | I |
+| 0x70007919b8 | combines f_7000794060 and f_700079367c scores | H |
+| 0x7000791c50 | sums scores via f_7000793808 over a team list | H |
+| 0x7000791dac | reads +0x44 and returns a boolean from f_7000711b1c | H |
+| 0x700079298c | stores two pointers at +0x79e0/+0x79e8 then tail f_7000792a00 | I |
+| 0x7000792a00 | rebuilds trade list, memsets and refills via f_7001838b6c | H |
+| 0x7000792f00 | walks list via f_700078ff40 and container helpers | H |
+| 0x7000793170 | iterates container computing scores via f_70018260f0 | H |
+| 0x7000793450 | loops 0x12c entries at +0x8010 clearing them | I |
+| 0x7000793538 | tail qsorts 0x12c entries of 0x68 bytes | C |
+| 0x7000793570 | compares ints at +0x58 of two entries | I |
+| 0x70007935ac | compares ints at +0x5c of two entries | I |
+| 0x70007935e8 | multiplies float at +0x450 by a count for kind <= 0xa | I |
+| 0x700079362c | multiplies floats from +0x468/+0x470 when type equals 2 | I |
+| 0x700079367c | sums player values via f_7000793808 and f_70006b9e54 | H |
+| 0x7000793808 | evaluates a player's trade value via f_700079b240 | H |
+| 0x7000793c44 | returns 1.0f or a value from f_70006ba464 | I |
+| 0x7000793d70 | computes a rating via f_70006ba464 and f_70006ba3c4 | H |
+| 0x7000794060 | returns 0 or compares a float from +0x4d0 | H |
+| 0x7000794230 | returns 0 or a value from f_70006abd30/f_700079bfa0 | H |
+| 0x7000794324 | computes a score with f_700077a0e4 and f_700077a08c | H |
+| 0x70007944e0 | reads +0x44 then scores via f_70007919b8 and f_7000791830 | H |
+| 0x7000794790 | looks up entry at x1-1 and evaluates via f_7000793808 | I |
+| 0x70007948a4 | resolves team via f_7000711b1c and tests f_7000742b70 result | I |
+| 0x7000794920 | indexes entry at x1-1 and calls f_7000791c50 | I |
+| 0x7000794a70 | checks f_700077f5a8 then trade evaluation via f_700076c680 | H |
+| 0x7000795260 | memsets trade state then calls f_7000793450 and f_7000792a00 | H |
+| 0x7000797630 | clears a 0x50-byte-stride array at +0xf28 | I |
+| 0x70007976cc | reads 0x50-stride entry at +0xf28 and tests byte +0x8 | I |
+| 0x7000797768 | bounds-checks index <= 0x1d and writes pointer out | I |
+| 0x70007977c0 | fetches global 0x14 and branches when low byte is not 4 | I |
+| 0x7000797c90 | dispatches to f_70007985a0, f_70007988d0 and f_7000798b94 | I |
+| 0x7000797e30 | bounds-checks team then stats lookup f_700185c110/f_70006650e4 | I |
+| 0x7000798138 | compares byte +0x0 against 0x50-stride table entry | I |
+| 0x70007985a0 | walks players calling f_7000799030 with f_700077da5c | H |
+| 0x70007988d0 | similar scan that stores type 2 at a target byte | H |
+| 0x7000798b94 | calls f_700079c1dc and f_7000773da0 for a player | H |
+| 0x7000798eb0 | computes a value via f_700079ae2c and f_700079b0f4 | H |
+| 0x7000799030 | indexes entry at x1-1, calls f_70007808a0 | H |
+| 0x7000799230 | loops 0x30-stride entries storing at +0x2a | I |
+| 0x7000799520 | big trade-state init storing x1 at +0x0 | H |
+| 0x700079a0f0 | memsets and fills trade state at +0x938 via f_700079dc60 | H |
+| 0x700079ab20 | reads id at +0x0 and rebuilds list via f_7001838b6c | H |
+| 0x700079ae2c | looks up entry via f_7001864f70 and returns byte +0x34 | I |
+| 0x700079ae6c | looks up entry via f_7001864f28 then calls f_7001863c80 | I |
+| 0x700079af0c | resolves team via f_7000711b1c then f_70006ba464/f_70006ba3c4 | I |
+| 0x700079af90 | validates index <= 0xa then container lookups | H |
+| 0x700079b0f4 | looks up entry, writes pointer out, returns 0/1 | I |
+| 0x700079b180 | validates index <= 0xa then computes via f_7000def844 | I |
+| 0x700079b240 | looks up entry with out-param, returns 0 on miss | I |
+| 0x700079b2a8 | looks up entry then calls f_7001863c60/f_7001863ca0 | I |
+| 0x700079b4f4 | looks up entry and calls f_7001863cbc | I |
+| 0x700079b5d0 | looks up entry then walks related via f_7001863c60/f_7001863ca0 | I |
+| 0x700079b8a0 | reads id at +0x0, looks up entry, calls f_700079ba10 | I |
+| 0x700079ba10 | loops list at +0x6c0 calling f_700079b5d0 | I |
+| 0x700079bc64 | looks up entry, writes pointer out, returns flag | I |
+| 0x700079bce4 | looks up entry then f_7001863cbc, bails if missing | I |
+| 0x700079bf60 | tests bit (x1+2) of int at +0x0, bounds 0x1d | I |
+| 0x700079bfa0 | dereferences [x0] and calls f_700185c420/f_7001864f28 | I |
+| 0x700079c044 | looks up entry, compares a field, returns 0/1 | I |
+| 0x700079c178 | validates index <= 0x13 then looks up entry | I |
+| 0x700079c1cc | returns x1 when x0 is zero else x0+2 | I |
+| 0x700079c1dc | passes a scratch value and calls f_7000def844/f_7001864f28 | I |
+| 0x700079c278 | looks up entry then calls f_700079c310 | I |
+| 0x700079c310 | looks up entry and reads int at +0x0 | I |
+| 0x700079c3ec | checks type via f_700076c360(6) then calls f_700079b8a0 | I |
+| 0x700079c550 | calls f_70007807a4 and f_700077dea0 over team records | H |
+| 0x700079c7a0 | reads type at +0x0 then calls f_700079e600 and f_700079b2a8 | I |
+| 0x700079ccd0 | reads type at +0x0 and calls f_700079cf60 with 0xb | I |
+| 0x700079ce50 | reads type at +0x0 and dispatches to f_700079c310 | I |
+| 0x700079dba0 | sorts records via qsort and compares floats | I |
+| 0x700079dc60 | builds an object via f_7001838b6c and f_7001843d80 | H |
+| 0x700079de70 | null-guards both pointers then calls f_70006ba464 | I |
+| 0x700079dfd0 | dereferences +0x0 and tests bit 0 of LD16[node+0x20] | I |
+| 0x700079e1d0 | reads pointer at +0xf30 then calls f_70007777a8 | I |
+| 0x700079e3b0 | null-guards two pointers then calls f_700077a2e0 | I |
+| 0x700079e564 | compares the floats at +0x8 of both arguments | I |
+| 0x700079e600 | reads type at +0x0 and builds result at sp+0x18 | I |
+| 0x700079e6e0 | reads type at +0x0 then calls f_70007aa010 | I |
+| 0x700079e7f8 | calls f_7000799520 and f_700079c3ec with selectors 0 and 1 | I |
+| 0x700079ea78 | forwards x0 to f_7000799520 then calls f_700079c3ec | I |
+| 0x700079eab4 | calls f_7000799520 and f_700079b8a0 with selectors 0 and 1 | I |
+| 0x700079ed40 | memsets then builds object via f_7001838b6c and f_7001844170 | I |
+| 0x700079f440 | guarded cleanup: calls f_7001864fe4 then f_7001864fe0 | I |
+| 0x700079f470 | builds a trade record then calls f_700079f7b0 and f_700079f8e4 | I |
+| 0x700079f7b0 | clears stack slot then calls f_7001812190 and f_7001813730 | I |
+| 0x700079f8e4 | memsets then memcpys a string, filling 0xff bytes | I |
+| 0x700079f9e8 | memsets and memcpys a string without f_7001865158 | I |
+| 0x700079fad0 | clears stack slot then returns constant 0x25 | I |
+| 0x700079fb38 | clears stack slot then returns constant 0xc | I |
+| 0x700079fba0 | clears stack slot then returns 0 | I |
+| 0x700079fc10 | compares x0 with 0x24 then builds record via f_7001812650 | I |
+| 0x70007a0244 | tests f_70006b9da4 then calls f_700183aa1c and f_70006b3748 | I |
+| 0x70007a03e8 | two flag tests via f_70006b9da4 and f_70006b3748 | I |
+| 0x70007a0458 | reads property 0x13 twice and returns whether it equals 8 | I |
+| 0x70007a04c0 | sign-extends bit 8 of LD32[node+0x70], keeping low 9 bits | I |
+| 0x70007a064c | checks f_70006abc80 then tail-calls f_70006ba520 with 2 | I |
+| 0x70007a0718 | guarded call to f_70007a064c after f_700183b3c0 | I |
+| 0x70007a0760 | reads property 0x13 then calls f_700184e4bc and f_70007a0244 | I |
+| 0x70007a08c0 | reads property 0x13, calls f_700184d440 then f_70007a0d4c | I |
+| 0x70007a0b30 | walks children calling f_700184b140 and f_700184ae7c | H |
+| 0x70007a0d4c | null-checks then calls f_70006b3c90 and f_70006b3e84 | I |
+| 0x70007a0f60 | calls f_700184e4bc and f_70007a0d4c then f_700075487c | I |
+| 0x70007a1170 | passes selector 0xb to f_700184e4bc then f_70007a064c | I |
+| 0x70007a1300 | passes selector 0x10 to f_700184e4bc then f_70007a064c | I |
+| 0x70007a14d0 | checks f_700183b3c0 then calls f_7001849380 with 0xb | I |
+| 0x70007a1864 | guarded memset through f_70018656a0 | I |
+| 0x70007a1894 | reads property 0x13, branches on 3, calls f_70007a0244 | I |
+| 0x70007a193c | copies pointer to +0x8 and tail-calls f_700055b040 | I |
+| 0x70007a1964 | initialises object fields with 0x7e3 and 0x180c | I |
+| 0x70007a1990 | copies 0x20 bytes from x1 and zeroes +0x2e | I |
+| 0x70007a19f0 | compares LD64[LD64[x10+0xf80]] against 0 | I |
+| 0x70007a1a40 | loads pointer at +0x270, stores it at x0, returns non-null | I |
+| 0x70007a1a5c | calls nlohmann JSON f_70007a1a70 then tail-calls f_70007a2420 | C |
+| 0x70007a2dec | bounds-checks index against LD32[base+0x808], returns LD16 entry | I |
+| 0x70007a2e24 | reads JSON-backed field at +0xe70, returns it when positive | C |
+| 0x70007a2f1c | returns LD16[field+0x1c] from the JSON object | C |
+| 0x70007a3030 | compares index at +0xd04 and returns flag bits from +0x22 | I |
+| 0x70007a30f0 | sets or clears bit 0x80 of LD16[x0+0x22] | I |
+| 0x70007a3110 | sets or clears bit 0x2 of LD16[x0+0x24] | I |
+| 0x70007a3130 | writes bits 6-9 of LD16[x0+0x24] from x1 | I |
+| 0x70007a3148 | writes bit 3 of LD16[x0+0x24] from x1 | I |
+| 0x70007a3160 | writes bits 3-6 of LD16[x0+0x22] from x1 | I |
+| 0x70007a3178 | writes low 3 bits of +0x22 and qword at +0x10 | I |
+| 0x70007a3190 | looks up count at +0x808 for id x0 and subtracts | I |
+| 0x70007a3260 | looks up entry for id x0 and returns LD16[entry+0x4] | I |
+| 0x70007a3330 | builds the uniform JSON structure via f_70007a1a70 | C |
+| 0x70007a3658 | calls nlohmann JSON f_70007a1a70 then returns 0 | C |
+| 0x70007a3768 | writes x0 to *x1 unless sign bit or bounds fail | I |
+| 0x70007a37b0 | bounds-checks 16-bit index against 0xfd, writes +0xe78 | I |
+| 0x70007a37e4 | zero-fills fields +0x4 to +0x50 and stores x8 at +0x0 | I |
+| 0x70007a381c | fetches a JSON field then tail-calls f_70007a3890 | C |
+| 0x70007a3890 | searches entries at +0xe70 comparing LD32[entry] with x1 | I |
+| 0x70007a3a4c | selects table +0xd68 or +0xdc0 and tail-calls f_70007a3890 | I |
+| 0x70007a3a90 | writes deref of +0xf80 to *x3 and returns non-zero flag | I |
+| 0x70007a3b10 | clamps table value from +0xd68+8 to at most 0x20 | I |
+| 0x70007a3c30 | clamps the selected table value, returning x10 below 0x20 | I |
+| 0x70007a3cd0 | copies and compares helmet decal name strings | C |
+| 0x70007a4940 | reads a JSON value via f_7000013788 then frees it | C |
+| 0x70007a4ab0 | copies name vector with strcpy and reallocates via f_700055b040 | C |
+| 0x70007a4be0 | vtable slot 232: clears sub-objects at +0x8, +0x10, +0x18 | I |
+| 0x70007a4c40 | validates index x2 then calls f_70007a3030 and f_7001865b54 | I |
+| 0x70007a4f3c | gets and sets colour components via the f_7001865eec family | I |
+| 0x70007a4fdc | forwards four args then tail-calls f_70007a5430 with 0 | I |
+| 0x70007a50c0 | selects pointer from +0x78 or +0x70 and walks colour entries | I |
+| 0x70007a5430 | calls f_70007a3768 and builds a colour list | I |
+| 0x70007a5600 | large colour-table updater calling f_70007a3030 and f_70007a19f0 | I |
+| 0x70007a5c74 | selects +0x78 or +0x70 by index x0 and stores x1 there | I |
+| 0x70007a5d54 | reads flags at +0x22 then calls f_7001812590 and f_70018263f8 | I |
+| 0x70007a5fc0 | converts bool x0 to float via f_70018c1360 then f_70007a61c0 | I |
+| 0x70007a61c0 | selects +0x78 or +0x70 and calls f_7001865ed4 | I |
+| 0x70007a6294 | stores property values for ids 1 and 2 at +0x834 | I |
+| 0x70007a62d0 | tail-calls f_7001812c90 with selector 5 | I |
+| 0x70007a6360 | validates index via f_70007a37b0 then calls f_70007a4c40 | I |
+| 0x70007a64b0 | large uniform colour setup calling f_700073d4d0 and f_70006b3b60 | I |
+| 0x70007a72b0 | reads count at +0x760+0x38 and calls f_70006b3b60 | I |

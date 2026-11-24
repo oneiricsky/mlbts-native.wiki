@@ -1,6 +1,6 @@
 _This page is generated from `work/map/index/roles.jsonl` by `tools/map_functions_doc.py` (built from the game's own code with `tools/map_roles.py`). Edit the tool, not this page._
 
-Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 carry their own evidence: 0 are named by a symbol or an import, and the rest quote a string, a file name or a library. The other 11,437 are known only by their shape or their callers; they are counted at the foot of this page and per 256 KB window on [Function census](Function-census).
+Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 carry their own evidence: 0 are named by a symbol or an import, and the rest quote a string, a file name or a library. The other 10,891 are known only by their shape or their callers; they are counted at the foot of this page and per 256 KB window on [Function census](Function-census).
 
 ## Named and string-bearing functions
 
@@ -25,10 +25,19 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70010254cc | 0xef4 | 0 | uses "CatchFly" | string in the body |
 | 0x7001027790 | 0x270 | 0 | uses "GreatStop" | string in the body |
 | 0x700102a2b4 | 0x14c | 0 | uses "Audio\PXP.MRK" | string in the body |
+| 0x700102a400 | 0xae4 | 0 | big play-event handler calling f_7000e488fc No Doubt Home Run | body read (batch 128) |
 | 0x700102b1d8 | 0x21c | 0 | uses "ReloadSaveData" | string in the body |
 | 0x700102b3f4 | 0x114 | 0 | uses "PXP_SAVE.BIN" | string in the body |
+| 0x700102b5c8 | 0x1a4 | 1 | memsets base+0x356c with 0xff for 0x2e4 bytes then inits | body read (batch 128) |
 | 0x700102b87c | 0x7fd4 | 0 | uses "[Chatter Registered By Tsunami] " | string in the body |
 | 0x7001033850 | 0x2a50 | 0 | uses "[DefensiveLineup: Clear Script Phrases] " | string in the body |
+| 0x700103de8c | 0x2b4 | 11 | computes vector magnitude with sqrtf over three components | body read (batch 129) |
+| 0x7001043250 | 0x42c | 1 | counts then sorts record array with qsort | body read (batch 130) |
+| 0x70010462e0 | 0x140 | 2 | allocates 0x800-byte buffer, converts, frees | body read (batch 130) |
+| 0x7001046610 | 0x430 | 3 | builds array then sorts it with qsort | body read (batch 130) |
+| 0x7001047c00 | 0x3dc | 2 | builds vector with operator new, tail f_7001047fdc | body read (batch 130) |
+| 0x700104a510 | 0x1dc | 2 | parses text with atoi, writes two out-params | body read (batch 130) |
+| 0x700104d2ec | 0x730 | 2 | resets +0x50e0 and +0x54e4 state, ends in memset | body read (batch 130) |
 | 0x700104dba0 | 0x48 | 1 | uses "GameCrowdSound" | string in the body |
 | 0x700104e140 | 0xd10 | 0 | uses "[MODE: EXHIBITION] " | string in the body |
 | 0x700104f39c | 0xf4 | 0 | uses "MLBAudio PostGame" | string in the body |
@@ -54,6 +63,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001055990 | 0x384 | 0 | uses "CR_ANTIC_NEG_03" | string in the body |
 | 0x7001056080 | 0x31c | 0 | uses "CR_ANTIC_NEG_04" | string in the body |
 | 0x7001056870 | 0x7cc | 0 | uses "ENCOURAGE" | string in the body |
+| 0x700105703c | 0x1bc | 0 | issues manual playback stop after logging | body read (batch 130) |
 | 0x70010574b0 | 0x4c0 | 0 | uses "Post Pitch - Organ-Drums" | string in the body |
 | 0x7001057c70 | 0x400 | 0 | uses "CROWD_POS_03" | string in the body |
 | 0x70010583b4 | 0xb8 | 0 | uses "CROWD_DIS_02" | string in the body |
@@ -64,9 +74,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x700105abf8 | 0x124 | 0 | uses "[GameCrowdSound::GameStartPlay - CODE STOP] " | string in the body |
 | 0x700105afbc | 0x5c | 0 | uses "<SOUND>" | string in the body |
 | 0x700105b018 | 0x1c0 | 0 | uses "Crowd Clap Mast" | string in the body |
+| 0x700105b1d8 | 0x10c | 0 | event 0x10e handler logging manual fade to STATE_WAITIN | body read (batch 131) |
+| 0x700105b2e8 | 0xec | 0 | half-inning handler calling f_700105c45c | body read (batch 131) |
+| 0x700105b8d4 | 0xa40 | 0 | SCREAM audio voice update, vtable slot 4 | body read (batch 131) |
 | 0x700105c45c | 0x18c | 4 | uses "[HALF INNING] " | string in the body |
 | 0x700105c5e8 | 0x628 | 1 | uses "PrePitch Chants" | string in the body |
 | 0x700105dda0 | 0x2c8 | 6 | uses "Selected voice for position: %d -> %d " | string in the body |
+| 0x700105f7a4 | 0x208 | 5 | selects voice for position and logs the choice | body read (batch 131) |
 | 0x70010622d0 | 0xb0c | 0 | uses "ENCOURAGE_BIG" | string in the body |
 | 0x7001063a4c | 0xedc | 1 | uses "PrePitch" | string in the body |
 | 0x7001064ac8 | 0x48 | 1 | uses "MoodDepressTaskClass" | string in the body |
@@ -77,6 +91,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001065050 | 0x40 | 1 | uses "FlyBallYouGotItTaskClass" | string in the body |
 | 0x7001065274 | 0x3c | 1 | uses "FlyBallOutOfPlayAbortTaskClass" | string in the body |
 | 0x7001065428 | 0x3c | 1 | uses "FlyBallBoundaryAlertTaskClass" | string in the body |
+| 0x7001065570 | 0x100 | 0 | online texture loader setup: copies names, logs file count | body read (batch 131) |
 | 0x7001065670 | 0x5bc | 0 | uses "STDSFX" | string in the body |
 | 0x7001065e84 | 0xfc | 0 | uses "[GameCrowdSound::Reactions_Stop - CODE STOP] " | string in the body |
 | 0x7001065f80 | 0xfc | 0 | uses "[GameCrowdSound::Reactions_Pause - CODE STOP] " | string in the body |
@@ -84,10 +99,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001066328 | 0x340 | 0 | uses "CHANT" | string in the body |
 | 0x7001066668 | 0x260 | 0 | uses "YELLS" | string in the body |
 | 0x70010669a8 | 0x6ec | 0 | uses "REACT" | string in the body |
+| 0x7001067334 | 0xa0 | 1 | GameMusic constructor: installs vtable at +0x68, sets names | body read (batch 131) |
 | 0x70010673e4 | 0x5c | 2 | uses "GameMusic" | string in the body |
+| 0x7001067a74 | 0x204 | 1 | manual stop: issues fade and stop requests | body read (batch 131) |
 | 0x7001067ccc | 0xfbc | 0 | uses "Pres Music Stop " | string in the body |
 | 0x7001068c88 | 0x1c | 0 | uses "[END GAME] " | string in the body |
 | 0x7001068ca4 | 0xe8 | 0 | uses "Game Over Screen Aux Music Fade " | string in the body |
+| 0x700106a07c | 0x50 | 0 | resets +0x4 and on state 3 issues fade | body read (batch 131) |
 | 0x700106af08 | 0x388 | 0 | uses "MUSIC" | string in the body |
 | 0x700106c7b8 | 0x6b0 | 1 | uses "MLBAudio_Anthem" | string in the body |
 | 0x700106ce68 | 0x1c | 0 | uses "Music-TeamTakesTheFieldTaskClass" | string in the body |
@@ -102,6 +120,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x700106f0d0 | 0x180 | 1 | uses "GAME_STATE_PRE_PLAY: state = %s " | string in the body |
 | 0x7001071488 | 0x1f4 | 1 | uses "%s %s was removed for a pinch runner in the %s inning." | string in the body |
 | 0x7001071a64 | 0xc | 0 | uses "GAME_STATE_PRE_PLAY" | string in the body |
+| 0x7001071aa8 | 0x50 | 1 | GamePA constructor: vtable plus task objects at +0x5d0 | body read (batch 131) |
 | 0x7001071ce4 | 0x48 | 1 | uses "GamePA" | string in the body |
 | 0x7001071de8 | 0x43c | 0 | uses "[MODE: EXHIBITION] " | string in the body |
 | 0x7001072224 | 0xb4 | 0 | uses "[MODE: EXHIBITION] " | string in the body |
@@ -117,7 +136,9 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001076490 | 0x3c | 1 | uses "PlayerNameAnnouncementTaskClass" | string in the body |
 | 0x7001076578 | 0x3c | 1 | uses "ChallengeAnnouncementTaskClass" | string in the body |
 | 0x70010765fc | 0x38 | 0 | uses "Test event" | string in the body |
+| 0x70010766a0 | 0x30 | 1 | GameUniScorer constructor: vtable from +0xa08, queues 0x73 | body read (batch 131) |
 | 0x70010766f8 | 0x5c | 1 | uses "GameUniScorer" | string in the body |
+| 0x7001077aac | 0x4c | 1 | UmpireAudio constructor: vtable from +0x208, clears +0x5a8 | body read (batch 131) |
 | 0x7001077b20 | 0x48 | 1 | uses "UmpireAudio" | string in the body |
 | 0x7001077be4 | 0x314 | 0 | uses "[Start Game] " | string in the body |
 | 0x7001077fb4 | 0x4c | 0 | uses "[HALF INNING] " | string in the body |
@@ -133,18 +154,44 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70010789c0 | 0x8c | 0 | uses "Hit By Pitch" | string in the body |
 | 0x7001078d9c | 0x260 | 2 | uses "Strike" | string in the body |
 | 0x7001079000 | 0x25c | 0 | uses "SKAT_Umpire_Distance" | string in the body |
+| 0x700107b0e0 | 0x2e0 | 1 | probes four global getters, initialises local pointer, tail free path | body read (batch 132) |
+| 0x700107b3f8 | 0x24 | 0 | vtable slot 1 destructor: calls f_700107b3f4 then frees object | body read (batch 132) |
+| 0x700107b41c | 0x70 | 0 | allocates 0xaa0 bytes, builds f_700107b598 helper, tails f_7000d1d484 | body read (batch 132) |
+| 0x700107b5f8 | 0x24 | 0 | vtable slot 1 destructor: calls f_700107b5dc then frees | body read (batch 132) |
+| 0x700107b61c | 0x28 | 0 | destructor for +0x10 subobject: f_700107b5dc then free | body read (batch 132) |
+| 0x700107b644 | 0x28 | 0 | destructor for +0x18 subobject: f_700107b5dc then free | body read (batch 132) |
+| 0x700107b66c | 0x28 | 0 | destructor for +0x20 subobject: f_700107b5dc then free | body read (batch 132) |
+| 0x700107c140 | 0x550 | 1 | allocates array, fills it via f_70001fd70c, frees scratch buffer | body read (batch 132) |
+| 0x700107c690 | 0x2f0 | 2 | allocates scratch array, iterates entries from +0x6a0, frees on exit | body read (batch 132) |
+| 0x700107c980 | 0x6d0 | 2 | allocates 0x800-byte buffer, fills via f_700181a6bc, frees it | body read (batch 132) |
+| 0x700107d970 | 0x1d4 | 1 | zeroes x1, allocates scratch, long scan from +0x6a0 | body read (batch 132) |
 | 0x700107e208 | 0x5f4 | 2 | uses "The pitcher" | string in the body |
+| 0x700107e804 | 0x238 | 1 | constructs sub-objects at +0x168..+0x1c8, then memset 0x9a8 bytes | body read (batch 132) |
+| 0x700107f9e0 | 0x50 | 9 | lazily allocates the +0xaa0 object via f_700107ec98 when null | body read (batch 132) |
+| 0x700107fa80 | 0x2ec | 1 | builds name string: strncpy 0xff bytes from +0x42, strcat, isalpha | body read (batch 132) |
 | 0x700107fd6c | 0x200 | 1 | uses "PreviewFocusSprite" | string in the body |
 | 0x700107ff6c | 0xbc | 1 | uses "SELECT" | string in the body |
 | 0x7001080028 | 0xe8 | 2 | uses "SELECT_RETREAT" | string in the body |
 | 0x7001080110 | 0x5f0 | 1 | uses "RV_WaterMarkInFocusSprite" | string in the body |
+| 0x7001080854 | 0x24 | 0 | vtable slot 1 destructor: calls f_700108082c then frees | body read (batch 132) |
+| 0x7001080878 | 0x434 | 0 | vtable slot 2 initialiser: f_7000d73d4c, builds widgets, stores int +0xe4 | body read (batch 132) |
+| 0x700108119c | 0x194 | 3 | guarded static init: __cxa_guard_acquire around f_70005485d0, reads +0xc80/+0xc88 | body read (batch 132) |
 | 0x7001081710 | 0x888 | 1 | uses " the first %d innings." | string in the body |
 | 0x7001083cb0 | 0x20c | 0 | uses "LoadingScreens_IG" | string in the body |
 | 0x7001084928 | 0x74 | 0 | uses "CDirector::GameFadeForExit IsGameExit() " | string in the body |
+| 0x700108946c | 0x25c | 1 | copies sub-objects at +0x18 and +0x30 via f_70000e3b50, memcpy | body read (batch 132) |
+| 0x7001089810 | 0x490 | 1 | vector reallocation: memmove elements, throws basic_string on overflow | body read (batch 132) |
+| 0x7001089ca0 | 0x2f0 | 2 | std::vector growth: copies elements, calls vector helpers | body read (batch 132) |
+| 0x700108a070 | 0x290 | 1 | vector growth for 0x18-byte elements, calls f_7000a082ac | body read (batch 132) |
+| 0x700108a3e0 | 0x300 | 1 | copies/grows 0x18-byte element vector using memcpy | body read (batch 132) |
 | 0x700108a7d4 | 0x1c8 | 0 | uses "PORTALROOM" | string in the body |
+| 0x700108adb0 | 0x14 | 0 | on id 0x7e stores 4 at +0xc and frees +0xc8 | body read (batch 132) |
 | 0x700108ae04 | 0xc | 0 | uses "GAME_STATE_PRE_GAME" | string in the body |
+| 0x700108ae3c | 0x24 | 0 | vtable slot 1 destructor: calls f_700108ae38 then frees | body read (batch 132) |
 | 0x700108af1c | 0xc | 0 | uses "PAUSE_ONLINE_GAME2PAUSE" | string in the body |
+| 0x700108af4c | 0x24 | 0 | vtable slot 1 destructor: calls f_700108af48 then frees | body read (batch 132) |
 | 0x700108b288 | 0xc | 0 | uses "PAUSE_ONLINE_PAUSE2GAME" | string in the body |
+| 0x700108b2b8 | 0x24 | 0 | vtable slot 1 destructor: calls f_700108b2b4 then frees | body read (batch 132) |
 | 0x700108b404 | 0xc | 0 | uses "PAUSE_ONLINE_REMOTE2PAUSE" | string in the body |
 | 0x700108b418 | 0x94 | 0 | uses "GAME_STATE_BATTER_UP: state = NONE" | string in the body |
 | 0x700108b4ac | 0x54 | 1 | uses "GAME_STATE_BATTER_UP: state = NONE" | string in the body |
@@ -154,14 +201,18 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x700108c904 | 0xb4 | 1 | uses "GAME_STATE_BATTER_UP: state = PLAYERS_SETUP" | string in the body |
 | 0x700108cc58 | 0xcc | 1 | uses "GAME_STATE_BATTER_UP: state = WALK_UP_PRES" | string in the body |
 | 0x700108cd24 | 0x124 | 4 | uses "GAME_STATE_BATTER_UP: state = PLAYERS_SETUP" | string in the body |
+| 0x700108ce48 | 0xec | 1 | clears bytes +0x2a and +0xbb, calls f_7000f25ec0, ends putchar | body read (batch 132) |
 | 0x700108cf34 | 0x260 | 1 | uses "GAME_STATE_BATTER_UP: state = SELECT_PITCH" | string in the body |
 | 0x700108d4ec | 0xe4 | 2 | uses "GAME_STATE_BATTER_UP: state = MANAGER_MODE" | string in the body |
 | 0x700108d9d0 | 0xd0 | 1 | uses "GAME_STATE_BATTER_UP: state = PLAYERS_SETUP" | string in the body |
+| 0x700108dba4 | 0x100 | 1 | dispatches virtual +0xe8 on +0xb40 object, ends putchar | body read (batch 132) |
 | 0x700108dca4 | 0x70 | 0 | uses "GAME_STATE_BATTER_UP: state = NONE" | string in the body |
 | 0x700108debc | 0x300 | 0 | uses "GAME_STATE_BATTER_UP: state = NONE" | string in the body |
 | 0x700108e4ec | 0x124 | 1 | uses "GAME_STATE_BATTER_UP: state = MANAGER_MODE" | string in the body |
 | 0x700108e610 | 0x12c | 2 | uses "GAME_STATE_BATTER_UP: state = IN_PITCH" | string in the body |
 | 0x700108ed0c | 0xc | 0 | uses "GAME_STATE_BATTER_UP" | string in the body |
+| 0x700108f1e0 | 0xdc | 1 | counts down float +0x10, checks UIOnline score post done | body read (batch 132) |
+| 0x700108f44c | 0x90 | 2 | online flow: checks +0x18, calls f_7000eb1474 and f_7000df2bb0 | body read (batch 132) |
 | 0x700108f4ec | 0xc | 0 | uses "PAUSE_STATE_CONSOLE_ERROR" | string in the body |
 | 0x700108f7a4 | 0xc | 0 | uses "GAME_STATE_GAME_INTRO" | string in the body |
 | 0x700108f7c4 | 0xb8 | 0 | uses "GAME_STATE_GAME_OVER: state = NONE" | string in the body |
@@ -201,9 +252,12 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70010961b8 | 0xc | 0 | uses "GAME_STATE_IN_PLAY" | string in the body |
 | 0x7001096270 | 0x294 | 0 | uses "ATT_SCREEN: Lineup intro. " | string in the body |
 | 0x700109773c | 0xc | 0 | uses "GAME_STATE_LINEUP_INTRO" | string in the body |
+| 0x7001097774 | 0x80 | 0 | allocates 0x28-byte object, installs vtable from +0xa80, stores +0x1c | body read (batch 132) |
 | 0x7001099014 | 0x20c | 1 | uses "Data Utility" | string in the body |
 | 0x7001099220 | 0x1a4 | 1 | uses "Auto-save Failed" | string in the body |
+| 0x7001099480 | 0x124 | 1 | clears +0x39f, exits online screen, calls f_70010837d0 | body read (batch 132) |
 | 0x7001099c28 | 0x4e8 | 4 | uses " PauseMenu option %d " | string in the body |
+| 0x700109a110 | 0xbc | 1 | menu option handler: memcpy a copy, then f_70005e8834 and f_70005e6b40 | body read (batch 132) |
 | 0x700109a64c | 0xc | 0 | uses "PAUSE_STATE_PAUSE" | string in the body |
 | 0x700109a680 | 0x28 | 0 | uses "GAME_STATE_PLAY_OVER: state = POST_PLAY" | string in the body |
 | 0x700109a6a8 | 0x2d0 | 0 | uses "GAME_STATE_PLAY_OVER: state = WAIT" | string in the body |
@@ -231,7 +285,16 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70010a4e6c | 0xc | 0 | uses ".tex" | string in the body |
 | 0x70010a56fc | 0x388 | 0 | uses "$(PLATFORM)/PRESENTATION/PresOsdEventData.oeb" | string in the body |
 | 0x70010a66a8 | 0x820 | 0 | uses "AUTHOR: Ed Brady - DATE: %02d/%02d/%02d " | string in the body |
+| 0x70010ab26c | 0x124 | 1 | validates four int fields, logs the Replay Vault error | body read (batch 133) |
+| 0x70010ab414 | 0xbc | 0 | validates then qsort's the +0xf30 replay list | body read (batch 133) |
+| 0x70010ab570 | 0x1c | 1 | constructor: sets vtable +0x540 and memsets 0x3c0 bytes | body read (batch 133) |
+| 0x70010ab5b0 | 0x170 | 1 | reads the +0xf30 replay list and logs the Vault error | body read (batch 133) |
+| 0x70010ab8d8 | 0x188 | 1 | second replay-list reader: f_7000d71c14 then Vault error path | body read (batch 133) |
+| 0x70010ac9f0 | 0x1f0 | 1 | constructor: vtable from +0x560, loads UI art textures | body read (batch 133) |
 | 0x70010acbe0 | 0x5a0 | 1 | uses "ui\art\textures" | string in the body |
+| 0x70010ad49c | 0x384 | 1 | resource setup: f_70010ad820, f_70010ad91c, TLS memory-pool init | body read (batch 133) |
+| 0x70010ad91c | 0xb0 | 2 | checks +0x1f88==3 then calls the FanCam handler | body read (batch 133) |
+| 0x70010ada50 | 0x680 | 0 | OSD dispatcher on ids 0x153/0x97: ReplayWatermark and OSD exit | body read (batch 133) |
 | 0x70010ae174 | 0x1b4 | 9 | uses "ACT_OSD_EXIT" | string in the body |
 | 0x70010ae39c | 0x47c | 1 | uses "PresReplayWatermark" | string in the body |
 | 0x70010af130 | 0x75c | 4 | uses "WE ARE MISSING PRESOSD T%d %s, NO OSD WILL BE SHOWN" | string in the body |
@@ -241,17 +304,23 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70010b0bbc | 0xc | 0 | uses "GamePresOSD" | string in the body |
 | 0x70010b0bc8 | 0x18 | 0 | uses "GamePresOSD" | string in the body |
 | 0x70010b0bf0 | 0x1b6c | 1 | uses "DIVISION_TEAM_CITY_STR" | string in the body |
+| 0x70010b275c | 0x24 | 7 | virtual thunk to the ALL-STAR STARTERS builder f_70010b2780 | body read (batch 133) |
 | 0x70010b2780 | 0x8938 | 1 | uses "ALL-STAR STARTERS" | string in the body |
 | 0x70010bb0d4 | 0x278 | 1 | uses "%d RBI, " | string in the body |
 | 0x70010bb34c | 0x810 | 1 | uses "WORLD BASEBALL CLASSIC" | string in the body |
+| 0x70010bbdac | 0xe4 | 10 | memsets the 0x29c0-byte OSD block at +0x1f84 and allocates a child | body read (batch 133) |
 | 0x70010bbf90 | 0x3028 | 0 | uses "PresDynamicChallenge" | string in the body |
 | 0x70010befb8 | 0xcc | 6 | uses "PresFanCam" | string in the body |
+| 0x70010bf9c4 | 0x7c | 2 | recursive string-table builder using strcpy and f_7000000f10 | body read (batch 133) |
 | 0x70010bfa40 | 0x3d4 | 1 | uses "%s Fielding pct." | string in the body |
 | 0x70010c0318 | 0x834 | 1 | uses "Defeated %s (%d-%d)" | string in the body |
 | 0x70010c0b4c | 0x218 | 1 | uses "Division" | string in the body |
+| 0x70010c0d64 | 0x100 | 1 | builds the Projected Averages text via f_7000ee2bb0 | body read (batch 133) |
 | 0x70010c0e64 | 0xbd4 | 1 | uses "This Season" | string in the body |
 | 0x70010c1d40 | 0xf0 | 0 | uses ":FAST_OUT=1 " | string in the body |
 | 0x70010c1e30 | 0x600 | 6 | uses "PlayerSpotlight" | string in the body |
+| 0x70010c25f0 | 0x50 | 1 | if +0x1f88==1 and +0x1f5c==6, calls the FanCam handler | body read (batch 133) |
+| 0x70010c2640 | 0xf4 | 1 | calls the FanCam handler when +0x1f5c equals 6 | body read (batch 133) |
 | 0x70010c273c | 0x78 | 0 | uses "ACT_OSD_EXIT" | string in the body |
 | 0x70010c4088 | 0xc0 | 0 | uses ":TYPE=EXPANDED " | string in the body |
 | 0x70010c4148 | 0xcc | 0 | uses ":HITANDRUN " | string in the body |
@@ -260,13 +329,18 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70010c51e8 | 0x64 | 0 | uses "LineupTable" | string in the body |
 | 0x70010c524c | 0x184 | 0 | uses "RotationTable" | string in the body |
 | 0x70010c53e0 | 0x244 | 0 | uses "RightStandingsTable" | string in the body |
+| 0x70010c5bb0 | 0x4c | 0 | atoi's the string at x3 and stores it at +0x2404 | body read (batch 133) |
 | 0x70010c5d90 | 0x154 | 0 | uses "Standings_Table1" | string in the body |
 | 0x70010c6110 | 0x114 | 0 | uses "HeaderText1" | string in the body |
 | 0x70010c6224 | 0x428 | 14 | uses "IsDesignatedHitterGame" | string in the body |
 | 0x70010c664c | 0x2e4 | 0 | uses ":CAREER=PLAYER" | string in the body |
+| 0x70010c6930 | 0x1d8 | 1 | builds the Defeated %s (%d-%d) line from two records | body read (batch 133) |
+| 0x70010c6b08 | 0x164 | 1 | copies a team string and builds the AL EAST division name | body read (batch 133) |
 | 0x70010c6cc0 | 0x134 | 1 | uses "BW_HAS_HIGHLIGHT" | string in the body |
 | 0x70010c6e18 | 0x634 | 1 | uses "%s AVG, %d HR, %d RBI" | string in the body |
 | 0x70010c74b4 | 0xb8 | 1 | uses "IsPlayerOfTheGame" | string in the body |
+| 0x70010c78b0 | 0x100 | 0 | copies the string at +0x3480 into a new[] buffer | body read (batch 133) |
+| 0x70010c79b0 | 0xf8 | 0 | second copy of the +0x3480 string via new[] and strcpy | body read (batch 133) |
 | 0x70010c7afc | 0xa0 | 0 | uses "IsPlayerOfTheGame" | string in the body |
 | 0x70010c7ba0 | 0x14d4 | 0 | uses "Player of the Game" | string in the body |
 | 0x70010c9074 | 0x2c0 | 1 | uses " %d SPRING TRAINING" | string in the body |
@@ -296,21 +370,26 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70010d2030 | 0x16e8 | 1 | uses "=OFASSIST " | string in the body |
 | 0x70010d37e0 | 0x1b8 | 1 | uses "SPRAY_CHART_TITLE_TAB" | string in the body |
 | 0x70010d39bc | 0x4cc | 1 | uses "ALL HOME RUNS" | string in the body |
+| 0x70010d40f0 | 0x8c | 0 | copies 0x9c bytes from +0xc08 and checks +0xca8 | body read (batch 133) |
 | 0x70010d42a0 | 0x60 | 0 | uses "TurnOffSprayChart" | string in the body |
 | 0x70010d4300 | 0x350 | 0 | uses "SprayChart%d" | string in the body |
+| 0x70010d4650 | 0x110 | 0 | builds the career-totals label with strlen and strcpy | body read (batch 133) |
 | 0x70010d4760 | 0x348 | 1 | uses "TeamHitsByPitchTypeSprayChart" | string in the body |
 | 0x70010d4e48 | 0xd20 | 1 | uses "Projected Distance" | string in the body |
 | 0x70010d5c40 | 0x1b8 | 1 | uses "LAST_10_GAMES_WIN_TAB" | string in the body |
+| 0x70010d6210 | 0x120 | 0 | fills the Last 10 Games, Next 10 Games and Depth Chart OSD | body read (batch 133) |
 | 0x70010d6330 | 0x270 | 1 | uses "Last 10 Games (%d-%d)" | string in the body |
 | 0x70010d65a0 | 0x700 | 1 | uses "Depth Chart (%s)" | string in the body |
 | 0x70010d6ca0 | 0x314 | 1 | uses "Next 10 Games" | string in the body |
 | 0x70010d7040 | 0x9c | 1 | uses "PITCH_SEQ_SPEED" | string in the body |
 | 0x70010d7100 | 0x214 | 1 | uses "STRIKEOUT" | string in the body |
 | 0x70010d7314 | 0xb4 | 1 | uses "Empty_IN" | string in the body |
+| 0x70010d7470 | 0x24 | 0 | deleting destructor: calls f_70010d73c8 then frees the object | body read (batch 134) |
 | 0x70010d749c | 0x1d0 | 0 | uses "ACT_PLAY_STRIKEOUT" | string in the body |
 | 0x70010d7780 | 0x5d4 | 1 | uses "TEAM_WINNING_PERCENTAGE" | string in the body |
 | 0x70010d7d78 | 0x217c | 1 | uses "MOST VALUABLE PLAYER" | string in the body |
 | 0x70010da24c | 0xb8 | 1 | uses "SetLineupCompareHighlights" | string in the body |
+| 0x70010da304 | 0x24 | 0 | deleting destructor: calls f_70010da24c then frees the object | body read (batch 134) |
 | 0x70010da960 | 0x74 | 0 | uses "Away" | string in the body |
 | 0x70010daa70 | 0x3d0 | 0 | uses "Percentage" | string in the body |
 | 0x70010dae40 | 0x194 | 0 | uses "Lineup_L" | string in the body |
@@ -324,13 +403,42 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70010e22d0 | 0xbf0 | 1 | uses "Online Stats Comparison" | string in the body |
 | 0x70010e2ec0 | 0x958 | 1 | uses "RUNS/GAME" | string in the body |
 | 0x70010e3818 | 0x6d8 | 1 | uses "Drafted out of %s" | string in the body |
+| 0x70010e3ef0 | 0xfdc | 3 | builds percentile ranks: sorts with qsort, uses rand and memset | body read (batch 134) |
+| 0x70010e4fc8 | 0x24 | 0 | deleting destructor: calls f_70010e4f94 then frees the object | body read (batch 134) |
 | 0x70010e4ff4 | 0x2f0 | 0 | uses ":BANNER_ONLY " | string in the body |
 | 0x70010e56c0 | 0x1b8 | 1 | uses "STREAK_HANDEDNESS" | string in the body |
 | 0x70010e589c | 0x310 | 1 | uses "Batting Average" | string in the body |
+| 0x70010e5c20 | 0x24 | 0 | deleting destructor: calls f_70010e5bec then frees the object | body read (batch 134) |
+| 0x70010e60a8 | 0x24 | 0 | deleting destructor: calls f_70010e6060 then frees the object | body read (batch 134) |
+| 0x70010e60cc | 0x28 | 0 | deleting destructor for +0x320 subobject, calls f_70010e6060 then frees base | body read (batch 134) |
 | 0x70010e60f4 | 0x160 | 0 | uses "$(PLATFORM)/PRESENTATION/GameSitchTree_PlayGo.sit" | string in the body |
+| 0x70010e6aec | 0x24 | 0 | deleting destructor: calls f_7000d3209c then frees the object | body read (batch 134) |
+| 0x70010f0160 | 0xbc | 0 | formats the Perfect-rating string after f_7001678648 lookup | body read (batch 135) |
+| 0x70010f9c10 | 0xf0 | 0 | builds a string with operator new[], f_700107bcd0, then frees | body read (batch 137) |
+| 0x70010f9d00 | 0xe0 | 0 | allocates 0x800 bytes with operator new[], fills, frees | body read (batch 137) |
+| 0x70010fa000 | 0xd8 | 0 | allocates 0x800 bytes with operator new[], fills, frees | body read (batch 137) |
+| 0x700110c020 | 0x90 | 0 | reads a float pair from f_7001822a34 and calls atan2f | body read (batch 139) |
+| 0x7001116a58 | 0x100 | 0 | one-time init of statics +0xc80,+0xc88 under __cxa_guard | body read (batch 141) |
 | 0x700112674c | 0x318 | 0 | uses "Perfect Grounder" | string in the body |
 | 0x7001127b08 | 0x38 | 1 | uses "base" | string in the body |
+| 0x7001128dd0 | 0x11c | 0 | copies a vector element with operator new/memcpy, tails onward | body read (batch 143) |
+| 0x7001128eec | 0x11c | 1 | copies next vector element with operator new/memcpy, tails onward | body read (batch 143) |
+| 0x7001129008 | 0x11c | 1 | copies next vector element with operator new/memcpy, tails onward | body read (batch 143) |
+| 0x7001129124 | 0x11c | 1 | copies next vector element with operator new/memcpy, tails onward | body read (batch 143) |
+| 0x7001129240 | 0x11c | 1 | copies next vector element with operator new/memcpy, tails onward | body read (batch 143) |
+| 0x700112935c | 0x138 | 1 | copies next vector element with operator new/memcpy, tails onward | body read (batch 143) |
+| 0x7001129494 | 0x138 | 1 | copies next vector element with operator new/memcpy, tails onward | body read (batch 143) |
+| 0x70011295cc | 0x138 | 1 | copies next vector element with operator new/memcpy, tails onward | body read (batch 143) |
+| 0x7001129704 | 0x138 | 1 | copies next vector element with operator new/memcpy, tails onward | body read (batch 143) |
+| 0x700112983c | 0x138 | 1 | last unrolled copy in chain, frees and tails to f_7001129e4c | body read (batch 143) |
+| 0x700112b220 | 0xa0 | 0 | formats two strings, result via f_7000f19140 and f_7000f19538 | body read (batch 143) |
 | 0x700112d924 | 0x48 | 0 | uses "LI Tier" | string in the body |
+| 0x7001133240 | 0x130 | 0 | builds list with f_7000edd6c0 and frees it | body read (batch 144) |
+| 0x70011372c0 | 0x380 | 0 | builds record array then sorts it with qsort | body read (batch 144) |
+| 0x7001137640 | 0x380 | 0 | builds record array then sorts it with qsort | body read (batch 144) |
+| 0x70011379c0 | 0x2c0 | 0 | fills float array with -1.0 then sorts with qsort | body read (batch 144) |
+| 0x7001137c80 | 0x2b8 | 0 | fills float array with -1.0 then sorts with qsort | body read (batch 144) |
+| 0x700113bf70 | 0xa810 | 0 | 43 KB vtable slot 8 body allocating with operator new[] and free | body read (batch 145) |
 | 0x70011468b0 | 0x3e0 | 2 | libwebp code | strings name the library |
 | 0x7001146d50 | 0x250 | 1 | libwebp code | strings name the library |
 | 0x7001147260 | 0x1f0 | 1 | libwebp code | strings name the library |
@@ -343,6 +451,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001149f80 | 0x140 | 1 | libwebp code | strings name the library |
 | 0x700114a0c0 | 0x380 | 1 | libwebp code | strings name the library |
 | 0x700114a440 | 0x6e0 | 0 | libwebp code | strings name the library |
+| 0x700114ab20 | 0x2f0 | 1 | memset-clears struct at x1+0x28 then runs decode steps | body read (batch 145) |
 | 0x700114ae10 | 0x70 | 1 | libwebp code | strings name the library |
 | 0x700114ae80 | 0x1a0 | 1 | libwebp code | strings name the library |
 | 0x700114b020 | 0x1b0 | 1 | libwebp code | strings name the library |
@@ -354,6 +463,8 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x700114d7d0 | 0x70 | 2 | libwebp code | strings name the library |
 | 0x700114d840 | 0x560 | 2 | libwebp code | strings name the library |
 | 0x700114ddd0 | 0xb0 | 0 | libwebp code | strings name the library |
+| 0x700114e390 | 0x30 | 0 | frees +0x50 pointer of object at +0x38 and clears it | body read (batch 145) |
+| 0x700114e430 | 0x240 | 0 | copies decoded rows with memcpy from struct at x1 | body read (batch 145) |
 | 0x700114e740 | 0x1b0 | 0 | libwebp code | strings name the library |
 | 0x700114e8f0 | 0x140 | 0 | libwebp code | strings name the library |
 | 0x700114ea30 | 0x1a0 | 0 | libwebp code | strings name the library |
@@ -530,8 +641,18 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x700119b5b8 | 0x4ac | 4 | uses "CROSS/MOVIES/BACKGROUND/" | string in the body |
 | 0x700119bc10 | 0x8ac | 1 | Bink video code | strings name the library |
 | 0x700119c5d0 | 0x2a8 | 1 | uses "PresLogoFly" | string in the body |
+| 0x700119c98c | 0x54 | 1 | queries the Bink player state via f_700119b314 and f_7001c01220 | body read (batch 146) |
+| 0x700119c9e0 | 0x74 | 5 | if the +0x369 flag is set, walks the +0x640 movie list | body read (batch 146) |
+| 0x700119ca54 | 0x44 | 2 | releases the movie and decrements the +0x369 reference count | body read (batch 146) |
+| 0x700119cafc | 0x18 | 3 | forwards playback flags to the Bink player f_700119bc10 | body read (batch 146) |
+| 0x700119cb24 | 0x10 | 9 | forwards to the movie patrol f_700119b5b8 on the +0x0 player | body read (batch 146) |
+| 0x700119cca4 | 0x188 | 1 | builds the movie path from FileInterface::s_pWorkingDirectory and opens it | body read (batch 146) |
 | 0x700119d3f0 | 0x180 | 1 | uses "$(PLATFORM)/LoadingScreenBackgrounds/sce_presents" | string in the body |
 | 0x700119d8c0 | 0x90 | 2 | uses "CameraBase" | string in the body |
+| 0x700119d9e8 | 0xfc | 53 | registers a class in FluxClassBroker and copies its name | body read (batch 147) |
+| 0x70011a01b8 | 0x148 | 1 | computes exp/log falloff from point at +0x140 | body read (batch 147) |
+| 0x70011a17b0 | 0x640 | 1 | sorts array with qsort using comparator 0x70011a16ac | body read (batch 147) |
+| 0x70011a2180 | 0x120 | 0 | registers Method_Broadcaster subscriber and links via 0x70011a24a4 | body read (batch 147) |
 | 0x70011a22a0 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011a277c | 0x90 | 0 | uses "CameraBase" | string in the body |
 | 0x70011a280c | 0xf4 | 0 | uses "CameraBase" | string in the body |
@@ -541,46 +662,85 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70011a3204 | 0x108 | 1 | uses "PathTraceDebug" | string in the body |
 | 0x70011a3abc | 0x2b4 | 1 | uses "LightingSystems" | string in the body |
 | 0x70011a3d70 | 0x18c | 1 | uses "DeferredRenderObject" | string in the body |
+| 0x70011a3fc0 | 0x11c | 1 | loads FluxNodeArchive at +0x4f0 and builds sub-scene | body read (batch 147) |
+| 0x70011a40dc | 0x1c4 | 1 | runs Method_Update and stores the result handle | body read (batch 147) |
+| 0x70011a42b0 | 0x10c | 2 | attaches a FluxGroup node to the scene | body read (batch 147) |
 | 0x70011a43bc | 0x108 | 2 | uses "<empty>" | string in the body |
+| 0x70011a5160 | 0x1c4 | 1 | invokes Method_RenderDeferred and records the handle | body read (batch 147) |
+| 0x70011a5324 | 0x60 | 0 | runs Method_RenderTool over the list at +0x590 | body read (batch 147) |
 | 0x70011a5384 | 0x3c0 | 8 | uses "MRTGBuffers" | string in the body |
+| 0x70011a5744 | 0x6c | 0 | broadcasts to subscribers at +0x7d0 and +0x800 | body read (batch 147) |
 | 0x70011a57b0 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011a59c0 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011a5bd0 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011a6120 | 0x90 | 0 | uses "DeferredRenderObject" | string in the body |
 | 0x70011a61b0 | 0xf4 | 0 | uses "DeferredRenderObject" | string in the body |
 | 0x70011a64d0 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70011a6688 | 0x208 | 9 | resolves a FluxHandle and disposes node at +0x7d8 | body read (batch 147) |
+| 0x70011a69e0 | 0x230 | 1 | computes a powf curve stored at +0xa00 | body read (batch 147) |
 | 0x70011a6c10 | 0x1c0 | 1 | uses "$(SHADERS)/bank_standard/DOF" | string in the body |
+| 0x70011a6dd0 | 0x60 | 1 | resets the depth-of-field block at +0x910 | body read (batch 147) |
 | 0x70011a6e30 | 0x2e0 | 2 | uses "Linear Depth Buffer" | string in the body |
 | 0x70011a73d0 | 0x1500 | 3 | uses "Composite" | string in the body |
+| 0x70011a98e0 | 0xcc | 1 | indexes a 0x70-byte record array and compares strings | body read (batch 147) |
+| 0x70011a9c20 | 0x234 | 6 | grows a vector: allocates new storage and copies elements | body read (batch 147) |
 | 0x70011a9e54 | 0x14 | 2 | uses "vector" | string in the body |
 | 0x70011aa154 | 0x238 | 1 | uses "roundPlane_FOD" | string in the body |
 | 0x70011aa4c0 | 0x228 | 1 | uses "$(SHADERS)/bank_standard/skyrender" | string in the body |
 | 0x70011aa6e8 | 0x2f0 | 1 | uses "$(PLATFORM)/lighting/SKY_TRANSMITTANCE" | string in the body |
 | 0x70011aa9d8 | 0xec | 1 | uses "$(PLATFORM)/GroundPlane/" | string in the body |
+| 0x70011aaac4 | 0xc0 | 1 | builds a string: strlen then allocate and memmove | body read (batch 147) |
 | 0x70011ab634 | 0x3a8 | 1 | uses "Camera" | string in the body |
+| 0x70011abd14 | 0x5c | 0 | broadcasts Method_Broadcaster over list at +0x848 | body read (batch 147) |
 | 0x70011abd70 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011ac098 | 0x90 | 0 | uses "DynaSky" | string in the body |
 | 0x70011ac128 | 0xf4 | 0 | uses "DynaSky" | string in the body |
 | 0x70011ac440 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x70011ad3d8 | 0x3a4 | 1 | uses "ElementRendererRTTForCompression" | string in the body |
+| 0x70011ad77c | 0x164 | 1 | texture compress: checks format byte at +0xf4 and dispatches | body read (batch 147) |
+| 0x70011ada68 | 0x40 | 3 | allocates 0x1af bytes and memcpys block at +0x2708 | body read (batch 147) |
 | 0x70011add3c | 0x660 | 3 | uses "ElementRendererBG" | string in the body |
 | 0x70011b0224 | 0x230 | 4 | uses "UISpriteGradient" | string in the body |
 | 0x70011b0454 | 0x1d0 | 4 | uses "UISpriteGradient" | string in the body |
 | 0x70011b1c90 | 0x750 | 1 | Bink video code | strings name the library |
+| 0x70011b23e0 | 0x1e8 | 1 | allocates graphics memory from the pool for +0xd18 owner | body read (batch 147) |
+| 0x70011b25c8 | 0x1e8 | 1 | allocates graphics memory from the pool for +0xd18 owner | body read (batch 147) |
+| 0x70011b27b0 | 0x110 | 2 | creates the ElementRendererMain3D renderer hanging off +0xd98 | body read (batch 147) |
 | 0x70011b2dec | 0x364 | 1 | uses "ElementRendererMain3D" | string in the body |
+| 0x70011b3154 | 0x324 | 3 | computes a powf curve and stores pair at +0x20 | body read (batch 147) |
 | 0x70011b384c | 0x230 | 2 | uses "UISpriteGradient" | string in the body |
 | 0x70011b3a7c | 0x200 | 2 | uses "UISpriteGradient" | string in the body |
 | 0x70011b4390 | 0xc00 | 1 | uses "cube_bottom" | string in the body |
+| 0x70011b4f90 | 0x70 | 1 | parses a number: strspn then atoi, stores position | body read (batch 147) |
 | 0x70011b5000 | 0x19d0 | 1 | uses "Both `d` and `Tr` parameters defined for "" | string in the body |
+| 0x70011b6d90 | 0x1b8 | 2 | reads a token from an istream then clears +0 | body read (batch 147) |
+| 0x70011b6f48 | 0x94 | 1 | assigns a string: allocates when long, else copies inline | body read (batch 147) |
+| 0x70011b6fdc | 0x130 | 2 | string copy constructor: allocates and memmoves contents | body read (batch 147) |
+| 0x70011b7400 | 0x84 | 0 | destructor: rebinds istream vtable bases then frees | body read (batch 147) |
 | 0x70011b7484 | 0x20c | 0 | uses "Material stream in error state. " | string in the body |
 | 0x70011b7690 | 0x4160 | 1 | uses "Failed parse `l' line(e.g. zero value for vertex index. line " | string in the body |
+| 0x70011bb7f0 | 0x1a0 | 1 | parses a table row with atoi and strcspn into vectors | body read (batch 147) |
 | 0x70011bb990 | 0x3410 | 1 | uses "Face with invalid vertex index found. " | string in the body |
+| 0x70011beda0 | 0x250 | 1 | constructs a temporary string and appends entries | body read (batch 147) |
+| 0x70011c0250 | 0x150 | 3 | compares a string key with strlen and memcmp | body read (batch 147) |
+| 0x70011c03a0 | 0x340 | 1 | copies a mesh block into a new vector allocation | body read (batch 147) |
+| 0x70011c06e0 | 0x130 | 1 | resizes a vector: computes element count and reallocates | body read (batch 147) |
 | 0x70011c0810 | 0x1cc0 | 1 | uses "/allEyeLashes/allEyeLashesShape" | string in the body |
 | 0x70011c65d0 | 0x1f4 | 1 | uses "FaceScan_%s" | string in the body |
+| 0x70011c69e0 | 0xf4 | 2 | disables recording and builds POSITION/NORMAL attribute lists | body read (batch 147) |
 | 0x70011c71d0 | 0x2244 | 1 | uses "/allEyeLashes/allEyeLashesShape" | string in the body |
+| 0x70011c9420 | 0x3d8 | 3 | parses a floating-point literal using pow and ldexp | body read (batch 147) |
+| 0x70011c9870 | 0x8c | 0 | destroys an istream: rebinds ios vtable then frees | body read (batch 147) |
+| 0x70011c98fc | 0x8c | 0 | destroys the istream/streambuf pair then frees | body read (batch 147) |
+| 0x70011c9988 | 0x94 | 0 | destroys an istream using the -0x18 vtable offset | body read (batch 147) |
 | 0x70011c9a1c | 0x14 | 5 | uses "vector" | string in the body |
+| 0x70011c9a30 | 0x21c | 2 | grows a vector of 0x18-byte elements, allocating and copying | body read (batch 147) |
+| 0x70011c9c4c | 0x184 | 4 | assigns a string/vector: allocates and copies the range | body read (batch 147) |
+| 0x70011c9e84 | 0x14c | 1 | grows a 4-byte element vector with memcpy/memmove | body read (batch 147) |
+| 0x70011c9fd0 | 0x370 | 2 | rebuilds storage and moves strings into a vector | body read (batch 147) |
 | 0x70011ca3ec | 0x14 | 3 | uses "vector" | string in the body |
 | 0x70011ca67c | 0x14 | 3 | uses "vector" | string in the body |
+| 0x70011ca690 | 0x180 | 2 | compares two key blobs with memcmp, allocates on mismatch | body read (batch 147) |
 | 0x70011cbfa4 | 0x14 | 2 | uses "vector" | string in the body |
 | 0x70011cc804 | 0x1c | 2 | uses "vector" | string in the body |
 | 0x70011cc9e8 | 0x18 | 1 | uses "vector" | string in the body |
@@ -600,21 +760,36 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70011d3590 | 0x20 | 1 | uses "vector" | string in the body |
 | 0x70011d4bb0 | 0x14 | 1 | uses "vector" | string in the body |
 | 0x70011d4bc4 | 0x1c | 3 | uses "vector" | string in the body |
+| 0x70011d4be0 | 0x3b4 | 5 | parses float from text: regex match then std::stof | body read (batch 148) |
 | 0x70011d4f94 | 0x1c | 2 | uses "vector" | string in the body |
 | 0x70011d51a8 | 0x14 | 3 | uses "vector" | string in the body |
 | 0x70011d51bc | 0x14 | 2 | uses "vector" | string in the body |
 | 0x70011d5ad0 | 0x23c | 1 | uses "Position" | string in the body |
+| 0x70011d5d0c | 0x4c | 1 | constructs std::istream base with vtable at +0x70 | body read (batch 148) |
+| 0x70011d5d58 | 0x54 | 0 | destroys istream subobject then frees this | body read (batch 148) |
+| 0x70011d5dac | 0x58 | 0 | constructs istream subobject at adjusted base +0x70 | body read (batch 148) |
+| 0x70011d5e04 | 0x60 | 0 | destroys istream subobject at adjusted base then frees | body read (batch 148) |
+| 0x70011d5e64 | 0x2c | 0 | destroys streambuf subobject and frees object | body read (batch 148) |
 | 0x70011d752c | 0x258 | 1 | uses "$(SHADERS)/Bank_Standard/CompositeEffects" | string in the body |
 | 0x70011d7784 | 0x13c | 1 | uses "TextureCopyWithMipLODGaussianComputeCUBE" | string in the body |
 | 0x70011d7ec0 | 0xb70 | 2 | uses "Lanczos6Texture" | string in the body |
+| 0x70011d8b30 | 0xdc | 3 | logs kick-hang diagnostic with thread-local state | body read (batch 148) |
+| 0x70011d9048 | 0x14c | 1 | allocates graphics memory via pool at +0x918 | body read (batch 148) |
 | 0x70011d91b4 | 0x50c | 1 | uses "%d%s" | string in the body |
+| 0x70011d9f74 | 0xfc | 1 | formats %d%s key, increments counter at +0x20 | body read (batch 148) |
+| 0x70011db424 | 0x1cc | 2 | constructs Flux broker, memsets 0x1e0 bytes at +0x308 | body read (batch 148) |
+| 0x70011dc334 | 0x18c | 5 | allocates IDL node, logs index via f_70012d9690 | body read (batch 148) |
+| 0x70011dc4c0 | 0x198 | 8 | deletes IDL node, updates free list at +0xe08 | body read (batch 148) |
 | 0x70011dc658 | 0x32c | 1 | uses "Dynamic Environment" | string in the body |
+| 0x70011dcb90 | 0x210 | 1 | skips graphics allocation for entries, logs each skip | body read (batch 148) |
 | 0x70011dcda0 | 0x3d0 | 3 | uses "Skipping %s->AllocateGraphics() " | string in the body |
 | 0x70011dd1b8 | 0x90 | 0 | uses "Lighting::BaseNode" | string in the body |
 | 0x70011dd248 | 0xf4 | 0 | uses "Lighting::BaseNode" | string in the body |
+| 0x70011dd55c | 0x44 | 1 | dispatches broadcaster method using table at +0xdd0 | body read (batch 148) |
 | 0x70011dd5a0 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011dd8c8 | 0x90 | 0 | uses "Lighting::TextureNode" | string in the body |
 | 0x70011dd958 | 0xf4 | 0 | uses "Lighting::TextureNode" | string in the body |
+| 0x70011ddc6c | 0xd4 | 1 | invokes broadcaster method through table at +0x2c8 | body read (batch 148) |
 | 0x70011ddd40 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011de0ac | 0x90 | 0 | uses "Lighting::Environment" | string in the body |
 | 0x70011de13c | 0xf4 | 0 | uses "Lighting::Environment" | string in the body |
@@ -623,6 +798,8 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70011deb20 | 0x1b0 | 1 | uses "Retail_FragmentMain" | string in the body |
 | 0x70011decd0 | 0x184 | 1 | uses "$(SHADERS)/bank_standard/DFLS_DefaultShader" | string in the body |
 | 0x70011df170 | 0x90 | 1 | uses "DFLS_Default" | string in the body |
+| 0x70011df298 | 0x48 | 2 | creates 0x98-byte shader object for DFLS_DefaultShader | body read (batch 148) |
+| 0x70011df520 | 0xf0 | 0 | invokes broadcaster methods through table at +0x390 | body read (batch 148) |
 | 0x70011df610 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011df820 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011dfd0c | 0x90 | 0 | uses "DFLS_Default" | string in the body |
@@ -634,11 +811,16 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70011e21a0 | 0x710 | 1 | uses "AutoAdjustIntensity" | string in the body |
 | 0x70011e28b0 | 0x90 | 9 | uses "LightRig" | string in the body |
 | 0x70011e2940 | 0x90 | 1 | uses "InstancedLightGroup" | string in the body |
+| 0x70011e2a68 | 0x48 | 1 | constructs Flux broker, initialises handle at +0xb0 | body read (batch 148) |
+| 0x70011e3040 | 0x244 | 0 | recursive group walk calling Method_RecurseGroup | body read (batch 148) |
+| 0x70011e3284 | 0x84 | 0 | dispatches Method_Light for object at +0xb0 | body read (batch 148) |
 | 0x70011e35ec | 0x148 | 2 | uses "Method_Light" | string in the body |
 | 0x70011e3740 | 0x90 | 6 | uses "Light" | string in the body |
+| 0x70011e37d0 | 0x1e0 | 1 | constructs Texture-brokered object, reads flag at +0x24 | body read (batch 148) |
 | 0x70011e4d10 | 0x18c0 | 0 | uses "RayTrace shadows" | string in the body |
 | 0x70011e6c04 | 0xc6c | 0 | uses "DirectionalLight" | string in the body |
 | 0x70011e7870 | 0x21c | 3 | nlohmann JSON code | strings name the library |
+| 0x70011e7f00 | 0x3a8 | 0 | dispatches broadcaster methods through table at +0xe28 | body read (batch 148) |
 | 0x70011e8340 | 0x260 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011e85a0 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011e87b0 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
@@ -648,17 +830,21 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70011e9914 | 0x11c | 3 | uses "Light" | string in the body |
 | 0x70011e9a30 | 0x494 | 2 | uses "No Lights pointed at target!!" | string in the body |
 | 0x70011e9ec4 | 0x37c | 9 | uses "$(PLATFORM)/stadiums/common/FlareNSW" | string in the body |
+| 0x70011eaa14 | 0x168 | 2 | loads stadium FlareNSW assets listed at +0xf68 | body read (batch 148) |
 | 0x70011eac20 | 0x514 | 0 | uses "%.0f" | string in the body |
 | 0x70011eb184 | 0x25c | 9 | uses "Light Rig noticed change rebuilding" | string in the body |
 | 0x70011eb3e0 | 0x120c | 1 | uses "<empty>" | string in the body |
 | 0x70011ec5ec | 0x234 | 3 | uses "<empty>" | string in the body |
+| 0x70011ec948 | 0x1cc | 7 | rebuilds light rig on change, logs via f_70011eb184 | body read (batch 148) |
 | 0x70011ecba0 | 0x8d0 | 0 | uses "LightRigCombinedShapeAreaLightGlow" | string in the body |
+| 0x70011ed688 | 0xd8 | 1 | serialises object to JSON with nlohmann calls | body read (batch 148) |
 | 0x70011ed760 | 0x280 | 2 | nlohmann JSON code | strings name the library |
 | 0x70011eda50 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011edc60 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011ede70 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011ee3c0 | 0x90 | 0 | uses "LightBucketer" | string in the body |
 | 0x70011ee450 | 0xf4 | 0 | uses "LightBucketer" | string in the body |
+| 0x70011ee76c | 0x144 | 1 | registers four Method_Broadcaster members into table at +0x5b8 | body read (batch 149) |
 | 0x70011ee8b0 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011eeac0 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011eecd0 | 0x260 | 1 | uses "Method_Broadcaster" | string in the body |
@@ -667,6 +853,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70011ef6d0 | 0x90 | 0 | uses "InstancedLightGroup" | string in the body |
 | 0x70011ef760 | 0xf4 | 0 | uses "InstancedLightGroup" | string in the body |
 | 0x70011efc1c | 0x14 | 2 | uses "vector" | string in the body |
+| 0x70011efdb0 | 0x3e0 | 1 | rebuilds hash table: __next_prime sizing then rehash | body read (batch 149) |
 | 0x70011f061c | 0x90 | 0 | uses "Light" | string in the body |
 | 0x70011f06ac | 0xf4 | 0 | uses "Light" | string in the body |
 | 0x70011f09cc | 0x324 | 1 | uses "Lights" | string in the body |
@@ -678,12 +865,14 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70011f1740 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011f1950 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011f1b60 | 0x308 | 1 | uses "Method_Broadcaster" | string in the body |
+| 0x70011f1ea8 | 0x70 | 0 | slot-6 factory: new 0x3f0-byte FlareNSW object | body read (batch 149) |
 | 0x70011f2b4c | 0x90 | 0 | uses "LightRig" | string in the body |
 | 0x70011f2bdc | 0xf4 | 0 | uses "LightRig" | string in the body |
 | 0x70011f2f00 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x70011f30c0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x70011f3280 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x70011f3570 | 0x1c0 | 12 | nlohmann JSON code | strings name the library |
+| 0x70011f3730 | 0x170 | 12 | serialises the object to JSON and stores at +0xd08 | body read (batch 149) |
 | 0x70011f38a0 | 0xe0 | 1 | nlohmann JSON code | strings name the library |
 | 0x70011f3980 | 0x1b8 | 2 | nlohmann JSON code | strings name the library |
 | 0x70011f3d70 | 0xac | 0 | uses "Light" | string in the body |
@@ -693,6 +882,9 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70011f46c8 | 0x198 | 1 | uses "$(SHADERS)/bank_standard/DFLS_PrototypeShader" | string in the body |
 | 0x70011f48e4 | 0x5bc | 1 | uses "ps_RetailGame_WithSS_ScSh" | string in the body |
 | 0x70011f4ea0 | 0x90 | 1 | uses "DFLS_Prototype" | string in the body |
+| 0x70011f4fc8 | 0x48 | 2 | creates a 0x88-byte shader object via FluxClassBroker | body read (batch 149) |
+| 0x70011f5120 | 0x8 | 0 | tail f_70011f48e4 with pointer at +0x8 (pixel shader) | body read (batch 149) |
+| 0x70011f52d8 | 0x128 | 0 | registers four Method_Broadcaster members at +0xf98 | body read (batch 149) |
 | 0x70011f5400 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011f5610 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011f5820 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
@@ -701,6 +893,9 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70011f61d4 | 0xf4 | 0 | uses "DFLS_Prototype" | string in the body |
 | 0x70011f64f0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x70011f69a0 | 0x170 | 1 | uses "$(PLATFORM)/LOADINGSCREENBACKGROUNDS/LOADINGBALL" | string in the body |
+| 0x70011f6b10 | 0x1a0 | 1 | queues a deferredSimple loading-screen pass with ST32 fields | body read (batch 149) |
+| 0x70011f6cb0 | 0x390 | 6 | render-state submit: checks +0xcd8 then g_pRenderState path | body read (batch 149) |
+| 0x70011f7380 | 0x100 | 1 | shader-bank loader walking 0x18-byte entries, advances +0x10 | body read (batch 149) |
 | 0x70011f7480 | 0x3d0 | 1 | uses "NSW/Shaders/%s/%s.fxbnvn" | string in the body |
 | 0x70011f7850 | 0x2b0 | 2 | uses "Loading shader %s " | string in the body |
 | 0x70011f7fd8 | 0x38 | 1 | uses "Model IndexBuffer" | string in the body |
@@ -714,8 +909,10 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70011fbf08 | 0x114 | 1 | uses "CardSweepHelper" | string in the body |
 | 0x70011fc030 | 0x90 | 0 | uses "CardSweepHelper" | string in the body |
 | 0x70011fc0c0 | 0xf4 | 0 | uses "CardSweepHelper" | string in the body |
+| 0x70011fc3dc | 0x1b4 | 1 | registers two Method_Broadcaster members at +0x230 | body read (batch 149) |
 | 0x70011fc590 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011fc7a0 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
+| 0x70011fc9e4 | 0x70 | 0 | slot-6 factory: new 0x150-byte CardSweepPtxWear object | body read (batch 149) |
 | 0x70011fcc8c | 0x90 | 0 | uses "CardSweep" | string in the body |
 | 0x70011fcd1c | 0xf4 | 0 | uses "CardSweep" | string in the body |
 | 0x70011fd040 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
@@ -724,8 +921,18 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70011fd490 | 0x90 | 1 | uses "PrimShapesModel" | string in the body |
 | 0x70011fd5b8 | 0xf8 | 1 | uses "Associated Objects" | string in the body |
 | 0x70011fd7ec | 0x3a4 | 1 | uses "AssociatedObjects" | string in the body |
+| 0x70011fdb90 | 0xe8 | 2 | loads a .tex asset, binds at +0x78, keeps handle +0x98 | body read (batch 149) |
 | 0x70011fdc80 | 0xa0c | 0 | uses "GroundPlane" | string in the body |
+| 0x70011fed28 | 0x48 | 1 | registers a FluxClassBroker instance and zeroes members | body read (batch 149) |
+| 0x70011ff070 | 0x260 | 1 | reloads from JSON, loads .tex, calls f_70011ff2d0 | body read (batch 149) |
+| 0x70011ff2d0 | 0x1b0 | 1 | binds a Texture value into +0x88, then f_70012084c0 | body read (batch 149) |
+| 0x70011ff480 | 0xd0 | 0 | iterates a pointer range, destroying entries via f_70012fdd20 | body read (batch 149) |
+| 0x70011ff5ec | 0x124 | 1 | registers a class plus three sub-objects; inits maps | body read (batch 149) |
+| 0x70011ff710 | 0x250 | 1 | copies a struct containing three hash maps | body read (batch 149) |
+| 0x70011ffcac | 0x17c | 1 | writes object fields as JSON at +0x18/+0x8 | body read (batch 149) |
+| 0x70011ffe28 | 0x1f8 | 2 | lazily builds a string from +0xc80 table under a guard | body read (batch 149) |
 | 0x7001200020 | 0x420 | 0 | uses ".lua" | string in the body |
+| 0x7001200440 | 0x184 | 0 | per-frame update over +0x28 children using s_fDeltaTime | body read (batch 149) |
 | 0x70012005c4 | 0x464 | 1 | uses "s_fDeltaTime" | string in the body |
 | 0x7001200d10 | 0x370 | 0 | uses "GroundPlane" | string in the body |
 | 0x7001201080 | 0x310 | 1 | uses "Method_Broadcaster" | string in the body |
@@ -733,13 +940,16 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70012015a0 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70012017b0 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70012019c0 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
+| 0x7001201c04 | 0x70 | 0 | slot-6 factory: new 0x170-byte AssociatedObjects instance | body read (batch 149) |
 | 0x700120256c | 0x90 | 0 | uses "PrimShapesModel" | string in the body |
 | 0x70012025fc | 0xf4 | 0 | uses "PrimShapesModel" | string in the body |
+| 0x700120291c | 0x154 | 1 | registers three Method_Broadcaster members at +0x520 | body read (batch 149) |
 | 0x7001202a70 | 0x310 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001202d80 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001202f90 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001203914 | 0x90 | 0 | uses "DebugTextureBank" | string in the body |
 | 0x70012039a4 | 0xf4 | 0 | uses "DebugTextureBank" | string in the body |
+| 0x7001203cbc | 0x1f4 | 1 | registers four Method_Broadcaster members at +0x6a0 | body read (batch 149) |
 | 0x7001203eb0 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70012040c0 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70012042d0 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
@@ -747,14 +957,29 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70012046f0 | 0x308 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70012053a0 | 0x90 | 0 | uses "FluxScript" | string in the body |
 | 0x7001205430 | 0xf4 | 0 | uses "FluxScript" | string in the body |
+| 0x7001205750 | 0x150 | 1 | copy-constructs a hash map: __next_prime then f_70012059f0 | body read (batch 149) |
+| 0x70012058a0 | 0x150 | 1 | copy-constructs a second hash map | body read (batch 149) |
+| 0x70012059f0 | 0x260 | 3 | allocates the bucket array, throws bad_array_new_length when misaligned | body read (batch 149) |
+| 0x7001205c50 | 0x4d0 | 2 | rehashes: memcmp keys, memmove nodes, grows via __next_prime | body read (batch 149) |
+| 0x7001206120 | 0x260 | 4 | allocates the second map's bucket array | body read (batch 149) |
+| 0x7001206380 | 0x458 | 2 | rehashes the second map via memcmp and f_70012067d8 | body read (batch 149) |
+| 0x70012067d8 | 0x138 | 2 | copies a string-keyed node: new plus memmove | body read (batch 149) |
+| 0x7001206910 | 0x12c | 1 | allocates and copies a vector of nodes, checks length | body read (batch 149) |
 | 0x7001206a3c | 0x14 | 3 | uses "vector" | string in the body |
 | 0x7001206a50 | 0x1c0 | 2 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x7001206c10 | 0x1f0 | 3 | nlohmann JSON code | strings name the library |
+| 0x7001206e00 | 0x180 | 4 | serialises members to JSON, throws with file and line | body read (batch 149) |
 | 0x7001206f80 | 0x1c0 | 4 | nlohmann JSON code | strings name the library |
+| 0x7001207140 | 0x170 | 4 | reads JSON fields into the object at +0xd98 | body read (batch 149) |
 | 0x70012072b0 | 0xe0 | 1 | nlohmann JSON code | strings name the library |
 | 0x7001207390 | 0x1b8 | 2 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x70012075a0 | 0x240 | 1 | nlohmann JSON code | strings name the library |
+| 0x70012077e0 | 0x1f0 | 1 | builds a JSON array of members for serialisation | body read (batch 149) |
+| 0x7001207c20 | 0x234 | 1 | string-key lookup walking the map with strcmp | body read (batch 149) |
+| 0x7001207e54 | 0x16c | 1 | creates a 0x48-byte string-keyed node with strlen/memmove | body read (batch 149) |
+| 0x7001207fc0 | 0x404 | 1 | compares keys with memcmp and descends the map | body read (batch 149) |
 | 0x70012083c4 | 0xfc | 1 | nlohmann JSON code | strings name the library |
+| 0x70012084c0 | 0x13c | 1 | grows an 8-byte-element vector, reallocating and freeing old | body read (batch 149) |
 | 0x70012085fc | 0x14 | 1 | uses "vector" | string in the body |
 | 0x7001208610 | 0x1c0 | 2 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x70012087d0 | 0x390 | 0 | uses "SimpleController" | string in the body |
@@ -767,34 +992,42 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x700120e410 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x700120e620 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x700120e830 | 0x308 | 1 | uses "Method_Broadcaster" | string in the body |
+| 0x700120eb78 | 0x70 | 0 | type switch: constructs the 0x38-byte line-width command or frees it | body read (batch 150) |
 | 0x700120f3cc | 0x90 | 0 | uses "RenderstateObject" | string in the body |
 | 0x700120f45c | 0xf4 | 0 | uses "RenderstateObject" | string in the body |
 | 0x700120f780 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x700120fa70 | 0x90 | 1 | uses "StochasticTextureObject" | string in the body |
 | 0x700120fb00 | 0x194 | 1 | uses "UVTransform" | string in the body |
 | 0x700120fc94 | 0x14c | 1 | uses "<empty>" | string in the body |
+| 0x70012100d4 | 0x10c | 2 | releases +0x10/+0x18 then loads a .tex texture via f_70012f73a0 | body read (batch 150) |
 | 0x70012101e0 | 0xa5c | 0 | uses ".jpeg" | string in the body |
+| 0x7001210c40 | 0x134 | 0 | graphics submit path gated by flag +0x48, waits with 'hang in kick' | body read (batch 150) |
 | 0x7001210d78 | 0x2e8 | 0 | uses "Work" | string in the body |
 | 0x7001211060 | 0x310 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001211370 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001211580 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001211790 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
+| 0x70012119d4 | 0x70 | 0 | type switch: creates the 0xe0-byte '<empty>' text item or frees it | body read (batch 150) |
 | 0x7001212228 | 0x90 | 0 | uses "StochasticTextureObject" | string in the body |
 | 0x70012122b8 | 0xf4 | 0 | uses "StochasticTextureObject" | string in the body |
 | 0x70012125d0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x70012128c0 | 0x90 | 1 | uses "TextureBuilder" | string in the body |
+| 0x7001212950 | 0xd4 | 1 | constructs the ps5/Gen5FieldTextures object and zeroes its fields | body read (batch 150) |
 | 0x7001212a24 | 0x19c | 1 | uses "ps5/Gen5FieldTextures" | string in the body |
 | 0x7001212dc4 | 0x258 | 0 | uses "Param_LFODepth" | string in the body |
 | 0x700121301c | 0xd0 | 0 | uses "UVTransform" | string in the body |
 | 0x70012130ec | 0x3a0 | 0 | uses "Reload Input Textures" | string in the body |
 | 0x700121348c | 0x2c4 | 0 | uses "FourWayNormalMapBuilder" | string in the body |
+| 0x7001213754 | 0x64 | 1 | constructs the G5ScreenBloom post-effect object | body read (batch 150) |
 | 0x70012137b8 | 0xa8 | 2 | uses "G5ScreenBloom" | string in the body |
 | 0x70012139f0 | 0x340 | 0 | uses "ScaleDivider" | string in the body |
+| 0x7001213d34 | 0xb4 | 0 | clears flag +0x14, binds LightRig and Camera from +0x18 | body read (batch 150) |
 | 0x7001213f5c | 0x1b4 | 0 | uses "Build" | string in the body |
 | 0x7001214110 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001214320 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001214530 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001214740 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
+| 0x7001214984 | 0x70 | 0 | type switch: creates the 0x180-byte Gen5 field-textures object or destroys it | body read (batch 150) |
 | 0x7001214e54 | 0x90 | 0 | uses "TextureBuilder" | string in the body |
 | 0x7001214ee4 | 0xf4 | 0 | uses "TextureBuilder" | string in the body |
 | 0x70012151fc | 0x1e4 | 1 | uses "ScaleDivider" | string in the body |
@@ -802,14 +1035,18 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70012155f0 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001215800 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001215a10 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
+| 0x7001215c54 | 0x70 | 0 | type switch: creates the 0xc8-byte G5ScreenBloom or frees it | body read (batch 150) |
 | 0x7001216124 | 0x90 | 0 | uses "G5ScreenBloom" | string in the body |
 | 0x70012161b4 | 0xf4 | 0 | uses "G5ScreenBloom" | string in the body |
 | 0x70012164d0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x7001216690 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x7001216aa0 | 0x90 | 1 | uses "FluxLocator" | string in the body |
+| 0x7001216cbc | 0x218 | 0 | compares type id from +0x678, logs 'no FluxAttributeConversion' on mismatch | body read (batch 150) |
+| 0x7001217178 | 0x188 | 0 | enumerates Method_Broadcaster members from +0xe0 via f_70005f98f4 | body read (batch 150) |
 | 0x7001217300 | 0x310 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001217610 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001217820 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
+| 0x7001217f54 | 0x2c | 0 | JSON writer: picks f_700061bf60 or f_700061bda0 for the value | body read (batch 150) |
 | 0x70012181b8 | 0x90 | 0 | uses "FluxLocator" | string in the body |
 | 0x7001218248 | 0xf4 | 0 | uses "FluxLocator" | string in the body |
 | 0x7001218580 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
@@ -818,6 +1055,8 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001218c50 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x7001218e10 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x7001219220 | 0x90 | 1 | uses "TransformObject" | string in the body |
+| 0x700121948c | 0x194 | 1 | writes the object's +0x10 and +0x50 fields into JSON | body read (batch 150) |
+| 0x7001219f1c | 0x14 | 0 | binds the texture id at +0x5c as 'ball-normal' | body read (batch 150) |
 | 0x700121a150 | 0x310 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x700121a460 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x700121a670 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
@@ -831,15 +1070,21 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x700121c200 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x700121c410 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x700121c620 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
+| 0x700121cd54 | 0x2c | 0 | JSON writer: dispatches to f_700121d640 or f_700121d800 | body read (batch 150) |
 | 0x700121d0cc | 0x90 | 0 | uses "YOBBObject" | string in the body |
 | 0x700121d15c | 0xf4 | 0 | uses "YOBBObject" | string in the body |
 | 0x700121d480 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x700121d640 | 0x1c0 | 1 | nlohmann JSON code | strings name the library |
+| 0x700121d800 | 0x170 | 1 | JSON reader building the object through nlohmann json and +0x2a flag | body read (batch 150) |
 | 0x700121d970 | 0xe0 | 1 | nlohmann JSON code | strings name the library |
 | 0x700121dc20 | 0x1a0 | 2 | uses "ialized." | string in the body |
+| 0x700121e2b4 | 0x29c | 1 | writes the +0x8 JSON attributes via f_7001222ee0 | body read (batch 150) |
 | 0x700121e550 | 0x260 | 2 | nlohmann JSON code | strings name the library |
 | 0x700121e7b0 | 0x88c | 4 | uses "rk home run." | string in the body |
+| 0x700121f040 | 0x770 | 0 | reads the Engine::ePrecompiledBlending attribute and converts it | body read (batch 150) |
 | 0x700121faa0 | 0x630 | 1 | uses "%s_Scratch_MRT_ZB" | string in the body |
+| 0x7001220320 | 0x930 | 3 | sets up and submits a render pass, writing flag +0x1ed | body read (batch 150) |
+| 0x7001220c50 | 0xf0 | 1 | reads the CameraBase at +0x18 and updates camera state | body read (batch 150) |
 | 0x7001220f40 | 0x2dc | 0 | uses "PtxWearRT" | string in the body |
 | 0x7001221480 | 0x310 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001221790 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
@@ -850,14 +1095,21 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70012229fc | 0xf4 | 0 | uses "OffscreenRenderObject" | string in the body |
 | 0x7001222d20 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x7001222ee0 | 0x1c0 | 1 | nlohmann JSON code | strings name the library |
+| 0x70012230a0 | 0x170 | 1 | JSON read path: copies 0x122 bytes then tails to f_70012234e0 | body read (batch 150) |
 | 0x7001223210 | 0xe0 | 2 | nlohmann JSON code | strings name the library |
 | 0x70012232f0 | 0x1f0 | 2 | nlohmann JSON code | strings name the library |
+| 0x70012234e0 | 0x180 | 2 | builds the JSON object for reflection via f_7000013438 | body read (batch 150) |
+| 0x7001223660 | 0x1c4 | 1 | grows a std::vector: operator new, capacity math, length check | body read (batch 150) |
 | 0x7001223824 | 0x14 | 1 | uses "vector" | string in the body |
 | 0x7001223838 | 0x18 | 8 | uses "vector" | string in the body |
 | 0x7001223a10 | 0x164 | 1 | uses "kitkatCommand" | string in the body |
 | 0x7001223cfc | 0x398 | 1 | uses "Options" | string in the body |
+| 0x7001224094 | 0x164 | 31 | lazily builds the Options object at +0x360, tails f_70013e17f0 | body read (batch 150) |
+| 0x7001224898 | 0x38c | 2 | draws the ImGui widget for the item at +0x690 | body read (batch 150) |
 | 0x7001224dac | 0x98 | 0 | uses "<kitkat activeInterface="%s"/>" | string in the body |
 | 0x7001224e44 | 0x424 | 2 | uses "kitkat/pointer.bmp" | string in the body |
+| 0x7001225268 | 0x5e8 | 1 | reads objectLoaded/defaultState/eventPacket/clipChildren from the UI node | body read (batch 150) |
+| 0x7001225850 | 0x14 | 1 | hides the kitkat/pointer.bmp cursor when flag +0x78 is set | body read (batch 150) |
 | 0x7001226424 | 0x774 | 1 | uses "Highlight" | string in the body |
 | 0x70012274a4 | 0x14 | 3 | uses "vector" | string in the body |
 | 0x7001227600 | 0x14 | 1 | uses "vector" | string in the body |
@@ -865,7 +1117,21 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001227810 | 0x220 | 0 | uses "kitkatCommand" | string in the body |
 | 0x7001227a30 | 0x5c | 0 | uses "DebugGfxWithObjectID" | string in the body |
 | 0x7001227a8c | 0x6c | 1 | uses "DebugGfxWithObjectID" | string in the body |
+| 0x7001227ce0 | 0xb4 | 1 | allocates a 4-element buffer and appends the <empty> label | body read (batch 151) |
+| 0x7001227e1c | 0x124 | 5 | closes the render-state guard and appends an <empty> entry | body read (batch 151) |
+| 0x7001228900 | 0x120 | 2 | rotates probe points with cosf/sinf then submits f_7001227e1c | body read (batch 151) |
+| 0x7001228a20 | 0x1e0 | 2 | allocates a vector and fills it with cosf/sinf rotated points | body read (batch 151) |
+| 0x7001228c00 | 0x1a0 | 2 | rotates points with cosf/sinf then appends via f_70012b36b0 | body read (batch 151) |
+| 0x7001229580 | 0x400 | 1 | builds a buffer via f_7001228a20 and appends an <empty> entry | body read (batch 151) |
+| 0x7001229980 | 0x500 | 1 | one-time static init writing ints at +0x78 and +0x80 | body read (batch 151) |
+| 0x7001229e80 | 0x5a0 | 1 | rotates with cosf/sinf, compares floats, submits f_70012b3990 | body read (batch 151) |
+| 0x700122a420 | 0x1b0 | 1 | builds a rotated quad with cosf/sinf and f_70012b3d00 | body read (batch 151) |
+| 0x700122a5d0 | 0x378 | 3 | builds rotated geometry with cosf/sinf across 199 ops | body read (batch 151) |
+| 0x700122ae64 | 0x18c | 1 | qsort comparator computing cross and dot products | body read (batch 151) |
+| 0x700122b9e0 | 0x2b0 | 1 | solid-angle math using acos, cos, cbrt and sqrt | body read (batch 151) |
+| 0x700122bc90 | 0x410 | 1 | computes lengths and angles with sqrt and f_700122b9e0 | body read (batch 151) |
 | 0x700122c0a0 | 0x1cc | 1 | uses "boxToolEvent" | string in the body |
+| 0x700122c26c | 0x174 | 19 | lazily initialises a singleton under __cxa_guard_acquire | body read (batch 151) |
 | 0x700122c470 | 0x340 | 2 | uses "boxTool" | string in the body |
 | 0x700122c994 | 0x8c | 1 | uses "<error message="Error saving file %s.  Make the file writable or rever" | string in the body |
 | 0x700122ca20 | 0x974 | 2 | uses "Save" | string in the body |
@@ -878,14 +1144,19 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x700122fc10 | 0x3d0 | 0 | uses "Save *" | string in the body |
 | 0x700122ffe0 | 0x660 | 0 | uses "Save *" | string in the body |
 | 0x7001230640 | 0x560 | 0 | uses "tealing Runs" | string in the body |
+| 0x7001230e50 | 0xe0 | 1 | matches a name with strlen and memcmp then calls f_7001230f30 | body read (batch 151) |
+| 0x7001230fe0 | 0x7c0 | 1 | sorts a vector with qsort then rebuilds and reallocates | body read (batch 151) |
 | 0x7001231c50 | 0x9f0 | 0 | uses "<boxtool activeDatabase="%s"/>" | string in the body |
+| 0x7001232820 | 0x6c | 1 | copies a manipulator vector, constructs boxToolNearFarPlaneManipulator | body read (batch 151) |
 | 0x700123288c | 0x754 | 1 | uses "boxToolNearFarPlaneManipulator" | string in the body |
+| 0x7001232fe0 | 0xb4 | 0 | parses a number with strtoul and sets the flag at +0x144 | body read (batch 151) |
 | 0x70012338cc | 0x14 | 14 | uses "vector" | string in the body |
 | 0x7001233b68 | 0x14 | 2 | uses "vector" | string in the body |
 | 0x7001233b7c | 0x14 | 2 | uses "vector" | string in the body |
 | 0x7001233b90 | 0x700 | 1 | uses "getActiveDatabase" | string in the body |
 | 0x7001234290 | 0x1d0 | 1 | uses "propToolEvent" | string in the body |
 | 0x70012344f0 | 0x300 | 2 | uses "propTool" | string in the body |
+| 0x7001234f20 | 0x370 | 0 | looks up PropInstance and creates it via f_70012260f0 | body read (batch 151) |
 | 0x70012353c0 | 0xd0 | 1 | uses "Save *" | string in the body |
 | 0x7001235490 | 0x5c0 | 0 | uses "Save *" | string in the body |
 | 0x7001235a50 | 0x7a0 | 0 | uses "eplace your offensive captain in the first %d innings." | string in the body |
@@ -893,26 +1164,42 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001236f0c | 0x31c | 0 | uses "propToolTranslationManipulator" | string in the body |
 | 0x700123742c | 0x14 | 21 | uses "vector" | string in the body |
 | 0x7001237440 | 0x4b0 | 1 | uses "toggleCoordinateSystem" | string in the body |
+| 0x70012382a8 | 0xb8 | 0 | copies x1+0x30 into +0x90 under guard-initialised state | body read (batch 151) |
 | 0x7001238680 | 0x2b0 | 0 | uses "kkConnectionTool" | string in the body |
 | 0x7001238930 | 0x320 | 2 | uses "boxToolEvent" | string in the body |
 | 0x7001238d54 | 0x8c | 1 | uses "<error message="Error saving file %s.  Make the file writable or rever" | string in the body |
 | 0x7001238de0 | 0x980 | 2 | uses "Save" | string in the body |
 | 0x7001239794 | 0x43c | 2 | uses "%s (%d)" | string in the body |
+| 0x7001239bd0 | 0xe0 | 1 | scans a list formatting names with %s (%d) | body read (batch 151) |
+| 0x7001239cb0 | 0xd0 | 0 | scans the +0x60 list via f_7001239bd0 and %s (%d) | body read (batch 151) |
 | 0x700123a524 | 0x82c | 0 | uses "Save *" | string in the body |
+| 0x700123ad50 | 0xe0 | 1 | matches a name with strlen and memcmp then calls f_700123ae30 | body read (batch 151) |
+| 0x700123b070 | 0x7b0 | 2 | sorts a vector with qsort then rebuilds and reallocates | body read (batch 151) |
 | 0x700123bcc4 | 0xaf8 | 0 | uses "<boxtool activeDatabase="%s"/>" | string in the body |
 | 0x700123c7bc | 0x358 | 0 | uses "bt.editBox" | string in the body |
+| 0x700123cb14 | 0xb0 | 0 | parses with strtoul and sets the flag at +0x115 | body read (batch 151) |
 | 0x700123cdd0 | 0x8a0 | 0 | uses "pullBoxSide" | string in the body |
+| 0x700123d840 | 0x884 | 0 | ImGui panel: builds widgets with Dear ImGui and renders | body read (batch 151) |
 | 0x700123e170 | 0x2a0 | 0 | uses "kkIOServiceInput" | string in the body |
 | 0x700123e410 | 0x170 | 2 | uses "processcollision" | string in the body |
+| 0x700123ec84 | 0xe4 | 0 | draws via f_7001265c40 under a one-time guard init | body read (batch 151) |
 | 0x700123ef40 | 0x1f0 | 0 | uses "kk3DView" | string in the body |
 | 0x700123f130 | 0x130 | 2 | uses "kkButton" | string in the body |
 | 0x700123f720 | 0x1e4 | 0 | uses "kkButton" | string in the body |
+| 0x700123f994 | 0x10c | 1 | computes the angle between two vectors with atan2f/acosf | body read (batch 151) |
+| 0x700123fad0 | 0x320 | 1 | builds a rotated result with sinf/cosf then f_70013ea228 | body read (batch 151) |
+| 0x700123fe40 | 0x370 | 1 | computes the camera field of view with atanf and tanf | body read (batch 151) |
 | 0x7001240394 | 0xec | 0 | uses "Near Far based on Target" | string in the body |
+| 0x7001240480 | 0x2fc | 2 | computes a projection with tanf and returns vec3 at +0x2c | body read (batch 151) |
 | 0x70012407a0 | 0x80 | 4 | uses "kkObject" | string in the body |
+| 0x7001240864 | 0x4c | 37 | lazily creates the kkManagedObject stored at +0xf8 | body read (batch 151) |
+| 0x70012408b0 | 0x2a0 | 22 | adds an entry to the vector and qsorts it | body read (batch 151) |
 | 0x7001240b50 | 0x130 | 1 | uses "kkListener" | string in the body |
 | 0x7001240ca0 | 0x140 | 14 | uses "kkManagedObject" | string in the body |
 | 0x7001240e40 | 0x280 | 3 | uses "kkManagedObject" | string in the body |
+| 0x7001241180 | 0x340 | 6 | formats names with %s%ld over the +0x38 vector | body read (batch 151) |
 | 0x70012414c0 | 0x440 | 2 | uses "%s%ld" | string in the body |
+| 0x7001241900 | 0x220 | 5 | formats an object name with f_70012414c0 %s%ld | body read (batch 151) |
 | 0x70012429e4 | 0x1c | 3 | uses "vector" | string in the body |
 | 0x7001242c34 | 0x1c | 1 | uses "vector" | string in the body |
 | 0x7001242e84 | 0x14 | 1 | uses "vector" | string in the body |
@@ -941,6 +1228,8 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x700124aa10 | 0x100 | 1 | uses "kkKeyboardState" | string in the body |
 | 0x700124b070 | 0x1f0 | 0 | uses "kkKeyboardState" | string in the body |
 | 0x700124b260 | 0x260 | 2 | uses "kkManipulator" | string in the body |
+| 0x700124b8b0 | 0x110 | 0 | allocates 0x170-byte translate-pivot manipulator via f_700124ffb0 | body read (batch 152) |
+| 0x700124c5a0 | 0x288 | 2 | builds %s.%s child name and resolves object at +0xb0 | body read (batch 152) |
 | 0x700124cef0 | 0x80 | 1 | uses "map::at:  key not found" | string in the body |
 | 0x700124d444 | 0x250 | 0 | uses "%s%.2f" | string in the body |
 | 0x700124ffb0 | 0xf4 | 1 | uses "kkManipTranslatePivot" | string in the body |
@@ -955,6 +1244,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001255ca0 | 0xcd0 | 0 | uses "mat44" | string in the body |
 | 0x7001256970 | 0x140 | 1 | uses "kkMouseButtonState" | string in the body |
 | 0x7001256b20 | 0x390 | 1 | uses "mlbRemoteViewerWantsToHideCursor" | string in the body |
+| 0x7001257014 | 0xcc | 1 | releases old pointer then loads a .bmp texture | body read (batch 152) |
 | 0x70012573d0 | 0x3c0 | 0 | uses "kkMouseButtonState" | string in the body |
 | 0x7001257c70 | 0x450 | 1 | uses "CompositeEffects" | string in the body |
 | 0x70012580c0 | 0x7a0 | 1 | uses "class" | string in the body |
@@ -975,8 +1265,12 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x700125cf24 | 0x631c | 2 | uses "updatePivotTranslate" | string in the body |
 | 0x7001263250 | 0x100 | 1 | uses "textEditEvent" | string in the body |
 | 0x70012633c0 | 0x130 | 2 | uses "kkTextEdit" | string in the body |
+| 0x700126376c | 0x1dc | 0 | builds %s.%s name then calls f_700126468c | body read (batch 152) |
 | 0x7001263b40 | 0x3c0 | 0 | uses "textEditEvent" | string in the body |
 | 0x7001263f00 | 0x5b0 | 5 | uses "clipChildren" | string in the body |
+| 0x7001265990 | 0x150 | 1 | builds dotted-path name for element via %s.%s formatter | body read (batch 152) |
+| 0x7001265ae0 | 0x160 | 1 | builds dotted-path name for sibling chain via %s.%s formatter | body read (batch 152) |
+| 0x7001265c40 | 0x1e0 | 1 | emits dotted-path string, tail-calling f_7001245990 | body read (batch 152) |
 | 0x7001266370 | 0x1f0 | 0 | uses "kkView" | string in the body |
 | 0x7001266560 | 0x170 | 1 | uses "kkLayout" | string in the body |
 | 0x7001266850 | 0x1f0 | 0 | uses "kkLayout" | string in the body |
@@ -984,22 +1278,30 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001266b70 | 0x2e0 | 1 | uses "ScratchSurface0" | string in the body |
 | 0x7001266e50 | 0x360 | 1 | uses "_Texture" | string in the body |
 | 0x70012671b0 | 0x820 | 1 | uses "InGameSelectComposite" | string in the body |
+| 0x7001267f08 | 0x1d8 | 2 | allocates graphics pool memory for doppelganger instancing matrices | body read (batch 153) |
 | 0x7001268420 | 0x2bc | 1 | uses "DF_LD" | string in the body |
 | 0x70012686dc | 0x230 | 1 | uses "$(SHADERS)/bank_standard/PBRCompute" | string in the body |
 | 0x7001268f50 | 0x2d0 | 1 | uses "RainSlice_2048" | string in the body |
 | 0x700126a770 | 0x77c | 1 | uses "shader '%s': " | string in the body |
+| 0x700126b0f0 | 0x174 | 1 | frees BVH buffers: top-level leaves, geometry, soft node data | body read (batch 153) |
+| 0x700126b26c | 0xd4 | 1 | updates the dynamic scene BVH by rebuilding through f_700126b340 | body read (batch 153) |
 | 0x700126b340 | 0x30c0 | 1 | uses "### UPDATING DynamicSceneBVH 0x%p frame index %u " | string in the body |
+| 0x700126e650 | 0x194 | 1 | resizes the top-level BVH leaves vector then calls f_700126e99c | body read (batch 153) |
 | 0x700126e7e4 | 0xdc | 2 | uses "TopLevelBVHBuffers::m_topLevelLeavesBuffer" | string in the body |
 | 0x700126e8c0 | 0xdc | 1 | uses "BottomLevelBVHBuffers::m_geometriesBuffer" | string in the body |
 | 0x700126ee38 | 0xe8 | 1 | uses "ModelDrawableBVH::m_softNodeData" | string in the body |
+| 0x700126f1c0 | 0x3b0 | 1 | builds PropInstance BVH entries and fills their vectors | body read (batch 153) |
 | 0x700126f570 | 0xa4c | 1 | uses "flux handle for prop (%s 0x%p) is invalid! 0x%08x%08x" | string in the body |
 | 0x7001270938 | 0x14 | 4 | uses "vector" | string in the body |
 | 0x700127094c | 0x14 | 2 | uses "vector" | string in the body |
 | 0x7001270ca0 | 0x490 | 1 | uses "ModelDrawableBVH::m_softNodeData" | string in the body |
 | 0x7001271228 | 0x14 | 2 | uses "vector" | string in the body |
 | 0x700127123c | 0x14 | 3 | uses "vector" | string in the body |
+| 0x7001271250 | 0x1d0 | 2 | reserves a vector of Models via f_70012b7f30 | body read (batch 153) |
+| 0x7001271420 | 0x1b0 | 1 | resizes a vector of POSITION entries via f_70011975fc | body read (batch 153) |
 | 0x700127170c | 0x14 | 1 | uses "vector" | string in the body |
 | 0x7001271cc4 | 0x14 | 1 | uses "vector" | string in the body |
+| 0x7001271f60 | 0x130 | 4 | releases a PropInstance handle stored at +0x0 | body read (batch 153) |
 | 0x700127223c | 0x14 | 1 | uses "vector" | string in the body |
 | 0x7001272250 | 0x20 | 2 | uses "vector" | string in the body |
 | 0x7001272654 | 0x1c | 1 | uses "vector" | string in the body |
@@ -1010,30 +1312,43 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001272ee0 | 0x1b4 | 1 | uses "<empty>" | string in the body |
 | 0x7001273390 | 0x2b0 | 1 | uses "<empty>" | string in the body |
 | 0x7001273960 | 0x340 | 1 | uses "<empty>" | string in the body |
+| 0x7001273e60 | 0xd0 | 2 | matches a material with strstr and looks up RoughnessTexture | body read (batch 153) |
+| 0x7001274000 | 0x2c0 | 1 | uploads skinning matrices and draws skinned geometry | body read (batch 153) |
 | 0x7001278320 | 0x7bc | 3 | uses "UV_LIGHTMAP" | string in the body |
+| 0x7001279b80 | 0x160 | 1 | builds a UV_LIGHTMAP material mesh via f_70012756f0 | body read (batch 153) |
+| 0x7001279ce0 | 0x154 | 1 | builds a UV_LIGHTMAP mesh via f_70012777f0 | body read (batch 153) |
 | 0x700127b43c | 0x14 | 2 | uses "vector" | string in the body |
 | 0x700127b6a4 | 0x1c | 3 | uses "vector" | string in the body |
 | 0x700127b8a4 | 0x1c | 1 | uses "vector" | string in the body |
+| 0x700127c080 | 0x460 | 2 | inserts items into the spatial index using indexCurve | body read (batch 153) |
 | 0x700127c688 | 0x18 | 3 | uses "vector" | string in the body |
 | 0x700127de10 | 0x110 | 2 | uses "indexCurve" | string in the body |
 | 0x700127ea50 | 0x160 | 1 | uses "sortLinked" | string in the body |
 | 0x700127f214 | 0x14 | 1 | uses "vector" | string in the body |
 | 0x700127f228 | 0x18 | 2 | uses "vector" | string in the body |
+| 0x700127f240 | 0x370 | 1 | builds a hash map sized by __next_prime then f_700127f5b0 | body read (batch 153) |
 | 0x700127f810 | 0x20 | 10 | uses "vector" | string in the body |
 | 0x7001280e34 | 0x1c | 1 | uses "vector" | string in the body |
 | 0x7001280e50 | 0x90 | 2 | uses "G4MaterialRef" | string in the body |
+| 0x7001280f78 | 0x58 | 2 | constructs a Flux class broker object and zeroes its fields | body read (batch 153) |
 | 0x70012819a0 | 0xd80 | 2 | uses "RoughnessTexture" | string in the body |
+| 0x7001282720 | 0xe0 | 1 | compares a Texture +0x48 pointer and releases it | body read (batch 153) |
 | 0x7001282aa0 | 0x90 | 2 | uses "%sR:%s T:%p %s " | string in the body |
 | 0x7001282b44 | 0x90 | 0 | uses "G4MaterialRef" | string in the body |
 | 0x7001282bd4 | 0xf4 | 0 | uses "G4MaterialRef" | string in the body |
 | 0x7001282ef0 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x70012830a8 | 0x18 | 2 | uses "vector" | string in the body |
 | 0x700128331c | 0x94 | 1 | uses "Warning: Cannot initialize allocator twice!" | string in the body |
+| 0x7001283590 | 0x70 | 0 | GI probe debug draw calling f_700054b114 on box pairs | body read (batch 153) |
 | 0x7001283600 | 0x220 | 1 | uses "DrawGIProbeTreeLocations_Fragment" | string in the body |
 | 0x7001283820 | 0xc30 | 1 | uses "$(SHADERS)/bank_standard/GIProbeTreeShading" | string in the body |
 | 0x70012848dc | 0xd08 | 1 | uses "RenderProbeControl" | string in the body |
+| 0x70012855e4 | 0xdc | 1 | rebuilds the light rig at +0x1330 after a change | body read (batch 153) |
+| 0x70012858a0 | 0xb30 | 3 | GI probe integration job gated by flags +0x60 and +0x62 | body read (batch 153) |
 | 0x70012863d0 | 0x1320 | 1 | uses "ProbeJob_IntegrateDirectDiffuse" | string in the body |
+| 0x70012876f0 | 0xe0 | 1 | kicks the GI probe integration job and waits | body read (batch 153) |
 | 0x70012877d0 | 0x90 | 1 | uses "GIProbeTreeObject" | string in the body |
+| 0x7001287860 | 0x50 | 2 | constructs a 0x1ad0-byte GI probe tree object | body read (batch 153) |
 | 0x70012880cc | 0x244 | 0 | uses "PerFrameSetup" | string in the body |
 | 0x7001288310 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001288520 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
@@ -1045,6 +1360,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001289180 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001289390 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70012895a0 | 0x308 | 1 | uses "Method_Broadcaster" | string in the body |
+| 0x700128a78c | 0x34 | 0 | JSON thunk over the table at +0x678 via nlohmann readers | body read (batch 154) |
 | 0x700128a7d0 | 0x90 | 0 | uses "GIProbeTreeObject" | string in the body |
 | 0x700128a860 | 0xf4 | 0 | uses "GIProbeTreeObject" | string in the body |
 | 0x700128ab80 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
@@ -1059,9 +1375,14 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x700128c118 | 0x18 | 1 | uses "vector" | string in the body |
 | 0x700128c16c | 0x9ec | 1 | uses "AtlasIntermediate" | string in the body |
 | 0x700128cb58 | 0x278 | 3 | uses "<empty>" | string in the body |
+| 0x700128d2a0 | 0x3b0 | 1 | gated on byte +0x767, runs the FluxGroup update path | body read (batch 154) |
+| 0x700128d650 | 0x648 | 3 | builds the MRT GBuffer set and memcpys the +0x610 block | body read (batch 154) |
+| 0x700128dc98 | 0x2a8 | 1 | dispatches RayTraceVarianceProbes compute after f_70005b15f0 with 3,1,0x35c,0x40 | body read (batch 154) |
 | 0x700128df40 | 0x310 | 1 | uses "IRTSample: %d (%d) Texel:%d, subsample %d. st[%d,%d] " | string in the body |
 | 0x700128e7b8 | 0x5c8 | 1 | uses "DrawInstancedProbes" | string in the body |
 | 0x700128ed80 | 0x90 | 1 | uses "SpatialVolumeObject" | string in the body |
+| 0x700128ee10 | 0x148 | 1 | JSON read path: +0x680 entry at +0xf0, tail f_700061bf60 | body read (batch 154) |
+| 0x700128ef58 | 0x48 | 1 | creates the 0x790-byte AtlasIntermediate and registers with FluxClassBroker | body read (batch 154) |
 | 0x700128f954 | 0x2ac | 0 | uses "RenderWork" | string in the body |
 | 0x700128fc00 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x700128fe10 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
@@ -1074,9 +1395,12 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70012917c8 | 0xf4 | 0 | uses "SpatialVolumeObject" | string in the body |
 | 0x7001291ae0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x7001291ca0 | 0x1c0 | 1 | nlohmann JSON code | strings name the library |
+| 0x7001291e60 | 0x170 | 1 | JSON walk: f_70005695a8 then nlohmann readers over the +0xd08 state | body read (batch 154) |
 | 0x7001291fd0 | 0xe0 | 1 | nlohmann JSON code | strings name the library |
 | 0x7001292274 | 0xdc | 1 | uses "Associated Objects" | string in the body |
 | 0x700129247c | 0x1c8 | 1 | uses "AssociatedObjects" | string in the body |
+| 0x7001292650 | 0x770 | 0 | converts Flux attributes per type and logs the missing-conversion warning | body read (batch 154) |
+| 0x7001292e60 | 0x3c | 1 | constructor: registers the class with FluxClassBroker, zeroes members +0x8..+0x30 | body read (batch 154) |
 | 0x7001292e9c | 0x290 | 1 | uses "%s_LocalReflections" | string in the body |
 | 0x700129312c | 0xd8 | 2 | uses "Face %d" | string in the body |
 | 0x7001293204 | 0x234 | 1 | uses "%s.$(EXT_WORLD_TEX)" | string in the body |
@@ -1087,7 +1411,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001294bcc | 0x99c | 1 | uses "bullpengrass" | string in the body |
 | 0x70012955c4 | 0x328 | 1 | uses "Camera" | string in the body |
 | 0x70012958ec | 0x380 | 1 | uses "Camera" | string in the body |
+| 0x7001295c6c | 0x19c | 2 | computes a vector difference and length with sqrtf, writes a float | body read (batch 154) |
+| 0x7001295e08 | 0xf4 | 1 | gathers a lighting vector via f_7001295c6c and memcpys it to GPU | body read (batch 154) |
+| 0x7001295efc | 0x88 | 7 | copies 0xa00 bytes into the GPU scratch block | body read (batch 154) |
 | 0x7001296154 | 0xe4 | 1 | uses "m_ProxyEnvironmentBuffer" | string in the body |
+| 0x7001296250 | 0x12c | 1 | sets up a light proxy: strcpy name, logf, stores index at +0x1f8 | body read (batch 154) |
+| 0x70012963d4 | 0x8c | 1 | copies the 0xa00-byte block for the f_70005d4604 light | body read (batch 154) |
+| 0x7001297648 | 0x1c4 | 1 | render entry: calls Method_Render f_70006072d0 then f_7000600fbc | body read (batch 154) |
 | 0x7001297a70 | 0x310 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001297d80 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001297f90 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
@@ -1111,21 +1441,45 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x700129bd90 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x700129bf50 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x700129c8c4 | 0xbc | 4 | uses "<empty>" | string in the body |
+| 0x700129ca00 | 0x1ec | 2 | computes a powf curve from the +0x1ba field, stores float at +0xc | body read (batch 154) |
+| 0x700129cc50 | 0x300 | 2 | clamps the float at +0x10 against 0.05 with powf, stores +0x58 entry | body read (batch 154) |
+| 0x700129cf50 | 0x1d0 | 2 | roughness mip setup: powf on the +0x58 entry, writes +0x10/+0x20 | body read (batch 154) |
+| 0x700129d120 | 0x170 | 1 | grass colourisation: powf over the +0x20 block with constant 0x3b4d0000 | body read (batch 154) |
 | 0x700129d290 | 0x170 | 1 | uses "Label" | string in the body |
 | 0x700129d400 | 0x300 | 1 | uses "Label" | string in the body |
 | 0x700129d700 | 0x33c | 1 | uses "TextureCompress_lookupTable" | string in the body |
 | 0x700129da3c | 0x4e4 | 15 | uses "Texture::Compress incorrect dimensions: src is %ux%u (%u mips), dst is" | string in the body |
 | 0x700129df20 | 0x108 | 1 | uses "Assert: %s(%d) : %s -> %s " | string in the body |
+| 0x700129e0e0 | 0x90 | 2 | submits a GPU kick and reports a hang via f_70005a1700 | body read (batch 154) |
 | 0x700129e170 | 0x890 | 1 | uses "DestTextureCompressAlias" | string in the body |
 | 0x700129f068 | 0x34 | 3 | uses "UNKNOWN" | string in the body |
+| 0x700129f0bc | 0xd8 | 33 | GPU kick submitter with hang diagnostic, 33 callers | body read (batch 154) |
+| 0x700129f4d0 | 0x70 | 1 | linear strcasecmp search of the +0x4b8 name table (0xdf entries) | body read (batch 154) |
 | 0x700129fd80 | 0x300 | 1 | uses "FresnelReflectMipBiasAlpha" | string in the body |
 | 0x70012a0080 | 0x240 | 1 | uses "Loading Shaders...." | string in the body |
+| 0x70012a030c | 0x10c | 1 | GPU kick via EngineBaseCommandContext with the hang diagnostic | body read (batch 154) |
+| 0x70012a0418 | 0x58 | 34 | command-context accessor with 34 callers, then TLS block at 0x11c8 | body read (batch 154) |
 | 0x70012a0470 | 0x3b8 | 2 | Bink video code | strings name the library |
 | 0x70012a08a0 | 0x3c0 | 8 | uses "<empty>" | string in the body |
 | 0x70012a0c60 | 0x2f8 | 5 | uses "<empty>" | string in the body |
+| 0x70012a0f58 | 0x118 | 4 | large GPU kick (1112 ops) around f_70011f9030 with the hang diagnostic | body read (batch 154) |
 | 0x70012a1070 | 0x10ac | 3 | uses "Tell Patrick Null Technique on %s " | string in the body |
+| 0x70012a21d0 | 0xb4 | 36 | per-thread table lookup with strcasecmp over the +0xf0 slot | body read (batch 154) |
+| 0x70012a2950 | 0x60 | 10 | walks a linked list comparing the name at +0x8 with strcasecmp | body read (batch 154) |
+| 0x70012a29b0 | 0xa0 | 25 | linear strcasecmp search of the +0xb8 array (count +0xc0) | body read (batch 154) |
 | 0x70012a2c40 | 0x244 | 1 | uses "UNKNOWN" | string in the body |
 | 0x70012a2e90 | 0x740 | 1 | uses "$(SHADERS)/Bank_%s/%s.%s" | string in the body |
+| 0x70012a35d0 | 0x240 | 1 | registers model dependencies unless bit 5 of +0x194 is set | body read (batch 154) |
+| 0x70012a3810 | 0x280 | 1 | copies the model dependency table via memcpy, stores an entry at [x25] | body read (batch 154) |
+| 0x70012a3a90 | 0x2b0 | 1 | allocates and clears one dependency array (new[], memset, memcpy) | body read (batch 154) |
+| 0x70012a3d40 | 0x5a0 | 1 | builds the larger dependency array and frees the previous one | body read (batch 154) |
+| 0x70012a46f0 | 0x224 | 5 | aligned copy of x1 bytes via memcpy into the +0x8 buffer | body read (batch 154) |
+| 0x70012a496c | 0x114 | 5 | appends an item through f_70005d8f88 into the buffer with memcpy | body read (batch 154) |
+| 0x70012a4a80 | 0xb0 | 2 | copies the record behind +0xeb0 through memcpy after f_70012b3460 | body read (batch 154) |
+| 0x70012a4b30 | 0xc0 | 3 | binds the current thread block at +0xe20 via GetCurrentThread | body read (batch 154) |
+| 0x70012a4bf0 | 0xe0 | 15 | verifies the current thread +0xe20 entry, 15 callers | body read (batch 154) |
+| 0x70012a4cd0 | 0x3a0 | 1 | builds a hash table: __next_prime bucket count, nodes via f_70012a5070 | body read (batch 154) |
+| 0x70012a5070 | 0x260 | 1 | aligned array allocation with bad_array_new_length guard, then f_70012a52d0 | body read (batch 154) |
 | 0x70012a5340 | 0x320 | 1 | uses "deferredSimple" | string in the body |
 | 0x70012a5740 | 0x710 | 16 | uses "k_g_skinningMatrices" | string in the body |
 | 0x70012a5e60 | 0x850 | 2 | uses "<empty>" | string in the body |
@@ -1136,47 +1490,86 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70012a8910 | 0x8e0 | 1 | uses "<empty>" | string in the body |
 | 0x70012a91f0 | 0x5b0 | 1 | uses "<empty>" | string in the body |
 | 0x70012a97a0 | 0x550 | 1 | uses "<empty>" | string in the body |
+| 0x70012a9f50 | 0x250 | 4 | technique setup that warns on a null technique | body read (batch 155) |
+| 0x70012aa4f0 | 0x180 | 1 | null-checks +0x1c0, reads +0x258, Null fallback | body read (batch 155) |
 | 0x70012aa670 | 0x6a0 | 1 | uses "POSITION_DELTA" | string in the body |
 | 0x70012aad90 | 0x64 | 0 | uses "TextureCUBECopyWithSwizzle" | string in the body |
+| 0x70012aaee0 | 0x8c | 2 | kick wait: logs hang in kick, tail f_70000001d0 | body read (batch 155) |
+| 0x70012aaf90 | 0x4c | 1 | resolves shader bank entries +0x422 and +0xa4a into +0xaf0 | body read (batch 155) |
 | 0x70012aafdc | 0x270 | 1 | uses "$(SHADERS)/Bank_Standard/IndirectDrawNodesCompute" | string in the body |
 | 0x70012ab380 | 0x574 | 3 | uses "<empty>" | string in the body |
+| 0x70012ab910 | 0x524 | 2 | grows a vector to x1 elements using MemAlign allocator | body read (batch 155) |
 | 0x70012abe60 | 0x2e0 | 1 | uses "DepthOnlyPass" | string in the body |
 | 0x70012ac140 | 0x12e4 | 1 | uses "vertexBuffer_computedVertices" | string in the body |
+| 0x70012ad440 | 0xd8 | 1 | grows the vector at +0x0 to x1 elements with MemAlign | body read (batch 155) |
 | 0x70012ad9b4 | 0x148 | 1 | uses "Null" | string in the body |
 | 0x70012adb80 | 0x470 | 1 | uses "ComputeHairGeometryWithTrilinearWeightedGuideCurveDynamics" | string in the body |
 | 0x70012adff0 | 0x790 | 1 | uses "HairProfileCamera" | string in the body |
 | 0x70012ae7f8 | 0x32c | 1 | uses "CreatePlayerAlpha" | string in the body |
+| 0x70012aeb24 | 0x38 | 1 | registers hair geometry, camera and player-alpha shader entries | body read (batch 155) |
 | 0x70012aeb5c | 0x14 | 1 | uses "vector" | string in the body |
+| 0x70012aee10 | 0x470 | 1 | hash-map insert that grows buckets using __next_prime | body read (batch 155) |
+| 0x70012af280 | 0x260 | 1 | aligned array allocation, throws bad_array_new_length on bad size | body read (batch 155) |
 | 0x70012af640 | 0x130 | 3 | uses "Preset 1" | string in the body |
+| 0x70012af770 | 0x14c | 1 | ramp setup reading a field then calling f_70012af8bc | body read (batch 155) |
 | 0x70012af8bc | 0x2f4 | 2 | uses "kRampType_Normalized" | string in the body |
+| 0x70012afbb0 | 0x150 | 1 | second ramp setup variant calling f_70012af8bc | body read (batch 155) |
 | 0x70012afd00 | 0x1e0 | 1 | uses "kRampType_Normalized" | string in the body |
 | 0x70012afee0 | 0x2d0 | 1 | uses "scalpTexture" | string in the body |
+| 0x70012b01b0 | 0x150 | 1 | reads the scalpTexture entry through f_70012afee0 | body read (batch 155) |
 | 0x70012b0300 | 0x1a4 | 1 | uses "Count" | string in the body |
 | 0x70012b04a4 | 0x18c | 1 | uses "HairColorizationDefinition" | string in the body |
 | 0x70012b0630 | 0x320 | 1 | uses "$(PLATFORM)" | string in the body |
+| 0x70012b0950 | 0x110 | 1 | builds a basic_string copy of a C string | body read (batch 155) |
+| 0x70012b0a60 | 0x80 | 2 | resolves HairColorizationDefinition under the $(PLATFORM) path | body read (batch 155) |
 | 0x70012b0ae0 | 0x420 | 1 | uses "$(PLATFORM)/CreatePlayer/HairColorizationMasks" | string in the body |
+| 0x70012b1110 | 0x1b0 | 2 | lazily builds the hair colorization material when +0x618 flag is clear | body read (batch 155) |
 | 0x70012b14a4 | 0x1c | 2 | uses "vector" | string in the body |
+| 0x70012b14c0 | 0x1b0 | 1 | resizes a vector using count at +0x8, MemAlign and memset | body read (batch 155) |
 | 0x70012b1670 | 0x1c0 | 1 | nlohmann JSON code | strings name the library |
+| 0x70012b1830 | 0x170 | 2 | passes ramp data through nlohmann JSON serialisation | body read (batch 155) |
 | 0x70012b19a0 | 0xe0 | 1 | nlohmann JSON code | strings name the library |
 | 0x70012b1a80 | 0x1b8 | 2 | nlohmann JSON code | strings name the library |
+| 0x70012b1c38 | 0x178 | 5 | assigns a string range into a basic_string via memmove | body read (batch 155) |
+| 0x70012b1db0 | 0x190 | 1 | copies a std::string handling short and long forms | body read (batch 155) |
 | 0x70012b2350 | 0x14 | 1 | uses "vector" | string in the body |
+| 0x70012b3530 | 0x180 | 11 | returns current thread index via nn::os::GetCurrentThread | body read (batch 155) |
 | 0x70012b3a30 | 0x2d0 | 64 | uses "<empty>" | string in the body |
 | 0x70012b3f30 | 0x190 | 2 | uses "POSITION" | string in the body |
 | 0x70012b5f10 | 0x1dc | 1 | uses "WARNING : NonMatchingParam/InvalidTextrueData - Skipped" | string in the body |
+| 0x70012b61b0 | 0x120 | 2 | case-insensitive search of a name table using strcasecmp | body read (batch 155) |
+| 0x70012b63f0 | 0x1b0 | 2 | finds a table entry by prefix-insensitive name match | body read (batch 155) |
 | 0x70012b65a0 | 0x200 | 1 | uses "nt_Blur_NeighborAveragesPerVertex_BackBuffer" | string in the body |
+| 0x70012b67a0 | 0xf0 | 26 | strcpy of a texture slot name then register via f_70012b8b90 | body read (batch 155) |
 | 0x70012b6c00 | 0x2a0 | 1 | uses "ball-normal" | string in the body |
+| 0x70012b6ea0 | 0x140 | 22 | submits pass when +0x60 count nonzero, uploads skinning matrices | body read (batch 155) |
+| 0x70012b7030 | 0x190 | 1 | vector construction and copy with the MemAlign allocator | body read (batch 155) |
+| 0x70012b72a0 | 0x1c0 | 6 | frees resources, calling Null and LG + Batting Average helpers | body read (batch 155) |
 | 0x70012b7460 | 0x1e0 | 2 | uses "Null" | string in the body |
 | 0x70012b7640 | 0x6dc | 6 | uses "LG + Batting Average" | string in the body |
+| 0x70012b7d1c | 0x108 | 3 | allocates graphics memory for the +0x1a8 buffer | body read (batch 155) |
 | 0x70012b7f30 | 0x90 | 4 | uses "Model" | string in the body |
 | 0x70012b805c | 0x2a4 | 50 | uses "Null" | string in the body |
+| 0x70012b8528 | 0x178 | 1 | creates a model from the tls+0x17e0 cache, Null fallback | body read (batch 155) |
 | 0x70012b86bc | 0x4d4 | 2 | uses ".$(EXT_MOD)" | string in the body |
 | 0x70012b9920 | 0x770 | 16 | uses "stLogoColorTexture" | string in the body |
+| 0x70012ba540 | 0x288 | 1 | one-time guarded lookup of a modelled asset by name | body read (batch 155) |
 | 0x70012bab00 | 0x25c | 7 | uses "Untextured" | string in the body |
 | 0x70012badd0 | 0x210 | 1 | uses "	DG %d  (%s). has %d Drawables " | string in the body |
+| 0x70012bb238 | 0x38 | 5 | uploads skinning matrices then frees when +0x30 nonzero | body read (batch 155) |
+| 0x70012bbe20 | 0xb0 | 2 | case-insensitive search of the +0xd0 name array | body read (batch 155) |
+| 0x70012bbed0 | 0x9c | 6 | second strcasecmp search over the +0xd0/+0xd8 name array | body read (batch 155) |
 | 0x70012bbf6c | 0xb4 | 2 | uses "CollisionType" | string in the body |
+| 0x70012bc130 | 0xd0 | 1 | strcasecmp search then calls f_70012bc020 with the index | body read (batch 155) |
+| 0x70012bc2c0 | 0x200 | 1 | attaches the POSITION_DELTA attribute to the object | body read (batch 155) |
 | 0x70012bc7b0 | 0x310 | 25 | uses "/%s/%sShape%c" | string in the body |
+| 0x70012bcac0 | 0xf8 | 5 | case-insensitive search over the +0xa8/+0xc0 name tables | body read (batch 155) |
 | 0x70012bcbb8 | 0xe8 | 4 | uses "/%s/%sShape" | string in the body |
+| 0x70012bccd0 | 0xac | 3 | case-insensitive search over the +0xc8 name table | body read (batch 155) |
+| 0x70012bcd7c | 0x44 | 5 | builds a bar-name key and returns the matching +0x78 entry | body read (batch 155) |
+| 0x70012bcf0c | 0x28 | 1 | strncpy of a name into +0x4b0 with NUL at +0x3f | body read (batch 155) |
 | 0x70012bcf34 | 0x1b8 | 1 | uses "POSITION" | string in the body |
+| 0x70012bd0ec | 0xe8 | 2 | resolves the POSITION attribute then calls f_70011f8030 | body read (batch 155) |
 | 0x70012bd988 | 0x18 | 2 | uses "POSITION" | string in the body |
 | 0x70012bd9a0 | 0x30 | 2 | uses "POSITION" | string in the body |
 | 0x70012bd9d0 | 0x18 | 1 | uses "NORMAL" | string in the body |
@@ -1184,8 +1577,11 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70012bdcc0 | 0x1d0 | 1 | uses "Model" | string in the body |
 | 0x70012bde90 | 0x120 | 1 | uses "Model" | string in the body |
 | 0x70012be180 | 0x118 | 1 | uses "Drawable Groups in the Model "%s": " | string in the body |
+| 0x70012be298 | 0x158 | 3 | extracts the filename with strrchr('/') and copies it | body read (batch 155) |
+| 0x70012be3f0 | 0x110 | 2 | destroys 0x70-stride material elements stored from +0x178 | body read (batch 155) |
 | 0x70012be500 | 0x500 | 1 | uses "<empty>" | string in the body |
 | 0x70012bf030 | 0x4e0 | 2 | uses "etch and Toss" | string in the body |
+| 0x70012bff70 | 0x190 | 0 | destroys three Method_Broadcaster members and frees this | body read (batch 155) |
 | 0x70012c0100 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70012c0310 | 0x310 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70012c0620 | 0x308 | 1 | uses "Method_Broadcaster" | string in the body |
@@ -1194,8 +1590,12 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70012c1618 | 0x90 | 0 | uses "Model" | string in the body |
 | 0x70012c16a8 | 0xf4 | 0 | uses "Model" | string in the body |
 | 0x70012c19c0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70012c2110 | 0x110 | 3 | sort comparator for two 16-bit-keyed entries using strcasecmp | body read (batch 155) |
+| 0x70012c2220 | 0x150 | 1 | comparator on entry names and 16-bit keys | body read (batch 155) |
+| 0x70012c2370 | 0x170 | 1 | third sort comparator using strcasecmp and a 16-bit key | body read (batch 155) |
 | 0x70012c2da4 | 0x1c | 1 | uses "vector" | string in the body |
 | 0x70012c3080 | 0x20 | 3 | uses "vector" | string in the body |
+| 0x70012c30a0 | 0x160 | 2 | vector assignment: length check, free old, allocate new | body read (batch 155) |
 | 0x70012c3200 | 0x20 | 3 | uses "vector" | string in the body |
 | 0x70012c3428 | 0x14 | 1 | uses "vector" | string in the body |
 | 0x70012c343c | 0x14 | 2 | uses "vector" | string in the body |
@@ -1206,6 +1606,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70012c66f0 | 0x324 | 0 | uses "UseShadowMapReadSubsurfaceSpfx" | string in the body |
 | 0x70012c7700 | 0x7d4 | 2 | uses "LightingProxy Global" | string in the body |
 | 0x70012c7f04 | 0x56c | 1 | uses "$(PLATFORM)/lighting/ExposureWeightingSkyClip" | string in the body |
+| 0x70012c8470 | 0x834 | 1 | one-time initialisation guarded by __cxa_guard_acquire | body read (batch 156) |
 | 0x70012c9440 | 0x11b8 | 2 | uses "LightingProxy milb_locker_room" | string in the body |
 | 0x70012cb3c0 | 0x7d0 | 1 | uses "WorldSkyBounceProxyA" | string in the body |
 | 0x70012cbc70 | 0x800 | 1 | uses "PBRReflectionDirTexture" | string in the body |
@@ -1220,6 +1621,8 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70012d3880 | 0x1130 | 1 | uses "SuperEasyExposure25" | string in the body |
 | 0x70012d4f10 | 0x6c0 | 3 | uses "SubsurfaceTemp" | string in the body |
 | 0x70012d5bd0 | 0x2940 | 27 | uses "HELP! DEMO MODE BROKEN HERE PS4Lighting if m_bTODemoEnabled" | string in the body |
+| 0x70012d8510 | 0xe4 | 6 | loads the handle id from +0x5c/+0x5e and calls SetEnvironmentChanger | body read (batch 156) |
+| 0x70012d8640 | 0xe4 | 1 | loads the +0x18 handle and calls the LightRig helper f_70011e28b0 | body read (batch 156) |
 | 0x70012d9590 | 0x100 | 1 | uses "SkyOnly" | string in the body |
 | 0x70012d9690 | 0x218 | 1 | uses "IDL: NodeAllopcated to 0x%p, index: %d " | string in the body |
 | 0x70012d9900 | 0xe4 | 1 | uses "IDL: deleting node 0x%p, index: %d " | string in the body |
@@ -1238,10 +1641,12 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70012e1880 | 0x150 | 1 | uses "Method_RenderJob" | string in the body |
 | 0x70012e19d0 | 0x940 | 1 | uses "phmoundcolor" | string in the body |
 | 0x70012e2310 | 0x938 | 2 | uses "Reloading player compute shader" | string in the body |
+| 0x70012e2dd8 | 0xb8 | 0 | constructs the Method_Broadcaster subobjects at +0x880/+0x888 | body read (batch 156) |
 | 0x70012e2e90 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70012e30a0 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70012e34dc | 0x90 | 0 | uses "LightingEnvironment" | string in the body |
 | 0x70012e356c | 0xf4 | 0 | uses "LightingEnvironment" | string in the body |
+| 0x70012e39d0 | 0x140 | 2 | rebinds the FluxGroup handle and clears the +0xd0 field | body read (batch 156) |
 | 0x70012e3b10 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x70012e3cc8 | 0xcc | 1 | uses "m_PreFilter" | string in the body |
 | 0x70012e3dcc | 0x27c | 1 | uses "%s_AliasArray" | string in the body |
@@ -1257,11 +1662,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70012f3af4 | 0x1b4 | 47 | uses "SPFX - Dissolve" | string in the body |
 | 0x70012f3ca8 | 0xc0 | 1 | uses "SSCam spfx" | string in the body |
 | 0x70012f3d68 | 0x140 | 2 | uses "SCREENDISSOLVE" | string in the body |
+| 0x70012f3f38 | 0x54 | 9 | packs three bytes and a float for the SPFX fade routine | body read (batch 156) |
 | 0x70012f3f8c | 0x1f8 | 5 | uses "SPFX - Fade" | string in the body |
 | 0x70012f44d0 | 0xb10 | 1 | uses "$(SHADERS)/bank_standard/TextureCopy" | string in the body |
 | 0x70012f4fe0 | 0x110 | 2 | uses ".dds" | string in the body |
 | 0x70012f50f0 | 0x730 | 1 | uses "%s_TEXTURE_COPY_TARGET" | string in the body |
 | 0x70012f73a0 | 0x120 | 5 | uses ".tex" | string in the body |
+| 0x70012f74c0 | 0x300 | 1 | converts a texture to BC1_UNORM_NO_ALPHA using f_7000074c60 | body read (batch 156) |
 | 0x70012f77c0 | 0xa30 | 6 | libwebp code | strings name the library |
 | 0x70012f9030 | 0x6c0 | 2 | ASTC codec code | strings name the library |
 | 0x70012f96f0 | 0x4e0 | 3 | uses ".dds" | string in the body |
@@ -1269,6 +1676,11 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70012f9ea0 | 0x130 | 2 | uses ".png" | string in the body |
 | 0x70012fa8d8 | 0x14 | 1 | uses "vector" | string in the body |
 | 0x70012fa8ec | 0x14 | 2 | uses "vector" | string in the body |
+| 0x70012fa920 | 0x250 | 1 | rebuilds a TEXTURE_COPY_TARGET name string with new and memcpy | body read (batch 157) |
+| 0x70012fbc40 | 0x744 | 1 | resolves BC1_UNORM_NO_ALPHA format and allocates object | body read (batch 157) |
+| 0x70012fc3a0 | 0x744 | 1 | same BC1_UNORM format resolution, tail f_70012fcaf0 | body read (batch 157) |
+| 0x70012fd560 | 0x20 | 1 | computes 1 plus int(log2f(x)) | body read (batch 157) |
+| 0x70012fd580 | 0x288 | 1 | computes powf and builds texture via f_70012fbc20 | body read (batch 157) |
 | 0x70012fd820 | 0x2d0 | 1 | uses "$(SHADERS)/bank_standard/TextureUtil" | string in the body |
 | 0x70012fdfa0 | 0x2d0 | 3 | uses "ClearToLinearValue" | string in the body |
 | 0x70012fe380 | 0x290 | 1 | uses "ResetSpatialVolumeAtomics" | string in the body |
@@ -1281,10 +1693,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70012ff7f0 | 0x2e0 | 1 | uses "Exceeded 65535 dispatch in dimension!" | string in the body |
 | 0x70012ffad0 | 0x2e0 | 1 | uses "Exceeded 65535 dispatch in dimension!" | string in the body |
 | 0x70012ffdb0 | 0x554 | 4 | uses "AliasTemp" | string in the body |
+| 0x70013003b0 | 0x380 | 1 | hash-table insert with __next_prime rehash, sets state 3 | body read (batch 157) |
 | 0x7001300730 | 0xb0 | 0 | uses "TextureCopyFromCubeToRWCube" | string in the body |
 | 0x70013007e0 | 0x90 | 1 | uses "UniformDistributionNode" | string in the body |
 | 0x7001300908 | 0x198 | 1 | uses "Associated Objects" | string in the body |
+| 0x7001300b7c | 0x18c | 1 | JSON value compare then tail f_7001207140 | body read (batch 157) |
 | 0x7001300f80 | 0x4b8 | 0 | uses "[%d]: %.1f, %.1f, %.1f " | string in the body |
+| 0x700130143c | 0x1e4 | 0 | registers Method_Broadcaster handlers f_7001301620 through f_7001301f60 | body read (batch 157) |
 | 0x7001301620 | 0x310 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001301930 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001301b40 | 0x210 | 1 | uses "Method_Broadcaster" | string in the body |
@@ -1295,10 +1710,15 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001302ec0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x70013035b0 | 0x1d4 | 1 | uses "<empty>" | string in the body |
 | 0x7001303810 | 0x440 | 2 | uses "<empty>" | string in the body |
+| 0x7001303e80 | 0x79c | 2 | runs UI lighting-params callback once byte +0xb0 is set | body read (batch 157) |
+| 0x70013047b8 | 0x1a8 | 4 | one-time guarded init of a static, calls f_70013055d4 | body read (batch 157) |
 | 0x7001304e50 | 0x21c | 2 | uses "<empty>" | string in the body |
+| 0x70013055d4 | 0x8c | 1 | constructs FluxClassBroker object and registers it | body read (batch 157) |
 | 0x7001305790 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
 | 0x70013059fc | 0x90 | 0 | uses "RenderHelperManager" | string in the body |
 | 0x7001305a8c | 0xf4 | 0 | uses "RenderHelperManager" | string in the body |
+| 0x7001306300 | 0x380 | 2 | rehashes hash map with __next_prime, rebuilds buckets | body read (batch 157) |
+| 0x7001306680 | 0x380 | 1 | same rehash, rebuilds through f_70013060a0 | body read (batch 157) |
 | 0x7001307000 | 0x20 | 2 | uses "vector" | string in the body |
 | 0x7001307e90 | 0x90 | 2 | uses "ViewProjection" | string in the body |
 | 0x700130cc60 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
@@ -1310,6 +1730,8 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x700130ffc0 | 0x11ac | 1 | uses "<empty>" | string in the body |
 | 0x7001312080 | 0xf70 | 2 | uses "-CollisionTriangles" | string in the body |
 | 0x7001312ff0 | 0x4f4 | 1 | uses "deAllopcated to 0x%p, index: %d " | string in the body |
+| 0x70013134e4 | 0x17c | 2 | deallocates the resource recorded at +0xd08 | body read (batch 157) |
+| 0x7001313660 | 0xd8 | 1 | case-insensitive collision-shape name compare, frees entry | body read (batch 157) |
 | 0x7001313b0c | 0x14 | 1 | uses "vector" | string in the body |
 | 0x7001313c14 | 0x1c | 3 | uses "vector" | string in the body |
 | 0x7001313d40 | 0x14 | 3 | uses "vector" | string in the body |
@@ -1317,8 +1739,27 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001313d68 | 0x18 | 2 | uses "vector" | string in the body |
 | 0x7001313f98 | 0x14 | 2 | uses "vector" | string in the body |
 | 0x70013143f8 | 0x18 | 3 | uses "vector" | string in the body |
+| 0x7001315520 | 0x210 | 1 | case-insensitive string comparison using toupper | body read (batch 157) |
+| 0x7001315730 | 0x200 | 1 | case-insensitive compare of strings at +0x18 | body read (batch 157) |
+| 0x7001315930 | 0x390 | 3 | case-insensitive compare over std::string layout | body read (batch 157) |
+| 0x7001315cc0 | 0x510 | 1 | compares strings with toupper, clears destination | body read (batch 157) |
+| 0x70013161d0 | 0x440 | 1 | case-insensitive compare variant, sets bit 0 of x11 | body read (batch 157) |
+| 0x7001316610 | 0x390 | 1 | compares string arrays via f_70013169a0 and f_7001316bf0 | body read (batch 157) |
+| 0x70013169a0 | 0x250 | 3 | case-insensitive compare helper calling f_7001315930 | body read (batch 157) |
+| 0x7001316bf0 | 0x310 | 2 | wrapper calling f_70013169a0 for case-insensitive compare | body read (batch 157) |
+| 0x7001316f00 | 0x3b0 | 1 | compares strings of length two or more, writes terminator | body read (batch 157) |
+| 0x7001317430 | 0x180 | 1 | compares strings with toupper for length x2 | body read (batch 157) |
+| 0x70013175b0 | 0x1f0 | 1 | string compare writing a 16-bit terminator at x23 | body read (batch 157) |
+| 0x7001318450 | 0x150 | 2 | strcasecmp of record names at offset +0x19 | body read (batch 157) |
+| 0x70013185a0 | 0x140 | 3 | strcasecmp comparing two record names at +0x19 | body read (batch 157) |
+| 0x70013186e0 | 0x210 | 1 | compares arrays of five names with strcasecmp | body read (batch 157) |
+| 0x70013188f0 | 0x100 | 3 | clears a record then compares names via f_70013185a0 | body read (batch 157) |
+| 0x7001318a48 | 0xc0 | 1 | formats text with vsnprintf, stores length at +0xc | body read (batch 157) |
+| 0x7001319670 | 0x81c | 1 | qsort then merges the sorted intervals | body read (batch 157) |
 | 0x700131a2ec | 0x214 | 1 | uses "Null" | string in the body |
 | 0x700131a7c0 | 0x244 | 1 | uses "$(PLATFORM)/stadiums/common/" | string in the body |
+| 0x700131ab20 | 0x730 | 2 | builds geometry using cosf and sinf | body read (batch 157) |
+| 0x700131b250 | 0xcac | 2 | downsamples the marching-cubes volume and submits render state | body read (batch 157) |
 | 0x700131befc | 0x88 | 1 | uses "Null" | string in the body |
 | 0x700131bfe0 | 0x138 | 1 | uses "<empty>" | string in the body |
 | 0x700131c118 | 0x58 | 1 | uses "<empty>" | string in the body |
@@ -1329,12 +1770,14 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x700131d360 | 0xc | 0 | uses "$(PLATFORM)/PRESENTATION/SPresDataHRD.spf" | string in the body |
 | 0x700131d36c | 0x84 | 0 | uses "$(PLATFORM)/PRESENTATION/SPresDataHRD.dbg" | string in the body |
 | 0x700131d724 | 0x828 | 0 | uses "AUTHOR: Ed Brady - DATE: %02d/%02d/%02d " | string in the body |
+| 0x700131e064 | 0x30 | 1 | clears 0x258 bytes at +0x3a8+0x70 and zeroes +0x2cc | body read (batch 158) |
 | 0x700131e460 | 0x1d0 | 1 | uses "REEL_DESCRIPTION" | string in the body |
 | 0x700131e630 | 0x208 | 1 | uses "SECOND ROUND" | string in the body |
 | 0x700131e9c4 | 0x6c | 0 | uses "$(PLATFORM)/PRESENTATION/HRDSitchTree.sit" | string in the body |
 | 0x700131f4e0 | 0x50 | 1 | uses "IS_PLAYER_AVAILABLE" | string in the body |
 | 0x7001320318 | 0xc | 0 | uses "ui\game\Pres\" | string in the body |
 | 0x70013203f8 | 0xdc | 0 | uses "Round %d: %s hit a %d ft home run" | string in the body |
+| 0x70013208e8 | 0xc8 | 1 | concatenates the name at +0x568 into a path buffer | body read (batch 158) |
 | 0x7001321830 | 0x7f0 | 2 | uses "HRD: Current Batter Index [%d]" | string in the body |
 | 0x7001324ed0 | 0x394 | 1 | uses "CUR_BRACKET_INDEX" | string in the body |
 | 0x70013293c0 | 0x280 | 1 | uses "CUR_HR_COUNT" | string in the body |
@@ -1342,8 +1785,10 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001329b10 | 0x68 | 1 | uses "IS_PLAYER_AVAILABLE" | string in the body |
 | 0x7001329d0c | 0x28 | 1 | uses "standings" | string in the body |
 | 0x7001329d90 | 0x610 | 1 | uses "CONTROLLER_SELECT" | string in the body |
+| 0x700132a3a0 | 0x8f8 | 0 | vtable slot 2: emits colour-marked text and UI geometry | body read (batch 158) |
 | 0x700132b270 | 0xe0 | 1 | uses "RECAP_HR_COUNT" | string in the body |
 | 0x700132b350 | 0x4b0 | 1 | uses "Needs %d Home Runs to Win" | string in the body |
+| 0x700132c83c | 0x100 | 0 | builds the CROSS\Movies\%s.%s path from a name | body read (batch 158) |
 | 0x700132c9e4 | 0xf8 | 0 | uses "TeamColorFinal%d" | string in the body |
 | 0x700132cbbc | 0xc | 0 | uses "UITransitionMovie" | string in the body |
 | 0x700132cc04 | 0xc | 0 | uses "UITransitionMovie" | string in the body |
@@ -1353,6 +1798,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x700132edb0 | 0x5f4 | 0 | uses "LeftGroupTop" | string in the body |
 | 0x700132f3a4 | 0x60 | 0 | uses "ACT_SHOW_NOTIFY" | string in the body |
 | 0x700132f430 | 0x5d0 | 0 | uses "ACT_HIDE_NOTIFY" | string in the body |
+| 0x700132fa00 | 0x268 | 1 | sorts entries with qsort after fetching them via f_7001324938 | body read (batch 158) |
 | 0x700132fc68 | 0xfc | 1 | uses "ACT_HIDE_NOTIFY" | string in the body |
 | 0x700132fdc0 | 0x114 | 1 | uses "MUGSHOT" | string in the body |
 | 0x700132fed4 | 0x47c | 1 | uses "Round %d" | string in the body |
@@ -1371,12 +1817,14 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001331b50 | 0x1dc | 1 | uses "OUTS_REMAINING" | string in the body |
 | 0x7001331d2c | 0x3ac | 1 | uses "^c%d^%2d:%02d^c0^" | string in the body |
 | 0x70013326a0 | 0xd8 | 0 | uses "TeamColorFinal" | string in the body |
+| 0x7001332834 | 0xcc | 2 | starts the 1ST ROUND label when flag +0x30 is 0 | body read (batch 158) |
 | 0x7001332900 | 0x3f8 | 2 | uses "1ST ROUND" | string in the body |
 | 0x7001332cf8 | 0x18c | 1 | uses "Are you sure you want to quit?" | string in the body |
 | 0x7001333108 | 0xb8 | 1 | uses "ACT_EXIT" | string in the body |
 | 0x70013331c0 | 0x19c | 1 | uses "1st Round" | string in the body |
 | 0x700133335c | 0x94 | 1 | uses "ACT_EXIT" | string in the body |
 | 0x7001333400 | 0x188 | 1 | uses "ROUND_PLAYERS" | string in the body |
+| 0x7001334178 | 0xcc | 0 | parses an int with atoi and loads the CROSS\Movies path | body read (batch 158) |
 | 0x70013342ec | 0x88 | 0 | uses "Transitions\T%d_Logo_HomeRunDerby_01" | string in the body |
 | 0x7001334468 | 0xc | 0 | uses "UITransitionMovie" | string in the body |
 | 0x70013344b0 | 0xc | 0 | uses "UITransitionMovie" | string in the body |
@@ -1385,13 +1833,18 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001334a18 | 0x18 | 1 | uses "HRDerbyAudio" | string in the body |
 | 0x7001334bb0 | 0x5c | 0 | uses "HRD_FFWD" | string in the body |
 | 0x7001334c0c | 0x30 | 0 | uses "Pause Menu" | string in the body |
+| 0x7001334de0 | 0x318 | 0 | vtable slot 9: copies entries with memcpy and calls two helpers | body read (batch 158) |
+| 0x70013350f8 | 0x16c | 0 | vtable slot 7: copies strings and buffers with strcpy/memcpy/memset | body read (batch 158) |
 | 0x70013353f0 | 0x48 | 1 | uses "HRDCrowdSound" | string in the body |
 | 0x70013354b8 | 0x3f8 | 0 | uses "Audio\CROWD_REACTIONS.mrk" | string in the body |
 | 0x70013358b0 | 0x38 | 0 | uses "Crowd_Stream_CC" | string in the body |
 | 0x7001336f80 | 0x50 | 0 | uses "<SOUND>" | string in the body |
 | 0x70013386f8 | 0x270 | 0 | uses "YELLS" | string in the body |
 | 0x7001338968 | 0x50c | 0 | uses "REACT" | string in the body |
+| 0x7001338e74 | 0x60 | 1 | constructor: initialises +0x548/+0x558 with the (none) default | body read (batch 158) |
 | 0x7001338f30 | 0x48 | 1 | uses "HRD_PA" | string in the body |
+| 0x7001338fc8 | 0x188 | 0 | reloads save data via ReloadSaveData and PA_SAVE.BIN | body read (batch 158) |
+| 0x70013391a0 | 0x124 | 0 | SKAT parameter setup switching on type +0x8, warns if unset | body read (batch 158) |
 | 0x700133ac0c | 0x38 | 0 | uses "Test event" | string in the body |
 | 0x700133aca0 | 0x5c | 1 | uses "HRDerbyMusic" | string in the body |
 | 0x700133b22c | 0x48 | 1 | uses "HRDUniScorer" | string in the body |
@@ -1404,33 +1857,69 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x700133e1e4 | 0x160 | 1 | uses "HRDERBY_STATE_IN_PLAY: state = PRESENTATION" | string in the body |
 | 0x700133e344 | 0xc8 | 1 | uses "HRDERBY_STATE_IN_PLAY: state = NULL" | string in the body |
 | 0x700133f260 | 0x9dc | 0 | uses "MY HRDERBY ROUND IS COMPLETE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! " | string in the body |
+| 0x7001342b70 | 0x70 | 1 | constructs object then calls nn::account::Initialize, TryOpenPreselectedUser, GetUserId | body read (batch 159) |
+| 0x700134331c | 0x70 | 0 | polls nn::oe::GetCurrentFocusState and dispatches dashboard-enter work | body read (batch 159) |
 | 0x700134338c | 0x14 | 2 | uses "vector" | string in the body |
+| 0x70013435e0 | 0x610 | 1 | enumerates nn::hid vibration devices and builds handle list | body read (batch 159) |
+| 0x7001343c60 | 0x370 | 1 | polls nn::hid::GetSupportedNpadStyleSet and maps pad state to input | body read (batch 159) |
+| 0x7001343fd0 | 0x20c | 1 | checks [+0x840] then sends nn::hid::SendVibrationValue | body read (batch 159) |
+| 0x7001344274 | 0x11c | 2 | builds nn::hid::ControllerSupportArg and calls nn::hid::ShowControllerSupport | body read (batch 159) |
+| 0x7001344390 | 0x1fc | 1 | initialises npad and sets supported style set 0x1f or 7 | body read (batch 159) |
+| 0x700134483c | 0x1f0 | 0 | queries nn::hid::GetNpadState and returns id 1 | body read (batch 159) |
+| 0x7001344a34 | 0x1c | 0 | returns bit 0 of nn::hid::GetNpadStyleSet | body read (batch 159) |
+| 0x7001344a50 | 0x1f0 | 0 | queries nn::hid::GetNpadState and returns 4 | body read (batch 159) |
+| 0x7001344c48 | 0x1c | 0 | returns bit 2 of nn::hid::GetNpadStyleSet | body read (batch 159) |
+| 0x7001344c64 | 0x17c | 0 | queries nn::hid::GetNpadState and maps to button 8 or 0x19 | body read (batch 159) |
+| 0x7001344df0 | 0x1c | 0 | returns bit 3 of nn::hid::GetNpadStyleSet | body read (batch 159) |
+| 0x7001344e0c | 0x17c | 0 | queries nn::hid::GetNpadState and maps to button 0x10 or 0x19 | body read (batch 159) |
+| 0x7001344f98 | 0x1c | 0 | returns bit 4 of nn::hid::GetNpadStyleSet | body read (batch 159) |
+| 0x7001344fb4 | 0x1f0 | 0 | queries nn::hid::GetNpadState and returns 2 | body read (batch 159) |
+| 0x70013451ac | 0x1c | 0 | returns bit 1 of nn::hid::GetNpadStyleSet | body read (batch 159) |
 | 0x70013451d0 | 0x14 | 1 | uses "vector" | string in the body |
+| 0x7001345248 | 0x4c | 1 | allocates 0x60-byte touch object and calls nn::hid::InitializeTouchScreen | body read (batch 159) |
+| 0x7001345310 | 0x138 | 0 | reads hid::GetTouchScreenStates and stores touch points | body read (batch 159) |
 | 0x7001345e08 | 0xf4 | 1 | uses "TOUCH: [%d] current=%.2f,%.2f start=%.2f,%.2f CURR=%d PREV=%d " | string in the body |
 | 0x70013460dc | 0xb4 | 0 | uses "Save Data Thread" | string in the body |
+| 0x7001346190 | 0xd0 | 0 | creates thread objects via nn::os::GetCurrentThread and installs handler | body read (batch 159) |
+| 0x7001346280 | 0x110 | 0 | thread shutdown: signals, usleep, destroys mutex, frees object | body read (batch 159) |
 | 0x7001346cd4 | 0x14c | 1 | uses "unknown" | string in the body |
 | 0x700134af00 | 0xd0 | 1 | uses "AnimBlock report:" | string in the body |
+| 0x700134aff0 | 0x1a0 | 1 | sorts an array with qsort using count and comparator | body read (batch 159) |
+| 0x700134b190 | 0x1d0 | 1 | guarded static init comparing LD32[x2] float against 1 | body read (batch 160) |
 | 0x700134b8c0 | 0x3a8 | 3 | uses "ture_V1" | string in the body |
 | 0x700134bc80 | 0x400 | 1 | uses "ture_V1" | string in the body |
 | 0x700134c570 | 0x4d0 | 2 | uses "%d.) " | string in the body |
 | 0x700134cfb8 | 0x1d0 | 1 | uses "rbFS" | string in the body |
 | 0x700134dd04 | 0x194 | 0 | uses "rbFS" | string in the body |
+| 0x700134ff44 | 0x1a4 | 1 | computes sinf-based value then calls f_70013500e8 | body read (batch 160) |
+| 0x7001351540 | 0x108 | 3 | computes sin/cos rotation and calls f_70013ee514 | body read (batch 160) |
 | 0x70013520f4 | 0x2c | 1 | uses "$(PLATFORM)\Animation\AuxiliaryNodes.txt" | string in the body |
+| 0x7001352120 | 0x400 | 1 | parses AuxiliaryNodes text with strtok and atof into an array | body read (batch 160) |
+| 0x7001353bc4 | 0x16c | 1 | guarded one-time initialiser calling f_700134b360 | body read (batch 160) |
+| 0x700135a1b4 | 0x2c | 1 | copies 0x6c0 bytes into +0x1b8+0x2d0 | body read (batch 160) |
+| 0x7001361e30 | 0x170 | 1 | copies an element with memcpy and binary-searches via bsearch | body read (batch 161) |
 | 0x7001361fa0 | 0x20 | 4 | uses "vector" | string in the body |
+| 0x7001363c90 | 0x150 | 1 | guard-protected static init calling f_7001363de0 | body read (batch 161) |
 | 0x7001364bd0 | 0x200 | 2 | uses "rbFS" | string in the body |
+| 0x700136a1f8 | 0x2f8 | 0 | allocator init that warns when initialised twice, tails f_70018b8ad8 | body read (batch 161) |
 | 0x700136ab60 | 0x420 | 1 | uses "batter_anim_set.txt" | string in the body |
 | 0x700136bbc0 | 0x110 | 0 | uses " current buffer is %d bytes, current max size is %d " | string in the body |
+| 0x700136c4c0 | 0x300 | 1 | name copy via strncpy, sets +0x20 to 2, tails f_700136c7d0 | body read (batch 161) |
 | 0x700136d4a0 | 0xc | 0 | uses "BatterStreamer" | string in the body |
 | 0x700136db4c | 0xc | 0 | uses "StackTempPoolClient" | string in the body |
+| 0x700136f3a0 | 0x104 | 1 | clamps the input and computes its acosf | body read (batch 161) |
 | 0x7001375324 | 0x1c | 1 | uses "vector" | string in the body |
 | 0x700137a960 | 0x3f0 | 1 | uses "NS60WXIGQ0ON179Z9X0YPOU29RHZTNHJHMIEK1T9" | string in the body |
 | 0x70013839d0 | 0x344 | 3 | uses "NULL%d" | string in the body |
 | 0x7001383e80 | 0x2a4 | 2 | uses "Kinematics::Update() - UPDATING UNINITIALIZED KINEMATICS - stopped wit" | string in the body |
 | 0x7001385220 | 0xb0 | 4 | uses "Kinematics::UpdateSkeletonOnly() - UPDATING UNINITIALIZED KINEMATICS -" | string in the body |
+| 0x70013852d0 | 0x150 | 2 | loads PS4 Animation AuxiliaryNodes.txt, builds node table | body read (batch 162) |
 | 0x7001385420 | 0xbc | 1 | uses "PS4/Animation/MlbPitchingCore_PATCH.xbn" | string in the body |
+| 0x7001385510 | 0x130 | 1 | sets mode 2 at global+0xde8 and initialises allocator | body read (batch 162) |
 | 0x7001385640 | 0xd0 | 1 | uses "Kinematics::CreateLoadHomeUmpIndexArrayAndAllocators() - already alloc" | string in the body |
 | 0x7001385710 | 0x54 | 1 | uses "Kinematics::SetLoadHomeUmpIndex() - bad home ump index %i >= %i " | string in the body |
 | 0x7001386480 | 0x1b0 | 1 | uses "PS4/Animation/MlbPitchingCore_PATCH.xbn" | string in the body |
+| 0x700138690c | 0xe4 | 3 | loads a pitching animation .xbn file by name | body read (batch 163) |
 | 0x70013869f0 | 0x178 | 1 | uses "PS4/Animation/MlbCrowdCore_PATCH.xbn" | string in the body |
 | 0x7001387350 | 0x10 | 0 | uses "MainCoreAnimsPoolsClient" | string in the body |
 | 0x7001387360 | 0x1bc | 0 | uses "PS4/Animation/MlbMainCore_PROXY.xbn" | string in the body |
@@ -1438,17 +1927,71 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x7001388140 | 0x350 | 1 | uses "PROCESS %s" | string in the body |
 | 0x700138861c | 0x14 | 1 | uses "vector" | string in the body |
 | 0x7001389264 | 0xac | 1 | uses "Kinematics Jobs Thread" | string in the body |
+| 0x7001389310 | 0x200 | 0 | waits on the job flags at +0xe60, yielding the thread | body read (batch 163) |
+| 0x70013897f0 | 0x38 | 2 | spins yielding the thread while byte +0xa80 is set | body read (batch 163) |
+| 0x7001389828 | 0x58 | 1 | stores a value at +0xe88 and signals the condition | body read (batch 163) |
+| 0x7001389880 | 0x48 | 1 | sets the byte flag at +0xe78 and signals the condition | body read (batch 163) |
+| 0x70013898c8 | 0x48 | 1 | sets the byte flag at +0xe80 and signals the condition | body read (batch 163) |
 | 0x7001389990 | 0x2d0 | 0 | uses "KinThreadTrigger" | string in the body |
 | 0x700138b468 | 0x190 | 1 | uses "	ReplayObjHiResRootKey [%.4f] pos:(%f, %f, %f) total: %d  " | string in the body |
 | 0x700138d690 | 0x140 | 1 | uses "### Total size: %d bytes " | string in the body |
 | 0x700139b45c | 0xe4 | 1 | uses "NULL" | string in the body |
+| 0x700139f6f4 | 0x268 | 1 | scales the uint16 at +0x2a by 0.002 then takes sqrtf | body read (batch 164) |
+| 0x700139f95c | 0x268 | 1 | same 0.002 scaling and sqrtf using the uint16 field at +0x48 | body read (batch 164) |
 | 0x700139fe50 | 0x9a0 | 2 | uses "BALLWU1" | string in the body |
+| 0x70013a1260 | 0x230 | 3 | array insert or resize using operator new[] and free | body read (batch 164) |
+| 0x70013a21c0 | 0x700 | 1 | memset plus pool calls rebuild the container at +0x78 | body read (batch 164) |
+| 0x70013a2f60 | 0x144 | 2 | reallocates the buffer at +0x78 unless +0x58 equals 0x28a | body read (batch 164) |
+| 0x70013a5e88 | 0xe8 | 1 | lazily creates a thread and stores it at +0xe20 | body read (batch 164) |
+| 0x70013a5f88 | 0xbc | 1 | allocates 0x178 bytes, memsets it and stores globals | body read (batch 164) |
 | 0x70013a6684 | 0x88 | 4 | uses "ReplayOn " | string in the body |
 | 0x70013a6720 | 0x13c | 2 | uses "ReplayOff " | string in the body |
 | 0x70013a6d50 | 0xf0 | 1 | uses "none" | string in the body |
+| 0x70013a6e40 | 0xe8 | 1 | opens a file: strncpy path then f_70018c66d0 in rbFS mode | body read (batch 164) |
+| 0x70013a7580 | 0x220 | 1 | allocates a 0x48-byte object, registers it, tails f_700134e1bc | body read (batch 164) |
+| 0x70013a81c0 | 0x74 | 2 | allocates the array of x1 elements with operator new[] | body read (batch 164) |
 | 0x70013a8250 | 0x1c0 | 1 | uses "       Our current anim is:%d with %d bones... " | string in the body |
+| 0x70013a8d1c | 0xec | 1 | lazily creates the thread kept at +0xe20 | body read (batch 164) |
+| 0x70013ac3e0 | 0x1c4 | 7 | copies the pose block with memcpy, size x8 times four | body read (batch 164) |
 | 0x70013ad320 | 0xb4 | 2 | uses "KineCore_MT" | string in the body |
+| 0x70013ad67c | 0x24 | 0 | copies a record with stride +0x2c and advances the cursor | body read (batch 164) |
+| 0x70013ad704 | 0x1c | 0 | copies +0x2c bytes from x1+0x8, advancing the cursor | body read (batch 164) |
+| 0x70013ad720 | 0x20 | 0 | copies a record at negative stride from the +0x20 cursor | body read (batch 164) |
+| 0x70013add8c | 0x18 | 0 | copies count times 0x40 bytes from +0x60 to x1+0x8 | body read (batch 164) |
+| 0x70013ae33c | 0x24 | 0 | copies the count(+0x50) times 16 bytes from +0x68 | body read (batch 164) |
+| 0x70013aed70 | 0x1cc | 0 | converts the record table to angles with acosf then sinf | body read (batch 164) |
 | 0x70013af7fc | 0x318 | 2 | uses "m_iTransitionLengthKCT_RS4 = %d " | string in the body |
+| 0x70013b9660 | 0x32a0 | 1 | large 3338-op pose solver using sinf and cosf | body read (batch 165) |
+| 0x70013bfef8 | 0x418 | 1 | builds rotation from angle with sinf/cosf, mode 0xc branch | body read (batch 165) |
+| 0x70013c0310 | 0x690 | 1 | extracts Euler angles from a matrix using atan2f and asinf | body read (batch 165) |
+| 0x70013c0c50 | 0x460 | 1 | builds a rotation from an angle using sinf and cosf | body read (batch 165) |
+| 0x70013c25b0 | 0x4e0 | 2 | computes lengths between 0x60-stride entries using sqrtf | body read (batch 165) |
+| 0x70013c2a90 | 0x83c | 3 | computes joint angle with acosf then rotates via sinf/cosf | body read (batch 165) |
+| 0x70013c6b2c | 0x414 | 1 | computes length with sqrtf then updates the 0x60-stride entry | body read (batch 165) |
+| 0x70013c6ff8 | 0x5a4 | 1 | checks flag byte +0x114 then solves with sqrtf | body read (batch 165) |
+| 0x70013c8d5c | 0x284 | 2 | computes vec3 length with sqrtf against x1+0x220 | body read (batch 165) |
+| 0x70013c8fe0 | 0x294 | 3 | maps index through +0x514 and computes length with sqrtf | body read (batch 165) |
+| 0x70013c9274 | 0x4f0 | 3 | evaluates a joint angle with acosf, sinf and cosf | body read (batch 165) |
+| 0x70013c9764 | 0x1f8 | 2 | computes an angle via asinf and powf | body read (batch 165) |
+| 0x70013c995c | 0x78c | 1 | computes pose angles with acosf/sinf/cosf from +0x240 | body read (batch 165) |
+| 0x70013ca0e8 | 0xac0 | 1 | large angle solver, 678 ops, using acosf and sinf | body read (batch 165) |
+| 0x70013caba8 | 0x3f0 | 2 | normalises direction from +0x1e0 with sqrtf and -0.9375 | body read (batch 165) |
+| 0x70013caf98 | 0x3f0 | 1 | normalises direction from +0x120 with sqrtf and -0.9375 | body read (batch 165) |
+| 0x70013cb800 | 0x4b0 | 2 | computes an angle with acosf then tails f_70013bd564 | body read (batch 165) |
+| 0x70013cbcb0 | 0x358 | 1 | applies a 1e-6 epsilon with acosf, tails f_70013bd564 | body read (batch 165) |
+| 0x70013cebb0 | 0xa14 | 1 | large record builder using sqrtf and six helpers | body read (batch 165) |
+| 0x70013d09a0 | 0x1d0 | 1 | computes length with sqrtf from +0x930/+0x938 | body read (batch 165) |
+| 0x70013d496c | 0x48c | 1 | checks joint code >= 2 then solves with sqrtf | body read (batch 165) |
+| 0x70013d53cc | 0x15e8 | 1 | big joint solver, 1340 ops, using sqrtf | body read (batch 165) |
+| 0x70013d69b4 | 0x404 | 1 | computes an angle via acosf and sqrtf for the joint entry | body read (batch 165) |
+| 0x70013d6db8 | 0x670 | 1 | solves joint rotation with acosf, sinf and cosf | body read (batch 165) |
+| 0x70013d7428 | 0x558 | 1 | computes an angle with acosf/sinf/cosf, stores at +0x8 | body read (batch 165) |
+| 0x70013d9eec | 0xed4 | 1 | IK solver with sqrtf calling f_70013dadc0 | body read (batch 165) |
+| 0x70013daf70 | 0x1b8 | 1 | resolves joint entry from +0x15f8 and normalises with sqrtf | body read (batch 165) |
+| 0x70013dbd20 | 0x9d4 | 1 | solves with asinf, sinf and cosf plus sqrtf | body read (batch 165) |
+| 0x70013dc7f8 | 0xa10 | 1 | pose solver using six helpers and sqrtf | body read (batch 165) |
+| 0x70013dd770 | 0xa20 | 1 | final-stage solver, 620 ops, with sqrtf | body read (batch 165) |
+| 0x70013de420 | 0x3f0 | 1 | computes a joint transform with sqrtf then tails f_70013bcefc | body read (batch 165) |
 | 0x70013de9c0 | 0x1a0 | 1 | uses "Unable to allocate memory for attribute '%s' in element %s!" | string in the body |
 | 0x70013deb60 | 0x980 | 1 | uses "Expected > but got '%c' instead for element <%s/>!" | string in the body |
 | 0x70013df510 | 0x2f0 | 2 | uses "Bad control character 0x%02x not allowed by XML standard!" | string in the body |
@@ -1457,7 +2000,10 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 1,456 car
 | 0x70013e0490 | 0x190 | 3 | uses "Unable to expand string buffer to %d bytes!" | string in the body |
 | 0x70013e0620 | 0x460 | 2 | uses "Expected '>' after '%c' for element %s, but got '%c'!" | string in the body |
 | 0x70013e12b0 | 0xd0 | 7 | mini-XML code | strings name the library |
+| 0x70013e16b0 | 0x40 | 4 | duplicates a string with strlen, alloc and strcpy | body read (batch 166) |
+| 0x70013e16f0 | 0xd0 | 1 | formats text with vsnprintf into 0x100 buffer then duplicates it | body read (batch 166) |
 | 0x70013ec618 | 0x13c | 1 | uses "    MAGS: (%5.3f, %5.3f, %5.3f, %5.3f) " | string in the body |
+| 0x70013f3190 | 0x29c | 1 | grows a vector: allocates, copies elements, frees old | body read (batch 166) |
 | 0x70013f342c | 0x14 | 1 | uses "vector" | string in the body |
 | 0x70013f526c | 0x780 | 1 | uses "Right elbow twisting too much" | string in the body |
 | 0x70013f6030 | 0xe38 | 3 | uses "batting_ik.pose" | string in the body |
@@ -1469,7 +2015,7 @@ These functions have no string and no symbol. The shape is read from the generat
 
 | Shape | Count | Meaning |
 |---|---|---|
-| unknown | 9129 | no simple shape; counted with its caller only |
+| unknown | 8583 | no simple shape; counted with its caller only |
 | tailcall | 562 | tail-calls another function |
 | setter | 488 | writes a field |
 | dispatch | 378 | calls through a table |

@@ -46,7 +46,7 @@ the region pages holds one note per address range of `main` (A to F, with the `s
 
 ## Subsystem guide
 
-| Area | What it is |
+| Area | Purpose |
 |---|---|
 | `runtime/core` | Generic Switch-OS host: CPU state, memory, kernel services, audio, filesystem |
 | `runtime/gfx` | NVN-to-Vulkan graphics layer, shader handling, textures, upscalers, UI |

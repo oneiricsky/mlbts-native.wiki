@@ -966,4 +966,4 @@ No class schema in this save (empty or not yet written).
 | D_FRANOPTIONS | RENEWABLES | 1 | 1x1 |
 | D_ORTCOUNTERS | ORT_COUNTERS | 0 | 238x238 |
 
-The Type column is the first of the five u16 in a field's descriptor; the remaining values (shown as Dims) are not decoded yet. The class and field names are exact; their types and meaning still need the serializer code.
+The five u16 in a field descriptor read as **[ordinal, type, dim1, dim2, 0]**: the first is the field's position in its class (a clean 0..n-1 in 33 of the 35 classes), the second takes the values 1, 2, 3, 4 and 8 (an element class, not yet tied to a C++ type), the next two are dimensions (1x1 for a scalar, 16x16 for a string, 238x238 for the ORT_COUNTERS array), and the last is always 0. That is measured, not guessed. The value block lengths are measured too (D_CSTM_SETTINGS 19, D_USER_SETTINGS 237, D_FRANOPTIONS 31, D_ORTCOUNTERS 238 bytes), but a simple size model from type and dimensions does not predict them yet, so the type column stays raw and value editing stays unimplemented.

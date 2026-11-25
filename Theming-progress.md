@@ -1,6 +1,6 @@
 The home page's aspect chart groups a function by the theme of its 256 KB window. Read against a function's own body, that window label is right about 37.5% of the time — it describes an area, not a function. This page follows the attempt to label functions one by one, with evidence and abstention, and records how far it has got.
 
-![Theme labels accepted](theming-bdf0d690.svg)
+![Theme labels accepted]({{theming.svg}})
 
 The method is two independent reads of the same dossier, a machine check of the evidence each one quotes, and a third read when they disagree. A label is accepted only when the two readers name the same aspect **and** each one's evidence checks out. Everything else is left unlabelled with a reason. The reader instructions and the checking rules are in `tools/theme_prompt.md` and `tools/theme_adjudicate.py` in the repo; the numbers below come from `tools/data/theming-pilot.json`.
 
@@ -31,21 +31,25 @@ The window theme is never accepted as evidence. A label that only repeats the wi
 
 ## Continuation batches
 
-Two Terra readers independently reviewed each function in both batches. A third Terra reader reviewed the four
-disagreements without seeing the earlier votes and resolved three.
+Two Terra readers independently reviewed each function. A third reader saw the dossiers for disagreements without
+seeing the earlier votes. Later batches prioritized functions with specific strings in their own body or in their
+vtable siblings.
 
 | Selection | Reviewed | Accepted | Abstained |
 |---|---:|---:|---:|
-| Functions spaced across `main` | 24 | 1 strong | 23 |
-| Small vtable methods with class evidence | 16 | 5 strong, 1 medium | 10 |
-| Total | 40 | 7 | 33 |
+| Functions spaced across `main` | 24 | 1 | 23 |
+| Functions with rare strings | 78 | 36 | 42 |
+| Small vtable methods with class evidence | 94 | 38 | 56 |
+| Total | 196 | 75 | 121 |
+
+Of the 75 accepted labels, 72 have strong evidence and three have medium evidence.
 
 ## Accepted labels by aspect
 
-![Aspects measured per function](theming-aspects-e8caaa0c.svg)
+![Aspects measured per function]({{theming-aspects.svg}})
 
-The chart includes 99 distinct accepted labels across the original sample (80), the vtable and control experiment
-(12), and the continuation (7).
+The chart includes 167 distinct accepted labels across the original sample (80), the vtable and control experiment
+(12), and the continuation (75).
 
 ## The hand audit
 

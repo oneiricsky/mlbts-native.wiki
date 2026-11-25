@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700" role="img" aria-label="">
+<title>Functions by aspect of the game</title>
+<desc>. Grouped by the theme the region pages give each 256 KB window.
+ 35,990 of 135,060 functions.</desc>
+<style>
+  .bg { fill: var(--bg); }
+  .card { fill: none; stroke: var(--border); stroke-width: 1; }
+  .f1 { fill: var(--fg); }
+  .f2 { fill: var(--fg2); }
+  .grid { stroke: var(--border); stroke-width: 1; }
+  .c { fill: var(--c); } .i { fill: var(--i); } .h { fill: var(--h); }
+  .n { fill: var(--n); } .q { fill: var(--q); }
+  .read { fill: var(--read); } .unread { fill: var(--unread); }
+  .bar { fill: var(--accent); }
+  .track { fill: var(--track); }
+  .onbar { fill: var(--onbar); }
+  text { font-family: ui-sans-serif, "Segoe UI", system-ui, Arial, sans-serif; }
+  :root { color-scheme: dark; --bg:#0d1117; --fg:#e6edf3; --fg2:#9aa4af; --border:#30363d; --accent:#6f9bd6; --onbar:#0d1117; --track:#21262d; --c:#3fa172; --i:#6f9bd6; --h:#c9a071; --read:#c9d1d9; --unread:#21262d; --n:#9aa4af; --q:#b083d0; }
+</style>
+<rect class="bg" x="0.5" y="0.5" width="999" height="699" rx="8"/>
+<rect class="card" x="0.5" y="0.5" width="999" height="699" rx="8"/>
+<text x="210" y="28" font-size="16" font-weight="600" class="f1">Functions by aspect of the game</text>
+<text x="210" y="47" font-size="11" class="f2">Grouped by the theme the region pages give each 256 KB window.
+ 35,990 of 135,060 functions.</text>
+<text x="198" y="82" font-size="11" class="f1" text-anchor="end">Map coverage</text>
+<rect x="210" y="70" width="600" height="16" rx="3" class="track"/>
+<rect x="210" y="70" width="159.9" height="16" rx="3" class="bar"/>
+<text x="362.9" y="82" font-size="10" class="onbar" text-anchor="end">26.6% themed</text>
+<text x="377.9" y="82" font-size="10" class="f2">No theme yet: 73.4%</text>
+<line class="grid" x1="210.0" y1="144" x2="210.0" y2="668"/>
+<text x="210.0" y="138" font-size="9" class="f2" text-anchor="middle">0%</text>
+<line class="grid" x1="360.0" y1="144" x2="360.0" y2="668"/>
+<text x="360.0" y="138" font-size="9" class="f2" text-anchor="middle">25%</text>
+<line class="grid" x1="510.0" y1="144" x2="510.0" y2="668"/>
+<text x="510.0" y="138" font-size="9" class="f2" text-anchor="middle">50%</text>
+<line class="grid" x1="660.0" y1="144" x2="660.0" y2="668"/>
+<text x="660.0" y="138" font-size="9" class="f2" text-anchor="middle">75%</text>
+<line class="grid" x1="810.0" y1="144" x2="810.0" y2="668"/>
+<text x="810.0" y="138" font-size="9" class="f2" text-anchor="middle">100%</text>
+<text x="198" y="165" font-size="11" class="f1" text-anchor="end">Online and Diamond Dynasty</text>
+<rect x="210" y="153" width="600" height="16" rx="3" class="track"/>
+<rect x="210" y="153" width="186.5" height="16" rx="3" class="bar"/>
+<text x="389.5" y="165" font-size="10" class="onbar" text-anchor="end">31.1%</text>
+<text x="820" y="165" font-size="10" class="f2">11,189 functions</text>
+<text x="198" y="203" font-size="11" class="f1" text-anchor="end">Franchise, league and roster</text>
+<rect x="210" y="191" width="600" height="16" rx="3" class="track"/>
+<rect x="210" y="191" width="71.5" height="16" rx="3" class="bar"/>
+<text x="274.5" y="203" font-size="10" class="onbar" text-anchor="end">11.9%</text>
+<text x="820" y="203" font-size="10" class="f2">4,290 functions</text>
+<text x="198" y="241" font-size="11" class="f1" text-anchor="end">Data and serialization</text>
+<rect x="210" y="229" width="600" height="16" rx="3" class="track"/>
+<rect x="210" y="229" width="55.8" height="16" rx="3" class="bar"/>
+<text x="258.8" y="241" font-size="10" class="onbar" text-anchor="end">9.3%</text>
+<text x="820" y="241" font-size="10" class="f2">3,345 functions</text>
+<text x="198" y="279" font-size="11" class="f1" text-anchor="end">Menus and UI</text>
+<rect x="210" y="267" width="600" height="16" rx="3" class="track"/>
+<rect x="210" y="267" width="53.0" height="16" rx="3" class="bar"/>
+<text x="256.0" y="279" font-size="10" class="onbar" text-anchor="end">8.8%</text>
+<text x="820" y="279" font-size="10" class="f2">3,181 functions</text>
+<text x="198" y="317" font-size="11" class="f1" text-anchor="end">Graphics and textures</text>
+<rect x="210" y="305" width="600" height="16" rx="3" class="track"/>
+<rect x="210" y="305" width="41.4" height="16" rx="3" class="bar"/>
+<text x="258.4" y="317" font-size="10" class="f2">6.9%</text>
+<text x="820" y="317" font-size="10" class="f2">2,482 functions</text>
+<text x="198" y="355" font-size="11" class="f1" text-anchor="end">Road to the Show</text>
+<rect x="210" y="343" width="600" height="16" rx="3" class="track"/>
+<rect x="210" y="343" width="37.9" height="16" rx="3" class="bar"/>
+<text x="254.9" y="355" font-size="10" class="f2">6.3%</text>
+<text x="820" y="355" font-size="10" class="f2">2,276 functions</text>
+<text x="198" y="393" font-size="11" class="f1" text-anchor="end">Presentation and animation</text>
+<rect x="210" y="381" width="600" height="16" rx="3" class="track"/>
+<rect x="210" y="381" width="31.4" height="16" rx="3" class="bar"/>
+<text x="248.4" y="393" font-size="10" class="f2">5.2%</text>
+<text x="820" y="393" font-size="10" class="f2">1,881 functions</text>
+<text x="198" y="431" font-size="11" class="f1" text-anchor="end">Gameplay: pitching</text>
+<rect x="210" y="419" width="600" height="16" rx="3" class="track"/>
+<rect x="210" y="419" width="24.6" height="16" rx="3" class="bar"/>
+<text x="241.6" y="431" font-size="10" class="f2">4.1%</text>
+<text x="820" y="431" font-size="10" class="f2">1,476 functions</text>
+<text x="198" y="469" font-size="11" class="f1" text-anchor="end">Gameplay: fielding</text>
+<rect x="210" y="457" width="600" height="16" rx="3" class="track"/>
+<rect x="210" y="457" width="24.3" height="16" rx="3" class="bar"/>
+<text x="241.3" y="469" font-size="10" class="f2">4.0%</text>
+<text x="820" y="469" font-size="10" class="f2">1,455 functions</text>
+<text x="198" y="507" font-size="11" class="f1" text-anchor="end">Stats and records</text>
+<rect x="210" y="495" width="600" height="16" rx="3" class="track"/>
+<rect x="210" y="495" width="21.9" height="16" rx="3" class="bar"/>
+<text x="238.9" y="507" font-size="10" class="f2">3.6%</text>
+<text x="820" y="507" font-size="10" class="f2">1,311 functions</text>
+<text x="198" y="545" font-size="11" class="f1" text-anchor="end">Gameplay: baserunning</text>
+<rect x="210" y="533" width="600" height="16" rx="3" class="track"/>
+<rect x="210" y="533" width="19.7" height="16" rx="3" class="bar"/>
+<text x="236.7" y="545" font-size="10" class="f2">3.3%</text>
+<text x="820" y="545" font-size="10" class="f2">1,182 functions</text>
+<text x="198" y="583" font-size="11" class="f1" text-anchor="end">Audio</text>
+<rect x="210" y="571" width="600" height="16" rx="3" class="track"/>
+<rect x="210" y="571" width="17.0" height="16" rx="3" class="bar"/>
+<text x="234.0" y="583" font-size="10" class="f2">2.8%</text>
+<text x="820" y="583" font-size="10" class="f2">1,019 functions</text>
+<text x="198" y="621" font-size="11" class="f1" text-anchor="end">Gameplay: batting</text>
+<rect x="210" y="609" width="600" height="16" rx="3" class="track"/>
+<rect x="210" y="609" width="8.2" height="16" rx="3" class="bar"/>
+<text x="225.2" y="621" font-size="10" class="f2">1.4%</text>
+<text x="820" y="621" font-size="10" class="f2">490 functions</text>
+<text x="198" y="659" font-size="11" class="f1" text-anchor="end">Gameplay: in-play</text>
+<rect x="210" y="647" width="600" height="16" rx="3" class="track"/>
+<rect x="210" y="647" width="6.9" height="16" rx="3" class="bar"/>
+<text x="223.9" y="659" font-size="10" class="f2">1.1%</text>
+<text x="820" y="659" font-size="10" class="f2">413 functions</text>
+</svg>

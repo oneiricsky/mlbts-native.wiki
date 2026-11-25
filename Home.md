@@ -33,10 +33,10 @@ Throughout the wiki, functions are tagged with the following letters to indicate
 
 ## How far the theme labels have got
 
-![Theme labels accepted](theming-15342e55.svg)
+![Theme labels accepted](theming-4c27fdae.svg)
 
-Two independent reads and an evidence check have yielded 167 individual function labels so far. The continuation
-accepted 75 labels across 196 functions. See the accepted labels by aspect and the evidence rules on
+Two independent reads and an evidence check have yielded 252 individual function labels so far. The continuation
+accepted 160 labels across 388 functions. See the accepted labels by aspect and the evidence rules on
 [Theming progress](Theming-progress).
 
 ## Table of Contents

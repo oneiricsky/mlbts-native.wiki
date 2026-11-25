@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="546" viewBox="0 0 1000 546" role="img" aria-label="Accepted theme labels by aspect of the game, measured per function">
+<title>Aspects measured per function</title>
+<desc>Accepted theme labels by aspect of the game, measured per function. 99 accepted labels across the pilot, vtable experiment and continuation.</desc>
+<style>
+  .bg { fill: var(--bg); }
+  .card { fill: none; stroke: var(--border); stroke-width: 1; }
+  .f1 { fill: var(--fg); }
+  .f2 { fill: var(--fg2); }
+  .grid { stroke: var(--border); stroke-width: 1; }
+  .c { fill: var(--c); } .i { fill: var(--i); } .h { fill: var(--h); }
+  .n { fill: var(--n); } .q { fill: var(--q); }
+  .read { fill: var(--read); } .unread { fill: var(--unread); }
+  .bar { fill: var(--accent); }
+  .track { fill: var(--track); }
+  .onbar { fill: var(--onbar); }
+  text { font-family: ui-sans-serif, "Segoe UI", system-ui, Arial, sans-serif; }
+  :root { color-scheme: dark; --bg:#0d1117; --fg:#e6edf3; --fg2:#9aa4af; --border:#30363d; --accent:#6f9bd6; --onbar:#0d1117; --track:#21262d; --c:#3fa172; --i:#6f9bd6; --h:#c9a071; --read:#c9d1d9; --unread:#21262d; --n:#9aa4af; --q:#b083d0; }
+</style>
+<rect class="bg" x="0.5" y="0.5" width="999" height="545" rx="8"/>
+<rect class="card" x="0.5" y="0.5" width="999" height="545" rx="8"/>
+<text x="210" y="28" font-size="16" font-weight="600" class="f1">Aspects measured per function</text>
+<text x="210" y="47" font-size="11" class="f2">99 accepted labels across the pilot, vtable experiment and continuation.</text>
+<text x="210" y="62" font-size="11" class="f2">Each label applies to one function and is backed by evidence from its body or class.</text>
+<line class="grid" x1="210.0" y1="120" x2="210.0" y2="520"/>
+<text x="210.0" y="114" font-size="9" class="f2" text-anchor="middle">0%</text>
+<line class="grid" x1="360.0" y1="120" x2="360.0" y2="520"/>
+<text x="360.0" y="114" font-size="9" class="f2" text-anchor="middle">25%</text>
+<line class="grid" x1="510.0" y1="120" x2="510.0" y2="520"/>
+<text x="510.0" y="114" font-size="9" class="f2" text-anchor="middle">50%</text>
+<line class="grid" x1="660.0" y1="120" x2="660.0" y2="520"/>
+<text x="660.0" y="114" font-size="9" class="f2" text-anchor="middle">75%</text>
+<line class="grid" x1="810.0" y1="120" x2="810.0" y2="520"/>
+<text x="810.0" y="114" font-size="9" class="f2" text-anchor="middle">100%</text>
+<text x="198" y="140" font-size="11" class="f1" text-anchor="end">Online and Diamond Dynasty</text>
+<rect x="210" y="128" width="600" height="15" rx="3" class="track"/>
+<rect x="210" y="128" width="145.5" height="15" rx="3" class="bar"/>
+<text x="348.5" y="140" font-size="10" class="onbar" text-anchor="end">24%</text>
+<text x="820" y="140" font-size="10" class="f2">24</text>
+<text x="198" y="172" font-size="11" class="f1" text-anchor="end">Menus and UI</text>
+<rect x="210" y="160" width="600" height="15" rx="3" class="track"/>
+<rect x="210" y="160" width="127.3" height="15" rx="3" class="bar"/>
+<text x="330.3" y="172" font-size="10" class="onbar" text-anchor="end">21%</text>
+<text x="820" y="172" font-size="10" class="f2">21</text>
+<text x="198" y="204" font-size="11" class="f1" text-anchor="end">Data and serialization</text>
+<rect x="210" y="192" width="600" height="15" rx="3" class="track"/>
+<rect x="210" y="192" width="103.0" height="15" rx="3" class="bar"/>
+<text x="306.0" y="204" font-size="10" class="onbar" text-anchor="end">17%</text>
+<text x="820" y="204" font-size="10" class="f2">17</text>
+<text x="198" y="236" font-size="11" class="f1" text-anchor="end">Franchise, league and roster</text>
+<rect x="210" y="224" width="600" height="15" rx="3" class="track"/>
+<rect x="210" y="224" width="48.5" height="15" rx="3" class="bar"/>
+<text x="251.5" y="236" font-size="10" class="onbar" text-anchor="end">8%</text>
+<text x="820" y="236" font-size="10" class="f2">8</text>
+<text x="198" y="268" font-size="11" class="f1" text-anchor="end">Graphics and textures</text>
+<rect x="210" y="256" width="600" height="15" rx="3" class="track"/>
+<rect x="210" y="256" width="42.4" height="15" rx="3" class="bar"/>
+<text x="245.4" y="268" font-size="10" class="onbar" text-anchor="end">7%</text>
+<text x="820" y="268" font-size="10" class="f2">7</text>
+<text x="198" y="300" font-size="11" class="f1" text-anchor="end">Road to the Show</text>
+<rect x="210" y="288" width="600" height="15" rx="3" class="track"/>
+<rect x="210" y="288" width="36.4" height="15" rx="3" class="bar"/>
+<text x="253.4" y="300" font-size="10" class="f2">6%</text>
+<text x="820" y="300" font-size="10" class="f2">6</text>
+<text x="198" y="332" font-size="11" class="f1" text-anchor="end">Audio</text>
+<rect x="210" y="320" width="600" height="15" rx="3" class="track"/>
+<rect x="210" y="320" width="30.3" height="15" rx="3" class="bar"/>
+<text x="247.3" y="332" font-size="10" class="f2">5%</text>
+<text x="820" y="332" font-size="10" class="f2">5</text>
+<text x="198" y="364" font-size="11" class="f1" text-anchor="end">Presentation and animation</text>
+<rect x="210" y="352" width="600" height="15" rx="3" class="track"/>
+<rect x="210" y="352" width="24.2" height="15" rx="3" class="bar"/>
+<text x="241.2" y="364" font-size="10" class="f2">4%</text>
+<text x="820" y="364" font-size="10" class="f2">4</text>
+<text x="198" y="396" font-size="11" class="f1" text-anchor="end">Stats and records</text>
+<rect x="210" y="384" width="600" height="15" rx="3" class="track"/>
+<rect x="210" y="384" width="12.1" height="15" rx="3" class="bar"/>
+<text x="229.1" y="396" font-size="10" class="f2">2%</text>
+<text x="820" y="396" font-size="10" class="f2">2</text>
+<text x="198" y="428" font-size="11" class="f1" text-anchor="end">Gameplay: in-play</text>
+<rect x="210" y="416" width="600" height="15" rx="3" class="track"/>
+<rect x="210" y="416" width="12.1" height="15" rx="3" class="bar"/>
+<text x="229.1" y="428" font-size="10" class="f2">2%</text>
+<text x="820" y="428" font-size="10" class="f2">2</text>
+<text x="198" y="460" font-size="11" class="f1" text-anchor="end">Gameplay: fielding</text>
+<rect x="210" y="448" width="600" height="15" rx="3" class="track"/>
+<rect x="210" y="448" width="12.1" height="15" rx="3" class="bar"/>
+<text x="229.1" y="460" font-size="10" class="f2">2%</text>
+<text x="820" y="460" font-size="10" class="f2">2</text>
+<text x="198" y="492" font-size="11" class="f1" text-anchor="end">Gameplay: batting</text>
+<rect x="210" y="480" width="600" height="15" rx="3" class="track"/>
+<rect x="210" y="480" width="6.1" height="15" rx="3" class="bar"/>
+<text x="223.1" y="492" font-size="10" class="f2">1%</text>
+<text x="820" y="492" font-size="10" class="f2">1</text>
+</svg>

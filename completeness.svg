@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="488" viewBox="0 0 1000 488" role="img" aria-label="Function map coverage by region">
 <title>Function map coverage</title>
-<desc>Function map coverage by region. upper bar: evidence behind the role (C string or symbol, I code shape, H neighbours).</desc>
+<desc>Function map coverage by region. Top bar: evidence behind each role (C string or symbol, I code shape, H neighbours).</desc>
 <style>
   .bg { fill: var(--bg); }
   .card { fill: none; stroke: var(--border); stroke-width: 1; }
@@ -18,8 +18,8 @@
 <rect class="bg" x="0.5" y="0.5" width="999" height="487" rx="8"/>
 <rect class="card" x="0.5" y="0.5" width="999" height="487" rx="8"/>
 <text x="210" y="28" font-size="16" font-weight="600" class="f1">Function map coverage</text>
-<text x="210" y="47" font-size="11" class="f2">upper bar: evidence behind the role (C string or symbol, I code shape, H neighbours).</text>
-<text x="210" y="62" font-size="11" class="f2">lower bar: body read.</text>
+<text x="210" y="47" font-size="11" class="f2">Top bar: evidence behind each role (C string or symbol, I code shape, H neighbours).</text>
+<text x="210" y="62" font-size="11" class="f2">Bottom bar: bodies that were read.</text>
 <line class="grid" x1="210.0" y1="86" x2="210.0" y2="454"/>
 <text x="210.0" y="80" font-size="9" class="f2" text-anchor="middle">0%</text>
 <line class="grid" x1="360.0" y1="86" x2="360.0" y2="454"/>
@@ -37,8 +37,8 @@
 <rect x="806.1" y="96" width="3.9" height="15" rx="3" class="h"/>
 <rect x="210.0" y="116" width="351.4" height="6" rx="3" class="read"/>
 <rect x="561.4" y="116" width="248.6" height="6" rx="3" class="unread"/>
-<text x="822" y="108" font-size="10" class="f2">C 18%   I 82%   H 1%</text>
-<text x="822" y="122" font-size="10" class="f2">read 59%</text>
+<text x="822" y="108" font-size="10" class="f2">C 18% · I 82% · H 1%</text>
+<text x="822" y="122" font-size="10" class="f2">bodies read 59%</text>
 <text x="10" y="159" font-size="12" font-weight="600" class="f1">Region B</text>
 <text x="10" y="174" font-size="10" class="f2">21,726 functions</text>
 <rect x="210.0" y="146" width="128.8" height="15" rx="3" class="c"/>
@@ -46,8 +46,8 @@
 <rect x="806.6" y="146" width="3.4" height="15" rx="3" class="h"/>
 <rect x="210.0" y="166" width="310.0" height="6" rx="3" class="read"/>
 <rect x="520.0" y="166" width="290.0" height="6" rx="3" class="unread"/>
-<text x="822" y="158" font-size="10" class="f2">C 21%   I 78%   H 1%</text>
-<text x="822" y="172" font-size="10" class="f2">read 52%</text>
+<text x="822" y="158" font-size="10" class="f2">C 21% · I 78% · H 1%</text>
+<text x="822" y="172" font-size="10" class="f2">bodies read 52%</text>
 <text x="10" y="209" font-size="12" font-weight="600" class="f1">Region C</text>
 <text x="10" y="224" font-size="10" class="f2">13,145 functions</text>
 <rect x="210.0" y="196" width="122.0" height="15" rx="3" class="c"/>
@@ -55,8 +55,8 @@
 <rect x="808.2" y="196" width="1.8" height="15" rx="3" class="h"/>
 <rect x="210.0" y="216" width="276.5" height="6" rx="3" class="read"/>
 <rect x="486.5" y="216" width="323.5" height="6" rx="3" class="unread"/>
-<text x="822" y="208" font-size="10" class="f2">C 20%   I 79%   H 0%</text>
-<text x="822" y="222" font-size="10" class="f2">read 46%</text>
+<text x="822" y="208" font-size="10" class="f2">C 20% · I 79% · H 0%</text>
+<text x="822" y="222" font-size="10" class="f2">bodies read 46%</text>
 <text x="10" y="259" font-size="12" font-weight="600" class="f1">Region D</text>
 <text x="10" y="274" font-size="10" class="f2">12,893 functions</text>
 <rect x="210.0" y="246" width="93.2" height="15" rx="3" class="c"/>
@@ -64,8 +64,8 @@
 <rect x="808.2" y="246" width="1.8" height="15" rx="3" class="h"/>
 <rect x="210.0" y="266" width="364.6" height="6" rx="3" class="read"/>
 <rect x="574.6" y="266" width="235.4" height="6" rx="3" class="unread"/>
-<text x="822" y="258" font-size="10" class="f2">C 16%   I 84%   H 0%</text>
-<text x="822" y="272" font-size="10" class="f2">read 61%</text>
+<text x="822" y="258" font-size="10" class="f2">C 16% · I 84% · H 0%</text>
+<text x="822" y="272" font-size="10" class="f2">bodies read 61%</text>
 <text x="10" y="309" font-size="12" font-weight="600" class="f1">Region E</text>
 <text x="10" y="324" font-size="10" class="f2">17,451 functions</text>
 <rect x="210.0" y="296" width="96.3" height="15" rx="3" class="c"/>
@@ -73,8 +73,8 @@
 <rect x="809.3" y="296" width="0.7" height="15" rx="3" class="h"/>
 <rect x="210.0" y="316" width="252.6" height="6" rx="3" class="read"/>
 <rect x="462.6" y="316" width="347.4" height="6" rx="3" class="unread"/>
-<text x="822" y="308" font-size="10" class="f2">C 16%   I 84%   H 0%</text>
-<text x="822" y="322" font-size="10" class="f2">read 42%</text>
+<text x="822" y="308" font-size="10" class="f2">C 16% · I 84% · H 0%</text>
+<text x="822" y="322" font-size="10" class="f2">bodies read 42%</text>
 <text x="10" y="359" font-size="12" font-weight="600" class="f1">Region F</text>
 <text x="10" y="374" font-size="10" class="f2">14,539 functions</text>
 <rect x="210.0" y="346" width="138.5" height="15" rx="3" class="c"/>
@@ -82,16 +82,16 @@
 <rect x="809.4" y="346" width="0.6" height="15" rx="3" class="h"/>
 <rect x="210.0" y="366" width="244.4" height="6" rx="3" class="read"/>
 <rect x="454.4" y="366" width="355.6" height="6" rx="3" class="unread"/>
-<text x="822" y="358" font-size="10" class="f2">C 23%   I 77%   H 0%</text>
-<text x="822" y="372" font-size="10" class="f2">read 41%</text>
+<text x="822" y="358" font-size="10" class="f2">C 23% · I 77% · H 0%</text>
+<text x="822" y="372" font-size="10" class="f2">bodies read 41%</text>
 <text x="10" y="409" font-size="12" font-weight="600" class="f1">sdk</text>
 <text x="10" y="424" font-size="10" class="f2">40,069 functions</text>
 <rect x="210.0" y="396" width="384.2" height="15" rx="3" class="c"/>
 <rect x="594.2" y="396" width="130.1" height="15" rx="3" class="i"/>
 <rect x="724.3" y="396" width="85.7" height="15" rx="3" class="h"/>
 <rect x="210.0" y="416" width="600.0" height="6" rx="3" class="unread"/>
-<text x="822" y="408" font-size="10" class="f2">C 64%   I 22%   H 14%</text>
-<text x="822" y="422" font-size="10" class="f2">read 0%</text>
+<text x="822" y="408" font-size="10" class="f2">C 64% · I 22% · H 14%</text>
+<text x="822" y="422" font-size="10" class="f2">bodies read 0%</text>
 <rect x="210" y="459" width="10" height="10" rx="2" class="c"/>
 <text x="225" y="468" font-size="10" class="f2">C: string, symbol or import</text>
 <rect x="407" y="459" width="10" height="10" rx="2" class="i"/>

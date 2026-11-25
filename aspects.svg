@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700" role="img" aria-label="Functions grouped by aspect of the game">
 <title>Functions by aspect of the game</title>
-<desc>Functions grouped by aspect of the game. grouped by the theme the region pages give each 256 KB window, not by anything read in the</desc>
+<desc>Functions grouped by aspect of the game. Grouped by the theme the region pages give each 256 KB window, not by anything read in the</desc>
 <style>
   .bg { fill: var(--bg); }
   .card { fill: none; stroke: var(--border); stroke-width: 1; }
@@ -18,13 +18,13 @@
 <rect class="bg" x="0.5" y="0.5" width="999" height="699" rx="8"/>
 <rect class="card" x="0.5" y="0.5" width="999" height="699" rx="8"/>
 <text x="210" y="28" font-size="16" font-weight="600" class="f1">Functions by aspect of the game</text>
-<text x="210" y="47" font-size="11" class="f2">grouped by the theme the region pages give each 256 KB window, not by anything read in the</text>
-<text x="210" y="62" font-size="11" class="f2">function itself; 35,990 of 135,060 functions sit in a themed window (26.6%).</text>
+<text x="210" y="47" font-size="11" class="f2">Grouped by the theme the region pages give each 256 KB window, not by anything read in the</text>
+<text x="210" y="62" font-size="11" class="f2">function itself. 35,990 of 135,060 functions sit in a themed window (26.6%).</text>
 <text x="198" y="82" font-size="11" class="f1" text-anchor="end">Map coverage</text>
 <rect x="210" y="70" width="600" height="16" rx="3" class="track"/>
 <rect x="210" y="70" width="159.9" height="16" rx="3" class="bar"/>
 <text x="362.9" y="82" font-size="10" class="onbar" text-anchor="end">26.6% themed</text>
-<text x="377.9" y="82" font-size="10" class="f2">no theme yet: 73.4%</text>
+<text x="377.9" y="82" font-size="10" class="f2">No theme yet: 73.4%</text>
 <line class="grid" x1="210.0" y1="144" x2="210.0" y2="668"/>
 <text x="210.0" y="138" font-size="9" class="f2" text-anchor="middle">0%</text>
 <line class="grid" x1="360.0" y1="144" x2="360.0" y2="668"/>

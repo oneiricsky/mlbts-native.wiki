@@ -8,12 +8,13 @@
   .f2 { fill: var(--fg2); }
   .grid { stroke: var(--border); stroke-width: 1; }
   .c { fill: var(--c); } .i { fill: var(--i); } .h { fill: var(--h); }
+  .n { fill: var(--n); } .q { fill: var(--q); }
   .read { fill: var(--read); } .unread { fill: var(--unread); }
   .bar { fill: var(--accent); }
   .track { fill: var(--track); }
   .onbar { fill: var(--onbar); }
   text { font-family: ui-sans-serif, "Segoe UI", system-ui, Arial, sans-serif; }
-  :root { color-scheme: dark; --bg:#0d1117; --fg:#e6edf3; --fg2:#9aa4af; --border:#30363d; --accent:#6f9bd6; --onbar:#0d1117; --track:#21262d; --c:#3fa172; --i:#6f9bd6; --h:#c9a071; --read:#c9d1d9; --unread:#21262d; }
+  :root { color-scheme: dark; --bg:#0d1117; --fg:#e6edf3; --fg2:#9aa4af; --border:#30363d; --accent:#6f9bd6; --onbar:#0d1117; --track:#21262d; --c:#3fa172; --i:#6f9bd6; --h:#c9a071; --read:#c9d1d9; --unread:#21262d; --n:#9aa4af; --q:#b083d0; }
 </style>
 <rect class="bg" x="0.5" y="0.5" width="999" height="699" rx="8"/>
 <rect class="card" x="0.5" y="0.5" width="999" height="699" rx="8"/>

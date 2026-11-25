@@ -15,30 +15,45 @@ Everything here was measured on one PC (an i5-12400F with an RX 6700 XT), game v
 
 ## How complete the map is
 
-![Function map coverage](completeness-85f7fe50.svg)
+![Function map coverage](completeness-0c6b1089.svg)
 
-The tags are C for a string, symbol or import, I for the shape of the code or the call graph, and H for neighbours
-only. The lower bar counts the bodies that were read.
+| Tag | Meaning |
+|---|---|
+| C | string, symbol, import |
+| I | inferred via shape of code or call graph |
+| H | inferred via neighbours |
 
-![Functions by aspect of the game](aspects-fe89a3c0.svg)
+The lower bar counts the bodies that were read.
+
+![Functions by aspect of the game](aspects-c6a60a8f.svg)
 
 The labels come from the theme the region pages give each 256 KB window, so a function is grouped by its window
 rather than by anything read in its own body. Totals and the per-window census are on [Function map](Function-map)
 and [Function census](Function-census).
 
-## How it is built and measured
+## How far the theme labels have got
 
-| Page | Covers |
+![Theme labels accepted](theming-91f49365.svg)
+
+A separate pass labels functions one by one: two independent reads of the function's code, a machine check of the
+evidence each quotes, and a third read when they disagree. Anything without checkable evidence stays unlabelled. The
+chart shows the first 200-function sample, and how giving vtable methods their class moved the stubs that had nothing
+of their own. The method, the numbers and the hand audit are on [Theming progress](Theming-progress).
+
+## Table of contents
+
+Every page of the wiki, grouped the way the sidebar groups it.
+
+| Section | Pages |
 |---|---|
-| [How the port works](How-the-port-works) | the layers, how the game's code becomes C, how graphics and frame timing work |
-| [The game binary](The-game-binary) | what the game's code is made of and where things sit in it |
-| [Game state machine](Game-state-machine) | the 12 game-flow states: what each vtable slot does, sub-state tables, how a play moves through them, with four detail pages |
-| [Region A](Region-A) to [Region F](Region-F) | the game's `main` code in six address ranges, with key functions |
-| [Function map](Function-map) | every function of `main` and `sdk`: the census, the per-region registers, and what is known about each |
-| [Dev harness and measuring](Dev-harness-and-measuring) | how a run is set up, and the rules for comparing two builds |
-| [Tools and the code map](Tools-and-the-code-map) | the scripts that index the code and how to rebuild them |
-| [History and open questions](History-and-open-questions) | what is not settled |
-| [Start here](Start-here) | the entry point for a new session; the game-code and region pages are generated from the repo skill `mlbts-game-code` |
+| How the port works | [How the port works](How-the-port-works) · [The game binary](The-game-binary) · [Known game functions](Known-game-functions) · [Tracing playbook](Tracing-playbook) · [Dev harness and measuring](Dev-harness-and-measuring) |
+| Game flow | [Game state machine](Game-state-machine) · [Intro states](Intro-states) · [Batter up state](Batter-up-state) · [Play states](Play-states) · [End states](End-states) |
+| Subsystems | [Fielding](Fielding) · [Frontend](Frontend) · [Audio](Audio) · [AI actor API](AI-actor-API) · [Lighting](Lighting) · [Game modes](Game-modes) |
+| Function map | [Function map](Function-map) · [Function census](Function-census) · [0x7000000000-0x70005fffff](Functions-A) · [0x7000600000-0x7000bfffff](Functions-B) · [0x7000c00000-0x7000ffffff](Functions-C) · [0x7001000000-0x70013fffff](Functions-D) · [0x7001400000-0x70017fffff](Functions-E) · [0x7001800000-0x7001c227ff](Functions-F) · [0x7004c00000-0x700524e22f](Functions-SDK) · [Read roles](Read-roles) · [Class fields](Class-fields) · [Save schema](Save-schema) · [Theming progress](Theming-progress) |
+| Game binary regions | [0x7000000000-0x70005fffff](Region-A) · [0x7000600000-0x7000bfffff](Region-B) · [0x7000c00000-0x7000ffffff](Region-C) · [0x7001000000-0x70013fffff](Region-D) · [0x7001400000-0x70017fffff](Region-E) · [0x7001800000-0x7001c227ff](Region-F) |
+| Findings | [Walk up freeze](Walk-up-freeze) · [Match start freeze](Match-start-freeze) · [Load stalls](Load-stalls) · [Frame rate and GPU waits](Frame-rate-and-GPU-waits) · [PS5 textures](PS5-textures) · [Upstream bug research](Upstream-bug-research) |
+| Reference | [History and open questions](History-and-open-questions) · [Tools and the code map](Tools-and-the-code-map) · [Start here](Start-here) |
+| Read roles detail | [Read A-1](Read-A-1) · [Read A-2](Read-A-2) · [Read A-3](Read-A-3) · [Read B-1](Read-B-1) · [Read B-2](Read-B-2) · [Read B-3](Read-B-3) · [Read B-4](Read-B-4) · [Read C-1](Read-C-1) · [Read C-2](Read-C-2) · [Read D-1](Read-D-1) · [Read D-2](Read-D-2) · [Read D-3](Read-D-3) · [Read E-1](Read-E-1) · [Read E-2](Read-E-2) · [Read E-3](Read-E-3) · [Read F-1](Read-F-1) · [Read F-2](Read-F-2) |
 
 ## Rules the work follows
 

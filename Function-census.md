@@ -56,13 +56,13 @@ Every recompiled function belongs to exactly one 256 KB window of its module. Th
 | 0x7000a80000 | 1360 | 438 | 920 | 2 | 1360 | 0 | 257 | Focus FAILED to Change to '%s'; UNIVERSAL_PROFILE |
 | 0x7000ac0000 | 1540 | 440 | 1092 | 8 | 1540 | 0 | 286 | league_id; CURRENT_PLAYER |
 | 0x7000b00000 | 1371 | 574 | 795 | 2 | 1371 | 0 | 354 | squad_type; DD_LINEUP_DATA |
-| 0x7000b40000 | 1478 | 489 | 977 | 12 | 1230 | 0 | 333 | DATA_CC_CURRENT; collection_id |
-| 0x7000b80000 | 1103 | 338 | 763 | 2 | 303 | 0 | 259 | CV_PLATFORM_DATA; VAULT_SEARCH_OPTIONS |
-| 0x7000bc0000 | 1077 | 226 | 849 | 2 | 511 | 0 | 135 | calendar_date; INV_DATA |
-| 0x7000c00000 | 1377 | 402 | 975 | 0 | 302 | 0 | 337 | league_id; mlb_team_id |
-| 0x7000c40000 | 1163 | 297 | 866 | 0 | 315 | 0 | 252 | Challenge_Failed; CURRENT_GAME_DATA |
-| 0x7000c80000 | 1378 | 303 | 1073 | 2 | 564 | 0 | 262 | storyline_id; Games_List |
-| 0x7000cc0000 | 888 | 231 | 657 | 0 | 427 | 0 | 175 | No players; NUM_PLAYERS |
+| 0x7000b40000 | 1478 | 520 | 946 | 12 | 1478 | 0 | 333 | DATA_CC_CURRENT; collection_id |
+| 0x7000b80000 | 1103 | 415 | 686 | 2 | 1103 | 0 | 259 | CV_PLATFORM_DATA; VAULT_SEARCH_OPTIONS |
+| 0x7000bc0000 | 1077 | 314 | 761 | 2 | 1077 | 0 | 135 | calendar_date; INV_DATA |
+| 0x7000c00000 | 1377 | 569 | 808 | 0 | 1377 | 0 | 337 | league_id; mlb_team_id |
+| 0x7000c40000 | 1163 | 418 | 745 | 0 | 1163 | 0 | 252 | Challenge_Failed; CURRENT_GAME_DATA |
+| 0x7000c80000 | 1378 | 410 | 966 | 2 | 1378 | 0 | 262 | storyline_id; Games_List |
+| 0x7000cc0000 | 888 | 292 | 596 | 0 | 876 | 0 | 175 | No players; NUM_PLAYERS |
 | 0x7000d00000 | 867 | 167 | 699 | 1 | 386 | 0 | 96 | texture_name; StandardMale/BodyMeta_StandardMale_LowLod |
 | 0x7000d40000 | 1157 | 96 | 1061 | 0 | 505 | 0 | 50 | CRAS_TEMP.BIN; editor_snapshot |
 | 0x7000d80000 | 914 | 207 | 703 | 4 | 391 | 0 | 140 | ACT_EXIT; ACT_FLASH_RESET |

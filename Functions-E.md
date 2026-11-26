@@ -224,7 +224,7 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x7001497600 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70014986a4 | 0x90 | 0 | uses "BoundingObject" | string in the body |
 | 0x7001498734 | 0xf4 | 0 | uses "BoundingObject" | string in the body |
-| 0x7001498af0 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x7001498af0 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x7001498d40 | 0x110 | 1 | string-keyed tree lookup using strcmp, allocates node | body read (batch 174) |
 | 0x7001498e50 | 0x110 | 1 | second strcmp-keyed lookup building a new node | body read (batch 174) |
 | 0x7001498f60 | 0x110 | 1 | strcmp-keyed lookup, resolves pointer at +0xb10 | body read (batch 174) |
@@ -256,7 +256,7 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x70014a3cf0 | 0x14 | 3 | uses "bad_variant_access was thrown in -fno-exceptions mode" | string in the body |
 | 0x70014a3e70 | 0x390 | 1 | grows hash table: __next_prime size, allocates via f_70014a4200 | body read (batch 174) |
 | 0x70014a4200 | 0x2a0 | 1 | aligns requested size and allocates via f_700055b040 | body read (batch 174) |
-| 0x70014a44a0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70014a44a0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70014a4660 | 0x264 | 0 | uses "MasterPropLabel" | string in the body |
 | 0x70014a4c20 | 0x3a0 | 3 | uses " "$&(" | string in the body |
 | 0x70014a5160 | 0x508 | 1 | skinning pass uploading matrices through f_70012a5740 | body read (batch 174) |
@@ -287,7 +287,7 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x70014b0b80 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70014b0ea8 | 0x90 | 0 | uses "PtxClump" | string in the body |
 | 0x70014b0f38 | 0xf4 | 0 | uses "PtxClump" | string in the body |
-| 0x70014b1250 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70014b1250 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70014b1558 | 0x58 | 4 | lazily creates PtxGrass object at +0xc40, sets byte +0x34 | body read (batch 175) |
 | 0x70014b15b0 | 0x18c | 1 | uses "$(PLATFORM)/Stadiums/Common/GrassBladesAnimated" | string in the body |
 | 0x70014b173c | 0x68 | 1 | uses "PtxGrass" | string in the body |
@@ -299,7 +299,7 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x70014b3dd0 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70014b40f8 | 0x90 | 0 | uses "PtxWear" | string in the body |
 | 0x70014b4188 | 0xf4 | 0 | uses "PtxWear" | string in the body |
-| 0x70014b44a0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70014b44a0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70014b4fc0 | 0x2b8 | 1 | uses "GameBallLighting" | string in the body |
 | 0x70014b52f0 | 0x360 | 2 | builds sprite draws: f_70014b5650 SpriteRaw then f_70014b7360 | body read (batch 175) |
 | 0x70014b5650 | 0x1d10 | 2 | uses "SpriteRaw" | string in the body |
@@ -2488,9 +2488,9 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x7001734f68 | 0x90 | 0 | uses "MlbPlayer" | string in the body |
 | 0x7001734ff8 | 0xf4 | 0 | uses "MlbPlayer" | string in the body |
 | 0x7001735830 | 0x310 | 1 | builds the hash map at +0xd08 with __next_prime | body read (batch 194) |
-| 0x70017362c0 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70017362c0 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x7001736478 | 0x18 | 1 | uses "vector" | string in the body |
-| 0x7001736490 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x7001736490 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x7001736648 | 0xd4 | 1 | uses "<empty>" | string in the body |
 | 0x7001736780 | 0x640 | 1 | uses "$(PLATFORM)/Characters/Accessories/BattingGloves" | string in the body |
 | 0x7001736dc0 | 0xccc | 1 | uses "dg=%s uv=%d txa=t%d dga=t%d" | string in the body |
@@ -2552,7 +2552,7 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | 0x700174d1b8 | 0x44 | 1 | destructor: releases two members then frees the object | body read (batch 195) |
 | 0x700174d2c4 | 0x90 | 0 | uses "PlayerManagerObject" | string in the body |
 | 0x700174d354 | 0xf4 | 0 | uses "PlayerManagerObject" | string in the body |
-| 0x700174d670 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x700174d670 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x700174d8c0 | 0x2a0 | 1 | grows a vector, moving 8-byte elements with memmove | body read (batch 195) |
 | 0x700174e080 | 0x540 | 1 | uses "ERROR: eg %s needs 2 dgrps! (has %d) " | string in the body |
 | 0x700174e5c0 | 0x20 | 1 | sets the once-only warning byte then logs the dgrp error | body read (batch 195) |

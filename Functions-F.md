@@ -716,7 +716,7 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x700194d994 | 0x304 | 1 | uses "Null" | string in the body |
 | 0x700194dd54 | 0x90 | 0 | uses "FlagMgr" | string in the body |
 | 0x700194dde4 | 0xf4 | 0 | uses "FlagMgr" | string in the body |
-| 0x700194e100 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x700194e100 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x700194e2c0 | 0x3a0 | 1 | allocates hash table with prime bucket count, nodes f_700194e660 | body read (batch 218) |
 | 0x700194f4c0 | 0x62c | 1 | uses "MarchingCubes_Downsample" | string in the body |
 | 0x700194fcb4 | 0xc | 0 | uses "FluidRenderObject" | string in the body |
@@ -894,7 +894,7 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x70019c65cc | 0x4c | 1 | loads the JT_SIZZLESTAGE movie via f_70019c5818 | body read (batch 221) |
 | 0x70019c6618 | 0xb4 | 1 | loads the STADIUMS/COMMON/MOVIES path via f_70019c5b30, builds textures | body read (batch 221) |
 | 0x70019c66cc | 0x224 | 0 | uses "$(PLATFORM)//STADIUMS//COMMON//MOVIES//" | string in the body |
-| 0x70019c7ad0 | 0x120 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70019c7ad0 | 0x120 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70019c7e60 | 0x90 | 0 | dispatches the +0xcd0 broadcaster through f_70019c7ef0 | body read (batch 221) |
 | 0x70019c7ef0 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70019c8218 | 0x90 | 0 | uses "CLocator" | string in the body |
@@ -904,7 +904,7 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x70019c8820 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70019c8c5c | 0x90 | 0 | uses "CWorldLocInfo" | string in the body |
 | 0x70019c8cec | 0xf4 | 0 | uses "CWorldLocInfo" | string in the body |
-| 0x70019c9010 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70019c9010 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70019c91c8 | 0x18 | 2 | uses "vector" | string in the body |
 | 0x70019c95c0 | 0x220 | 1 | uses "drawableStart" | string in the body |
 | 0x70019ca160 | 0x4bc | 5 | uses "phshell" | string in the body |
@@ -938,7 +938,7 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x70019d9a00 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70019d9e3c | 0x90 | 0 | uses "Prop" | string in the body |
 | 0x70019d9ecc | 0xf4 | 0 | uses "Prop" | string in the body |
-| 0x70019da1f0 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70019da1f0 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70019da3a8 | 0x18 | 1 | uses "vector" | string in the body |
 | 0x70019da4fc | 0x14 | 1 | uses "vector" | string in the body |
 | 0x70019dbf48 | 0x14 | 3 | uses "vector" | string in the body |
@@ -958,7 +958,7 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x70019e1e70 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70019e22ac | 0x90 | 0 | uses "PropModel" | string in the body |
 | 0x70019e233c | 0xf4 | 0 | uses "PropModel" | string in the body |
-| 0x70019e2a50 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70019e2a50 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70019e2e84 | 0x1c | 1 | uses "vector" | string in the body |
 | 0x70019e2fe0 | 0x90 | 1 | uses "PropPieceGroup" | string in the body |
 | 0x70019e3070 | 0x150 | 1 | parses JSON key snappedSides into prop configuration | body read (batch 222) |
@@ -997,7 +997,7 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x70019ee974 | 0x114 | 1 | serialises prop transform at +0xf0 to JSON | body read (batch 222) |
 | 0x70019ef9f0 | 0x130 | 3 | assigns FluxNodeArchive from x1, releasing the previous | body read (batch 222) |
 | 0x70019efb2c | 0x64 | 2 | compares owner pointer then registers a FluxClassBroker observer | body read (batch 222) |
-| 0x70019efb90 | 0x1b8 | 2 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70019efb90 | 0x1b8 | 2 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70019f016c | 0x74 | 2 | sorts array with qsort once using integer comparator | body read (batch 222) |
 | 0x70019f0f30 | 0x5e0 | 4 | uses "PropInstance Sub-Scene(%s)" | string in the body |
 | 0x70019f1510 | 0x620 | 3 | formats and parses floats with snprintf and atof | body read (batch 222) |
@@ -1101,16 +1101,16 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x7001a16110 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001a16a48 | 0x90 | 0 | uses "RetailPropBaker" | string in the body |
 | 0x7001a16ad8 | 0xf4 | 0 | uses "RetailPropBaker" | string in the body |
-| 0x7001a16f00 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
-| 0x7001a17100 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
-| 0x7001a172c0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
-| 0x7001a17480 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
-| 0x7001a17680 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x7001a16f00 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
+| 0x7001a17100 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
+| 0x7001a172c0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
+| 0x7001a17480 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
+| 0x7001a17680 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x7001a17838 | 0x18 | 1 | uses "vector" | string in the body |
-| 0x7001a17850 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x7001a17850 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x7001a17a08 | 0x14 | 2 | uses "vector" | string in the body |
 | 0x7001a17d78 | 0x18 | 3 | uses "vector" | string in the body |
-| 0x7001a17d90 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x7001a17d90 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x7001a17f50 | 0xa80 | 0 | uses "RefreshOutputBuffers" | string in the body |
 | 0x7001a19610 | 0x2040 | 1 | atlas packer: huge routine calling f_7001a193b0 and f_70011cdb50 | body read (batch 223) |
 | 0x7001a1ba40 | 0xf0 | 2 | uses "atlas_%d_a" | string in the body |
@@ -1226,7 +1226,7 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x7001a42fd0 | 0x1e0 | 1 | uses "CROSS/CreateAStadium/MasterPropsJIT%s.json" | string in the body |
 | 0x7001a432d0 | 0x90 | 0 | uses "SetInterfaceObject" | string in the body |
 | 0x7001a43360 | 0xf4 | 0 | uses "SetInterfaceObject" | string in the body |
-| 0x7001a43680 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x7001a43680 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x7001a439b0 | 0x1c0 | 1 | nlohmann JSON code | strings name the library |
 | 0x7001a43b70 | 0x3e0 | 1 | nlohmann JSON code | strings name the library |
 | 0x7001a43f50 | 0x3a0 | 1 | hash map rehash using std::__1::__next_prime | body read (batch 224) |
@@ -1300,7 +1300,7 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | 0x7001a57198 | 0x70 | 0 | creates a 0x430-byte Flux texture object when type is 0 | body read (batch 225) |
 | 0x7001a57c14 | 0x90 | 0 | uses "SetEnvironmentChanger" | string in the body |
 | 0x7001a57ca4 | 0xf4 | 0 | uses "SetEnvironmentChanger" | string in the body |
-| 0x7001a57fc0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x7001a57fc0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x7001a58208 | 0x18 | 2 | uses "vector" | string in the body |
 | 0x7001a58220 | 0x170 | 1 | resizes a 32-byte-element vector, memsetting the new storage | body read (batch 225) |
 | 0x7001a58390 | 0x1f0 | 1 | nlohmann JSON code | strings name the library |

@@ -679,7 +679,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x7001191e50 | 0x4f0 | 1 | uses "UV_LIGHTMAP" | string in the body |
 | 0x7001192af0 | 0x20 | 1 | uses "vector" | string in the body |
 | 0x70011932d4 | 0x1c | 1 | uses "vector" | string in the body |
-| 0x7001197460 | 0x118 | 7 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x7001197460 | 0x118 | 7 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70011975b8 | 0x18 | 1 | uses "vector" | string in the body |
 | 0x70011975fc | 0xf4 | 2 | uses "POSITION" | string in the body |
 | 0x700119919c | 0x14 | 1 | uses "vector" | string in the body |
@@ -703,8 +703,8 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70011a22a0 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011a277c | 0x90 | 0 | uses "CameraBase" | string in the body |
 | 0x70011a280c | 0xf4 | 0 | uses "CameraBase" | string in the body |
-| 0x70011a2b30 | 0x120 | 2 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
-| 0x70011a2c50 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70011a2b30 | 0x120 | 2 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
+| 0x70011a2c50 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70011a2f70 | 0x294 | 1 | uses "Null" | string in the body |
 | 0x70011a3204 | 0x108 | 1 | uses "PathTraceDebug" | string in the body |
 | 0x70011a3abc | 0x2b4 | 1 | uses "LightingSystems" | string in the body |
@@ -722,7 +722,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70011a5bd0 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011a6120 | 0x90 | 0 | uses "DeferredRenderObject" | string in the body |
 | 0x70011a61b0 | 0xf4 | 0 | uses "DeferredRenderObject" | string in the body |
-| 0x70011a64d0 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70011a64d0 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70011a6688 | 0x208 | 9 | resolves a FluxHandle and disposes node at +0x7d8 | body read (batch 147) |
 | 0x70011a69e0 | 0x230 | 1 | computes a powf curve stored at +0xa00 | body read (batch 147) |
 | 0x70011a6c10 | 0x1c0 | 1 | uses "$(SHADERS)/bank_standard/DOF" | string in the body |
@@ -742,7 +742,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70011abd70 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011ac098 | 0x90 | 0 | uses "DynaSky" | string in the body |
 | 0x70011ac128 | 0xf4 | 0 | uses "DynaSky" | string in the body |
-| 0x70011ac440 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70011ac440 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70011ad3d8 | 0x3a4 | 1 | uses "ElementRendererRTTForCompression" | string in the body |
 | 0x70011ad77c | 0x164 | 1 | texture compress: checks format byte at +0xf4 and dispatches | body read (batch 147) |
 | 0x70011ada68 | 0x40 | 3 | allocates 0x1af bytes and memcpys block at +0x2708 | body read (batch 147) |
@@ -848,7 +848,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70011de0ac | 0x90 | 0 | uses "Lighting::Environment" | string in the body |
 | 0x70011de13c | 0xf4 | 0 | uses "Lighting::Environment" | string in the body |
 | 0x70011de45c | 0x14 | 2 | uses "vector" | string in the body |
-| 0x70011de470 | 0x1c0 | 2 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70011de470 | 0x1c0 | 2 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70011deb20 | 0x1b0 | 1 | uses "Retail_FragmentMain" | string in the body |
 | 0x70011decd0 | 0x184 | 1 | uses "$(SHADERS)/bank_standard/DFLS_DefaultShader" | string in the body |
 | 0x70011df170 | 0x90 | 1 | uses "DFLS_Default" | string in the body |
@@ -858,7 +858,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70011df820 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011dfd0c | 0x90 | 0 | uses "DFLS_Default" | string in the body |
 | 0x70011dfd9c | 0xf4 | 0 | uses "DFLS_Default" | string in the body |
-| 0x70011e00c0 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70011e00c0 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70011e1b18 | 0x168 | 1 | uses "Null" | string in the body |
 | 0x70011e1db8 | 0x298 | 1 | uses "<empty>" | string in the body |
 | 0x70011e2050 | 0x90 | 2 | uses "Method_Light" | string in the body |
@@ -922,9 +922,9 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70011f1ea8 | 0x70 | 0 | slot-6 factory: new 0x3f0-byte FlareNSW object | body read (batch 149) |
 | 0x70011f2b4c | 0x90 | 0 | uses "LightRig" | string in the body |
 | 0x70011f2bdc | 0xf4 | 0 | uses "LightRig" | string in the body |
-| 0x70011f2f00 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
-| 0x70011f30c0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
-| 0x70011f3280 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70011f2f00 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
+| 0x70011f30c0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
+| 0x70011f3280 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70011f3570 | 0x1c0 | 12 | nlohmann JSON code | strings name the library |
 | 0x70011f3730 | 0x170 | 12 | serialises the object to JSON and stores at +0xd08 | body read (batch 149) |
 | 0x70011f38a0 | 0xe0 | 1 | nlohmann JSON code | strings name the library |
@@ -932,7 +932,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70011f3d70 | 0xac | 0 | uses "Light" | string in the body |
 | 0x70011f3e7c | 0x90 | 0 | uses "Method_Light" | string in the body |
 | 0x70011f42f8 | 0x14 | 1 | uses "vector" | string in the body |
-| 0x70011f4510 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70011f4510 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70011f46c8 | 0x198 | 1 | uses "$(SHADERS)/bank_standard/DFLS_PrototypeShader" | string in the body |
 | 0x70011f48e4 | 0x5bc | 1 | uses "ps_RetailGame_WithSS_ScSh" | string in the body |
 | 0x70011f4ea0 | 0x90 | 1 | uses "DFLS_Prototype" | string in the body |
@@ -945,7 +945,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70011f5a30 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70011f6144 | 0x90 | 0 | uses "DFLS_Prototype" | string in the body |
 | 0x70011f61d4 | 0xf4 | 0 | uses "DFLS_Prototype" | string in the body |
-| 0x70011f64f0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70011f64f0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70011f69a0 | 0x170 | 1 | uses "$(PLATFORM)/LOADINGSCREENBACKGROUNDS/LOADINGBALL" | string in the body |
 | 0x70011f6b10 | 0x1a0 | 1 | queues a deferredSimple loading-screen pass with ST32 fields | body read (batch 149) |
 | 0x70011f6cb0 | 0x390 | 6 | render-state submit: checks +0xcd8 then g_pRenderState path | body read (batch 149) |
@@ -969,7 +969,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70011fc9e4 | 0x70 | 0 | slot-6 factory: new 0x150-byte CardSweepPtxWear object | body read (batch 149) |
 | 0x70011fcc8c | 0x90 | 0 | uses "CardSweep" | string in the body |
 | 0x70011fcd1c | 0xf4 | 0 | uses "CardSweep" | string in the body |
-| 0x70011fd040 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70011fd040 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70011fd1f8 | 0x18 | 1 | uses "vector" | string in the body |
 | 0x70011fd210 | 0x280 | 0 | uses "BuildingCardSweeps" | string in the body |
 | 0x70011fd490 | 0x90 | 1 | uses "PrimShapesModel" | string in the body |
@@ -1027,13 +1027,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70012067d8 | 0x138 | 2 | copies a string-keyed node: new plus memmove | body read (batch 149) |
 | 0x7001206910 | 0x12c | 1 | allocates and copies a vector of nodes, checks length | body read (batch 149) |
 | 0x7001206a3c | 0x14 | 3 | uses "vector" | string in the body |
-| 0x7001206a50 | 0x1c0 | 2 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x7001206a50 | 0x1c0 | 2 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x7001206c10 | 0x1f0 | 3 | nlohmann JSON code | strings name the library |
 | 0x7001206e00 | 0x180 | 4 | serialises members to JSON, throws with file and line | body read (batch 149) |
 | 0x7001206f80 | 0x1c0 | 4 | nlohmann JSON code | strings name the library |
 | 0x7001207140 | 0x170 | 4 | reads JSON fields into the object at +0xd98 | body read (batch 149) |
 | 0x70012072b0 | 0xe0 | 1 | nlohmann JSON code | strings name the library |
-| 0x7001207390 | 0x1b8 | 2 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x7001207390 | 0x1b8 | 2 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70012075a0 | 0x240 | 1 | nlohmann JSON code | strings name the library |
 | 0x70012077e0 | 0x1f0 | 1 | builds a JSON array of members for serialisation | body read (batch 149) |
 | 0x7001207c20 | 0x234 | 1 | string-key lookup walking the map with strcmp | body read (batch 149) |
@@ -1042,7 +1042,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70012083c4 | 0xfc | 1 | nlohmann JSON code | strings name the library |
 | 0x70012084c0 | 0x13c | 1 | grows an 8-byte-element vector, reallocating and freeing old | body read (batch 149) |
 | 0x70012085fc | 0x14 | 1 | uses "vector" | string in the body |
-| 0x7001208610 | 0x1c0 | 2 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x7001208610 | 0x1c0 | 2 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70012087d0 | 0x390 | 0 | uses "SimpleController" | string in the body |
 | 0x7001209360 | 0x1360 | 1 | uses "Optional Description for tool-tips" | string in the body |
 | 0x700120d980 | 0x90 | 1 | uses "RenderstateObject" | string in the body |
@@ -1056,7 +1056,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x700120eb78 | 0x70 | 0 | type switch: constructs the 0x38-byte line-width command or frees it | body read (batch 150) |
 | 0x700120f3cc | 0x90 | 0 | uses "RenderstateObject" | string in the body |
 | 0x700120f45c | 0xf4 | 0 | uses "RenderstateObject" | string in the body |
-| 0x700120f780 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x700120f780 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x700120fa70 | 0x90 | 1 | uses "StochasticTextureObject" | string in the body |
 | 0x700120fb00 | 0x194 | 1 | uses "UVTransform" | string in the body |
 | 0x700120fc94 | 0x14c | 1 | uses "<empty>" | string in the body |
@@ -1071,7 +1071,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70012119d4 | 0x70 | 0 | type switch: creates the 0xe0-byte '<empty>' text item or frees it | body read (batch 150) |
 | 0x7001212228 | 0x90 | 0 | uses "StochasticTextureObject" | string in the body |
 | 0x70012122b8 | 0xf4 | 0 | uses "StochasticTextureObject" | string in the body |
-| 0x70012125d0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70012125d0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70012128c0 | 0x90 | 1 | uses "TextureBuilder" | string in the body |
 | 0x7001212950 | 0xd4 | 1 | constructs the ps5/Gen5FieldTextures object and zeroes its fields | body read (batch 150) |
 | 0x7001212a24 | 0x19c | 1 | uses "ps5/Gen5FieldTextures" | string in the body |
@@ -1099,8 +1099,8 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x7001215c54 | 0x70 | 0 | type switch: creates the 0xc8-byte G5ScreenBloom or frees it | body read (batch 150) |
 | 0x7001216124 | 0x90 | 0 | uses "G5ScreenBloom" | string in the body |
 | 0x70012161b4 | 0xf4 | 0 | uses "G5ScreenBloom" | string in the body |
-| 0x70012164d0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
-| 0x7001216690 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70012164d0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
+| 0x7001216690 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x7001216aa0 | 0x90 | 1 | uses "FluxLocator" | string in the body |
 | 0x7001216cbc | 0x218 | 0 | compares type id from +0x678, logs 'no FluxAttributeConversion' on mismatch | body read (batch 150) |
 | 0x7001217178 | 0x188 | 0 | enumerates Method_Broadcaster members from +0xe0 via f_70005f98f4 | body read (batch 150) |
@@ -1113,8 +1113,8 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x7001218580 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x70012188a8 | 0x90 | 0 | uses "FluxLocatorRenderer" | string in the body |
 | 0x7001218938 | 0xf4 | 0 | uses "FluxLocatorRenderer" | string in the body |
-| 0x7001218c50 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
-| 0x7001218e10 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x7001218c50 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
+| 0x7001218e10 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x7001219220 | 0x90 | 1 | uses "TransformObject" | string in the body |
 | 0x700121948c | 0x194 | 1 | writes the object's +0x10 and +0x50 fields into JSON | body read (batch 150) |
 | 0x7001219f1c | 0x14 | 0 | binds the texture id at +0x5c as 'ball-normal' | body read (batch 150) |
@@ -1124,7 +1124,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x700121a880 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x700121b318 | 0x90 | 0 | uses "TransformObject" | string in the body |
 | 0x700121b3a8 | 0xf4 | 0 | uses "TransformObject" | string in the body |
-| 0x700121b6c0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x700121b6c0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x700121b880 | 0x160 | 0 | uses "SimpleController" | string in the body |
 | 0x700121b9e0 | 0x90 | 1 | uses "YOBBObject" | string in the body |
 | 0x700121bef0 | 0x310 | 1 | uses "Method_Broadcaster" | string in the body |
@@ -1134,7 +1134,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x700121cd54 | 0x2c | 0 | JSON writer: dispatches to f_700121d640 or f_700121d800 | body read (batch 150) |
 | 0x700121d0cc | 0x90 | 0 | uses "YOBBObject" | string in the body |
 | 0x700121d15c | 0xf4 | 0 | uses "YOBBObject" | string in the body |
-| 0x700121d480 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x700121d480 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x700121d640 | 0x1c0 | 1 | nlohmann JSON code | strings name the library |
 | 0x700121d800 | 0x170 | 1 | JSON reader building the object through nlohmann json and +0x2a flag | body read (batch 150) |
 | 0x700121d970 | 0xe0 | 1 | nlohmann JSON code | strings name the library |
@@ -1154,7 +1154,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x7001221dc0 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x700122296c | 0x90 | 0 | uses "OffscreenRenderObject" | string in the body |
 | 0x70012229fc | 0xf4 | 0 | uses "OffscreenRenderObject" | string in the body |
-| 0x7001222d20 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x7001222d20 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x7001222ee0 | 0x1c0 | 1 | nlohmann JSON code | strings name the library |
 | 0x70012230a0 | 0x170 | 1 | JSON read path: copies 0x122 bytes then tails to f_70012234e0 | body read (batch 150) |
 | 0x7001223210 | 0xe0 | 2 | nlohmann JSON code | strings name the library |
@@ -1411,7 +1411,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x7001282aa0 | 0x90 | 2 | uses "%sR:%s T:%p %s " | string in the body |
 | 0x7001282b44 | 0x90 | 0 | uses "G4MaterialRef" | string in the body |
 | 0x7001282bd4 | 0xf4 | 0 | uses "G4MaterialRef" | string in the body |
-| 0x7001282ef0 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x7001282ef0 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70012830a8 | 0x18 | 2 | uses "vector" | string in the body |
 | 0x700128331c | 0x94 | 1 | uses "Warning: Cannot initialize allocator twice!" | string in the body |
 | 0x7001283590 | 0x70 | 0 | GI probe debug draw calling f_700054b114 on box pairs | body read (batch 153) |
@@ -1438,7 +1438,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x700128a78c | 0x34 | 0 | JSON thunk over the table at +0x678 via nlohmann readers | body read (batch 154) |
 | 0x700128a7d0 | 0x90 | 0 | uses "GIProbeTreeObject" | string in the body |
 | 0x700128a860 | 0xf4 | 0 | uses "GIProbeTreeObject" | string in the body |
-| 0x700128ab80 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x700128ab80 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x700128ad38 | 0x128 | 1 | uses "$(SHADERS)/bank_standard/GpuFreeListPrograms" | string in the body |
 | 0x700128aed0 | 0xc8 | 1 | uses "<empty>" | string in the body |
 | 0x700128b044 | 0x25c | 1 | uses "ResetFreeList" | string in the body |
@@ -1468,7 +1468,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x7001290860 | 0x308 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001291738 | 0x90 | 0 | uses "SpatialVolumeObject" | string in the body |
 | 0x70012917c8 | 0xf4 | 0 | uses "SpatialVolumeObject" | string in the body |
-| 0x7001291ae0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x7001291ae0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x7001291ca0 | 0x1c0 | 1 | nlohmann JSON code | strings name the library |
 | 0x7001291e60 | 0x170 | 1 | JSON walk: f_70005695a8 then nlohmann readers over the +0xd08 state | body read (batch 154) |
 | 0x7001291fd0 | 0xe0 | 1 | nlohmann JSON code | strings name the library |
@@ -1511,10 +1511,10 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x700129aec0 | 0x308 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x700129b65c | 0x90 | 0 | uses "ProxyLocalReflection" | string in the body |
 | 0x700129b6ec | 0xf4 | 0 | uses "ProxyLocalReflection" | string in the body |
-| 0x700129ba10 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
-| 0x700129bbd0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
-| 0x700129bd90 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
-| 0x700129bf50 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x700129ba10 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
+| 0x700129bbd0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
+| 0x700129bd90 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
+| 0x700129bf50 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x700129c8c4 | 0xbc | 4 | uses "<empty>" | string in the body |
 | 0x700129ca00 | 0x1ec | 2 | computes a powf curve from the +0x1ba field, stores float at +0xc | body read (batch 154) |
 | 0x700129cc50 | 0x300 | 2 | clamps the float at +0x10 against 0.05 with powf, stores +0x58 entry | body read (batch 154) |
@@ -1671,7 +1671,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70012c1424 | 0x1e4 | 0 | uses "Filename" | string in the body |
 | 0x70012c1618 | 0x90 | 0 | uses "Model" | string in the body |
 | 0x70012c16a8 | 0xf4 | 0 | uses "Model" | string in the body |
-| 0x70012c19c0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70012c19c0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70012c2110 | 0x110 | 3 | sort comparator for two 16-bit-keyed entries using strcasecmp | body read (batch 155) |
 | 0x70012c2220 | 0x150 | 1 | comparator on entry names and 16-bit keys | body read (batch 155) |
 | 0x70012c2370 | 0x170 | 1 | third sort comparator using strcasecmp and a 16-bit key | body read (batch 155) |
@@ -1729,7 +1729,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x70012e34dc | 0x90 | 0 | uses "LightingEnvironment" | string in the body |
 | 0x70012e356c | 0xf4 | 0 | uses "LightingEnvironment" | string in the body |
 | 0x70012e39d0 | 0x140 | 2 | rebinds the FluxGroup handle and clears the +0xd0 field | body read (batch 156) |
-| 0x70012e3b10 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x70012e3b10 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70012e3cc8 | 0xcc | 1 | uses "m_PreFilter" | string in the body |
 | 0x70012e3dcc | 0x27c | 1 | uses "%s_AliasArray" | string in the body |
 | 0x70012e4090 | 0x190 | 1 | uses "%s_AliasArray" | string in the body |
@@ -1796,14 +1796,14 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,002 car
 | 0x7001301f60 | 0x204 | 1 | uses "Method_Broadcaster" | string in the body |
 | 0x7001302b0c | 0x90 | 0 | uses "UniformDistributionNode" | string in the body |
 | 0x7001302b9c | 0xf4 | 0 | uses "UniformDistributionNode" | string in the body |
-| 0x7001302ec0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x7001302ec0 | 0x1c0 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70013035b0 | 0x1d4 | 1 | uses "<empty>" | string in the body |
 | 0x7001303810 | 0x440 | 2 | uses "<empty>" | string in the body |
 | 0x7001303e80 | 0x79c | 2 | runs UI lighting-params callback once byte +0xb0 is set | body read (batch 157) |
 | 0x70013047b8 | 0x1a8 | 4 | one-time guarded init of a static, calls f_70013055d4 | body read (batch 157) |
 | 0x7001304e50 | 0x21c | 2 | uses "<empty>" | string in the body |
 | 0x70013055d4 | 0x8c | 1 | constructs FluxClassBroker object and registers it | body read (batch 157) |
-| 0x7001305790 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([](FluxCl" | string in the body |
+| 0x7001305790 | 0x1b8 | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |
 | 0x70013059fc | 0x90 | 0 | uses "RenderHelperManager" | string in the body |
 | 0x7001305a8c | 0xf4 | 0 | uses "RenderHelperManager" | string in the body |
 | 0x7001306300 | 0x380 | 2 | rehashes hash map with __next_prime, rebuilds buckets | body read (batch 157) |

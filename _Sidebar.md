@@ -52,6 +52,7 @@ Findings
 - [Load stalls](Load-stalls)
 - [Frame rate and GPU waits](Frame-rate-and-GPU-waits)
 - [PS5 textures](PS5-textures)
+- [Main menu offline panel](Main-menu-offline-panel)
 - [Upstream bug research](Upstream-bug-research)
 
 Reference

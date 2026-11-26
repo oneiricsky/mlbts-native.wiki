@@ -12,91 +12,91 @@ The vtable-to-class link is provisional: the index finds tables of function poin
 
 | Vtable | Slots | Fields |
 |---|---|---|
-| 0x700218fe60 | 9 | 80 |
-| 0x70022027d8 | 4 | 80 |
-| 0x7002191390 | 11 | 77 |
-| 0x7002257450 | 25 | 75 |
-| 0x70021d38c0 | 20 | 72 |
-| 0x70022b63f8 | 55 | 72 |
-| 0x7002190070 | 9 | 70 |
-| 0x700222a960 | 22 | 69 |
-| 0x700222aa40 | 22 | 69 |
-| 0x700222ab20 | 22 | 69 |
-| 0x700222ac00 | 22 | 69 |
-| 0x700222ace0 | 22 | 69 |
-| 0x700222adc0 | 22 | 69 |
-| 0x70021ec378 | 19 | 67 |
-| 0x70021f32a0 | 20 | 67 |
-| 0x7002202688 | 4 | 67 |
-| 0x7002236f00 | 56 | 65 |
-| 0x7002182b60 | 6 | 64 |
-| 0x7002202898 | 4 | 64 |
-| 0x70021e42e0 | 53 | 60 |
-| 0x7002260a18 | 25 | 60 |
-| 0x7002175c00 | 6 | 59 |
-| 0x7002199010 | 12 | 59 |
-| 0x700219f1c0 | 13 | 59 |
-| 0x70021ec420 | 19 | 59 |
-| 0x70021c4570 | 11 | 58 |
-| 0x70021c04b8 | 11 | 57 |
-| 0x70021cf9d8 | 56 | 57 |
-| 0x70021e48c0 | 11 | 57 |
-| 0x7002265410 | 21 | 57 |
-| 0x7002179490 | 8 | 56 |
-| 0x7002202838 | 4 | 56 |
-| 0x70021baf18 | 11 | 55 |
-| 0x70021a92c0 | 11 | 54 |
-| 0x70021c9c28 | 11 | 53 |
-| 0x70021cf0d0 | 53 | 53 |
-| 0x70021eba38 | 19 | 53 |
-| 0x7002252fa0 | 53 | 53 |
-| 0x7002182be0 | 6 | 52 |
-| 0x70021a1838 | 11 | 52 |
-| 0x70021b8ec8 | 11 | 52 |
-| 0x70021e2708 | 36 | 52 |
-| 0x70021ec4c8 | 19 | 52 |
-| 0x70021ec570 | 19 | 52 |
-| 0x70021ec618 | 19 | 52 |
-| 0x70021ec6c0 | 19 | 52 |
-| 0x7002235720 | 8 | 52 |
-| 0x7002238d30 | 53 | 52 |
-| 0x70021cfc18 | 14 | 51 |
-| 0x70021ec140 | 19 | 51 |
-| 0x7002206498 | 28 | 50 |
-| 0x7002251498 | 14 | 50 |
-| 0x70022565c0 | 3 | 50 |
-| 0x700574d758 | 22 | 50 |
-| 0x70021829c0 | 18 | 49 |
-| 0x7002182ba0 | 6 | 49 |
-| 0x7002196a90 | 20 | 49 |
-| 0x70021d0520 | 13 | 49 |
-| 0x70021e46d0 | 11 | 49 |
-| 0x70021f2a20 | 14 | 49 |
-| 0x7002201890 | 4 | 49 |
-| 0x70021884f8 | 53 | 48 |
-| 0x70021ec098 | 19 | 48 |
-| 0x7002182b20 | 6 | 47 |
-| 0x70021dcbf0 | 15 | 47 |
-| 0x70021dd0b0 | 15 | 47 |
-| 0x70022011e8 | 8 | 47 |
-| 0x7002256610 | 3 | 47 |
-| 0x7002179ef0 | 8 | 46 |
-| 0x7002176e88 | 8 | 45 |
-| 0x7002178d58 | 9 | 45 |
-| 0x70021900c8 | 9 | 45 |
-| 0x70021a4528 | 11 | 45 |
-| 0x70021ad718 | 11 | 45 |
-| 0x70021cedf0 | 50 | 45 |
-| 0x70021ec1e8 | 11 | 45 |
-| 0x70021ec310 | 11 | 45 |
-| 0x70022027a8 | 4 | 45 |
-| 0x7002202d78 | 5 | 45 |
-| 0x7002189760 | 11 | 44 |
+| `0x700218fe60` | 9 | 80 |
+| `0x70022027d8` | 4 | 80 |
+| `0x7002191390` | 11 | 77 |
+| `0x7002257450` | 25 | 75 |
+| `0x70021d38c0` | 20 | 72 |
+| `0x70022b63f8` | 55 | 72 |
+| `0x7002190070` | 9 | 70 |
+| `0x700222a960` | 22 | 69 |
+| `0x700222aa40` | 22 | 69 |
+| `0x700222ab20` | 22 | 69 |
+| `0x700222ac00` | 22 | 69 |
+| `0x700222ace0` | 22 | 69 |
+| `0x700222adc0` | 22 | 69 |
+| `0x70021ec378` | 19 | 67 |
+| `0x70021f32a0` | 20 | 67 |
+| `0x7002202688` | 4 | 67 |
+| `0x7002236f00` | 56 | 65 |
+| `0x7002182b60` | 6 | 64 |
+| `0x7002202898` | 4 | 64 |
+| `0x70021e42e0` | 53 | 60 |
+| `0x7002260a18` | 25 | 60 |
+| `0x7002175c00` | 6 | 59 |
+| `0x7002199010` | 12 | 59 |
+| `0x700219f1c0` | 13 | 59 |
+| `0x70021ec420` | 19 | 59 |
+| `0x70021c4570` | 11 | 58 |
+| `0x70021c04b8` | 11 | 57 |
+| `0x70021cf9d8` | 56 | 57 |
+| `0x70021e48c0` | 11 | 57 |
+| `0x7002265410` | 21 | 57 |
+| `0x7002179490` | 8 | 56 |
+| `0x7002202838` | 4 | 56 |
+| `0x70021baf18` | 11 | 55 |
+| `0x70021a92c0` | 11 | 54 |
+| `0x70021c9c28` | 11 | 53 |
+| `0x70021cf0d0` | 53 | 53 |
+| `0x70021eba38` | 19 | 53 |
+| `0x7002252fa0` | 53 | 53 |
+| `0x7002182be0` | 6 | 52 |
+| `0x70021a1838` | 11 | 52 |
+| `0x70021b8ec8` | 11 | 52 |
+| `0x70021e2708` | 36 | 52 |
+| `0x70021ec4c8` | 19 | 52 |
+| `0x70021ec570` | 19 | 52 |
+| `0x70021ec618` | 19 | 52 |
+| `0x70021ec6c0` | 19 | 52 |
+| `0x7002235720` | 8 | 52 |
+| `0x7002238d30` | 53 | 52 |
+| `0x70021cfc18` | 14 | 51 |
+| `0x70021ec140` | 19 | 51 |
+| `0x7002206498` | 28 | 50 |
+| `0x7002251498` | 14 | 50 |
+| `0x70022565c0` | 3 | 50 |
+| `0x700574d758` | 22 | 50 |
+| `0x70021829c0` | 18 | 49 |
+| `0x7002182ba0` | 6 | 49 |
+| `0x7002196a90` | 20 | 49 |
+| `0x70021d0520` | 13 | 49 |
+| `0x70021e46d0` | 11 | 49 |
+| `0x70021f2a20` | 14 | 49 |
+| `0x7002201890` | 4 | 49 |
+| `0x70021884f8` | 53 | 48 |
+| `0x70021ec098` | 19 | 48 |
+| `0x7002182b20` | 6 | 47 |
+| `0x70021dcbf0` | 15 | 47 |
+| `0x70021dd0b0` | 15 | 47 |
+| `0x70022011e8` | 8 | 47 |
+| `0x7002256610` | 3 | 47 |
+| `0x7002179ef0` | 8 | 46 |
+| `0x7002176e88` | 8 | 45 |
+| `0x7002178d58` | 9 | 45 |
+| `0x70021900c8` | 9 | 45 |
+| `0x70021a4528` | 11 | 45 |
+| `0x70021ad718` | 11 | 45 |
+| `0x70021cedf0` | 50 | 45 |
+| `0x70021ec1e8` | 11 | 45 |
+| `0x70021ec310` | 11 | 45 |
+| `0x70022027a8` | 4 | 45 |
+| `0x7002202d78` | 5 | 45 |
+| `0x7002189760` | 11 | 44 |
 
 The field table of each class follows.
 
 <details>
-<summary>0x700218fe60 · 9 slots · 80 fields</summary>
+<summary>`0x700218fe60` · 9 slots · 80 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -128,39 +128,39 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70022027d8 · 4 slots · 80 fields</summary>
+<summary>`0x70022027d8` · 4 slots · 80 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 8 | w | 2 | - |
-| 0x8 | 4 | r | 1 | vtable slot 2: reads object via f_7000a01298 and f_7000a05914 [I] |
-| 0x8 | 4 | w | 5 | vtable slot 3: writes object via f_7000a00ea8 and f_7000a0609c [I]; vtable slot 3: writes object... |
-| 0xc | 4 | r | 1 | vtable slot 2: reads object via f_7000a01298 and f_7000a05914 [I] |
-| 0xc | 4 | w | 5 | vtable slot 3: writes object via f_7000a00ea8 and f_7000a0609c [I]; vtable slot 3: writes object... |
-| 0x10 | 4 | r | 1 | vtable slot 2: reads object via f_7000a01298 and f_7000a05914 [I] |
-| 0x10 | 4 | w | 5 | vtable slot 3: writes object via f_7000a00ea8 and f_7000a0609c [I]; vtable slot 3: writes object... |
-| 0x14 | 4 | r | 1 | vtable slot 2: reads object via f_7000a01298 and f_7000a05914 [I] |
-| 0x14 | 4 | w | 5 | vtable slot 3: writes object via f_7000a00ea8 and f_7000a0609c [I]; vtable slot 3: writes object... |
-| 0x18 | 4 | r | 1 | vtable slot 2: reads object via f_7000a01298 and f_7000a05914 [I] |
-| 0x18 | 4 | w | 5 | vtable slot 3: writes object via f_7000a00ea8 and f_7000a0609c [I]; vtable slot 3: writes object... |
-| 0x1c | 4 | r | 1 | vtable slot 2: reads object via f_7000a01298 and f_7000a05914 [I] |
-| 0x1c | 4 | w | 5 | vtable slot 3: writes object via f_7000a00ea8 and f_7000a0609c [I]; vtable slot 3: writes object... |
-| 0x40 | 4 | w | 2 | vtable slot 3: writes object via f_7000a00ea8 and f_7000a0609c [I]; vtable slot 3: writes object... |
-| 0x50 | 4 | w | 2 | vtable slot 3: writes object via f_7000a00ea8 and f_7000a0609c [I]; vtable slot 3: writes object... |
-| 0x60 | 4 | w | 2 | vtable slot 3: writes object via f_7000a00ea8 and f_7000a0609c [I]; vtable slot 3: writes object... |
-| 0x70 | 4 | w | 2 | vtable slot 3: writes object via f_7000a00ea8 and f_7000a0609c [I]; vtable slot 3: writes object... |
-| 0x10c | 4 | w | 2 | vtable slot 3: writes object via f_7000a00ea8 and f_7000a0609c [I]; vtable slot 3: writes object... |
-| 0x130 | 4 | w | 2 | vtable slot 3: writes object via f_7000a00ea8 and f_7000a0609c [I]; vtable slot 3: writes object... |
-| 0x134 | 4 | w | 2 | vtable slot 3: writes object via f_7000a00ea8 and f_7000a0609c [I]; vtable slot 3: writes object... |
-| 0x138 | 4 | w | 2 | vtable slot 3: writes object via f_7000a00ea8 and f_7000a0609c [I]; vtable slot 3: writes object... |
-| 0x13c | 4 | w | 2 | vtable slot 3: writes object via f_7000a00ea8 and f_7000a0609c [I]; vtable slot 3: writes object... |
-| 0x140 | 4 | w | 2 | vtable slot 3: writes object via f_7000a00ea8 and f_7000a0609c [I]; vtable slot 3: writes object... |
-| 0x144 | 4 | w | 2 | vtable slot 3: writes object via f_7000a00ea8 and f_7000a0609c [I]; vtable slot 3: writes object... |
-| 0x154 | 4 | w | 2 | vtable slot 3: writes object via f_7000a00ea8 and f_7000a0609c [I]; vtable slot 3: writes object... |
+| 0x8 | 4 | r | 1 | vtable slot 2: reads object via `f_7000a01298` and `f_7000a05914` [I] |
+| 0x8 | 4 | w | 5 | vtable slot 3: writes object via `f_7000a00ea8` and `f_7000a0609c` [I]; vtable slot 3: writes object... |
+| 0xc | 4 | r | 1 | vtable slot 2: reads object via `f_7000a01298` and `f_7000a05914` [I] |
+| 0xc | 4 | w | 5 | vtable slot 3: writes object via `f_7000a00ea8` and `f_7000a0609c` [I]; vtable slot 3: writes object... |
+| 0x10 | 4 | r | 1 | vtable slot 2: reads object via `f_7000a01298` and `f_7000a05914` [I] |
+| 0x10 | 4 | w | 5 | vtable slot 3: writes object via `f_7000a00ea8` and `f_7000a0609c` [I]; vtable slot 3: writes object... |
+| 0x14 | 4 | r | 1 | vtable slot 2: reads object via `f_7000a01298` and `f_7000a05914` [I] |
+| 0x14 | 4 | w | 5 | vtable slot 3: writes object via `f_7000a00ea8` and `f_7000a0609c` [I]; vtable slot 3: writes object... |
+| 0x18 | 4 | r | 1 | vtable slot 2: reads object via `f_7000a01298` and `f_7000a05914` [I] |
+| 0x18 | 4 | w | 5 | vtable slot 3: writes object via `f_7000a00ea8` and `f_7000a0609c` [I]; vtable slot 3: writes object... |
+| 0x1c | 4 | r | 1 | vtable slot 2: reads object via `f_7000a01298` and `f_7000a05914` [I] |
+| 0x1c | 4 | w | 5 | vtable slot 3: writes object via `f_7000a00ea8` and `f_7000a0609c` [I]; vtable slot 3: writes object... |
+| 0x40 | 4 | w | 2 | vtable slot 3: writes object via `f_7000a00ea8` and `f_7000a0609c` [I]; vtable slot 3: writes object... |
+| 0x50 | 4 | w | 2 | vtable slot 3: writes object via `f_7000a00ea8` and `f_7000a0609c` [I]; vtable slot 3: writes object... |
+| 0x60 | 4 | w | 2 | vtable slot 3: writes object via `f_7000a00ea8` and `f_7000a0609c` [I]; vtable slot 3: writes object... |
+| 0x70 | 4 | w | 2 | vtable slot 3: writes object via `f_7000a00ea8` and `f_7000a0609c` [I]; vtable slot 3: writes object... |
+| 0x10c | 4 | w | 2 | vtable slot 3: writes object via `f_7000a00ea8` and `f_7000a0609c` [I]; vtable slot 3: writes object... |
+| 0x130 | 4 | w | 2 | vtable slot 3: writes object via `f_7000a00ea8` and `f_7000a0609c` [I]; vtable slot 3: writes object... |
+| 0x134 | 4 | w | 2 | vtable slot 3: writes object via `f_7000a00ea8` and `f_7000a0609c` [I]; vtable slot 3: writes object... |
+| 0x138 | 4 | w | 2 | vtable slot 3: writes object via `f_7000a00ea8` and `f_7000a0609c` [I]; vtable slot 3: writes object... |
+| 0x13c | 4 | w | 2 | vtable slot 3: writes object via `f_7000a00ea8` and `f_7000a0609c` [I]; vtable slot 3: writes object... |
+| 0x140 | 4 | w | 2 | vtable slot 3: writes object via `f_7000a00ea8` and `f_7000a0609c` [I]; vtable slot 3: writes object... |
+| 0x144 | 4 | w | 2 | vtable slot 3: writes object via `f_7000a00ea8` and `f_7000a0609c` [I]; vtable slot 3: writes object... |
+| 0x154 | 4 | w | 2 | vtable slot 3: writes object via `f_7000a00ea8` and `f_7000a0609c` [I]; vtable slot 3: writes object... |
 
 </details>
 <details>
-<summary>0x7002191390 · 11 slots · 77 fields</summary>
+<summary>`0x7002191390` · 11 slots · 77 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -192,7 +192,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002257450 · 25 slots · 75 fields</summary>
+<summary>`0x7002257450` · 25 slots · 75 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -200,7 +200,7 @@ The field table of each class follows.
 | 0x0 | 4 | r | 1 | draws prop when dirty bit 4 of +0xd0 is set [I] |
 | 0x0 | 4 | w | 1 | main prop render pass submitting draw lists with skinning matrices [C] |
 | 0x0 | 8 | r | 39 | - |
-| 0x0 | 8 | w | 1 | destructor: frees +0xd68 and calls f_70012b8300 [I] |
+| 0x0 | 8 | w | 1 | destructor: frees +0xd68 and calls `f_70012b8300` [I] |
 | 0x8 | 1 | r | 1 | - |
 | 0x8 | 4 | r | 1 | main prop render pass submitting draw lists with skinning matrices [C] |
 | 0x10 | 4 | r | 1 | destructor gated on state +0x10 equal 2, releasing resources [I] |
@@ -215,7 +215,7 @@ The field table of each class follows.
 | 0x50 | 8 | r | 1 | uses "cap_lightstructure" [C] |
 | 0x58 | 8 | r | 3 | uses "cap_lightstructure" [C]; uses "$(WORLD_PLATFORM)/Stadiums/Props/" [C] |
 | 0x60 | 4 | r | 1 | - |
-| 0x68 | 1 | r | 2 | uses "cap_lightstructure" [C]; per-frame prop instance update: visibility check then f_70019df5c0... |
+| 0x68 | 1 | r | 2 | uses "cap_lightstructure" [C]; per-frame prop instance update: visibility check then `f_70019df5c0`... |
 | 0x68 | 8 | r | 1 | main prop render pass submitting draw lists with skinning matrices [C] |
 | 0x68 | 8 | w | 2 | main prop render pass submitting draw lists with skinning matrices [C]; main prop render pass sub... |
 | 0x70 | 8 | r | 1 | main prop render pass submitting draw lists with skinning matrices [C] |
@@ -224,7 +224,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021d38c0 · 20 slots · 72 fields</summary>
+<summary>`0x70021d38c0` · 20 slots · 72 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -256,57 +256,57 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70022b63f8 · 55 slots · 72 fields</summary>
+<summary>`0x70022b63f8` · 55 slots · 72 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 1 | r | 1 | virtual update reading +0x590, checks +0x38, calls f_7000d1cd78 [I] |
+| 0x0 | 1 | r | 1 | virtual update reading +0x590, checks +0x38, calls `f_7000d1cd78` [I] |
 | 0x0 | 4 | r | 20 | - |
 | 0x0 | 8 | r | 23 | - |
-| 0x1 | 1 | r | 1 | virtual update reading +0x590, checks +0x38, calls f_7000d1cd78 [I] |
-| 0x4 | 4 | r | 7 | virtual: stores x21 at +0x20, calls f_700176629c, returns 1 [I]; virtual: stores x21 at +0x20, ca... |
+| 0x1 | 1 | r | 1 | virtual update reading +0x590, checks +0x38, calls `f_7000d1cd78` [I] |
+| 0x4 | 4 | r | 7 | virtual: stores x21 at +0x20, calls `f_700176629c`, returns 1 [I]; virtual: stores x21 at +0x20, ca... |
 | 0x4 | 4 | w | 1 | - |
 | 0x8 | 4 | r | 37 | - |
 | 0x8 | 4 | w | 1 | - |
 | 0x8 | 8 | r | 35 | - |
-| 0xb | 1 | r | 1 | virtual update reading +0x590, checks +0x38, calls f_7000d1cd78 [I] |
+| 0xb | 1 | r | 1 | virtual update reading +0x590, checks +0x38, calls `f_7000d1cd78` [I] |
 | 0xc | 4 | r | 11 | - |
-| 0xc | 4 | w | 35 | virtual: state from +0x590, calls f_7001678648 and f_700165b6d8 [I]; virtual: state from +0x590,... |
-| 0x10 | 1 | r | 1 | virtual update reading +0x590, checks +0x38, calls f_7000d1cd78 [I] |
-| 0x10 | 4 | w | 10 | virtual: state from +0x590, calls f_7001678648 and f_700165b6d8 [I]; virtual: stores x21 at +0x20... |
-| 0x10 | 8 | r | 7 | virtual update reading +0x590, checks +0x38, calls f_7000d1cd78 [I]; virtual update reading +0x59... |
-| 0x11 | 1 | r | 1 | virtual update reading +0x590, checks +0x38, calls f_7000d1cd78 [I] |
+| 0xc | 4 | w | 35 | virtual: state from +0x590, calls `f_7001678648` and `f_700165b6d8` [I]; virtual: state from +0x590,... |
+| 0x10 | 1 | r | 1 | virtual update reading +0x590, checks +0x38, calls `f_7000d1cd78` [I] |
+| 0x10 | 4 | w | 10 | virtual: state from +0x590, calls `f_7001678648` and `f_700165b6d8` [I]; virtual: stores x21 at +0x20... |
+| 0x10 | 8 | r | 7 | virtual update reading +0x590, checks +0x38, calls `f_7000d1cd78` [I]; virtual update reading +0x59... |
+| 0x11 | 1 | r | 1 | virtual update reading +0x590, checks +0x38, calls `f_7000d1cd78` [I] |
 | 0x14 | 4 | r | 1 | - |
-| 0x14 | 4 | w | 32 | virtual update reading +0x590, checks +0x38, calls f_7000d1cd78 [I]; virtual: state from +0x590,... |
+| 0x14 | 4 | w | 32 | virtual update reading +0x590, checks +0x38, calls `f_7000d1cd78` [I]; virtual: state from +0x590,... |
 | 0x18 | 4 | r | 1 | - |
-| 0x18 | 4 | w | 19 | virtual: state from +0x590, calls f_7001678648 and f_700165b6d8 [I]; virtual: stores x21 at +0x20... |
-| 0x18 | 8 | r | 1 | virtual: stores x21 at +0x20, calls f_700176629c, returns 1 [I] |
-| 0x20 | 4 | w | 6 | virtual: stores x21 at +0x20, calls f_700176629c, returns 1 [I]; virtual: stores x21 at +0x20, ca... |
+| 0x18 | 4 | w | 19 | virtual: state from +0x590, calls `f_7001678648` and `f_700165b6d8` [I]; virtual: stores x21 at +0x20... |
+| 0x18 | 8 | r | 1 | virtual: stores x21 at +0x20, calls `f_700176629c`, returns 1 [I] |
+| 0x20 | 4 | w | 6 | virtual: stores x21 at +0x20, calls `f_700176629c`, returns 1 [I]; virtual: stores x21 at +0x20, ca... |
 | 0x20 | 8 | r | 1 | - |
-| 0x28 | 8 | r | 2 | virtual update reading +0x590, checks +0x38, calls f_7000d1cd78 [I]; virtual update reading +0x59... |
-| 0x30 | 4 | r | 2 | virtual update reading +0x590, checks +0x38, calls f_7000d1cd78 [I]; virtual update reading +0x59... |
+| 0x28 | 8 | r | 2 | virtual update reading +0x590, checks +0x38, calls `f_7000d1cd78` [I]; virtual update reading +0x59... |
+| 0x30 | 4 | r | 2 | virtual update reading +0x590, checks +0x38, calls `f_7000d1cd78` [I]; virtual update reading +0x59... |
 
 </details>
 <details>
-<summary>0x7002190070 · 9 slots · 70 fields</summary>
+<summary>`0x7002190070` · 9 slots · 70 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 8 | w | 1 | vtable slot 0: installs vtable from +0x568, inits fields [I] |
-| 0x28 | 8 | r | 8 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I]; vtable slot 3 sets state +0xc4=3 and... |
-| 0xc4 | 4 | w | 4 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I]; vtable slot 4 sets state 1, clears +... |
-| 0x318 | 8 | r | 2 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I]; vtable slot 3 sets state +0xc4=3 and... |
-| 0x4d0 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x4d8 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x4e0 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x4e8 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x4f0 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x4f8 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x500 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x508 | 4 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x50c | 4 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x510 | 4 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x514 | 4 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
+| 0x28 | 8 | r | 8 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I]; vtable slot 3 sets state +0xc4=3 and... |
+| 0xc4 | 4 | w | 4 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I]; vtable slot 4 sets state 1, clears +... |
+| 0x318 | 8 | r | 2 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I]; vtable slot 3 sets state +0xc4=3 and... |
+| 0x4d0 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x4d8 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x4e0 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x4e8 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x4f0 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x4f8 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x500 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x508 | 4 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x50c | 4 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x510 | 4 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x514 | 4 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
 | 0x660 | 1 | r | 1 | vtable slot 0: installs vtable from +0x568, inits fields [I] |
 | 0x670 | 8 | r | 1 | vtable slot 0: installs vtable from +0x568, inits fields [I] |
 | 0x678 | 1 | r | 1 | vtable slot 0: installs vtable from +0x568, inits fields [I] |
@@ -320,27 +320,27 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x700222a960 · 22 slots · 69 fields</summary>
+<summary>`0x700222a960` · 22 slots · 69 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 2 | r | 1 | - |
-| 0x0 | 4 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
+| 0x0 | 4 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
 | 0x0 | 4 | w | 3 | vtable slot 1: resets +0x840 and the +0xb0 state [I]; vtable slot 1: resets +0x840 and the +0xb0... |
 | 0x0 | 8 | w | 1 | OpenSSL code [C] |
 | 0x8 | 8 | r | 7 | OpenSSL code [C]; vtable slot 1: resets +0x840 and the +0xb0 state [I] |
 | 0x18 | 4 | r | 1 | - |
-| 0x18 | 8 | r | 1 | vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
+| 0x18 | 8 | r | 1 | vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
 | 0x28 | 4 | w | 5 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x30 | 8 | r | 4 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x38 | 4 | r | 2 | OpenSSL code [C]; vtable slot 1: resets +0x840 and the +0xb0 state [I] |
 | 0x44 | 4 | r | 3 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x44 | 4 | w | 2 | OpenSSL code [C]; OpenSSL code [C] |
-| 0xa8 | 8 | r | 19 | clears errno, checks +0xa8->+0x104, tails f_7001616d70 [C]; clears errno, checks +0xa8->+0x104, t... |
+| 0xa8 | 8 | r | 19 | clears errno, checks +0xa8->+0x104, tails `f_7001616d70` [C]; clears errno, checks +0xa8->+0x104, t... |
 | 0xb0 | 8 | r | 16 | vtable slot 1: resets +0x840 and the +0xb0 state [I]; vtable slot 1: resets +0x840 and the +0xb0... |
 | 0xb0 | 8 | w | 2 | OpenSSL code [C]; OpenSSL code [C] |
-| 0xb8 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
-| 0xc0 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
+| 0xb8 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
+| 0xc0 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
 | 0x100 | 8 | r | 3 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x100 | 8 | w | 3 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x118 | 8 | r | 1 | OpenSSL code [C] |
@@ -352,27 +352,27 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x700222aa40 · 22 slots · 69 fields</summary>
+<summary>`0x700222aa40` · 22 slots · 69 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 2 | r | 1 | - |
-| 0x0 | 4 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
+| 0x0 | 4 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
 | 0x0 | 4 | w | 3 | vtable slot 1: resets +0x840 and the +0xb0 state [I]; vtable slot 1: resets +0x840 and the +0xb0... |
 | 0x0 | 8 | w | 1 | OpenSSL code [C] |
 | 0x8 | 8 | r | 7 | OpenSSL code [C]; vtable slot 1: resets +0x840 and the +0xb0 state [I] |
 | 0x18 | 4 | r | 1 | - |
-| 0x18 | 8 | r | 1 | vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
+| 0x18 | 8 | r | 1 | vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
 | 0x28 | 4 | w | 5 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x30 | 8 | r | 4 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x38 | 4 | r | 2 | OpenSSL code [C]; vtable slot 1: resets +0x840 and the +0xb0 state [I] |
 | 0x44 | 4 | r | 3 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x44 | 4 | w | 2 | OpenSSL code [C]; OpenSSL code [C] |
-| 0xa8 | 8 | r | 19 | clears errno, checks +0xa8->+0x104, tails f_7001616d70 [C]; clears errno, checks +0xa8->+0x104, t... |
+| 0xa8 | 8 | r | 19 | clears errno, checks +0xa8->+0x104, tails `f_7001616d70` [C]; clears errno, checks +0xa8->+0x104, t... |
 | 0xb0 | 8 | r | 16 | vtable slot 1: resets +0x840 and the +0xb0 state [I]; vtable slot 1: resets +0x840 and the +0xb0... |
 | 0xb0 | 8 | w | 2 | OpenSSL code [C]; OpenSSL code [C] |
-| 0xb8 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
-| 0xc0 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
+| 0xb8 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
+| 0xc0 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
 | 0x100 | 8 | r | 3 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x100 | 8 | w | 3 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x118 | 8 | r | 1 | OpenSSL code [C] |
@@ -384,27 +384,27 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x700222ab20 · 22 slots · 69 fields</summary>
+<summary>`0x700222ab20` · 22 slots · 69 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 2 | r | 1 | - |
-| 0x0 | 4 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
+| 0x0 | 4 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
 | 0x0 | 4 | w | 3 | vtable slot 1: resets +0x840 and the +0xb0 state [I]; vtable slot 1: resets +0x840 and the +0xb0... |
 | 0x0 | 8 | w | 1 | OpenSSL code [C] |
 | 0x8 | 8 | r | 7 | OpenSSL code [C]; vtable slot 1: resets +0x840 and the +0xb0 state [I] |
 | 0x18 | 4 | r | 1 | - |
-| 0x18 | 8 | r | 1 | vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
+| 0x18 | 8 | r | 1 | vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
 | 0x28 | 4 | w | 5 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x30 | 8 | r | 4 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x38 | 4 | r | 2 | OpenSSL code [C]; vtable slot 1: resets +0x840 and the +0xb0 state [I] |
 | 0x44 | 4 | r | 3 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x44 | 4 | w | 2 | OpenSSL code [C]; OpenSSL code [C] |
-| 0xa8 | 8 | r | 19 | clears errno, checks +0xa8->+0x104, tails f_7001616d70 [C]; clears errno, checks +0xa8->+0x104, t... |
+| 0xa8 | 8 | r | 19 | clears errno, checks +0xa8->+0x104, tails `f_7001616d70` [C]; clears errno, checks +0xa8->+0x104, t... |
 | 0xb0 | 8 | r | 16 | vtable slot 1: resets +0x840 and the +0xb0 state [I]; vtable slot 1: resets +0x840 and the +0xb0... |
 | 0xb0 | 8 | w | 2 | OpenSSL code [C]; OpenSSL code [C] |
-| 0xb8 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
-| 0xc0 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
+| 0xb8 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
+| 0xc0 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
 | 0x100 | 8 | r | 3 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x100 | 8 | w | 3 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x118 | 8 | r | 1 | OpenSSL code [C] |
@@ -416,27 +416,27 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x700222ac00 · 22 slots · 69 fields</summary>
+<summary>`0x700222ac00` · 22 slots · 69 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 2 | r | 1 | - |
-| 0x0 | 4 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
+| 0x0 | 4 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
 | 0x0 | 4 | w | 3 | vtable slot 1: resets +0x840 and the +0xb0 state [I]; vtable slot 1: resets +0x840 and the +0xb0... |
 | 0x0 | 8 | w | 1 | OpenSSL code [C] |
 | 0x8 | 8 | r | 7 | OpenSSL code [C]; vtable slot 1: resets +0x840 and the +0xb0 state [I] |
 | 0x18 | 4 | r | 1 | - |
-| 0x18 | 8 | r | 1 | vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
+| 0x18 | 8 | r | 1 | vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
 | 0x28 | 4 | w | 5 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x30 | 8 | r | 4 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x38 | 4 | r | 2 | OpenSSL code [C]; vtable slot 1: resets +0x840 and the +0xb0 state [I] |
 | 0x44 | 4 | r | 3 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x44 | 4 | w | 2 | OpenSSL code [C]; OpenSSL code [C] |
-| 0xa8 | 8 | r | 19 | clears errno, checks +0xa8->+0x104, tails f_7001616d70 [C]; clears errno, checks +0xa8->+0x104, t... |
+| 0xa8 | 8 | r | 19 | clears errno, checks +0xa8->+0x104, tails `f_7001616d70` [C]; clears errno, checks +0xa8->+0x104, t... |
 | 0xb0 | 8 | r | 16 | vtable slot 1: resets +0x840 and the +0xb0 state [I]; vtable slot 1: resets +0x840 and the +0xb0... |
 | 0xb0 | 8 | w | 2 | OpenSSL code [C]; OpenSSL code [C] |
-| 0xb8 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
-| 0xc0 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
+| 0xb8 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
+| 0xc0 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
 | 0x100 | 8 | r | 3 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x100 | 8 | w | 3 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x118 | 8 | r | 1 | OpenSSL code [C] |
@@ -448,27 +448,27 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x700222ace0 · 22 slots · 69 fields</summary>
+<summary>`0x700222ace0` · 22 slots · 69 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 2 | r | 1 | - |
-| 0x0 | 4 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
+| 0x0 | 4 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
 | 0x0 | 4 | w | 3 | vtable slot 1: resets +0x840 and the +0xb0 state [I]; vtable slot 1: resets +0x840 and the +0xb0... |
 | 0x0 | 8 | w | 1 | OpenSSL code [C] |
 | 0x8 | 8 | r | 7 | OpenSSL code [C]; vtable slot 1: resets +0x840 and the +0xb0 state [I] |
 | 0x18 | 4 | r | 1 | - |
-| 0x18 | 8 | r | 1 | vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
+| 0x18 | 8 | r | 1 | vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
 | 0x28 | 4 | w | 5 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x30 | 8 | r | 4 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x38 | 4 | r | 2 | OpenSSL code [C]; vtable slot 1: resets +0x840 and the +0xb0 state [I] |
 | 0x44 | 4 | r | 3 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x44 | 4 | w | 2 | OpenSSL code [C]; OpenSSL code [C] |
-| 0xa8 | 8 | r | 19 | clears errno, checks +0xa8->+0x104, tails f_7001616d70 [C]; clears errno, checks +0xa8->+0x104, t... |
+| 0xa8 | 8 | r | 19 | clears errno, checks +0xa8->+0x104, tails `f_7001616d70` [C]; clears errno, checks +0xa8->+0x104, t... |
 | 0xb0 | 8 | r | 16 | vtable slot 1: resets +0x840 and the +0xb0 state [I]; vtable slot 1: resets +0x840 and the +0xb0... |
 | 0xb0 | 8 | w | 2 | OpenSSL code [C]; OpenSSL code [C] |
-| 0xb8 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
-| 0xc0 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
+| 0xb8 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
+| 0xc0 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
 | 0x100 | 8 | r | 3 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x100 | 8 | w | 3 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x118 | 8 | r | 1 | OpenSSL code [C] |
@@ -480,27 +480,27 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x700222adc0 · 22 slots · 69 fields</summary>
+<summary>`0x700222adc0` · 22 slots · 69 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 2 | r | 1 | - |
-| 0x0 | 4 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
+| 0x0 | 4 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
 | 0x0 | 4 | w | 3 | vtable slot 1: resets +0x840 and the +0xb0 state [I]; vtable slot 1: resets +0x840 and the +0xb0... |
 | 0x0 | 8 | w | 1 | OpenSSL code [C] |
 | 0x8 | 8 | r | 7 | OpenSSL code [C]; vtable slot 1: resets +0x840 and the +0xb0 state [I] |
 | 0x18 | 4 | r | 1 | - |
-| 0x18 | 8 | r | 1 | vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
+| 0x18 | 8 | r | 1 | vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
 | 0x28 | 4 | w | 5 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x30 | 8 | r | 4 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x38 | 4 | r | 2 | OpenSSL code [C]; vtable slot 1: resets +0x840 and the +0xb0 state [I] |
 | 0x44 | 4 | r | 3 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x44 | 4 | w | 2 | OpenSSL code [C]; OpenSSL code [C] |
-| 0xa8 | 8 | r | 19 | clears errno, checks +0xa8->+0x104, tails f_7001616d70 [C]; clears errno, checks +0xa8->+0x104, t... |
+| 0xa8 | 8 | r | 19 | clears errno, checks +0xa8->+0x104, tails `f_7001616d70` [C]; clears errno, checks +0xa8->+0x104, t... |
 | 0xb0 | 8 | r | 16 | vtable slot 1: resets +0x840 and the +0xb0 state [I]; vtable slot 1: resets +0x840 and the +0xb0... |
 | 0xb0 | 8 | w | 2 | OpenSSL code [C]; OpenSSL code [C] |
-| 0xb8 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
-| 0xc0 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives f_700160d750 [I] |
+| 0xb8 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
+| 0xc0 | 8 | r | 2 | OpenSSL code [C]; vtable slot 13: clears +0xa8/+0xfc and drives `f_700160d750` [I] |
 | 0x100 | 8 | r | 3 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x100 | 8 | w | 3 | OpenSSL code [C]; OpenSSL code [C] |
 | 0x118 | 8 | r | 1 | OpenSSL code [C] |
@@ -512,24 +512,24 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021ec378 · 19 slots · 67 fields</summary>
+<summary>`0x70021ec378` · 19 slots · 67 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | r | 19 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
+| 0x0 | 8 | r | 19 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
 | 0x10 | 8 | r | 1 | - |
 | 0x18 | 4 | r | 1 | - |
 | 0x28 | 4 | r | 1 | - |
-| 0x38 | 8 | r | 5 | render pass sets GPU state from render state, calls f_70005bd0d0 [I] |
+| 0x38 | 8 | r | 5 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I] |
 | 0x40 | 8 | r | 2 | - |
-| 0x50 | 8 | r | 1 | render pass sets GPU state from render state, calls f_70005bd0d0 [I] |
-| 0x58 | 1 | r | 1 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
-| 0x58 | 1 | w | 1 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
-| 0x59 | 1 | r | 1 | setter toggling byte +0x59 then notifying f_7001245330 [I] |
-| 0x59 | 1 | w | 1 | setter toggling byte +0x59 then notifying f_7001245330 [I] |
+| 0x50 | 8 | r | 1 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I] |
+| 0x58 | 1 | r | 1 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
+| 0x58 | 1 | w | 1 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
+| 0x59 | 1 | r | 1 | setter toggling byte +0x59 then notifying `f_7001245330` [I] |
+| 0x59 | 1 | w | 1 | setter toggling byte +0x59 then notifying `f_7001245330` [I] |
 | 0x90 | 8 | w | 1 | - |
 | 0x98 | 4 | w | 1 | - |
-| 0xb0 | 8 | r | 7 | render pass sets GPU state from render state, calls f_70005bd0d0 [I] |
+| 0xb0 | 8 | r | 7 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I] |
 | 0xb0 | 8 | w | 2 | - |
 | 0xb8 | 8 | r | 1 | - |
 | 0xc0 | 4 | w | 1 | - |
@@ -544,13 +544,13 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021f32a0 · 20 slots · 67 fields</summary>
+<summary>`0x70021f32a0` · 20 slots · 67 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 4 | w | 2 | vtable slot 8: rebuilds array at +0x3a0 sized by +0x39c [I]; vtable slot 8: rebuilds array at +0x... |
 | 0x0 | 8 | r | 7 | vtable slot 7: resets flag +0x448 and initialises the tree at +0x328 [I] |
-| 0x0 | 8 | w | 1 | constructor: sets vtable pointers at +0x0/+0x320 and calls f_70018c34b [I] |
+| 0x0 | 8 | w | 1 | constructor: sets vtable pointers at +0x0/+0x320 and calls `f_70018c34b` [I] |
 | 0x8 | 4 | r | 7 | - |
 | 0x8 | 4 | w | 1 | vtable slot 7: resets flag +0x448 and initialises the tree at +0x328 [I] |
 | 0x8 | 8 | w | 2 | vtable slot 8: rebuilds array at +0x3a0 sized by +0x39c [I]; vtable slot 8: rebuilds array at +0x... |
@@ -576,27 +576,27 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002202688 · 4 slots · 67 fields</summary>
+<summary>`0x7002202688` · 4 slots · 67 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 8 | w | 1 | vtable slot 0: installs vtable +0x710 and tears down fields [I] |
-| 0x8 | 8 | r | 1 | vtable slot 2: deserialises object from x1 via f_700092ce50 and f_7000 [I] |
-| 0x8 | 8 | w | 9 | vtable slot 3: serialises object to x1 via f_700092ae20 and f_700092ff [I]; vtable slot 3: serial... |
-| 0x10 | 4 | r | 1 | vtable slot 2: deserialises object from x1 via f_700092ce50 and f_7000 [I] |
-| 0x10 | 4 | w | 5 | vtable slot 3: serialises object to x1 via f_700092ae20 and f_700092ff [I]; vtable slot 3: serial... |
-| 0x14 | 4 | r | 1 | vtable slot 2: deserialises object from x1 via f_700092ce50 and f_7000 [I] |
-| 0x14 | 4 | w | 5 | vtable slot 3: serialises object to x1 via f_700092ae20 and f_700092ff [I]; vtable slot 3: serial... |
+| 0x8 | 8 | r | 1 | vtable slot 2: deserialises object from x1 via `f_700092ce50` and f_7000 [I] |
+| 0x8 | 8 | w | 9 | vtable slot 3: serialises object to x1 via `f_700092ae20` and `f_700092ff` [I]; vtable slot 3: serial... |
+| 0x10 | 4 | r | 1 | vtable slot 2: deserialises object from x1 via `f_700092ce50` and f_7000 [I] |
+| 0x10 | 4 | w | 5 | vtable slot 3: serialises object to x1 via `f_700092ae20` and `f_700092ff` [I]; vtable slot 3: serial... |
+| 0x14 | 4 | r | 1 | vtable slot 2: deserialises object from x1 via `f_700092ce50` and f_7000 [I] |
+| 0x14 | 4 | w | 5 | vtable slot 3: serialises object to x1 via `f_700092ae20` and `f_700092ff` [I]; vtable slot 3: serial... |
 | 0x18 | 1 | r | 1 | vtable slot 0: installs vtable +0x710 and tears down fields [I] |
 | 0x28 | 8 | r | 1 | vtable slot 0: installs vtable +0x710 and tears down fields [I] |
 | 0x30 | 1 | r | 1 | vtable slot 0: installs vtable +0x710 and tears down fields [I] |
 | 0x40 | 8 | r | 1 | vtable slot 0: installs vtable +0x710 and tears down fields [I] |
 | 0x48 | 1 | r | 1 | vtable slot 0: installs vtable +0x710 and tears down fields [I] |
 | 0x58 | 8 | r | 1 | vtable slot 0: installs vtable +0x710 and tears down fields [I] |
-| 0x60 | 4 | r | 1 | vtable slot 2: deserialises object from x1 via f_700092ce50 and f_7000 [I] |
-| 0x60 | 4 | w | 5 | vtable slot 3: serialises object to x1 via f_700092ae20 and f_700092ff [I]; vtable slot 3: serial... |
-| 0x64 | 4 | r | 1 | vtable slot 2: deserialises object from x1 via f_700092ce50 and f_7000 [I] |
-| 0x64 | 4 | w | 5 | vtable slot 3: serialises object to x1 via f_700092ae20 and f_700092ff [I]; vtable slot 3: serial... |
+| 0x60 | 4 | r | 1 | vtable slot 2: deserialises object from x1 via `f_700092ce50` and f_7000 [I] |
+| 0x60 | 4 | w | 5 | vtable slot 3: serialises object to x1 via `f_700092ae20` and `f_700092ff` [I]; vtable slot 3: serial... |
+| 0x64 | 4 | r | 1 | vtable slot 2: deserialises object from x1 via `f_700092ce50` and f_7000 [I] |
+| 0x64 | 4 | w | 5 | vtable slot 3: serialises object to x1 via `f_700092ae20` and `f_700092ff` [I]; vtable slot 3: serial... |
 | 0x108 | 1 | r | 1 | vtable slot 0: installs vtable +0x710 and tears down fields [I] |
 | 0x118 | 8 | r | 1 | vtable slot 0: installs vtable +0x710 and tears down fields [I] |
 | 0x120 | 1 | r | 1 | vtable slot 0: installs vtable +0x710 and tears down fields [I] |
@@ -608,7 +608,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002236f00 · 56 slots · 65 fields</summary>
+<summary>`0x7002236f00` · 56 slots · 65 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -640,7 +640,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002182b60 · 6 slots · 64 fields</summary>
+<summary>`0x7002182b60` · 6 slots · 64 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -672,47 +672,47 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002202898 · 4 slots · 64 fields</summary>
+<summary>`0x7002202898` · 4 slots · 64 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 8 | w | 2 | - |
-| 0x8 | 4 | r | 1 | vtable slot 2: reads object via f_7000a01298, calls f_70014da760 [I] |
-| 0x8 | 4 | w | 5 | vtable slot 3: writes object via f_700092ae20 and f_700092ffac [I]; vtable slot 3: writes object... |
-| 0xc | 4 | r | 4 | vtable slot 2: reads object via f_7000a01298, calls f_70014da760 [I]; vtable slot 3: writes objec... |
-| 0xc | 4 | w | 5 | vtable slot 3: writes object via f_700092ae20 and f_700092ffac [I]; vtable slot 3: writes object... |
-| 0x10 | 4 | r | 1 | vtable slot 2: reads object via f_7000a01298, calls f_70014da760 [I] |
-| 0x10 | 4 | w | 2 | vtable slot 3: writes object via f_700092ae20 and f_700092ffac [I]; vtable slot 3: writes object... |
-| 0x14 | 4 | r | 1 | vtable slot 2: reads object via f_7000a01298, calls f_70014da760 [I] |
-| 0x14 | 4 | w | 2 | vtable slot 3: writes object via f_700092ae20 and f_700092ffac [I]; vtable slot 3: writes object... |
-| 0x18 | 4 | r | 1 | vtable slot 2: reads object via f_7000a01298, calls f_70014da760 [I] |
-| 0x18 | 4 | w | 2 | vtable slot 3: writes object via f_700092ae20 and f_700092ffac [I]; vtable slot 3: writes object... |
-| 0x1c | 4 | r | 1 | vtable slot 2: reads object via f_7000a01298, calls f_70014da760 [I] |
-| 0x1c | 4 | w | 2 | vtable slot 3: writes object via f_700092ae20 and f_700092ffac [I]; vtable slot 3: writes object... |
-| 0x20 | 4 | w | 2 | vtable slot 3: writes object via f_700092ae20 and f_700092ffac [I]; vtable slot 3: writes object... |
-| 0x24 | 4 | w | 2 | vtable slot 3: writes object via f_700092ae20 and f_700092ffac [I]; vtable slot 3: writes object... |
-| 0x28 | 4 | w | 2 | vtable slot 3: writes object via f_700092ae20 and f_700092ffac [I]; vtable slot 3: writes object... |
-| 0x2c | 4 | w | 2 | vtable slot 3: writes object via f_700092ae20 and f_700092ffac [I]; vtable slot 3: writes object... |
-| 0x30 | 4 | w | 2 | vtable slot 3: writes object via f_700092ae20 and f_700092ffac [I]; vtable slot 3: writes object... |
-| 0x34 | 4 | w | 2 | vtable slot 3: writes object via f_700092ae20 and f_700092ffac [I]; vtable slot 3: writes object... |
-| 0x38 | 4 | w | 2 | vtable slot 3: writes object via f_700092ae20 and f_700092ffac [I]; vtable slot 3: writes object... |
-| 0x3c | 4 | w | 2 | vtable slot 3: writes object via f_700092ae20 and f_700092ffac [I]; vtable slot 3: writes object... |
-| 0x40 | 4 | w | 2 | vtable slot 3: writes object via f_700092ae20 and f_700092ffac [I]; vtable slot 3: writes object... |
-| 0x44 | 4 | w | 2 | vtable slot 3: writes object via f_700092ae20 and f_700092ffac [I]; vtable slot 3: writes object... |
-| 0x48 | 4 | w | 2 | vtable slot 3: writes object via f_700092ae20 and f_700092ffac [I]; vtable slot 3: writes object... |
-| 0x4c | 4 | w | 2 | vtable slot 3: writes object via f_700092ae20 and f_700092ffac [I]; vtable slot 3: writes object... |
+| 0x8 | 4 | r | 1 | vtable slot 2: reads object via `f_7000a01298`, calls `f_70014da760` [I] |
+| 0x8 | 4 | w | 5 | vtable slot 3: writes object via `f_700092ae20` and `f_700092ffac` [I]; vtable slot 3: writes object... |
+| 0xc | 4 | r | 4 | vtable slot 2: reads object via `f_7000a01298`, calls `f_70014da760` [I]; vtable slot 3: writes objec... |
+| 0xc | 4 | w | 5 | vtable slot 3: writes object via `f_700092ae20` and `f_700092ffac` [I]; vtable slot 3: writes object... |
+| 0x10 | 4 | r | 1 | vtable slot 2: reads object via `f_7000a01298`, calls `f_70014da760` [I] |
+| 0x10 | 4 | w | 2 | vtable slot 3: writes object via `f_700092ae20` and `f_700092ffac` [I]; vtable slot 3: writes object... |
+| 0x14 | 4 | r | 1 | vtable slot 2: reads object via `f_7000a01298`, calls `f_70014da760` [I] |
+| 0x14 | 4 | w | 2 | vtable slot 3: writes object via `f_700092ae20` and `f_700092ffac` [I]; vtable slot 3: writes object... |
+| 0x18 | 4 | r | 1 | vtable slot 2: reads object via `f_7000a01298`, calls `f_70014da760` [I] |
+| 0x18 | 4 | w | 2 | vtable slot 3: writes object via `f_700092ae20` and `f_700092ffac` [I]; vtable slot 3: writes object... |
+| 0x1c | 4 | r | 1 | vtable slot 2: reads object via `f_7000a01298`, calls `f_70014da760` [I] |
+| 0x1c | 4 | w | 2 | vtable slot 3: writes object via `f_700092ae20` and `f_700092ffac` [I]; vtable slot 3: writes object... |
+| 0x20 | 4 | w | 2 | vtable slot 3: writes object via `f_700092ae20` and `f_700092ffac` [I]; vtable slot 3: writes object... |
+| 0x24 | 4 | w | 2 | vtable slot 3: writes object via `f_700092ae20` and `f_700092ffac` [I]; vtable slot 3: writes object... |
+| 0x28 | 4 | w | 2 | vtable slot 3: writes object via `f_700092ae20` and `f_700092ffac` [I]; vtable slot 3: writes object... |
+| 0x2c | 4 | w | 2 | vtable slot 3: writes object via `f_700092ae20` and `f_700092ffac` [I]; vtable slot 3: writes object... |
+| 0x30 | 4 | w | 2 | vtable slot 3: writes object via `f_700092ae20` and `f_700092ffac` [I]; vtable slot 3: writes object... |
+| 0x34 | 4 | w | 2 | vtable slot 3: writes object via `f_700092ae20` and `f_700092ffac` [I]; vtable slot 3: writes object... |
+| 0x38 | 4 | w | 2 | vtable slot 3: writes object via `f_700092ae20` and `f_700092ffac` [I]; vtable slot 3: writes object... |
+| 0x3c | 4 | w | 2 | vtable slot 3: writes object via `f_700092ae20` and `f_700092ffac` [I]; vtable slot 3: writes object... |
+| 0x40 | 4 | w | 2 | vtable slot 3: writes object via `f_700092ae20` and `f_700092ffac` [I]; vtable slot 3: writes object... |
+| 0x44 | 4 | w | 2 | vtable slot 3: writes object via `f_700092ae20` and `f_700092ffac` [I]; vtable slot 3: writes object... |
+| 0x48 | 4 | w | 2 | vtable slot 3: writes object via `f_700092ae20` and `f_700092ffac` [I]; vtable slot 3: writes object... |
+| 0x4c | 4 | w | 2 | vtable slot 3: writes object via `f_700092ae20` and `f_700092ffac` [I]; vtable slot 3: writes object... |
 
 </details>
 <details>
-<summary>0x70021e42e0 · 53 slots · 60 fields</summary>
+<summary>`0x70021e42e0` · 53 slots · 60 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 4 | r | 1 | - |
-| 0x0 | 4 | w | 1 | rebuilds an array from the +0x20 count, calls f_7000d55e08 [I] |
+| 0x0 | 4 | w | 1 | rebuilds an array from the +0x20 count, calls `f_7000d55e08` [I] |
 | 0x0 | 8 | r | 28 | jumps through a function pointer [I] |
 | 0x8 | 8 | r | 6 | - |
-| 0x10 | 8 | r | 10 | destructor: restores vtable +0x2b0, frees +0x10 via f_700178a5a4 [I] |
+| 0x10 | 8 | r | 10 | destructor: restores vtable +0x2b0, frees +0x10 via `f_700178a5a4` [I] |
 | 0x10 | 8 | w | 1 | uses "$(PLATFORM)/PRESENTATION/DialogSceneGame.dsd" [C] |
 | 0x18 | 4 | w | 2 | - |
 | 0x1c | 4 | r | 2 | - |
@@ -736,39 +736,39 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002260a18 · 25 slots · 60 fields</summary>
+<summary>`0x7002260a18` · 25 slots · 60 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 1 | w | 1 | large vtable slot-8 method: reads +0xd90, calls f_7001a1df10, allocate [I] |
-| 0x0 | 4 | w | 1 | large vtable slot-8 method: reads +0xd90, calls f_7001a1df10, allocate [I] |
+| 0x0 | 1 | w | 1 | large vtable slot-8 method: reads +0xd90, calls `f_7001a1df10`, allocate [I] |
+| 0x0 | 4 | w | 1 | large vtable slot-8 method: reads +0xd90, calls `f_7001a1df10`, allocate [I] |
 | 0x0 | 8 | r | 39 | - |
 | 0x0 | 8 | w | 1 | sub-object destructor: destroys +0xde0 and +0xda0, tail-calls base f_7 [I] |
 | 0x8 | 1 | r | 1 | - |
 | 0x10 | 4 | w | 4 | uses "cap_lightstructure" [C]; uses "cap_lightstructure" [C] |
 | 0x18 | 8 | r | 9 | uses "cap_lightstructure" [C]; uses "cap_lightstructure" [C] |
 | 0x18 | 8 | w | 4 | uses "cap_lightstructure" [C]; uses "cap_lightstructure" [C] |
-| 0x28 | 8 | w | 2 | large vtable slot-8 method: reads +0xd90, calls f_7001a1df10, allocate [I]; large vtable slot-8 m... |
-| 0x30 | 8 | r | 1 | large vtable slot-8 method: reads +0xd90, calls f_7001a1df10, allocate [I] |
-| 0x40 | 8 | w | 2 | large vtable slot-8 method: reads +0xd90, calls f_7001a1df10, allocate [I] |
+| 0x28 | 8 | w | 2 | large vtable slot-8 method: reads +0xd90, calls `f_7001a1df10`, allocate [I]; large vtable slot-8 m... |
+| 0x30 | 8 | r | 1 | large vtable slot-8 method: reads +0xd90, calls `f_7001a1df10`, allocate [I] |
+| 0x40 | 8 | w | 2 | large vtable slot-8 method: reads +0xd90, calls `f_7001a1df10`, allocate [I] |
 | 0x48 | 1 | r | 3 | uses "cap_lightstructure" [C]; uses "$(WORLD_PLATFORM)/Stadiums/Props/" [C] |
-| 0x48 | 2 | w | 1 | large vtable slot-8 method: reads +0xd90, calls f_7001a1df10, allocate [I] |
+| 0x48 | 2 | w | 1 | large vtable slot-8 method: reads +0xd90, calls `f_7001a1df10`, allocate [I] |
 | 0x50 | 8 | r | 1 | uses "cap_lightstructure" [C] |
 | 0x58 | 8 | r | 3 | uses "cap_lightstructure" [C]; uses "$(WORLD_PLATFORM)/Stadiums/Props/" [C] |
 | 0x60 | 4 | r | 1 | - |
-| 0x68 | 1 | r | 2 | uses "cap_lightstructure" [C]; per-frame prop instance update: visibility check then f_70019df5c0... |
-| 0x68 | 8 | w | 2 | large vtable slot-8 method: reads +0xd90, calls f_7001a1df10, allocate [I]; large vtable slot-8 m... |
-| 0x70 | 8 | r | 2 | large vtable slot-8 method: reads +0xd90, calls f_7001a1df10, allocate [I]; large vtable slot-8 m... |
+| 0x68 | 1 | r | 2 | uses "cap_lightstructure" [C]; per-frame prop instance update: visibility check then `f_70019df5c0`... |
+| 0x68 | 8 | w | 2 | large vtable slot-8 method: reads +0xd90, calls `f_7001a1df10`, allocate [I]; large vtable slot-8 m... |
+| 0x70 | 8 | r | 2 | large vtable slot-8 method: reads +0xd90, calls `f_7001a1df10`, allocate [I]; large vtable slot-8 m... |
 | 0x74 | 4 | r | 1 | - |
 | 0x74 | 4 | w | 1 | - |
 | 0x7c | 1 | r | 3 | - |
 | 0x7c | 1 | w | 1 | - |
-| 0x80 | 8 | w | 2 | large vtable slot-8 method: reads +0xd90, calls f_7001a1df10, allocate [I]; large vtable slot-8 m... |
-| 0x88 | 2 | w | 2 | large vtable slot-8 method: reads +0xd90, calls f_7001a1df10, allocate [I]; large vtable slot-8 m... |
+| 0x80 | 8 | w | 2 | large vtable slot-8 method: reads +0xd90, calls `f_7001a1df10`, allocate [I]; large vtable slot-8 m... |
+| 0x88 | 2 | w | 2 | large vtable slot-8 method: reads +0xd90, calls `f_7001a1df10`, allocate [I]; large vtable slot-8 m... |
 
 </details>
 <details>
-<summary>0x7002175c00 · 6 slots · 59 fields</summary>
+<summary>`0x7002175c00` · 6 slots · 59 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -800,30 +800,30 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002199010 · 12 slots · 59 fields</summary>
+<summary>`0x7002199010` · 12 slots · 59 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | r | 2 | locks +0x10, builds node via f_700094fa90 [I] |
-| 0x0 | 8 | w | 1 | locks +0x10, builds node via f_700094fa90 [I] |
+| 0x0 | 8 | r | 2 | locks +0x10, builds node via `f_700094fa90` [I] |
+| 0x0 | 8 | w | 1 | locks +0x10, builds node via `f_700094fa90` [I] |
 | 0x8 | 4 | w | 1 | uses "CNetSoloGame : Async match join progress - (%d) %s " [C] |
 | 0x8 | 8 | r | 1 | - |
 | 0x10 | 8 | r | 1 | - |
 | 0x10 | 8 | w | 1 | - |
 | 0x20 | 8 | w | 1 | - |
-| 0x30 | 8 | w | 1 | locks +0x10, builds node via f_700094fa90 [I] |
+| 0x30 | 8 | w | 1 | locks +0x10, builds node via `f_700094fa90` [I] |
 | 0xa8 | 8 | r | 1 | - |
-| 0xc0 | 4 | w | 1 | slot 5: copies 16-byte key to +0x330, calls f_700094311c [I] |
-| 0xc8 | 4 | w | 1 | slot 5: copies 16-byte key to +0x330, calls f_700094311c [I] |
-| 0x168 | 8 | r | 1 | locks +0x10, builds node via f_700094fa90 [I] |
-| 0x170 | 8 | w | 1 | locks +0x10, builds node via f_700094fa90 [I] |
-| 0x180 | 8 | w | 1 | locks +0x10, builds node via f_700094fa90 [I] |
-| 0x1d0 | 8 | r | 4 | locks +0x10, builds node via f_700094fa90 [I]; locks +0x10, builds node via f_700094fa90 [I] |
-| 0x1d0 | 8 | w | 1 | locks +0x10, builds node via f_700094fa90 [I] |
-| 0x1d8 | 8 | r | 1 | locks +0x10, builds node via f_700094fa90 [I] |
+| 0xc0 | 4 | w | 1 | slot 5: copies 16-byte key to +0x330, calls `f_700094311c` [I] |
+| 0xc8 | 4 | w | 1 | slot 5: copies 16-byte key to +0x330, calls `f_700094311c` [I] |
+| 0x168 | 8 | r | 1 | locks +0x10, builds node via `f_700094fa90` [I] |
+| 0x170 | 8 | w | 1 | locks +0x10, builds node via `f_700094fa90` [I] |
+| 0x180 | 8 | w | 1 | locks +0x10, builds node via `f_700094fa90` [I] |
+| 0x1d0 | 8 | r | 4 | locks +0x10, builds node via `f_700094fa90` [I]; locks +0x10, builds node via `f_700094fa90` [I] |
+| 0x1d0 | 8 | w | 1 | locks +0x10, builds node via `f_700094fa90` [I] |
+| 0x1d8 | 8 | r | 1 | locks +0x10, builds node via `f_700094fa90` [I] |
 | 0x238 | 8 | r | 4 | - |
 | 0x238 | 8 | w | 1 | - |
-| 0x240 | 8 | r | 3 | locks +0x10, builds node via f_700094fa90 [I] |
+| 0x240 | 8 | r | 3 | locks +0x10, builds node via `f_700094fa90` [I] |
 | 0x248 | 8 | r | 2 | - |
 | 0x248 | 8 | w | 1 | - |
 | 0x258 | 8 | w | 1 | - |
@@ -832,7 +832,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x700219f1c0 · 13 slots · 59 fields</summary>
+<summary>`0x700219f1c0` · 13 slots · 59 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -840,7 +840,7 @@ The field table of each class follows.
 | 0x0 | 8 | w | 1 | sets vtable from +0x8e8 and drives the +0xee0 object [I] |
 | 0x8 | 1 | r | 2 | uses "unhandled state" [C]; uses "unhandled state" [C] |
 | 0x8 | 4 | r | 7 | uses "unhandled state" [C]; uses "unhandled state" [C] |
-| 0x38 | 8 | r | 2 | uses "CPluginAuth::SetState %s => %s " [C]; forwards object at +0x38 to f_7001536284 [I] |
+| 0x38 | 8 | r | 2 | uses "CPluginAuth::SetState %s => %s " [C]; forwards object at +0x38 to `f_7001536284` [I] |
 | 0x40 | 8 | w | 1 | sets vtable from +0x8e8 and drives the +0xee0 object [I] |
 | 0x48 | 8 | r | 11 | sets vtable from +0x8e8 and drives the +0xee0 object [I]; uses "unhandled state" [C] |
 | 0x50 | 4 | r | 10 | sets vtable from +0x8e8 and drives the +0xee0 object [I]; sets vtable from +0x8e8 and drives the... |
@@ -864,24 +864,24 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021ec420 · 19 slots · 59 fields</summary>
+<summary>`0x70021ec420` · 19 slots · 59 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | r | 20 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
+| 0x0 | 8 | r | 20 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
 | 0x10 | 8 | r | 1 | - |
 | 0x18 | 4 | r | 1 | - |
 | 0x28 | 8 | r | 5 | - |
-| 0x38 | 8 | r | 4 | render pass sets GPU state from render state, calls f_70005bd0d0 [I] |
+| 0x38 | 8 | r | 4 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I] |
 | 0x40 | 8 | r | 2 | - |
-| 0x50 | 8 | r | 1 | render pass sets GPU state from render state, calls f_70005bd0d0 [I] |
-| 0x58 | 1 | r | 1 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
-| 0x58 | 1 | w | 1 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
-| 0x59 | 1 | r | 1 | setter toggling byte +0x59 then notifying f_7001245330 [I] |
-| 0x59 | 1 | w | 1 | setter toggling byte +0x59 then notifying f_7001245330 [I] |
+| 0x50 | 8 | r | 1 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I] |
+| 0x58 | 1 | r | 1 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
+| 0x58 | 1 | w | 1 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
+| 0x59 | 1 | r | 1 | setter toggling byte +0x59 then notifying `f_7001245330` [I] |
+| 0x59 | 1 | w | 1 | setter toggling byte +0x59 then notifying `f_7001245330` [I] |
 | 0x90 | 8 | w | 1 | - |
 | 0x98 | 4 | w | 1 | - |
-| 0xb0 | 8 | r | 5 | render pass sets GPU state from render state, calls f_70005bd0d0 [I] |
+| 0xb0 | 8 | r | 5 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I] |
 | 0xb0 | 8 | w | 2 | - |
 | 0xb8 | 8 | r | 1 | - |
 | 0xc8 | 4 | r | 1 | - |
@@ -896,13 +896,13 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021c4570 · 11 slots · 58 fields</summary>
+<summary>`0x70021c4570` · 11 slots · 58 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | r | 5 | virtual method: reads +0x90, calls f_7000876790 and f_70007def60 [I]; virtual method: reads +0x90... |
+| 0x0 | 8 | r | 5 | virtual method: reads +0x90, calls `f_7000876790` and `f_70007def60` [I]; virtual method: reads +0x90... |
 | 0x0 | 8 | w | 1 | destructor: frees the vector at +0x158, tail-calls base dtor [I] |
-| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls f_7000876790 and f_70007def60 [I]; virtual method: reads +0x90... |
+| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls `f_7000876790` and `f_70007def60` [I]; virtual method: reads +0x90... |
 | 0x98 | 4 | w | 1 | erases an element, allocating an array with operator new[] [I] |
 | 0xb8 | 8 | r | 1 | erases an element, allocating an array with operator new[] [I] |
 | 0xb8 | 8 | w | 3 | erases an element, allocating an array with operator new[] [I]; erases an element, allocating an... |
@@ -928,13 +928,13 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021c04b8 · 11 slots · 57 fields</summary>
+<summary>`0x70021c04b8` · 11 slots · 57 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | r | 4 | virtual method: reads +0x90, calls f_7000876790 and f_70007def60 [I]; virtual method: reads +0x90... |
+| 0x0 | 8 | r | 4 | virtual method: reads +0x90, calls `f_7000876790` and `f_70007def60` [I]; virtual method: reads +0x90... |
 | 0x0 | 8 | w | 1 | destructor: checks flags +0x2a8/+0x290, frees, resets vtable [I] |
-| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls f_7000876790 and f_70007def60 [I]; virtual method: reads +0x90... |
+| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls `f_7000876790` and `f_70007def60` [I]; virtual method: reads +0x90... |
 | 0x98 | 1 | r | 2 | destructor: checks flags +0x2a8/+0x290, frees, resets vtable [I]; destructor: checks flags +0x2a8... |
 | 0xa8 | 8 | r | 1 | destructor: checks flags +0x2a8/+0x290, frees, resets vtable [I] |
 | 0xb0 | 1 | r | 2 | destructor: checks flags +0x2a8/+0x290, frees, resets vtable [I]; destructor: checks flags +0x2a8... |
@@ -960,14 +960,14 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021cf9d8 · 56 slots · 57 fields</summary>
+<summary>`0x70021cf9d8` · 56 slots · 57 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 8 | r | 28 | clears +0x17c4 then updates and submits two sub-objects [I]; clears +0x17c4 then updates and subm... |
-| 0x0 | 8 | w | 1 | zeroes +0xe58, +0x10c0 and +0x1678 fields then tail f_70017550b4 [I] |
+| 0x0 | 8 | w | 1 | zeroes +0xe58, +0x10c0 and +0x1678 fields then tail `f_70017550b4` [I] |
 | 0x8 | 4 | r | 2 | - |
-| 0x10 | 8 | w | 1 | zeroes +0xe58, +0x10c0 and +0x1678 fields then tail f_70017550b4 [I] |
+| 0x10 | 8 | w | 1 | zeroes +0xe58, +0x10c0 and +0x1678 fields then tail `f_70017550b4` [I] |
 | 0x20 | 2 | r | 13 | clears +0x17c4 then updates and submits two sub-objects [I]; clears +0x17c4 then updates and subm... |
 | 0x20 | 2 | w | 4 | clears +0x17c4 then updates and submits two sub-objects [I]; setter for the alive bit that update... |
 | 0x22 | 1 | r | 2 | - |
@@ -992,7 +992,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021e48c0 · 11 slots · 57 fields</summary>
+<summary>`0x70021e48c0` · 11 slots · 57 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -1024,13 +1024,13 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002265410 · 21 slots · 57 fields</summary>
+<summary>`0x7002265410` · 21 slots · 57 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 4 | r | 2 | uses "SetDebug: Set %s createLightingEnvironment " [C]; uses "SetDebug: Set %s createLightingEnvi... |
 | 0x0 | 8 | r | 20 | uses "One and two are %s and %s " [C]; draws a Texture when the +0x70 flag bit 3 is set [C] |
-| 0x0 | 8 | w | 1 | destructor: resets the vtable, clears state, tail f_7001a2dfa0 [I] |
+| 0x0 | 8 | w | 1 | destructor: resets the vtable, clears state, tail `f_7001a2dfa0` [I] |
 | 0x8 | 8 | w | 1 | uses "SetDebug: Set %s createLightingEnvironment " [C] |
 | 0x48 | 1 | r | 2 | - |
 | 0x70 | 1 | r | 5 | uses "One and two are %s and %s " [C]; uses "One and two are %s and %s " [C] |
@@ -1056,7 +1056,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002179490 · 8 slots · 56 fields</summary>
+<summary>`0x7002179490` · 8 slots · 56 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -1088,39 +1088,39 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002202838 · 4 slots · 56 fields</summary>
+<summary>`0x7002202838` · 4 slots · 56 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | w | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls f_7001541 [I] |
-| 0x8 | 1 | r | 5 | destructor slot 0: vtable +0x748, frees member +0x368, calls f_7001541 [I]; vtable slot 2: reads... |
-| 0x8 | 1 | w | 1 | vtable slot 3: writes object via f_700092bc8c, clears +0x350 [I] |
+| 0x0 | 8 | w | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls `f_7001541` [I] |
+| 0x8 | 1 | r | 5 | destructor slot 0: vtable +0x748, frees member +0x368, calls `f_7001541` [I]; vtable slot 2: reads... |
+| 0x8 | 1 | w | 1 | vtable slot 3: writes object via `f_700092bc8c`, clears +0x350 [I] |
 | 0x10 | 8 | r | 2 | vtable slot 2: reads object, tests bit in +0x8 and value +0x10 [I]; vtable slot 3: writes object... |
-| 0x10 | 8 | w | 1 | vtable slot 3: writes object via f_700092bc8c, clears +0x350 [I] |
-| 0x18 | 8 | r | 4 | destructor slot 0: vtable +0x748, frees member +0x368, calls f_7001541 [I]; vtable slot 2: reads... |
-| 0x20 | 1 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls f_7001541 [I] |
-| 0x30 | 8 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls f_7001541 [I] |
+| 0x10 | 8 | w | 1 | vtable slot 3: writes object via `f_700092bc8c`, clears +0x350 [I] |
+| 0x18 | 8 | r | 4 | destructor slot 0: vtable +0x748, frees member +0x368, calls `f_7001541` [I]; vtable slot 2: reads... |
+| 0x20 | 1 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls `f_7001541` [I] |
+| 0x30 | 8 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls `f_7001541` [I] |
 | 0x38 | 4 | r | 1 | vtable slot 2: reads object, tests bit in +0x8 and value +0x10 [I] |
-| 0x38 | 4 | w | 5 | vtable slot 3: writes object via f_700092bc8c, clears +0x350 [I]; vtable slot 3: writes object vi... |
+| 0x38 | 4 | w | 5 | vtable slot 3: writes object via `f_700092bc8c`, clears +0x350 [I]; vtable slot 3: writes object vi... |
 | 0x3c | 4 | r | 1 | vtable slot 2: reads object, tests bit in +0x8 and value +0x10 [I] |
-| 0x3c | 4 | w | 5 | vtable slot 3: writes object via f_700092bc8c, clears +0x350 [I]; vtable slot 3: writes object vi... |
+| 0x3c | 4 | w | 5 | vtable slot 3: writes object via `f_700092bc8c`, clears +0x350 [I]; vtable slot 3: writes object vi... |
 | 0x40 | 4 | r | 1 | vtable slot 2: reads object, tests bit in +0x8 and value +0x10 [I] |
-| 0x40 | 4 | w | 5 | vtable slot 3: writes object via f_700092bc8c, clears +0x350 [I]; vtable slot 3: writes object vi... |
+| 0x40 | 4 | w | 5 | vtable slot 3: writes object via `f_700092bc8c`, clears +0x350 [I]; vtable slot 3: writes object vi... |
 | 0x44 | 4 | r | 1 | vtable slot 2: reads object, tests bit in +0x8 and value +0x10 [I] |
-| 0x44 | 4 | w | 5 | vtable slot 3: writes object via f_700092bc8c, clears +0x350 [I]; vtable slot 3: writes object vi... |
-| 0x80 | 1 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls f_7001541 [I] |
-| 0x90 | 8 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls f_7001541 [I] |
-| 0xb0 | 1 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls f_7001541 [I] |
-| 0xc0 | 8 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls f_7001541 [I] |
-| 0x110 | 1 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls f_7001541 [I] |
-| 0x120 | 8 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls f_7001541 [I] |
-| 0x128 | 1 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls f_7001541 [I] |
-| 0x138 | 8 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls f_7001541 [I] |
-| 0x148 | 1 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls f_7001541 [I] |
+| 0x44 | 4 | w | 5 | vtable slot 3: writes object via `f_700092bc8c`, clears +0x350 [I]; vtable slot 3: writes object vi... |
+| 0x80 | 1 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls `f_7001541` [I] |
+| 0x90 | 8 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls `f_7001541` [I] |
+| 0xb0 | 1 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls `f_7001541` [I] |
+| 0xc0 | 8 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls `f_7001541` [I] |
+| 0x110 | 1 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls `f_7001541` [I] |
+| 0x120 | 8 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls `f_7001541` [I] |
+| 0x128 | 1 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls `f_7001541` [I] |
+| 0x138 | 8 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls `f_7001541` [I] |
+| 0x148 | 1 | r | 1 | destructor slot 0: vtable +0x748, frees member +0x368, calls `f_7001541` [I] |
 
 </details>
 <details>
-<summary>0x70021baf18 · 11 slots · 55 fields</summary>
+<summary>`0x70021baf18` · 11 slots · 55 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -1134,7 +1134,7 @@ The field table of each class follows.
 | 0x68 | 1 | r | 1 | constructs the widget with vtable from +0xa28 and subtree +0x20 [I] |
 | 0x78 | 8 | r | 1 | constructs the widget with vtable from +0xa28 and subtree +0x20 [I] |
 | 0x88 | 8 | r | 1 | constructs the widget with vtable from +0xa28 and subtree +0x20 [I] |
-| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls f_7000876790 and f_70007def60 [I]; virtual method: reads +0x90... |
+| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls `f_7000876790` and `f_70007def60` [I]; virtual method: reads +0x90... |
 | 0x98 | 8 | r | 1 | - |
 | 0x98 | 8 | w | 1 | - |
 | 0xa0 | 8 | r | 2 | - |
@@ -1152,31 +1152,31 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021a92c0 · 11 slots · 54 fields</summary>
+<summary>`0x70021a92c0` · 11 slots · 54 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 1 | r | 1 | uses "icon_theshow_logo" [C] |
-| 0x0 | 8 | r | 5 | destructor: vtable +0xea0, unlinks via f_7000ad6c14 [I]; virtual method: reads +0x90, calls f_700... |
-| 0x0 | 8 | w | 1 | destructor: vtable +0xea0, unlinks via f_7000ad6c14 [I] |
+| 0x0 | 8 | r | 5 | destructor: vtable +0xea0, unlinks via `f_7000ad6c14` [I]; virtual method: reads +0x90, calls f_700... |
+| 0x0 | 8 | w | 1 | destructor: vtable +0xea0, unlinks via `f_7000ad6c14` [I] |
 | 0x10 | 8 | r | 1 | uses "icon_theshow_logo" [C] |
 | 0x28 | 8 | r | 4 | uses "icon_theshow_logo" [C]; uses "icon_theshow_logo" [C] |
 | 0x40 | 4 | r | 1 | uses "icon_theshow_logo" [C] |
 | 0x60 | 1 | r | 1 | uses "icon_theshow_logo" [C] |
 | 0x70 | 8 | r | 1 | uses "icon_theshow_logo" [C] |
 | 0x85 | 1 | r | 1 | uses "icon_theshow_logo" [C] |
-| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls f_7000876790 and f_70007def60 [I]; virtual method: reads +0x90... |
-| 0xb0 | 8 | w | 1 | destructor: vtable +0xea0, unlinks via f_7000ad6c14 [I] |
-| 0xb8 | 1 | r | 1 | destructor: vtable +0xea0, unlinks via f_7000ad6c14 [I] |
-| 0xc8 | 8 | r | 1 | destructor: vtable +0xea0, unlinks via f_7000ad6c14 [I] |
-| 0xd0 | 1 | r | 1 | destructor: vtable +0xea0, unlinks via f_7000ad6c14 [I] |
-| 0xe0 | 8 | r | 1 | destructor: vtable +0xea0, unlinks via f_7000ad6c14 [I] |
-| 0xe8 | 1 | r | 1 | destructor: vtable +0xea0, unlinks via f_7000ad6c14 [I] |
-| 0xf8 | 8 | r | 1 | destructor: vtable +0xea0, unlinks via f_7000ad6c14 [I] |
-| 0x100 | 1 | r | 1 | destructor: vtable +0xea0, unlinks via f_7000ad6c14 [I] |
-| 0x110 | 8 | r | 1 | destructor: vtable +0xea0, unlinks via f_7000ad6c14 [I] |
-| 0x118 | 1 | r | 1 | destructor: vtable +0xea0, unlinks via f_7000ad6c14 [I] |
-| 0x128 | 8 | r | 1 | destructor: vtable +0xea0, unlinks via f_7000ad6c14 [I] |
+| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls `f_7000876790` and `f_70007def60` [I]; virtual method: reads +0x90... |
+| 0xb0 | 8 | w | 1 | destructor: vtable +0xea0, unlinks via `f_7000ad6c14` [I] |
+| 0xb8 | 1 | r | 1 | destructor: vtable +0xea0, unlinks via `f_7000ad6c14` [I] |
+| 0xc8 | 8 | r | 1 | destructor: vtable +0xea0, unlinks via `f_7000ad6c14` [I] |
+| 0xd0 | 1 | r | 1 | destructor: vtable +0xea0, unlinks via `f_7000ad6c14` [I] |
+| 0xe0 | 8 | r | 1 | destructor: vtable +0xea0, unlinks via `f_7000ad6c14` [I] |
+| 0xe8 | 1 | r | 1 | destructor: vtable +0xea0, unlinks via `f_7000ad6c14` [I] |
+| 0xf8 | 8 | r | 1 | destructor: vtable +0xea0, unlinks via `f_7000ad6c14` [I] |
+| 0x100 | 1 | r | 1 | destructor: vtable +0xea0, unlinks via `f_7000ad6c14` [I] |
+| 0x110 | 8 | r | 1 | destructor: vtable +0xea0, unlinks via `f_7000ad6c14` [I] |
+| 0x118 | 1 | r | 1 | destructor: vtable +0xea0, unlinks via `f_7000ad6c14` [I] |
+| 0x128 | 8 | r | 1 | destructor: vtable +0xea0, unlinks via `f_7000ad6c14` [I] |
 | 0x130 | 4 | r | 1 | uses "icon_theshow_logo" [C] |
 | 0x130 | 8 | w | 1 | - |
 | 0x138 | 4 | r | 1 | uses "icon_theshow_logo" [C] |
@@ -1184,7 +1184,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021c9c28 · 11 slots · 53 fields</summary>
+<summary>`0x70021c9c28` · 11 slots · 53 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -1198,7 +1198,7 @@ The field table of each class follows.
 | 0x68 | 1 | r | 1 | constructs the widget with vtable from +0xa28 and subtree +0x20 [I] |
 | 0x78 | 8 | r | 1 | constructs the widget with vtable from +0xa28 and subtree +0x20 [I] |
 | 0x88 | 8 | r | 1 | constructs the widget with vtable from +0xa28 and subtree +0x20 [I] |
-| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls f_7000876790 and f_70007def60 [I]; virtual method: reads +0x90... |
+| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls `f_7000876790` and `f_70007def60` [I]; virtual method: reads +0x90... |
 | 0x98 | 1 | r | 2 | uses "Contract Status View Data" [C]; teardown: resets fields when arg non-negative, tail f_70007... |
 | 0x98 | 1 | w | 2 | uses "Contract Status View Data" [C]; teardown: resets fields when arg non-negative, tail f_70007... |
 | 0x9c | 4 | r | 2 | - |
@@ -1216,15 +1216,15 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021cf0d0 · 53 slots · 53 fields</summary>
+<summary>`0x70021cf0d0` · 53 slots · 53 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 4 | r | 1 | - |
-| 0x0 | 4 | w | 1 | rebuilds an array from the +0x20 count, calls f_7000d55e08 [I] |
+| 0x0 | 4 | w | 1 | rebuilds an array from the +0x20 count, calls `f_7000d55e08` [I] |
 | 0x0 | 8 | r | 21 | jumps through a function pointer [I] |
 | 0x8 | 8 | r | 4 | - |
-| 0x10 | 8 | r | 8 | destructor: restores vtable +0x2b0, frees +0x10 via f_700178a5a4 [I] |
+| 0x10 | 8 | r | 8 | destructor: restores vtable +0x2b0, frees +0x10 via `f_700178a5a4` [I] |
 | 0x10 | 8 | w | 1 | uses "$(PLATFORM)/PRESENTATION/DialogSceneGame.dsd" [C] |
 | 0x20 | 8 | r | 18 | - |
 | 0x20 | 8 | w | 1 | - |
@@ -1248,7 +1248,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021eba38 · 19 slots · 53 fields</summary>
+<summary>`0x70021eba38` · 19 slots · 53 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -1280,15 +1280,15 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002252fa0 · 53 slots · 53 fields</summary>
+<summary>`0x7002252fa0` · 53 slots · 53 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 4 | r | 1 | - |
-| 0x0 | 4 | w | 1 | rebuilds an array from the +0x20 count, calls f_7000d55e08 [I] |
+| 0x0 | 4 | w | 1 | rebuilds an array from the +0x20 count, calls `f_7000d55e08` [I] |
 | 0x0 | 8 | r | 21 | jumps through a function pointer [I] |
 | 0x8 | 8 | r | 4 | - |
-| 0x10 | 8 | r | 8 | destructor: restores vtable +0x2b0, frees +0x10 via f_700178a5a4 [I] |
+| 0x10 | 8 | r | 8 | destructor: restores vtable +0x2b0, frees +0x10 via `f_700178a5a4` [I] |
 | 0x10 | 8 | w | 1 | uses "$(PLATFORM)/PRESENTATION/DialogSceneGame.dsd" [C] |
 | 0x20 | 8 | r | 18 | - |
 | 0x20 | 8 | w | 1 | - |
@@ -1312,7 +1312,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002182be0 · 6 slots · 52 fields</summary>
+<summary>`0x7002182be0` · 6 slots · 52 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -1344,24 +1344,24 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021a1838 · 11 slots · 52 fields</summary>
+<summary>`0x70021a1838` · 11 slots · 52 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | r | 5 | virtual method: reads +0x90, calls f_7000876790 and f_70007def60 [I]; virtual method: reads +0x90... |
-| 0x0 | 8 | w | 1 | installs vtable +0x5e0, uses +0x628, calls f_7000a981d0 [I] |
+| 0x0 | 8 | r | 5 | virtual method: reads +0x90, calls `f_7000876790` and `f_70007def60` [I]; virtual method: reads +0x90... |
+| 0x0 | 8 | w | 1 | installs vtable +0x5e0, uses +0x628, calls `f_7000a981d0` [I] |
 | 0x4 | 4 | r | 1 | uses "pitches.pitch.vcount" [C] |
 | 0x70 | 4 | r | 1 | uses "pitches.pitch.vcount" [C] |
-| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls f_7000876790 and f_70007def60 [I]; virtual method: reads +0x90... |
+| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls `f_7000876790` and `f_70007def60` [I]; virtual method: reads +0x90... |
 | 0x98 | 4 | r | 2 | uses "pitches.pitch.vcount" [C]; uses "pitches.pitch.vcount" [C] |
 | 0xa0 | 8 | r | 12 | uses "pitches.pitch.vcount" [C]; uses "pitches.pitch.vcount" [C] |
 | 0xa2 | 1 | r | 11 | uses "pitches.pitch.vcount" [C]; uses "pitches.pitch.vcount" [C] |
 | 0x120 | 8 | r | 1 | uses "pitches.pitch.vcount" [C] |
 | 0x450 | 4 | r | 1 | uses "pitches.pitch.vcount" [C] |
 | 0x454 | 4 | r | 1 | uses "pitches.pitch.vcount" [C] |
-| 0x458 | 1 | r | 2 | installs vtable +0x5e0, uses +0x628, calls f_7000a981d0 [I]; uses "pitches.pitch.vcount" [C] |
+| 0x458 | 1 | r | 2 | installs vtable +0x5e0, uses +0x628, calls `f_7000a981d0` [I]; uses "pitches.pitch.vcount" [C] |
 | 0x460 | 8 | r | 1 | uses "pitches.pitch.vcount" [C] |
-| 0x468 | 8 | r | 1 | installs vtable +0x5e0, uses +0x628, calls f_7000a981d0 [I] |
+| 0x468 | 8 | r | 1 | installs vtable +0x5e0, uses +0x628, calls `f_7000a981d0` [I] |
 | 0x470 | 4 | r | 1 | uses "pitches.pitch.vcount" [C] |
 | 0x574 | 1 | r | 5 | uses "pitches.pitch.vcount" [C]; uses "pitches.pitch.vcount" [C] |
 | 0x578 | 8 | w | 1 | - |
@@ -1376,13 +1376,13 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021b8ec8 · 11 slots · 52 fields</summary>
+<summary>`0x70021b8ec8` · 11 slots · 52 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | r | 4 | virtual method: reads +0x90, calls f_7000876790 and f_70007def60 [I]; virtual method: reads +0x90... |
+| 0x0 | 8 | r | 4 | virtual method: reads +0x90, calls `f_7000876790` and `f_70007def60` [I]; virtual method: reads +0x90... |
 | 0x0 | 8 | w | 1 | vtable slot 0: stores [x8+0xab8] subobject, frees [x0+0x2b8] [I] |
-| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls f_7000876790 and f_70007def60 [I]; virtual method: reads +0x90... |
+| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls `f_7000876790` and `f_70007def60` [I]; virtual method: reads +0x90... |
 | 0x98 | 1 | r | 14 | vtable slot 8 large updater: 943 more ops over attributes [I]; vtable slot 8 large updater: 943 m... |
 | 0x99 | 1 | r | 1 | vtable slot 8 large updater: 943 more ops over attributes [I] |
 | 0x9a | 2 | r | 2 | vtable slot 8 large updater: 943 more ops over attributes [I]; vtable slot 8 large updater: 943 m... |
@@ -1408,7 +1408,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021e2708 · 36 slots · 52 fields</summary>
+<summary>`0x70021e2708` · 36 slots · 52 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -1440,25 +1440,25 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021ec4c8 · 19 slots · 52 fields</summary>
+<summary>`0x70021ec4c8` · 19 slots · 52 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | r | 24 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
+| 0x0 | 8 | r | 24 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
 | 0x10 | 8 | r | 1 | - |
 | 0x18 | 4 | r | 2 | builds %s.%s child name and resolves object at +0xb0 [C] |
 | 0x18 | 4 | w | 1 | builds %s.%s child name and resolves object at +0xb0 [C] |
 | 0x28 | 8 | r | 3 | - |
-| 0x38 | 8 | r | 5 | render pass sets GPU state from render state, calls f_70005bd0d0 [I] |
+| 0x38 | 8 | r | 5 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I] |
 | 0x40 | 8 | r | 2 | - |
-| 0x50 | 8 | r | 1 | render pass sets GPU state from render state, calls f_70005bd0d0 [I] |
-| 0x58 | 1 | r | 1 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
-| 0x58 | 1 | w | 1 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
-| 0x59 | 1 | r | 1 | setter toggling byte +0x59 then notifying f_7001245330 [I] |
-| 0x59 | 1 | w | 1 | setter toggling byte +0x59 then notifying f_7001245330 [I] |
+| 0x50 | 8 | r | 1 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I] |
+| 0x58 | 1 | r | 1 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
+| 0x58 | 1 | w | 1 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
+| 0x59 | 1 | r | 1 | setter toggling byte +0x59 then notifying `f_7001245330` [I] |
+| 0x59 | 1 | w | 1 | setter toggling byte +0x59 then notifying `f_7001245330` [I] |
 | 0x90 | 8 | w | 1 | - |
 | 0x98 | 4 | w | 1 | - |
-| 0xb0 | 8 | r | 8 | render pass sets GPU state from render state, calls f_70005bd0d0 [I]; builds %s.%s child name and... |
+| 0xb0 | 8 | r | 8 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I]; builds %s.%s child name and... |
 | 0xb0 | 8 | w | 2 | - |
 | 0xc8 | 4 | r | 1 | - |
 | 0xd8 | 4 | r | 1 | - |
@@ -1472,25 +1472,25 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021ec570 · 19 slots · 52 fields</summary>
+<summary>`0x70021ec570` · 19 slots · 52 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | r | 24 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
+| 0x0 | 8 | r | 24 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
 | 0x10 | 8 | r | 1 | - |
 | 0x18 | 4 | r | 2 | builds %s.%s child name and resolves object at +0xb0 [C] |
 | 0x18 | 4 | w | 1 | builds %s.%s child name and resolves object at +0xb0 [C] |
 | 0x28 | 8 | r | 6 | - |
-| 0x38 | 8 | r | 5 | render pass sets GPU state from render state, calls f_70005bd0d0 [I] |
+| 0x38 | 8 | r | 5 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I] |
 | 0x40 | 8 | r | 2 | - |
-| 0x50 | 8 | r | 1 | render pass sets GPU state from render state, calls f_70005bd0d0 [I] |
-| 0x58 | 1 | r | 1 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
-| 0x58 | 1 | w | 1 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
-| 0x59 | 1 | r | 1 | setter toggling byte +0x59 then notifying f_7001245330 [I] |
-| 0x59 | 1 | w | 1 | setter toggling byte +0x59 then notifying f_7001245330 [I] |
+| 0x50 | 8 | r | 1 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I] |
+| 0x58 | 1 | r | 1 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
+| 0x58 | 1 | w | 1 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
+| 0x59 | 1 | r | 1 | setter toggling byte +0x59 then notifying `f_7001245330` [I] |
+| 0x59 | 1 | w | 1 | setter toggling byte +0x59 then notifying `f_7001245330` [I] |
 | 0x90 | 8 | w | 1 | - |
 | 0x98 | 4 | w | 1 | - |
-| 0xb0 | 8 | r | 8 | render pass sets GPU state from render state, calls f_70005bd0d0 [I]; builds %s.%s child name and... |
+| 0xb0 | 8 | r | 8 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I]; builds %s.%s child name and... |
 | 0xb0 | 8 | w | 2 | - |
 | 0xc8 | 4 | r | 2 | - |
 | 0xd8 | 4 | r | 2 | - |
@@ -1504,25 +1504,25 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021ec618 · 19 slots · 52 fields</summary>
+<summary>`0x70021ec618` · 19 slots · 52 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | r | 24 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
+| 0x0 | 8 | r | 24 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
 | 0x10 | 8 | r | 1 | - |
 | 0x18 | 4 | r | 2 | builds %s.%s child name and resolves object at +0xb0 [C] |
 | 0x18 | 4 | w | 1 | builds %s.%s child name and resolves object at +0xb0 [C] |
 | 0x28 | 8 | r | 6 | - |
-| 0x38 | 8 | r | 5 | render pass sets GPU state from render state, calls f_70005bd0d0 [I] |
+| 0x38 | 8 | r | 5 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I] |
 | 0x40 | 8 | r | 2 | - |
-| 0x50 | 8 | r | 1 | render pass sets GPU state from render state, calls f_70005bd0d0 [I] |
-| 0x58 | 1 | r | 1 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
-| 0x58 | 1 | w | 1 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
-| 0x59 | 1 | r | 1 | setter toggling byte +0x59 then notifying f_7001245330 [I] |
-| 0x59 | 1 | w | 1 | setter toggling byte +0x59 then notifying f_7001245330 [I] |
+| 0x50 | 8 | r | 1 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I] |
+| 0x58 | 1 | r | 1 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
+| 0x58 | 1 | w | 1 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
+| 0x59 | 1 | r | 1 | setter toggling byte +0x59 then notifying `f_7001245330` [I] |
+| 0x59 | 1 | w | 1 | setter toggling byte +0x59 then notifying `f_7001245330` [I] |
 | 0x90 | 8 | w | 1 | - |
 | 0x98 | 4 | w | 1 | - |
-| 0xb0 | 8 | r | 8 | render pass sets GPU state from render state, calls f_70005bd0d0 [I]; builds %s.%s child name and... |
+| 0xb0 | 8 | r | 8 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I]; builds %s.%s child name and... |
 | 0xb0 | 8 | w | 2 | - |
 | 0xc8 | 4 | r | 2 | - |
 | 0xd8 | 4 | r | 2 | - |
@@ -1536,25 +1536,25 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021ec6c0 · 19 slots · 52 fields</summary>
+<summary>`0x70021ec6c0` · 19 slots · 52 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | r | 24 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
+| 0x0 | 8 | r | 24 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
 | 0x10 | 8 | r | 1 | - |
 | 0x18 | 4 | r | 2 | builds %s.%s child name and resolves object at +0xb0 [C] |
 | 0x18 | 4 | w | 1 | builds %s.%s child name and resolves object at +0xb0 [C] |
 | 0x28 | 8 | r | 12 | - |
-| 0x38 | 8 | r | 5 | render pass sets GPU state from render state, calls f_70005bd0d0 [I] |
+| 0x38 | 8 | r | 5 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I] |
 | 0x40 | 8 | r | 2 | - |
-| 0x50 | 8 | r | 1 | render pass sets GPU state from render state, calls f_70005bd0d0 [I] |
-| 0x58 | 1 | r | 1 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
-| 0x58 | 1 | w | 1 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
-| 0x59 | 1 | r | 1 | setter toggling byte +0x59 then notifying f_7001245330 [I] |
-| 0x59 | 1 | w | 1 | setter toggling byte +0x59 then notifying f_7001245330 [I] |
+| 0x50 | 8 | r | 1 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I] |
+| 0x58 | 1 | r | 1 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
+| 0x58 | 1 | w | 1 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
+| 0x59 | 1 | r | 1 | setter toggling byte +0x59 then notifying `f_7001245330` [I] |
+| 0x59 | 1 | w | 1 | setter toggling byte +0x59 then notifying `f_7001245330` [I] |
 | 0x90 | 8 | w | 1 | - |
 | 0x98 | 4 | w | 1 | - |
-| 0xb0 | 8 | r | 8 | render pass sets GPU state from render state, calls f_70005bd0d0 [I]; builds %s.%s child name and... |
+| 0xb0 | 8 | r | 8 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I]; builds %s.%s child name and... |
 | 0xb0 | 8 | w | 2 | - |
 | 0xc8 | 4 | r | 4 | - |
 | 0xd8 | 4 | r | 4 | - |
@@ -1568,7 +1568,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002235720 · 8 slots · 52 fields</summary>
+<summary>`0x7002235720` · 8 slots · 52 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -1600,12 +1600,12 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002238d30 · 53 slots · 52 fields</summary>
+<summary>`0x7002238d30` · 53 slots · 52 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 8 | r | 8 | uses "2X PERFORMANCE GAINS ACTIVATED: " [C]; uses "2X PERFORMANCE GAINS ACTIVATED: " [C] |
-| 0x0 | 8 | w | 1 | destructor clearing the +0x480 handle, calls f_700147f09c [I] |
+| 0x0 | 8 | w | 1 | destructor clearing the +0x480 handle, calls `f_700147f09c` [I] |
 | 0x10 | 8 | r | 5 | - |
 | 0x20 | 8 | r | 11 | uses "Dialog Scene %d" [C]; uses "Dialog Scene %d" [C] |
 | 0x20 | 8 | w | 1 | - |
@@ -1619,25 +1619,25 @@ The field table of each class follows.
 | 0x4c | 4 | r | 1 | uses "calendar_date" [C] |
 | 0x50 | 1 | w | 1 | uses "calendar_date" [C] |
 | 0x58 | 1 | r | 4 | uses "Dialog Scene %d" [C]; uses "Dialog Scene %d" [C] |
-| 0x58 | 2 | w | 1 | destructor clearing the +0x480 handle, calls f_700147f09c [I] |
-| 0x59 | 1 | r | 1 | destructor clearing the +0x480 handle, calls f_700147f09c [I] |
-| 0x60 | 8 | r | 3 | destructor clearing the +0x480 handle, calls f_700147f09c [I]; uses "Dialog Scene %d" [C] |
-| 0x60 | 8 | w | 1 | destructor clearing the +0x480 handle, calls f_700147f09c [I] |
+| 0x58 | 2 | w | 1 | destructor clearing the +0x480 handle, calls `f_700147f09c` [I] |
+| 0x59 | 1 | r | 1 | destructor clearing the +0x480 handle, calls `f_700147f09c` [I] |
+| 0x60 | 8 | r | 3 | destructor clearing the +0x480 handle, calls `f_700147f09c` [I]; uses "Dialog Scene %d" [C] |
+| 0x60 | 8 | w | 1 | destructor clearing the +0x480 handle, calls `f_700147f09c` [I] |
 | 0x68 | 1 | r | 4 | uses "Dialog Scene %d" [C]; uses "Dialog Scene %d" [C] |
-| 0x68 | 2 | w | 1 | destructor clearing the +0x480 handle, calls f_700147f09c [I] |
-| 0x69 | 1 | r | 1 | destructor clearing the +0x480 handle, calls f_700147f09c [I] |
+| 0x68 | 2 | w | 1 | destructor clearing the +0x480 handle, calls `f_700147f09c` [I] |
+| 0x69 | 1 | r | 1 | destructor clearing the +0x480 handle, calls `f_700147f09c` [I] |
 | 0x70 | 1 | r | 1 | - |
-| 0x70 | 8 | r | 3 | destructor clearing the +0x480 handle, calls f_700147f09c [I]; uses "Dialog Scene %d" [C] |
-| 0x70 | 8 | w | 1 | destructor clearing the +0x480 handle, calls f_700147f09c [I] |
+| 0x70 | 8 | r | 3 | destructor clearing the +0x480 handle, calls `f_700147f09c` [I]; uses "Dialog Scene %d" [C] |
+| 0x70 | 8 | w | 1 | destructor clearing the +0x480 handle, calls `f_700147f09c` [I] |
 
 </details>
 <details>
-<summary>0x70021cfc18 · 14 slots · 51 fields</summary>
+<summary>`0x70021cfc18` · 14 slots · 51 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 8 | r | 7 | - |
-| 0x0 | 8 | w | 1 | initialiser: sets +0x0 from +0xc08, f_7000d4c940, zeroes +0x818 [I] |
+| 0x0 | 8 | w | 1 | initialiser: sets +0x0 from +0xc08, `f_7000d4c940`, zeroes +0x818 [I] |
 | 0x18 | 4 | r | 2 | - |
 | 0x18 | 4 | w | 1 | - |
 | 0x20 | 4 | r | 1 | - |
@@ -1664,7 +1664,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021ec140 · 19 slots · 51 fields</summary>
+<summary>`0x70021ec140` · 19 slots · 51 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -1673,16 +1673,16 @@ The field table of each class follows.
 | 0x10 | 8 | r | 1 | - |
 | 0x18 | 4 | r | 2 | builds %s.%s child name and resolves object at +0xb0 [C] |
 | 0x18 | 4 | w | 1 | builds %s.%s child name and resolves object at +0xb0 [C] |
-| 0x38 | 8 | r | 3 | render pass sets GPU state from render state, calls f_70005bd0d0 [I]; builds %s.%s child name and... |
+| 0x38 | 8 | r | 3 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I]; builds %s.%s child name and... |
 | 0x40 | 8 | r | 1 | - |
-| 0x50 | 8 | r | 1 | render pass sets GPU state from render state, calls f_70005bd0d0 [I] |
+| 0x50 | 8 | r | 1 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I] |
 | 0x58 | 1 | r | 2 | - |
 | 0x58 | 1 | w | 1 | - |
 | 0x59 | 1 | r | 1 | - |
 | 0x59 | 1 | w | 1 | - |
 | 0x90 | 8 | w | 1 | - |
 | 0x98 | 4 | w | 1 | - |
-| 0xb0 | 8 | r | 8 | render pass sets GPU state from render state, calls f_70005bd0d0 [I]; builds %s.%s child name and... |
+| 0xb0 | 8 | r | 8 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I]; builds %s.%s child name and... |
 | 0xb0 | 8 | w | 2 | - |
 | 0xf0 | 4 | r | 1 | - |
 | 0xf4 | 4 | r | 1 | - |
@@ -1696,28 +1696,28 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002206498 · 28 slots · 50 fields</summary>
+<summary>`0x7002206498` · 28 slots · 50 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 4 | r | 1 | polls sockets with select, processes results, tail f_700151a1c4 [C] |
+| 0x0 | 4 | r | 1 | polls sockets with select, processes results, tail `f_700151a1c4` [C] |
 | 0x0 | 8 | r | 10 | returns field from +0x108+0xe0, reads +0x88, flag at +0xa0 [I]; locks mutex, issues request via f... |
-| 0x0 | 8 | w | 3 | logs Http Result and advances request state via f_7001519960 [C]; polls sockets with select, proc... |
-| 0x8 | 8 | r | 6 | polls sockets with select, processes results, tail f_700151a1c4 [C]; polls sockets with select, p... |
+| 0x0 | 8 | w | 3 | logs Http Result and advances request state via `f_7001519960` [C]; polls sockets with select, proc... |
+| 0x8 | 8 | r | 6 | polls sockets with select, processes results, tail `f_700151a1c4` [C]; polls sockets with select, p... |
 | 0x8 | 8 | w | 1 | - |
-| 0x10 | 4 | r | 1 | polls sockets with select, processes results, tail f_700151a1c4 [C] |
+| 0x10 | 4 | r | 1 | polls sockets with select, processes results, tail `f_700151a1c4` [C] |
 | 0x10 | 8 | r | 1 | returns field from +0x108+0xe0, reads +0x88, flag at +0xa0 [I] |
-| 0x10 | 8 | w | 2 | polls sockets with select, processes results, tail f_700151a1c4 [C] |
-| 0x18 | 4 | w | 2 | polls sockets with select, processes results, tail f_700151a1c4 [C]; polls sockets with select, p... |
+| 0x10 | 8 | w | 2 | polls sockets with select, processes results, tail `f_700151a1c4` [C] |
+| 0x18 | 4 | w | 2 | polls sockets with select, processes results, tail `f_700151a1c4` [C]; polls sockets with select, p... |
 | 0x20 | 8 | r | 3 | locks, reads LD64[x20+0xe0], logs Http Result [C]; tests LD64[x9+0xd8], logs Http Result under lo... |
-| 0x28 | 8 | r | 1 | polls sockets with select, processes results, tail f_700151a1c4 [C] |
+| 0x28 | 8 | r | 1 | polls sockets with select, processes results, tail `f_700151a1c4` [C] |
 | 0x28 | 8 | w | 1 | - |
-| 0x34 | 4 | w | 1 | polls sockets with select, processes results, tail f_700151a1c4 [C] |
-| 0x38 | 1 | w | 1 | polls sockets with select, processes results, tail f_700151a1c4 [C] |
-| 0x38 | 8 | w | 2 | polls sockets with select, processes results, tail f_700151a1c4 [C]; polls sockets with select, p... |
-| 0x40 | 8 | w | 1 | polls sockets with select, processes results, tail f_700151a1c4 [C] |
-| 0x48 | 8 | r | 2 | polls sockets with select, processes results, tail f_700151a1c4 [C]; polls sockets with select, p... |
-| 0x58 | 8 | w | 1 | locks mutex, issues request via f_7001517c80, stores span at +0x68 [I] |
+| 0x34 | 4 | w | 1 | polls sockets with select, processes results, tail `f_700151a1c4` [C] |
+| 0x38 | 1 | w | 1 | polls sockets with select, processes results, tail `f_700151a1c4` [C] |
+| 0x38 | 8 | w | 2 | polls sockets with select, processes results, tail `f_700151a1c4` [C]; polls sockets with select, p... |
+| 0x40 | 8 | w | 1 | polls sockets with select, processes results, tail `f_700151a1c4` [C] |
+| 0x48 | 8 | r | 2 | polls sockets with select, processes results, tail `f_700151a1c4` [C]; polls sockets with select, p... |
+| 0x58 | 8 | w | 1 | locks mutex, issues request via `f_7001517c80`, stores span at +0x68 [I] |
 | 0x88 | 4 | r | 1 | reads +0x88 and returns it [I] |
 | 0x8c | 1 | r | 1 | reads +0x8c and returns it [I] |
 | 0x8c | 1 | w | 1 | writes +0x8c [I] |
@@ -1728,7 +1728,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002251498 · 14 slots · 50 fields</summary>
+<summary>`0x7002251498` · 14 slots · 50 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -1760,7 +1760,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70022565c0 · 3 slots · 50 fields</summary>
+<summary>`0x70022565c0` · 3 slots · 50 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -1792,7 +1792,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x700574d758 · 22 slots · 50 fields</summary>
+<summary>`0x700574d758` · 22 slots · 50 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -1824,7 +1824,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021829c0 · 18 slots · 49 fields</summary>
+<summary>`0x70021829c0` · 18 slots · 49 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -1856,7 +1856,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002182ba0 · 6 slots · 49 fields</summary>
+<summary>`0x7002182ba0` · 6 slots · 49 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -1888,16 +1888,16 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002196a90 · 20 slots · 49 fields</summary>
+<summary>`0x7002196a90` · 20 slots · 49 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 4 | w | 1 | uses "playnow_game_options" [C] |
 | 0x0 | 8 | r | 2 | uses "CHALLENGESYSTEM: THEY ARE THE HOST " [C]; uses "CHALLENGESYSTEM: THEY ARE THE HOST " [C] |
-| 0x0 | 8 | w | 2 | destructor: vtable +0x278, f_70009b8e28, clears +0x8 [I]; destructor: vtable +0x278, f_70009b8e28... |
+| 0x0 | 8 | w | 2 | destructor: vtable +0x278, `f_70009b8e28`, clears +0x8 [I]; destructor: vtable +0x278, `f_70009b8e28`... |
 | 0x4 | 2 | w | 1 | uses "playnow_game_options" [C] |
-| 0x8 | 8 | r | 4 | destructor: vtable +0x278, f_70009b8e28, clears +0x8 [I]; uses "playnow_game_options" [C] |
-| 0x8 | 8 | w | 2 | destructor: vtable +0x278, f_70009b8e28, clears +0x8 [I]; uses "playnow_game_options" [C] |
+| 0x8 | 8 | r | 4 | destructor: vtable +0x278, `f_70009b8e28`, clears +0x8 [I]; uses "playnow_game_options" [C] |
+| 0x8 | 8 | w | 2 | destructor: vtable +0x278, `f_70009b8e28`, clears +0x8 [I]; uses "playnow_game_options" [C] |
 | 0x10 | 4 | r | 4 | uses "playnow_game_options" [C]; uses "playnow_game_options" [C] |
 | 0x18 | 8 | r | 1 | uses "playnow_game_options" [C] |
 | 0x2a | 1 | w | 1 | uses "playnow_game_options" [C] |
@@ -1920,7 +1920,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021d0520 · 13 slots · 49 fields</summary>
+<summary>`0x70021d0520` · 13 slots · 49 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -1952,18 +1952,18 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021e46d0 · 11 slots · 49 fields</summary>
+<summary>`0x70021e46d0` · 11 slots · 49 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 1 | r | 2 | uses "WALKS ALLOWED" [C]; uses "^j1^" [C] |
 | 0x0 | 1 | w | 2 | uses "^j1^" [C]; uses "^j1^" [C] |
 | 0x0 | 8 | r | 8 | uses "ACT_UPDATE_PERCENTILE_BARS" [C]; uses "^j1^" [C] |
-| 0x0 | 8 | w | 7 | uses "GetModifiableTableSize" [C]; OSD draw path variant reusing f_70010c2834 [I] |
+| 0x0 | 8 | w | 7 | uses "GetModifiableTableSize" [C]; OSD draw path variant reusing `f_70010c2834` [I] |
 | 0x4 | 1 | r | 1 | uses "^j1^" [C] |
 | 0xc | 4 | r | 1 | uses "^j1^" [C] |
 | 0x14 | 1 | r | 1 | uses "^j1^" [C] |
-| 0x20 | 8 | w | 6 | OSD draw path variant reusing f_70010c2834 [I]; OSD draw path variant reusing f_70010c2834 [I] |
+| 0x20 | 8 | w | 6 | OSD draw path variant reusing `f_70010c2834` [I]; OSD draw path variant reusing `f_70010c2834` [I] |
 | 0x2c | 4 | r | 9 | uses "WALKS ALLOWED" [C]; uses "^j1^" [C] |
 | 0x2c | 4 | w | 3 | uses "^j1^" [C]; uses "^j1^" [C] |
 | 0xb8 | 8 | r | 1 | uses "^j1^" [C] |
@@ -1984,12 +1984,12 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021f2a20 · 14 slots · 49 fields</summary>
+<summary>`0x70021f2a20` · 14 slots · 49 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 8 | r | 7 | - |
-| 0x0 | 8 | w | 1 | initialiser: sets +0x0 from +0xc08, f_7000d4c940, zeroes +0x818 [I] |
+| 0x0 | 8 | w | 1 | initialiser: sets +0x0 from +0xc08, `f_7000d4c940`, zeroes +0x818 [I] |
 | 0x18 | 4 | r | 2 | - |
 | 0x18 | 4 | w | 1 | - |
 | 0x20 | 4 | r | 1 | - |
@@ -2016,39 +2016,39 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002201890 · 4 slots · 49 fields</summary>
+<summary>`0x7002201890` · 4 slots · 49 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | w | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
+| 0x0 | 8 | w | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
 | 0x8 | 4 | r | 1 | validates six sub-records in turn and returns 0/1 [I] |
 | 0x8 | 4 | w | 5 | reads six sub-records in turn, advancing the read cursor [I]; reads six sub-records in turn, adva... |
-| 0x10 | 1 | r | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x20 | 8 | r | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x28 | 1 | r | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x38 | 8 | r | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x1a0 | 8 | w | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x1a8 | 1 | r | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x1b8 | 8 | r | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x1d0 | 1 | r | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x1e0 | 8 | r | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x1e8 | 1 | r | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x1f8 | 8 | r | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x210 | 8 | w | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x218 | 1 | r | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x228 | 8 | r | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x240 | 1 | r | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x250 | 8 | r | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x258 | 1 | r | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x268 | 8 | r | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x340 | 8 | w | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x348 | 1 | r | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x358 | 8 | r | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
-| 0x3c8 | 8 | w | 1 | constructs from vtable +0xc60, calls f_70009412a8/f_700094138c [I] |
+| 0x10 | 1 | r | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x20 | 8 | r | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x28 | 1 | r | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x38 | 8 | r | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x1a0 | 8 | w | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x1a8 | 1 | r | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x1b8 | 8 | r | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x1d0 | 1 | r | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x1e0 | 8 | r | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x1e8 | 1 | r | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x1f8 | 8 | r | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x210 | 8 | w | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x218 | 1 | r | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x228 | 8 | r | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x240 | 1 | r | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x250 | 8 | r | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x258 | 1 | r | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x268 | 8 | r | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x340 | 8 | w | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x348 | 1 | r | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x358 | 8 | r | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
+| 0x3c8 | 8 | w | 1 | constructs from vtable +0xc60, calls `f_70009412a8`/`f_700094138c` [I] |
 
 </details>
 <details>
-<summary>0x70021884f8 · 53 slots · 48 fields</summary>
+<summary>`0x70021884f8` · 53 slots · 48 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -2056,7 +2056,7 @@ The field table of each class follows.
 | 0x0 | 4 | r | 1 | - |
 | 0x0 | 8 | r | 19 | - |
 | 0x0 | 8 | w | 3 | formats bytes at +0x34c..+0x34e with std::to_string [C]; formats bytes at +0x34c..+0x34e with std... |
-| 0x10 | 8 | r | 9 | destructor: releases +0x10 object, frees, tails f_700177df60 [I] |
+| 0x10 | 8 | r | 9 | destructor: releases +0x10 object, frees, tails `f_700177df60` [I] |
 | 0x10 | 8 | w | 1 | uses "$(PLATFORM)/PRESENTATION/DialogSceneFE.dsd" [C] |
 | 0x16 | 1 | r | 1 | - |
 | 0x20 | 4 | r | 1 | - |
@@ -2080,24 +2080,24 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021ec098 · 19 slots · 48 fields</summary>
+<summary>`0x70021ec098` · 19 slots · 48 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | r | 23 | setter toggling byte +0x58 then notifying f_7001244194 [I]; setter toggling byte +0x59 then notif... |
+| 0x0 | 8 | r | 23 | setter toggling byte +0x58 then notifying `f_7001244194` [I]; setter toggling byte +0x59 then notif... |
 | 0x10 | 8 | r | 1 | - |
 | 0x18 | 4 | r | 2 | builds %s.%s child name and resolves object at +0xb0 [C] |
 | 0x18 | 4 | w | 1 | builds %s.%s child name and resolves object at +0xb0 [C] |
-| 0x38 | 8 | r | 5 | render pass sets GPU state from render state, calls f_70005bd0d0 [I] |
+| 0x38 | 8 | r | 5 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I] |
 | 0x40 | 8 | r | 1 | - |
-| 0x50 | 8 | r | 1 | render pass sets GPU state from render state, calls f_70005bd0d0 [I] |
-| 0x58 | 1 | r | 1 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
-| 0x58 | 1 | w | 1 | setter toggling byte +0x58 then notifying f_7001244194 [I] |
-| 0x59 | 1 | r | 1 | setter toggling byte +0x59 then notifying f_7001245330 [I] |
-| 0x59 | 1 | w | 1 | setter toggling byte +0x59 then notifying f_7001245330 [I] |
+| 0x50 | 8 | r | 1 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I] |
+| 0x58 | 1 | r | 1 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
+| 0x58 | 1 | w | 1 | setter toggling byte +0x58 then notifying `f_7001244194` [I] |
+| 0x59 | 1 | r | 1 | setter toggling byte +0x59 then notifying `f_7001245330` [I] |
+| 0x59 | 1 | w | 1 | setter toggling byte +0x59 then notifying `f_7001245330` [I] |
 | 0x90 | 8 | w | 1 | - |
 | 0x98 | 4 | w | 1 | - |
-| 0xb0 | 8 | r | 8 | render pass sets GPU state from render state, calls f_70005bd0d0 [I]; builds %s.%s child name and... |
+| 0xb0 | 8 | r | 8 | render pass sets GPU state from render state, calls `f_70005bd0d0` [I]; builds %s.%s child name and... |
 | 0xb0 | 8 | w | 2 | - |
 | 0x100 | 4 | r | 1 | - |
 | 0x100 | 4 | w | 2 | builds a 4x4 matrix from vec3s at x1 +0x0..+0x18 [I] |
@@ -2112,7 +2112,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002182b20 · 6 slots · 47 fields</summary>
+<summary>`0x7002182b20` · 6 slots · 47 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -2144,15 +2144,15 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021dcbf0 · 15 slots · 47 fields</summary>
+<summary>`0x70021dcbf0` · 15 slots · 47 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | r | 9 | virtual method: reads +0x90, calls f_7000876790 and f_70007def60 [I]; virtual method: reads +0x90... |
+| 0x0 | 8 | r | 9 | virtual method: reads +0x90, calls `f_7000876790` and `f_70007def60` [I]; virtual method: reads +0x90... |
 | 0x0 | 8 | w | 1 | - |
 | 0xc | 4 | r | 1 | uses "Suggested (Warm)" [C] |
 | 0x15 | 1 | r | 1 | uses "Suggested (Warm)" [C] |
-| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls f_7000876790 and f_70007def60 [I]; virtual method: reads +0x90... |
+| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls `f_7000876790` and `f_70007def60` [I]; virtual method: reads +0x90... |
 | 0x98 | 8 | w | 2 | - |
 | 0xb4 | 4 | r | 1 | - |
 | 0xb8 | 8 | r | 1 | - |
@@ -2176,7 +2176,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021dd0b0 · 15 slots · 47 fields</summary>
+<summary>`0x70021dd0b0` · 15 slots · 47 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -2208,7 +2208,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70022011e8 · 8 slots · 47 fields</summary>
+<summary>`0x70022011e8` · 8 slots · 47 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -2240,55 +2240,55 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002256610 · 3 slots · 47 fields</summary>
+<summary>`0x7002256610` · 3 slots · 47 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | w | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0x8 | 8 | r | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0x10 | 8 | r | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0x10 | 8 | w | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0x20 | 8 | r | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0x28 | 8 | w | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0x40 | 8 | r | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0x48 | 8 | w | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0x58 | 8 | r | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0x60 | 8 | w | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0x70 | 8 | r | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0x78 | 8 | w | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0x90 | 8 | r | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0x98 | 8 | w | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0xa8 | 8 | r | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0xb0 | 8 | w | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0xc0 | 8 | r | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0xc8 | 8 | w | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0xe0 | 8 | r | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0xe8 | 8 | w | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0xf8 | 8 | r | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0x100 | 8 | w | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0x110 | 8 | r | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0x118 | 8 | w | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
-| 0x130 | 8 | r | 1 | walks range +8..+0x10 calling f_7001986b00 per element [I] |
+| 0x0 | 8 | w | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0x8 | 8 | r | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0x10 | 8 | r | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0x10 | 8 | w | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0x20 | 8 | r | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0x28 | 8 | w | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0x40 | 8 | r | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0x48 | 8 | w | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0x58 | 8 | r | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0x60 | 8 | w | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0x70 | 8 | r | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0x78 | 8 | w | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0x90 | 8 | r | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0x98 | 8 | w | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0xa8 | 8 | r | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0xb0 | 8 | w | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0xc0 | 8 | r | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0xc8 | 8 | w | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0xe0 | 8 | r | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0xe8 | 8 | w | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0xf8 | 8 | r | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0x100 | 8 | w | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0x110 | 8 | r | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0x118 | 8 | w | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
+| 0x130 | 8 | r | 1 | walks range +8..+0x10 calling `f_7001986b00` per element [I] |
 
 </details>
 <details>
-<summary>0x7002179ef0 · 8 slots · 46 fields</summary>
+<summary>`0x7002179ef0` · 8 slots · 46 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 8 | r | 14 | uses "PREPITCH WAIT" [C]; uses "PREPITCH WAIT" [C] |
-| 0x0 | 8 | w | 1 | loads +0x1a0 and +0xdc8, calls TLS init f_7001c1fb80 [C] |
+| 0x0 | 8 | w | 1 | loads +0x1a0 and +0xdc8, calls TLS init `f_7001c1fb80` [C] |
 | 0x8 | 4 | r | 2 | - |
 | 0x8 | 8 | r | 28 | uses "PREPITCH WAIT" [C]; uses "PREPITCH WAIT" [C] |
-| 0x10 | 8 | r | 3 | loads +0x1a0 and +0xdc8, calls TLS init f_7001c1fb80 [C] |
-| 0x10 | 8 | w | 1 | loads +0x1a0 and +0xdc8, calls TLS init f_7001c1fb80 [C] |
-| 0x18 | 8 | r | 1 | loads +0x1a0 and +0xdc8, calls TLS init f_7001c1fb80 [C] |
-| 0x18 | 8 | w | 1 | loads +0x1a0 and +0xdc8, calls TLS init f_7001c1fb80 [C] |
-| 0x20 | 8 | r | 2 | loads +0x1a0 and +0xdc8, calls TLS init f_7001c1fb80 [C] |
-| 0x20 | 8 | w | 1 | loads +0x1a0 and +0xdc8, calls TLS init f_7001c1fb80 [C] |
+| 0x10 | 8 | r | 3 | loads +0x1a0 and +0xdc8, calls TLS init `f_7001c1fb80` [C] |
+| 0x10 | 8 | w | 1 | loads +0x1a0 and +0xdc8, calls TLS init `f_7001c1fb80` [C] |
+| 0x18 | 8 | r | 1 | loads +0x1a0 and +0xdc8, calls TLS init `f_7001c1fb80` [C] |
+| 0x18 | 8 | w | 1 | loads +0x1a0 and +0xdc8, calls TLS init `f_7001c1fb80` [C] |
+| 0x20 | 8 | r | 2 | loads +0x1a0 and +0xdc8, calls TLS init `f_7001c1fb80` [C] |
+| 0x20 | 8 | w | 1 | loads +0x1a0 and +0xdc8, calls TLS init `f_7001c1fb80` [C] |
 | 0x24 | 4 | w | 2 | uses "PREPITCH WAIT" [C]; uses "PREPITCH WAIT" [C] |
-| 0x28 | 8 | r | 11 | loads +0x1a0 and +0xdc8, calls TLS init f_7001c1fb80 [C]; loads +0x1a0 and +0xdc8, calls TLS init... |
-| 0x28 | 8 | w | 10 | loads +0x1a0 and +0xdc8, calls TLS init f_7001c1fb80 [C]; loads +0x1a0 and +0xdc8, calls TLS init... |
+| 0x28 | 8 | r | 11 | loads +0x1a0 and +0xdc8, calls TLS init `f_7001c1fb80` [C]; loads +0x1a0 and +0xdc8, calls TLS init... |
+| 0x28 | 8 | w | 10 | loads +0x1a0 and +0xdc8, calls TLS init `f_7001c1fb80` [C]; loads +0x1a0 and +0xdc8, calls TLS init... |
 | 0x30 | 4 | r | 5 | - |
 | 0x30 | 4 | w | 4 | - |
 | 0x34 | 1 | r | 5 | - |
@@ -2304,7 +2304,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002176e88 · 8 slots · 45 fields</summary>
+<summary>`0x7002176e88` · 8 slots · 45 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -2336,15 +2336,15 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x7002178d58 · 9 slots · 45 fields</summary>
+<summary>`0x7002178d58` · 9 slots · 45 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 4 | r | 2 | vtable slot 8: updates transforms via f_700134f0f4 and f_7001346e24 [I] |
-| 0x0 | 4 | w | 2 | vtable slot 8: updates transforms via f_700134f0f4 and f_7001346e24 [I]; vtable slot 8: updates t... |
+| 0x0 | 4 | r | 2 | vtable slot 8: updates transforms via `f_700134f0f4` and `f_7001346e24` [I] |
+| 0x0 | 4 | w | 2 | vtable slot 8: updates transforms via `f_700134f0f4` and `f_7001346e24` [I]; vtable slot 8: updates t... |
 | 0x0 | 8 | r | 28 | destructor sets two vptrs at +0 and +0x10 then frees [I]; destructor sets two vptrs at +0 and +0x... |
 | 0x0 | 8 | w | 2 | destructor sets two vptrs at +0 and +0x10 then frees [I]; uses "Catcher Pitchout" [C] |
-| 0x8 | 4 | r | 2 | vtable slot 8: updates transforms via f_700134f0f4 and f_7001346e24 [I]; vtable slot 8: updates t... |
+| 0x8 | 4 | r | 2 | vtable slot 8: updates transforms via `f_700134f0f4` and `f_7001346e24` [I]; vtable slot 8: updates t... |
 | 0x8 | 8 | r | 16 | uses "Catcher Pitchout" [C]; uses "Catcher Pitchout" [C] |
 | 0x10 | 8 | w | 1 | destructor sets two vptrs at +0 and +0x10 then frees [I] |
 | 0x18 | 4 | r | 1 | - |
@@ -2368,25 +2368,25 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021900c8 · 9 slots · 45 fields</summary>
+<summary>`0x70021900c8` · 9 slots · 45 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 8 | w | 1 | vtable slot 0: installs vtable +0x588, frees tree lists [I] |
-| 0x28 | 8 | r | 8 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I]; vtable slot 3 sets state +0xc4=3 and... |
-| 0xc4 | 4 | w | 2 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I]; vtable slot 4 sets state 1, clears +... |
-| 0x318 | 8 | r | 2 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I]; vtable slot 3 sets state +0xc4=3 and... |
-| 0x4d0 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x4d8 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x4e0 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x4e8 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x4f0 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x4f8 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x500 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x508 | 4 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x50c | 4 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x510 | 4 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
-| 0x514 | 4 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls f_7000a265d0 [I] |
+| 0x28 | 8 | r | 8 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I]; vtable slot 3 sets state +0xc4=3 and... |
+| 0xc4 | 4 | w | 2 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I]; vtable slot 4 sets state 1, clears +... |
+| 0x318 | 8 | r | 2 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I]; vtable slot 3 sets state +0xc4=3 and... |
+| 0x4d0 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x4d8 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x4e0 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x4e8 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x4f0 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x4f8 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x500 | 8 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x508 | 4 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x50c | 4 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x510 | 4 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
+| 0x514 | 4 | w | 1 | vtable slot 3 sets state +0xc4=3 and calls `f_7000a265d0` [I] |
 | 0x678 | 1 | r | 1 | vtable slot 0: installs vtable +0x588, frees tree lists [I] |
 | 0x688 | 8 | r | 1 | vtable slot 0: installs vtable +0x588, frees tree lists [I] |
 | 0x698 | 1 | r | 1 | vtable slot 0: installs vtable +0x588, frees tree lists [I] |
@@ -2400,14 +2400,14 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021a4528 · 11 slots · 45 fields</summary>
+<summary>`0x70021a4528` · 11 slots · 45 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | r | 6 | virtual method: reads +0x90, calls f_7000876790 and f_70007def60 [I]; virtual method: reads +0x90... |
+| 0x0 | 8 | r | 6 | virtual method: reads +0x90, calls `f_7000876790` and `f_70007def60` [I]; virtual method: reads +0x90... |
 | 0x0 | 8 | w | 1 | destructor: stores vtable, releases +0xe20, frees [I] |
 | 0x70 | 4 | r | 1 | uses "OVERALL: %d" [C] |
-| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls f_7000876790 and f_70007def60 [I]; virtual method: reads +0x90... |
+| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls `f_7000876790` and `f_70007def60` [I]; virtual method: reads +0x90... |
 | 0x98 | 1 | r | 1 | uses "OVERALL: %d" [C] |
 | 0x9b | 1 | w | 1 | - |
 | 0xa0 | 8 | r | 1 | destructor: stores vtable, releases +0xe20, frees [I] |
@@ -2432,13 +2432,13 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021ad718 · 11 slots · 45 fields</summary>
+<summary>`0x70021ad718` · 11 slots · 45 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | r | 4 | virtual method: reads +0x90, calls f_7000876790 and f_70007def60 [I]; virtual method: reads +0x90... |
+| 0x0 | 8 | r | 4 | virtual method: reads +0x90, calls `f_7000876790` and `f_70007def60` [I]; virtual method: reads +0x90... |
 | 0x1c | 4 | w | 1 | uses "Color Fields" [C] |
-| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls f_7000876790 and f_70007def60 [I]; virtual method: reads +0x90... |
+| 0x90 | 8 | r | 5 | virtual method: reads +0x90, calls `f_7000876790` and `f_70007def60` [I]; virtual method: reads +0x90... |
 | 0xa4 | 1 | w | 2 | uses "Color Fields" [C]; uses "ArtSelectScrollBar" [C] |
 | 0x120 | 1 | r | 2 | uses "Color Fields" [C]; uses "Rot: %4.1f" [C] |
 | 0x120 | 1 | w | 1 | uses "Color Fields" [C] |
@@ -2464,39 +2464,39 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021cedf0 · 50 slots · 45 fields</summary>
+<summary>`0x70021cedf0` · 50 slots · 45 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | r | 11 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets f_7001671588 handle and z... |
+| 0x0 | 8 | r | 11 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets `f_7001671588` handle and z... |
 | 0x0 | 8 | w | 1 | destructor: frees members at +0x78 and +0x28 [C] |
 | 0x6 | 2 | r | 10 | - |
 | 0x8 | 8 | r | 5 | virtual update: resets pitch state and logs no pitches thrown [C] |
-| 0x10 | 1 | r | 2 | virtual reset: resets f_7001671588 handle and zeroes counters [C]; virtual reset: resets f_700167... |
-| 0x10 | 1 | w | 2 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets f_7001671588 handle and z... |
-| 0x18 | 8 | r | 10 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets f_7001671588 handle and z... |
-| 0x20 | 8 | r | 10 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets f_7001671588 handle and z... |
-| 0x28 | 8 | r | 4 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets f_7001671588 handle and z... |
+| 0x10 | 1 | r | 2 | virtual reset: resets `f_7001671588` handle and zeroes counters [C]; virtual reset: resets `f_700167`... |
+| 0x10 | 1 | w | 2 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets `f_7001671588` handle and z... |
+| 0x18 | 8 | r | 10 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets `f_7001671588` handle and z... |
+| 0x20 | 8 | r | 10 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets `f_7001671588` handle and z... |
+| 0x28 | 8 | r | 4 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets `f_7001671588` handle and z... |
 | 0x28 | 8 | w | 1 | destructor: frees members at +0x78 and +0x28 [C] |
-| 0x30 | 8 | r | 4 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets f_7001671588 handle and z... |
+| 0x30 | 8 | r | 4 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets `f_7001671588` handle and z... |
 | 0x30 | 8 | w | 1 | destructor: frees members at +0x78 and +0x28 [C] |
-| 0x38 | 8 | r | 4 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets f_7001671588 handle and z... |
+| 0x38 | 8 | r | 4 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets `f_7001671588` handle and z... |
 | 0x38 | 8 | w | 1 | destructor: frees members at +0x78 and +0x28 [C] |
-| 0x40 | 8 | r | 4 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets f_7001671588 handle and z... |
+| 0x40 | 8 | r | 4 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets `f_7001671588` handle and z... |
 | 0x40 | 8 | w | 1 | destructor: frees members at +0x78 and +0x28 [C] |
-| 0x48 | 8 | r | 4 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets f_7001671588 handle and z... |
+| 0x48 | 8 | r | 4 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets `f_7001671588` handle and z... |
 | 0x48 | 8 | w | 1 | destructor: frees members at +0x78 and +0x28 [C] |
-| 0x50 | 8 | r | 4 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets f_7001671588 handle and z... |
+| 0x50 | 8 | r | 4 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets `f_7001671588` handle and z... |
 | 0x50 | 8 | w | 1 | destructor: frees members at +0x78 and +0x28 [C] |
-| 0x58 | 8 | r | 4 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets f_7001671588 handle and z... |
+| 0x58 | 8 | r | 4 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets `f_7001671588` handle and z... |
 | 0x58 | 8 | w | 1 | destructor: frees members at +0x78 and +0x28 [C] |
-| 0x60 | 8 | r | 4 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets f_7001671588 handle and z... |
+| 0x60 | 8 | r | 4 | destructor: frees members at +0x78 and +0x28 [C]; virtual reset: resets `f_7001671588` handle and z... |
 | 0x60 | 8 | w | 1 | destructor: frees members at +0x78 and +0x28 [C] |
 | 0x68 | 8 | r | 1 | destructor: frees members at +0x78 and +0x28 [C] |
 
 </details>
 <details>
-<summary>0x70021ec1e8 · 11 slots · 45 fields</summary>
+<summary>`0x70021ec1e8` · 11 slots · 45 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -2528,7 +2528,7 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70021ec310 · 11 slots · 45 fields</summary>
+<summary>`0x70021ec310` · 11 slots · 45 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
@@ -2560,90 +2560,90 @@ The field table of each class follows.
 
 </details>
 <details>
-<summary>0x70022027a8 · 4 slots · 45 fields</summary>
+<summary>`0x70022027a8` · 4 slots · 45 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | w | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls f_7001541 [I] |
-| 0x8 | 4 | r | 1 | vtable slot 2: reads members with 4-byte tokens via f_7000a05914 [I] |
-| 0x8 | 4 | w | 5 | vtable slot 3: writes members with 4-byte tokens via f_7000a0609c [I]; vtable slot 3: writes memb... |
-| 0xc | 4 | r | 1 | vtable slot 2: reads members with 4-byte tokens via f_7000a05914 [I] |
-| 0xc | 4 | w | 5 | vtable slot 3: writes members with 4-byte tokens via f_7000a0609c [I]; vtable slot 3: writes memb... |
-| 0x10 | 4 | r | 1 | vtable slot 2: reads members with 4-byte tokens via f_7000a05914 [I] |
-| 0x10 | 4 | w | 5 | vtable slot 3: writes members with 4-byte tokens via f_7000a0609c [I]; vtable slot 3: writes memb... |
-| 0x14 | 4 | r | 1 | vtable slot 2: reads members with 4-byte tokens via f_7000a05914 [I] |
-| 0x14 | 4 | w | 5 | vtable slot 3: writes members with 4-byte tokens via f_7000a0609c [I]; vtable slot 3: writes memb... |
-| 0x18 | 4 | r | 1 | vtable slot 2: reads members with 4-byte tokens via f_7000a05914 [I] |
-| 0x18 | 4 | w | 5 | vtable slot 3: writes members with 4-byte tokens via f_7000a0609c [I]; vtable slot 3: writes memb... |
-| 0x1c | 4 | r | 1 | vtable slot 2: reads members with 4-byte tokens via f_7000a05914 [I] |
-| 0x1c | 4 | w | 5 | vtable slot 3: writes members with 4-byte tokens via f_7000a0609c [I]; vtable slot 3: writes memb... |
-| 0x28 | 1 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls f_7001541 [I] |
-| 0x38 | 8 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls f_7001541 [I] |
-| 0x50 | 1 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls f_7001541 [I] |
-| 0x60 | 8 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls f_7001541 [I] |
-| 0x68 | 1 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls f_7001541 [I] |
-| 0x78 | 8 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls f_7001541 [I] |
-| 0x88 | 1 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls f_7001541 [I] |
-| 0x98 | 8 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls f_7001541 [I] |
-| 0xa0 | 1 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls f_7001541 [I] |
-| 0xb0 | 8 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls f_7001541 [I] |
-| 0xb8 | 1 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls f_7001541 [I] |
-| 0xc8 | 8 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls f_7001541 [I] |
+| 0x0 | 8 | w | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls `f_7001541` [I] |
+| 0x8 | 4 | r | 1 | vtable slot 2: reads members with 4-byte tokens via `f_7000a05914` [I] |
+| 0x8 | 4 | w | 5 | vtable slot 3: writes members with 4-byte tokens via `f_7000a0609c` [I]; vtable slot 3: writes memb... |
+| 0xc | 4 | r | 1 | vtable slot 2: reads members with 4-byte tokens via `f_7000a05914` [I] |
+| 0xc | 4 | w | 5 | vtable slot 3: writes members with 4-byte tokens via `f_7000a0609c` [I]; vtable slot 3: writes memb... |
+| 0x10 | 4 | r | 1 | vtable slot 2: reads members with 4-byte tokens via `f_7000a05914` [I] |
+| 0x10 | 4 | w | 5 | vtable slot 3: writes members with 4-byte tokens via `f_7000a0609c` [I]; vtable slot 3: writes memb... |
+| 0x14 | 4 | r | 1 | vtable slot 2: reads members with 4-byte tokens via `f_7000a05914` [I] |
+| 0x14 | 4 | w | 5 | vtable slot 3: writes members with 4-byte tokens via `f_7000a0609c` [I]; vtable slot 3: writes memb... |
+| 0x18 | 4 | r | 1 | vtable slot 2: reads members with 4-byte tokens via `f_7000a05914` [I] |
+| 0x18 | 4 | w | 5 | vtable slot 3: writes members with 4-byte tokens via `f_7000a0609c` [I]; vtable slot 3: writes memb... |
+| 0x1c | 4 | r | 1 | vtable slot 2: reads members with 4-byte tokens via `f_7000a05914` [I] |
+| 0x1c | 4 | w | 5 | vtable slot 3: writes members with 4-byte tokens via `f_7000a0609c` [I]; vtable slot 3: writes memb... |
+| 0x28 | 1 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls `f_7001541` [I] |
+| 0x38 | 8 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls `f_7001541` [I] |
+| 0x50 | 1 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls `f_7001541` [I] |
+| 0x60 | 8 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls `f_7001541` [I] |
+| 0x68 | 1 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls `f_7001541` [I] |
+| 0x78 | 8 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls `f_7001541` [I] |
+| 0x88 | 1 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls `f_7001541` [I] |
+| 0x98 | 8 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls `f_7001541` [I] |
+| 0xa0 | 1 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls `f_7001541` [I] |
+| 0xb0 | 8 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls `f_7001541` [I] |
+| 0xb8 | 1 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls `f_7001541` [I] |
+| 0xc8 | 8 | r | 1 | destructor slot 0: vtable +0x758, frees member +0x238, calls `f_7001541` [I] |
 
 </details>
 <details>
-<summary>0x7002202d78 · 5 slots · 45 fields</summary>
+<summary>`0x7002202d78` · 5 slots · 45 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
 | 0x0 | 8 | w | 2 | - |
 | 0xb8 | 8 | r | 2 | - |
 | 0xc0 | 8 | w | 2 | - |
-| 0xd4 | 1 | r | 1 | vtable slot 3: reads object, iterates comparing via f_70015351a4 [I] |
-| 0xd4 | 1 | w | 2 | vtable slot 4: writes object via f_70014e2db0 plus per-field writers [I]; vtable slot 4: writes o... |
-| 0xd6 | 2 | r | 1 | vtable slot 3: reads object, iterates comparing via f_70015351a4 [I] |
-| 0xd6 | 2 | w | 3 | vtable slot 4: writes object via f_70014e2db0 plus per-field writers [I]; vtable slot 4: writes o... |
-| 0xd8 | 4 | r | 1 | vtable slot 3: reads object, iterates comparing via f_70015351a4 [I] |
-| 0xd8 | 4 | w | 5 | vtable slot 4: writes object via f_70014e2db0 plus per-field writers [I]; vtable slot 4: writes o... |
-| 0xdc | 4 | r | 1 | vtable slot 3: reads object, iterates comparing via f_70015351a4 [I] |
-| 0xdc | 4 | w | 5 | vtable slot 4: writes object via f_70014e2db0 plus per-field writers [I]; vtable slot 4: writes o... |
-| 0xe0 | 1 | r | 1 | vtable slot 3: reads object, iterates comparing via f_70015351a4 [I] |
-| 0xe0 | 1 | w | 2 | vtable slot 4: writes object via f_70014e2db0 plus per-field writers [I]; vtable slot 4: writes o... |
-| 0x1d0 | 4 | r | 1 | vtable slot 3: reads object, iterates comparing via f_70015351a4 [I] |
-| 0x1d0 | 4 | w | 3 | vtable slot 4: writes object via f_70014e2db0 plus per-field writers [I]; vtable slot 4: writes o... |
-| 0x1d4 | 4 | r | 1 | vtable slot 3: reads object, iterates comparing via f_70015351a4 [I] |
-| 0x1d4 | 4 | w | 2 | vtable slot 4: writes object via f_70014e2db0 plus per-field writers [I]; vtable slot 4: writes o... |
-| 0x1d8 | 4 | r | 1 | vtable slot 3: reads object, iterates comparing via f_70015351a4 [I] |
-| 0x1d8 | 4 | w | 2 | vtable slot 4: writes object via f_70014e2db0 plus per-field writers [I]; vtable slot 4: writes o... |
-| 0x1dc | 4 | r | 1 | vtable slot 3: reads object, iterates comparing via f_70015351a4 [I] |
-| 0x1dc | 4 | w | 2 | vtable slot 4: writes object via f_70014e2db0 plus per-field writers [I]; vtable slot 4: writes o... |
-| 0x1e0 | 4 | r | 1 | vtable slot 3: reads object, iterates comparing via f_70015351a4 [I] |
-| 0x1e0 | 4 | w | 2 | vtable slot 4: writes object via f_70014e2db0 plus per-field writers [I]; vtable slot 4: writes o... |
-| 0x1e4 | 4 | r | 1 | vtable slot 3: reads object, iterates comparing via f_70015351a4 [I] |
-| 0x1e4 | 4 | w | 2 | vtable slot 4: writes object via f_70014e2db0 plus per-field writers [I]; vtable slot 4: writes o... |
+| 0xd4 | 1 | r | 1 | vtable slot 3: reads object, iterates comparing via `f_70015351a4` [I] |
+| 0xd4 | 1 | w | 2 | vtable slot 4: writes object via `f_70014e2db0` plus per-field writers [I]; vtable slot 4: writes o... |
+| 0xd6 | 2 | r | 1 | vtable slot 3: reads object, iterates comparing via `f_70015351a4` [I] |
+| 0xd6 | 2 | w | 3 | vtable slot 4: writes object via `f_70014e2db0` plus per-field writers [I]; vtable slot 4: writes o... |
+| 0xd8 | 4 | r | 1 | vtable slot 3: reads object, iterates comparing via `f_70015351a4` [I] |
+| 0xd8 | 4 | w | 5 | vtable slot 4: writes object via `f_70014e2db0` plus per-field writers [I]; vtable slot 4: writes o... |
+| 0xdc | 4 | r | 1 | vtable slot 3: reads object, iterates comparing via `f_70015351a4` [I] |
+| 0xdc | 4 | w | 5 | vtable slot 4: writes object via `f_70014e2db0` plus per-field writers [I]; vtable slot 4: writes o... |
+| 0xe0 | 1 | r | 1 | vtable slot 3: reads object, iterates comparing via `f_70015351a4` [I] |
+| 0xe0 | 1 | w | 2 | vtable slot 4: writes object via `f_70014e2db0` plus per-field writers [I]; vtable slot 4: writes o... |
+| 0x1d0 | 4 | r | 1 | vtable slot 3: reads object, iterates comparing via `f_70015351a4` [I] |
+| 0x1d0 | 4 | w | 3 | vtable slot 4: writes object via `f_70014e2db0` plus per-field writers [I]; vtable slot 4: writes o... |
+| 0x1d4 | 4 | r | 1 | vtable slot 3: reads object, iterates comparing via `f_70015351a4` [I] |
+| 0x1d4 | 4 | w | 2 | vtable slot 4: writes object via `f_70014e2db0` plus per-field writers [I]; vtable slot 4: writes o... |
+| 0x1d8 | 4 | r | 1 | vtable slot 3: reads object, iterates comparing via `f_70015351a4` [I] |
+| 0x1d8 | 4 | w | 2 | vtable slot 4: writes object via `f_70014e2db0` plus per-field writers [I]; vtable slot 4: writes o... |
+| 0x1dc | 4 | r | 1 | vtable slot 3: reads object, iterates comparing via `f_70015351a4` [I] |
+| 0x1dc | 4 | w | 2 | vtable slot 4: writes object via `f_70014e2db0` plus per-field writers [I]; vtable slot 4: writes o... |
+| 0x1e0 | 4 | r | 1 | vtable slot 3: reads object, iterates comparing via `f_70015351a4` [I] |
+| 0x1e0 | 4 | w | 2 | vtable slot 4: writes object via `f_70014e2db0` plus per-field writers [I]; vtable slot 4: writes o... |
+| 0x1e4 | 4 | r | 1 | vtable slot 3: reads object, iterates comparing via `f_70015351a4` [I] |
+| 0x1e4 | 4 | w | 2 | vtable slot 4: writes object via `f_70014e2db0` plus per-field writers [I]; vtable slot 4: writes o... |
 
 </details>
 <details>
-<summary>0x7002189760 · 11 slots · 44 fields</summary>
+<summary>`0x7002189760` · 11 slots · 44 fields</summary>
 
 | Offset | Bytes | R/W | Uses | Users |
 |---|---|---|---|---|
-| 0x0 | 8 | r | 10 | destructor: clears owner via f_70006cfdb4 and frees [I]; destructor: clears owner via f_70006cfdb... |
-| 0x0 | 8 | w | 2 | destructor: clears owner via f_70006cfdb4 and frees [I] |
-| 0x8 | 8 | r | 16 | destructor: clears owner via f_70006cfdb4 and frees [I] |
-| 0x8 | 8 | w | 2 | destructor: clears owner via f_70006cfdb4 and frees [I] |
+| 0x0 | 8 | r | 10 | destructor: clears owner via `f_70006cfdb4` and frees [I]; destructor: clears owner via `f_70006cfdb`... |
+| 0x0 | 8 | w | 2 | destructor: clears owner via `f_70006cfdb4` and frees [I] |
+| 0x8 | 8 | r | 16 | destructor: clears owner via `f_70006cfdb4` and frees [I] |
+| 0x8 | 8 | w | 2 | destructor: clears owner via `f_70006cfdb4` and frees [I] |
 | 0x10 | 8 | r | 3 | - |
-| 0x10 | 8 | w | 1 | destructor: clears owner via f_70006cfdb4 and frees [I] |
-| 0x18 | 8 | r | 2 | destructor: clears owner via f_70006cfdb4 and frees [I]; uses "RESULT" [C] |
-| 0x18 | 8 | w | 2 | destructor: clears owner via f_70006cfdb4 and frees [I] |
-| 0x20 | 8 | r | 16 | destructor: clears owner via f_70006cfdb4 and frees [I]; destructor: clears owner via f_70006cfdb... |
-| 0x20 | 8 | w | 2 | destructor: clears owner via f_70006cfdb4 and frees [I] |
+| 0x10 | 8 | w | 1 | destructor: clears owner via `f_70006cfdb4` and frees [I] |
+| 0x18 | 8 | r | 2 | destructor: clears owner via `f_70006cfdb4` and frees [I]; uses "RESULT" [C] |
+| 0x18 | 8 | w | 2 | destructor: clears owner via `f_70006cfdb4` and frees [I] |
+| 0x20 | 8 | r | 16 | destructor: clears owner via `f_70006cfdb4` and frees [I]; destructor: clears owner via `f_70006cfdb`... |
+| 0x20 | 8 | w | 2 | destructor: clears owner via `f_70006cfdb4` and frees [I] |
 | 0x24 | 4 | w | 1 | uses "RESULT" [C] |
-| 0x28 | 8 | r | 21 | destructor: clears owner via f_70006cfdb4 and frees [I] |
-| 0x28 | 8 | w | 9 | destructor: clears owner via f_70006cfdb4 and frees [I]; uses "IDLE" [C] |
+| 0x28 | 8 | r | 21 | destructor: clears owner via `f_70006cfdb4` and frees [I] |
+| 0x28 | 8 | w | 9 | destructor: clears owner via `f_70006cfdb4` and frees [I]; uses "IDLE" [C] |
 | 0x30 | 4 | w | 1 | uses "RESULT" [C] |
 | 0x38 | 8 | r | 17 | - |
-| 0x38 | 8 | w | 1 | destructor: clears owner via f_70006cfdb4 and frees [I] |
+| 0x38 | 8 | w | 1 | destructor: clears owner via `f_70006cfdb4` and frees [I] |
 | 0x3c | 4 | w | 1 | uses "RESULT" [C] |
 | 0x40 | 4 | r | 3 | - |
 | 0x40 | 4 | w | 2 | - |

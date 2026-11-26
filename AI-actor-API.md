@@ -110,7 +110,7 @@ Grouping by the set of slots a table overrides (base table excluded) gives these
 | `0x70000a8fe0` | weighted-random decision helper (`Weight2Chance`) | `VIRTUAL ASSERT: Weight2Chance() was given weights that summed to 0 …` | C |
 | `0x70000bff54` | loco-ring debug/label function | string `Loco Ring` | C |
 | `0x70001c2384` | decision gate: takes the role label, stores the decision flag at object+0x35c8 | `x19` = object, `x1` = label; `{ uint64_t ea = x19 + x9; ST8(ea, (uint32_t)x8); }` with `x9 = 0x35c8` (`main_0013.c:36104-36105`) | C |
-| `0x70001c877c` | play-candidate dispatcher, slot 5 of a 6-slot vtable | `map_find fn 0x70001c877c`: "in vtable 0x7002175c00 slot 5 of 6"; calls `0x70000c6f20` | C |
+| `0x70001c877c` | play-candidate dispatcher, slot 5 of a 6-slot vtable | `map_find fn 0x70001c877c`: "in vtable `0x7002175c00` slot 5 of 6"; calls `0x70000c6f20` | C |
 | `0x70001c1540` | "STEAL HIT BATTER SWING" play-candidate selector | string `STEAL HIT BATTER SWING` (rodata `0x7001cc92ef`) | I |
 | `0x700032fd94` | runner foul/decision code that consumes slot 57 | strings `RUNNER DECIDE %s foul = %s\n`, `RUNNER COMMAND SET TO FOUL BALL!!!!` | C |
 | `0x7000335b04` | steal jump-timing code that consumes slot 59 | string `[STEAL-JUMPTIMING] Steal attempt success/timing roll: …` | C |

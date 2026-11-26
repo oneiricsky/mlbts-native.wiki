@@ -11,9 +11,9 @@ After every play the game bakes the next time into a spare lighting buffer, one 
 | Function | Role |
 |---|---|
 | `f_7000d52680` | moves the game clock |
-| `f_70012c54ec` | returns the lighting manager, an object of 0x101e40 bytes holding two lighting buffers and, at +0xd3c, a flag word that steers a bake |
+| `f_70012c54ec` | returns the lighting manager, an object of `0x101e40` bytes holding two lighting buffers and, at +0xd3c, a flag word that steers a bake |
 | `f_70012d20a0` | starts the background bake after a play (flags 0xec01) |
-| `f_700108b628` | the batter-up handler; at main+0x108bbb4 it calls `f_70012d0fcc` with force = 1 |
+| `f_700108b628` | the batter-up handler; at main+`0x108bbb4` it calls `f_70012d0fcc` with force = 1 |
 | `f_70012e0150` | runs bake steps once a frame; bit 9 of the flag word makes one call loop through all ~50 steps |
 
 Logging the manager's fields while they change showed it before every pitch: the spare buffer already held 19.1882 h from the background bake, and the blocking bake made 19.1882 h again.

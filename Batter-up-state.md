@@ -157,7 +157,7 @@ Case targets for 0x11a to 0x167 come from the byte table at `0x7001d9c8e9` (main
 | 0, 1 | `ed04`, `ed08` | 5 line thunks, not read | none |
 | 2 | `ed0c` | 8 lines, holds the string "GAME_STATE_BATTER_UP", not read | none |
 | 3 | `b418` | enter: zero fields, sub-state 0, set four floats | [C] |
-| 5 | `b628` | a query with 0xace9617f, field resets, lighting request, then dispatch to `c030` or `cd24` by sub-state | [C] |
+| 5 | `b628` | a query with `0xace9617f`, field resets, lighting request, then dispatch to `c030` or `cd24` by sub-state | [C] |
 | 6 | `dca4` | exit: clear flags, call `f_7000d82738` and `f_700134df20(0)`, sub-state 0 | [C] |
 | 7 | `c1a0` | update with the time argument | [C] |
 | 9, 10 | `dd48`, `e1bc` | subscribe and unsubscribe 17 events | [C] |
@@ -180,4 +180,4 @@ Case targets for 0x11a to 0x167 come from the byte table at `0x7001d9c8e9` (main
 | What states 4, 6 and 11 mean | state 6 is a variant of the launch when `0x70022b65b0` equals 0x12; the meaning of that value is unknown | none |
 | What the 7.0 second value times, and why a countdown ends in MANAGER_MODE | `e4ec` compares the timer with the float at the pointer `0x7002298000+0x3f8` (main_0121.c:1484 to 1491), stores the remaining time to `0x7003b18000+0x1a8`, and on expiry or a true `f_7000f29804` posts event 0x16b and writes 10; a pitch clock is a guess | [H] |
 | The bodies of the twelve step functions listed at the top, and who first writes sub-states 1 and 2 | not read | none |
-| Slot 5's first act | a call to `f_70005398c0` with the value 0xace9617f (main_0120.c:52150 to 52156); if it returns true the handler logs "We're trying to crash 1." and branches to `be80`, which logs and then tail-calls `be8c`. The shape fits the hash-matched dev options in `docs/dev-config.md`, and that hash is not among the 27 named there | [I] |
+| Slot 5's first act | a call to `f_70005398c0` with the value `0xace9617f` (main_0120.c:52150 to 52156); if it returns true the handler logs "We're trying to crash 1." and branches to `be80`, which logs and then tail-calls `be8c`. The shape fits the hash-matched dev options in `docs/dev-config.md`, and that hash is not among the 27 named there | [I] |

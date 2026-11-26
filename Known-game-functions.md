@@ -21,7 +21,7 @@ Tags: [C] confirmed by a doc measurement, code, symbol or string; [I] inferred. 
 
 | Address | What | Tag | Source |
 |---|---|---|---|
-| `0x70005a1a90` | GPU wait: polls `nvnEventGetValue` until the frame's GPU signal; "hang in kick %u"; 47 direct callers in the index (the docs counted 63 call sites, some via indirect calls); ~53 waits per pitch before the walk-up patch; its start-kick marker `0x70005a1700` has 179 callers | C | docs/frame-rate.md, strings |
+| `0x70005a1a90` | GPU wait: polls `nvnEventGetValue` until the frame's GPU signal; "hang in kick %u"; 47 direct callers in the index (the docs counted 63 call sites, some via indirect calls); ~53 waits per pitch before the walk-up patch; its start-kick marker `0x70005a1700` has 179 callers | C | `docs/frame-rate.md`, strings |
 | `0x70005a1300` | GPU kick/submit (called with 2 in the lighting loop) | C | walkup-freeze.md |
 | `0x70005a5388` (1.0.15 `0x70005a5368`) | returns entry min(level,4) of the five {w,h} render-size pairs; loads table pointer from `0x7002284df0`, table at `0x7001d82910` | C | resolution.c |
 | 1.0.15 `0x70005a4634`, `0x70005a4b88` (1.0.20 addresses not recorded; find with `tools/addrmap.py` or by calling `0x70005a5388`'s callers) | resize the scene's render targets (colour, depth, third target, all 1440x810) | C | resolution.c |
@@ -76,7 +76,7 @@ objects (`[obj]->[+0x80]`, `[+0x60]`, `[+0x90]`, `[+0x1b0]`) that were not resol
 
 | Address | What | Tag |
 |---|---|---|
-| `0x70012c54ec` | returns the lighting manager (object 0x101e40 bytes). Fields: on-screen buffer `+0xd38`, bake flag word `+0xd3c`, dirty byte `+0xc2d`, times at `+0x101400 + 4*buffer` | C |
+| `0x70012c54ec` | returns the lighting manager (object `0x101e40` bytes). Fields: on-screen buffer `+0xd38`, bake flag word `+0xd3c`, dirty byte `+0xc2d`, times at `+0x101400 + 4*buffer` | C |
 | `0x70012d0fcc(manager, force)` | request lighting for the current time | C |
 | `0x70012d1e04` | lighting switch/bake decision: quick-switch to a finished spare buffer, else start a bake | C |
 | `0x70012d20a0` | start the background bake (flags `0xec01`, one step a frame, ~50 frames) | C |
@@ -250,10 +250,10 @@ Detail on [Lighting](Lighting) (which covers the animation core it found next do
 
 ## Main-menu data object (2026-11-24, hides the offline panel)
 
-- `f_7000c0da4c` (vtable 0x70021bd438 slot 6) sets obj+0x129 (online) and obj+0x128 (server allows panels). [C, read, logged 0/0 offline]
+- `f_7000c0da4c` (vtable `0x70021bd438` slot 6) sets obj+0x129 (online) and obj+0x128 (server allows panels). [C, read, logged 0/0 offline]
 - `f_7000c0dc6c` (slot 8) hands field values to the menu script; SHOW_DYNAMIC_PANELS = obj+0x129 && obj+0x128. [C]
 - Fields of the class "GameModesMain" (slot 4 `f_7000c0df84`): HAS_ANNOUNCEMENTS, ANNOUNCMENT_NUMBER, SHOW_DYNAMIC_PANELS, STUBS_CAP (`f_7000c0d970`). [C]
-- See docs/menu-offline-panel.md and runtime/mlb/menu_offline.c.
+- See `docs/menu-offline-panel.md` and `runtime/mlb/menu_offline.c.`
 
 ## Trainer targets: settings, pitcher state, contact result (2026-11-24, read only, nothing written live)
 

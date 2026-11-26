@@ -35,8 +35,8 @@ A save is zlib-compressed and begins with a self-describing archive: the game wr
 | D_ONE_INN_STATS | 612 | 19 | 19 |
 | D_LLEADER_INFO | 4 | 0 | 0 |
 | D_LEAGUE_LEADER | 260 | 8 | 42 |
-| D_MLB_RECORDS | 4 | 0 | 0 |
-| D_MLB_RECORD | 196 | 6 | 39 |
+| D_`MLB_RECORDS` | 4 | 0 | 0 |
+| D_`MLB_RECORD` | 196 | 6 | 39 |
 | D_PLAYER_INFO | 36 | 1 | 2 |
 | D_PLAYER_ACC | 484 | 15 | 86 |
 | D_PLAYER_APP | 1092 | 34 | 241 |
@@ -249,7 +249,7 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 </details>
 <details>
-<summary>D_MLB_RECORD · 6 fields · 39 bytes</summary>
+<summary>D_`MLB_RECORD` · 6 fields · 39 bytes</summary>
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
@@ -442,8 +442,8 @@ Fields are listed per class below. Type is the element width, Dims the element c
 | CONFIDENCE | 1 | 1x1 | 73 |
 | INJURY_DUR | 1 | 1x1 | 74 |
 | DL_TIME | 1 | 1x1 | 75 |
-| MLB_SD_SEASON | 1 | 1x1 | 76 |
-| MLB_SERVICE_DAYS | 1 | 1x1 | 77 |
+| `MLB_SD_SEASON` | 1 | 1x1 | 76 |
+| `MLB_SERVICE_DAYS` | 1 | 1x1 | 77 |
 | WAIVER_CLAIMS | 4 | 1x4 | 78 |
 | ONLINE_ID | 4 | 1x4 | 82 |
 | INJ_DATE | 2 | 1x2 | 86 |

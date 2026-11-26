@@ -33,7 +33,7 @@ This page covers the PRE_PLAY and IN_PLAY handler bodies in game 1.0.20, module 
 | 3 | IN_PLAY | `f_70010936ec` | resets: clears +0x14, +0x16, +0x28 and +0x18, zeroes +0xc and logs "state = NULL" if it was nonzero | 7741 to 7763 | [C] |
 | 5 | PRE_PLAY | `f_700106d0c8` | starts the state: sets sub-state 1, zeroes +0x8, logs the name of sub-state 1; if +0x28 is set it writes -1 and posts a request (5, 1, 1) through `[0x700227e688]` vtable +0x60 | 15453 to 15493 | [C] |
 | 5 | IN_PLAY | `f_7001093730` | starts the state: clears fields, sets the global byte `[[0x7002298000+0x450]]` to 1, calls `f_700134df20(1)` | 7764 to 7799 | [C] for the writes, [I] for "starts" |
-| 6 | PRE_PLAY | `f_700106d154` | ends the state: clears a byte in the `+0x20` object (+0x25), zeroes a global byte (0x7002ca4061), writes -1 at `[[0x7003aeb728]+0xc4]`, then calls three cleanup functions and clears +0x28 | 15494 to 15529 | [C] |
+| 6 | PRE_PLAY | `f_700106d154` | ends the state: clears a byte in the `+0x20` object (+0x25), zeroes a global byte (`0x7002ca4061`), writes -1 at `[[0x7003aeb728]+0xc4]`, then calls three cleanup functions and clears +0x28 | 15494 to 15529 | [C] |
 | 6 | IN_PLAY | `f_70010937a0` | ends the state: clears the same global byte `[[0x7002298000+0x450]]`, zeroes +0x14 and +0x18 | 7800 to 7831 | [C] for the writes, [I] for "ends" |
 | 7 | PRE_PLAY | `f_700106d4c4` | update with the sub-state machine | 15745 to 17014 | [C] |
 | 7 | IN_PLAY | `f_700109448c` | update with the sub-state machine | 8735 to 8910 | [C] |
@@ -54,9 +54,9 @@ This page covers the PRE_PLAY and IN_PLAY handler bodies in game 1.0.20, module 
 | Aspect | Detail | Tag |
 |---|---|---|
 | Field | a 32-bit number at +0x18 | [C] |
-| Names | a table of string pointers at 0x70022d19a8, one every 8 bytes | [C] |
+| Names | a table of string pointers at `0x70022d19a8`, one every 8 bytes | [C] |
 | Index proof | that the index is the sub-state number is shown by three writes: `f_700106e968` stores 2, 13 or 14 at +0x18 and loads the name at table offset 0x10, 0x68 or 0x70 (lines 17258 to 17328); `f_700106d054` stores 0x11 and loads offset 0x88 (lines 15418 to 15452); slot 5 stores 1 and loads offset 8 (lines 15467 to 15470) | [C] |
-| Logger | each change calls the logger `f_7000574c40`, whose format string is "GAME_STATE_PRE_PLAY: state = %s" (0x7001d65514) | [C] |
+| Logger | each change calls the logger `f_7000574c40`, whose format string is "GAME_STATE_PRE_PLAY: state = %s" (`0x7001d65514`) | [C] |
 | Counts | the slot 7 body has 16 stores to +0x18 and 20 logger calls (15745 to 17014) | [C] |
 | Start values | slot 3 writes -1 and slot 5 writes 1 | [C] |
 | Value 0 | slot 7 also handles the value 0: it moves to 1 once `f_7000a52ee4` returns true; how the field comes to read 0 is not shown in what I read | [C] for the move |
@@ -129,8 +129,8 @@ This page covers the PRE_PLAY and IN_PLAY handler bodies in game 1.0.20, module 
 | 1 | IN_PITCH | case at line 8083 | [C] |
 | 2 | IN_PLAY | 8074 | [C] |
 | 3 | POST_PITCH | 8101 | [C] |
-| 4 | ANIM_SEQUENCE | 0x7001c78ba9, set at 9278 | [C] |
-| 5 | PLAY_OVER | 0x7001d133c7, stored at 8885 and 9127 | [C] |
+| 4 | ANIM_SEQUENCE | `0x7001c78ba9`, set at 9278 | [C] |
+| 5 | PLAY_OVER | `0x7001d133c7`, stored at 8885 and 9127 | [C] |
 
 ## IN_PLAY sub-states
 
@@ -161,7 +161,7 @@ This page covers the PRE_PLAY and IN_PLAY handler bodies in game 1.0.20, module 
 | 0x213 | IN_PLAY (2) or POST_PITCH (3) | reads flag bytes in the event data (x1): +0x29 set goes to POST_PITCH; +0x21, +0x2b, +0x2c or +0x2a set goes to IN_PLAY; otherwise two helper calls (`f_7000d438d4`, `f_70001c8500`) and a field test decide | 7997 to 8025 | [C] for the flags, [I] for the helpers |
 | 0x21f | POST_PITCH (3) | only if `f_70016703f0 -> [+8] -> [+0x30c] == 4` | 8095 to 8100 | [C] |
 | 0x83 | none in the first block | writes a float, no sub-state write seen | 8029 to 8073 | [C] |
-| all other ids | no change | all other ids in the table at 0x7001d9c96a (events 0x20a to 0x21f) | — | [C] |
+| all other ids | no change | all other ids in the table at `0x7001d9c96a` (events 0x20a to 0x21f) | — | [C] |
 
 ## From pitch to end of play
 
@@ -191,7 +191,7 @@ This page covers the PRE_PLAY and IN_PLAY handler bodies in game 1.0.20, module 
 |---|---|---|
 | Function | `f_70010946dc`, the IN_PITCH run | [C] |
 | Path | goes straight to POST_PITCH (3) without any event, separate from the events | [C] |
-| Test | the game mode value read from `[[0x700227e700]]` against a bit mask 0x08b011b2 | [C] for the mask |
+| Test | the game mode value read from `[[0x700227e700]]` against a bit mask `0x08b011b2` | [C] for the mask |
 | Mask covers | modes 1, 4, 5, 7, 8, 12, 20, 21, 23, 27 when the value is 27 or lower | [H] for the mode names |
 | Effect | sets sub-state 3 if the bit is set (lines 8960 to 8975) | [C] |
 | Open | which modes those are is [H] | [H] |
@@ -206,7 +206,7 @@ This page covers the PRE_PLAY and IN_PLAY handler bodies in game 1.0.20, module 
 | `f_70005e6830`, `f_70005e69d0` | called with an event id, the bus object, the state object and a mode; subscribe and unsubscribe by use | [I] |
 | `f_70005e6b40` | posts an event (964 callers) | [I] |
 | `f_7000e02b98`, `f_7000e03780` | 811 and 489 lines, strings "game_mode", "arena_submode" | [C] strings, [I] purpose |
-| `f_70000a7360` | true when the field +0x18c of the object at global 0x7003abfa98 equals 1 (403 callers); that global is the one `runtime/mlb/tutorials.c` calls the universal profile | [C] |
+| `f_70000a7360` | true when the field +0x18c of the object at global `0x7003abfa98` equals 1 (403 callers); that global is the one `runtime/mlb/tutorials.c` calls the universal profile | [C] |
 | `f_70002803f0` | returns an options object; bytes +0x121 and +0x122 choose the ANIM_SEQUENCE path | [C] for use |
 | `f_7000d81dd8` | returns an object stored at +0x20 of the PRE_PLAY state | [C] |
 

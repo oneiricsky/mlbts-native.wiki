@@ -164,8 +164,8 @@ Dispatch is by vtable slot, not by string, but the event name is passed as data 
 
 | Function | Address | Slot | Evidence | Tag |
 |---|---|---|---|---|
-| `DoIntroLineupLeadInPXP`, pack 1 | `0x7000f64f94` | 31 of 129, vtable `0x70021e07d8` | Identified "in vtable 0x70021e07d8 slot 31 of 129"; string `'DoIntroLineupLeadInPXP'`. | [C] |
-| `DoIntroLineupLeadInPXP`, pack 2 | `0x7000fad928` | 31 of 129, vtable `0x70021e0bf0` | Identified "in vtable 0x70021e0bf0 slot 31 of 129", i.e. the same slot in two adjacent vtables (`0x70021e0bf0 - 0x70021e07d8 = 0x418` = 131 slots of 8 bytes), two instantiations. | [C] |
+| `DoIntroLineupLeadInPXP`, pack 1 | `0x7000f64f94` | 31 of 129, vtable `0x70021e07d8` | Identified "in vtable `0x70021e07d8` slot 31 of 129"; string `'DoIntroLineupLeadInPXP'`. | [C] |
+| `DoIntroLineupLeadInPXP`, pack 2 | `0x7000fad928` | 31 of 129, vtable `0x70021e0bf0` | Identified "in vtable `0x70021e0bf0` slot 31 of 129", i.e. the same slot in two adjacent vtables (`0x70021e0bf0 - 0x70021e07d8 = 0x418` = 131 slots of 8 bytes), two instantiations. | [C] |
 | `PxPHitResultFoul` | `0x7000f846a8` | 61 of 129, vtable `0x70021e07d8` | `'[PxPHitResultFoul: Cleared Event Buffer]'`, `'[PxPHitResultFoul: Stop]'`. | [C] |
 | Walk handler | `0x7000f76770` | 16 of 129, vtable `0x70021e07d8` | `'[Walk: Clear Script Phrases]'`, `'IntentionalWalk'`. | [C] |
 

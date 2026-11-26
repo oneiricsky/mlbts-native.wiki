@@ -54,7 +54,7 @@ stadium props table `0x70021edca0`; import table `0x70022ab000`; globals pointer
 
 ## `sdk` module groups (named functions, from region F) [C]
 
-nn::audio 1,427; nn::fs / file system 1,300; input (nn::hid and related) 1,351; accounts/network/crypto 3,238; SDK core 2,448; C++ runtime 1,465; NVIDIA GPU driver layer 790. NVN is only a handful of
+nn::audio 1,427; nn::fs / file system 1,300; input (nn::hid and related) 1,351; accounts/net`work/crypto` 3,238; SDK core 2,448; C++ runtime 1,465; NVIDIA GPU driver layer 790. NVN is only a handful of
 named entry points around `0x70050b0000`-`0x70050f0bb0`; the rest are unnamed, so which game code calls which NVN function is not mapped. `main` looks procs up by name through
 `nvnBootstrapLoader` (the table of 536 proc names is in `main`; 534 match TotK's list), so the port's `nvn_procs.c` hands out host functions by name. `0x700059a690` holds NVN entry-point names [I].
 

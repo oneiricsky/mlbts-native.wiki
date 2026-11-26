@@ -49,22 +49,21 @@
 <text x="822" y="172" font-size="10" class="f2">bodies read 100%</text>
 <text x="10" y="209" font-size="12" font-weight="600" class="f1">Region C</text>
 <text x="10" y="224" font-size="10" class="f2">13,145 functions</text>
-<rect x="210.0" y="196" width="142.8" height="15" rx="3" class="c"/>
-<rect x="352.8" y="196" width="455.4" height="15" rx="3" class="i"/>
+<rect x="210.0" y="196" width="153.1" height="15" rx="3" class="c"/>
+<rect x="363.1" y="196" width="445.0" height="15" rx="3" class="i"/>
 <rect x="808.2" y="196" width="1.8" height="15" rx="3" class="h"/>
-<rect x="210.0" y="216" width="421.9" height="6" rx="3" class="read"/>
-<rect x="631.9" y="216" width="178.1" height="6" rx="3" class="unread"/>
-<text x="822" y="208" font-size="10" class="f2">C 24% · I 76% · H 0%</text>
-<text x="822" y="222" font-size="10" class="f2">bodies read 70%</text>
+<rect x="210.0" y="216" width="600.0" height="6" rx="3" class="read"/>
+<text x="822" y="208" font-size="10" class="f2">C 26% · I 74% · H 0%</text>
+<text x="822" y="222" font-size="10" class="f2">bodies read 100%</text>
 <text x="10" y="259" font-size="12" font-weight="600" class="f1">Region D</text>
 <text x="10" y="274" font-size="10" class="f2">12,893 functions</text>
-<rect x="210.0" y="246" width="93.2" height="15" rx="3" class="c"/>
-<rect x="303.2" y="246" width="505.1" height="15" rx="3" class="i"/>
+<rect x="210.0" y="246" width="94.8" height="15" rx="3" class="c"/>
+<rect x="304.8" y="246" width="503.4" height="15" rx="3" class="i"/>
 <rect x="808.2" y="246" width="1.8" height="15" rx="3" class="h"/>
-<rect x="210.0" y="266" width="364.6" height="6" rx="3" class="read"/>
-<rect x="574.6" y="266" width="235.4" height="6" rx="3" class="unread"/>
+<rect x="210.0" y="266" width="406.4" height="6" rx="3" class="read"/>
+<rect x="616.4" y="266" width="193.6" height="6" rx="3" class="unread"/>
 <text x="822" y="258" font-size="10" class="f2">C 16% · I 84% · H 0%</text>
-<text x="822" y="272" font-size="10" class="f2">bodies read 61%</text>
+<text x="822" y="272" font-size="10" class="f2">bodies read 68%</text>
 <text x="10" y="309" font-size="12" font-weight="600" class="f1">Region E</text>
 <text x="10" y="324" font-size="10" class="f2">17,451 functions</text>
 <rect x="210.0" y="296" width="96.3" height="15" rx="3" class="c"/>

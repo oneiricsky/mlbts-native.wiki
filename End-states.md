@@ -8,7 +8,7 @@ Game 1.0.20. PLAY_OVER, INNING_OVER and GAME_OVER are the three game states that
 
 | Item | Detail | Tag |
 |---|---|---|
-| Global notation | `[global 0xADDR + off]` is a field of the game object that the pointer at 0xADDR names. The game reaches these through its table of globals, loading the slot and then loading again through it; a few (such as 0x7003aeb818) are plain variables loaded once. The object's real type is not known. | — |
+| Global notation | `[global 0xADDR + off]` is a field of the game object that the pointer at 0xADDR names. The game reaches these through its table of globals, loading the slot and then loading again through it; a few (such as `0x7003aeb818`) are plain variables loaded once. The object's real type is not known. | — |
 | Reading method | the generated C was read with the shell filter in the Tracing playbook | — |
 | Print helper | `f_7001c1fb40` takes the log string in x0 and looks like a print call | [I] |
 | Newline helper | `f_7001c1fc90(0xa)` follows a print each time, so it looks like a newline | [I] |
@@ -49,7 +49,7 @@ Game 1.0.20. PLAY_OVER, INNING_OVER and GAME_OVER are the three game states that
 
 | Function | Evidence | What it does | Tag |
 |---|---|---|---|
-| `f_70010920f4` (slot 33) | main_0121.c:6080; the table is at 0x7001d9c960 in the data, 10 entries, main_0121.c:6090-6100 | a second jump table, for sub-states 4 to 13 | [C] |
+| `f_70010920f4` (slot 33) | main_0121.c:6080; the table is at `0x7001d9c960` in the data, 10 entries, main_0121.c:6090-6100 | a second jump table, for sub-states 4 to 13 | [C] |
 | `f_700108f87c` (helper) | main_0121.c:3085-3133, four direct callers in the index | sets the sub-state: it stores its second argument at `[state+0x18]` and its third at `[state+0x1c]` and prints the name from a table | [C] |
 
 ## GAME_OVER sub-states, read from the game's own tables
@@ -58,8 +58,8 @@ Game 1.0.20. PLAY_OVER, INNING_OVER and GAME_OVER are the three game states that
 |---|---|---|
 | Source | GAME_OVER prints names from two arrays in the data; I read them straight from the image | [C] |
 | "Name only" | the name is in the table and I found no handler that stores that value or prints it by itself; values 3 and 5 are printed as names by slot 33, so they exist as sub-states even though I did not see where they are set | — |
-| Value table | at 0x70021e2c90 (entry n is value n+1) | — |
-| Phase table | at 0x70021e2d00, holds five names: 0 ENTER, 1 LOAD, 2 UPDATE, 3 UPDATE_PRES, 4 EXIT, stored at `[state+0x1c]` | [C] |
+| Value table | at `0x70021e2c90` (entry n is value n+1) | — |
+| Phase table | at `0x70021e2d00`, holds five names: 0 ENTER, 1 LOAD, 2 UPDATE, 3 UPDATE_PRES, 4 EXIT, stored at `[state+0x1c]` | [C] |
 
 | Value | Name | Seen set at |
 |---|---|---|
@@ -86,7 +86,7 @@ Game 1.0.20. PLAY_OVER, INNING_OVER and GAME_OVER are the three game states that
 | Slot 5 | `f_700108f904` | main_0121.c:3134-3587 | does these things in order | [C] |
 | 1 | `f_70000a7360`, `f_70000a7430`, `f_7000df2bb0`, `f_7000df7b28` | 3140-3225 | calls `f_70000a7360` and `f_70000a7430` and updates two settings objects through `f_7000df2bb0` and `f_7000df7b28` | [C] |
 | 2 | event 0x11 | 3231, 3239 | posts event 0x11 to the event object at `0x7002291000+0x5d8` and clears `[global 0x7003b14aa8 + 0x398]` | [C] |
-| 3 | `f_70005748ac` | 3268-3274 | stores `f_70005748ac()` times 1.0e-6 (the constant 0x358637bd) in `[state+8]`: a clock reading in seconds | [C] |
+| 3 | `f_70005748ac` | 3268-3274 | stores `f_70005748ac()` times 1.0e-6 (the constant `0x358637bd`) in `[state+8]`: a clock reading in seconds | [C] |
 | 4 | see the next table | 3276, 3281, 3342, 3435, 3468 | chooses the first sub-state | [C] |
 
 | Test | Result | Line |
@@ -101,7 +101,7 @@ Game 1.0.20. PLAY_OVER, INNING_OVER and GAME_OVER are the three game states that
 | Item | Detail | Tag |
 |---|---|---|
 | Entry | MERCY_RULE (value 1) is entered by `f_70010906bc` (main_0121.c:4137-4227): it calls `f_7000e23cec` with the current sub-state, sets byte `[state+0x31]` to 1, builds a message and hands it to `f_70008a846c`, sets the phase to 2 (4192) and prints the name | [C] |
-| Message text | depends on byte `[global 0x700227e6b8 + 0x137]`: zero gives "Game called due to mercy rule." (string at 0x7001ca5f49) and nonzero gives "Game called due to griefing rules." (0x7001d2d0be); both strings were read from the data and the byte is read at 4167 | [C] |
+| Message text | depends on byte `[global 0x700227e6b8 + 0x137]`: zero gives "Game called due to mercy rule." (string at `0x7001ca5f49`) and nonzero gives "Game called due to griefing rules." (`0x7001d2d0be`); both strings were read from the data and the byte is read at 4167 | [C] |
 | Mercy-rule flag | the byte at `[global 0x7003aeb818 + 0x136]`; its only visible use is to start MERCY_RULE | [I] |
 | Predicate meanings | what `f_70000aa6c0`, `f_70000a8220` and `f_70000a82e0` mean is not shown by their bodies in this note; they are short functions with 403, 146 and few callers | [H] |
 
@@ -257,7 +257,7 @@ Game 1.0.20. PLAY_OVER, INNING_OVER and GAME_OVER are the three game states that
 
 | Sub-state | Action | Next | Tag |
 |---|---|---|---|
-| 0 NORMAL | per-frame call through the object at `0x700227e128` (virtual slot 0x38, with the time step), then phases 0 to 5: waits `[state+8]` against 2.0 s or 10.0 s (picked by `f_7000d7412c`; constants 0x40000000 and 0x41200000 at 6657-6658), posts event 0 to the object at `0x7002291000+0x5d8`, then a short hold and event 0x29a (6755) | 4 (6875) | [C] |
+| 0 NORMAL | per-frame call through the object at `0x700227e128` (virtual slot 0x38, with the time step), then phases 0 to 5: waits `[state+8]` against 2.0 s or 10.0 s (picked by `f_7000d7412c`; constants `0x40000000` and `0x41200000` at 6657-6658), posts event 0 to the object at `0x7002291000+0x5d8`, then a short hold and event 0x29a (6755) | 4 (6875) | [C] |
 | 1 PRESENTATION | same phase ladder as 0, through `f_70003aaf00` for the time step | 4 (6875) | [C] |
 | 4 | begin posts event 0x121 again and calls `f_7001093390` (7469) and `f_7001093278` (7393); update waits on the presentation controller | 2 START_INNING_PRES (7158) or 5 DONE (7125) | [C] |
 | 2 START_INNING_PRES | posts event 0xcc, runs the presentation controller | 3 CHECK_SUB (7048) | [C] |
@@ -326,7 +326,7 @@ Game 1.0.20. PLAY_OVER, INNING_OVER and GAME_OVER are the three game states that
 | what ends an inning or a game (outs, score, extra innings) | no such test is in the handlers read |
 | PLAY_OVER sub-states 1, 6, 7 | handled but never printed |
 | the meaning of presentation kinds 0xa and 6 and the predicates `f_70000aa6c0`, `f_70000a8220`, `f_70000a82e0` | their bodies were not read |
-| PLAY_OVER slots 6, 9, 10, 22, 32 and the 8-slot table at 0x70021e3378 | only slot 33 and table slot 3 were seen, both set CHALLENGE_PLAY |
+| PLAY_OVER slots 6, 9, 10, 22, 32 and the 8-slot table at `0x70021e3378` | only slot 33 and table slot 3 were seen, both set CHALLENGE_PLAY |
 | what follows CHALLENGE_PLAY and what handles phase 3 of EXIT | not read |
 | GAME_OVER values 3, 5, 9, 12, 14 | names exist, no store found |
 | INNING_OVER sub-state 4 and the DONE tail | partly read |

@@ -23,7 +23,7 @@ Throughout the wiki, functions are tagged with the following letters to indicate
 
 ## How complete the map is
 
-![Function map coverage](completeness-b1da6e19.svg)
+![Function map coverage](completeness-5fce6990.svg)
 
 <br>
 
@@ -46,11 +46,11 @@ accepted 234 labels across 612 functions. See the accepted labels by aspect and 
 | How the port works | [How the port works](How-the-port-works) · [The game binary](The-game-binary) · [Known game functions](Known-game-functions) · [Tracing playbook](Tracing-playbook) · [Dev harness and measuring](Dev-harness-and-measuring) |
 | Game flow | [Game state machine](Game-state-machine) · [Intro states](Intro-states) · [Batter up state](Batter-up-state) · [Play states](Play-states) · [End states](End-states) |
 | Subsystems | [Fielding](Fielding) · [Frontend](Frontend) · [Audio](Audio) · [AI actor API](AI-actor-API) · [Lighting](Lighting) · [Game modes](Game-modes) |
-| Function map | [Function map](Function-map) · [Function census](Function-census) · [0x7000000000-0x70005fffff](Functions-A) · [0x7000600000-0x7000bfffff](Functions-B) · [0x7000c00000-0x7000ffffff](Functions-C) · [0x7001000000-0x70013fffff](Functions-D) · [0x7001400000-0x70017fffff](Functions-E) · [0x7001800000-0x7001c227ff](Functions-F) · [0x7004c00000-0x700524e22f](Functions-SDK) · [Read roles](Read-roles) · [Class fields](Class-fields) · [Save schema](Save-schema) · [Theming progress](Theming-progress) |
-| Game binary regions | [0x7000000000-0x70005fffff](Region-A) · [0x7000600000-0x7000bfffff](Region-B) · [0x7000c00000-0x7000ffffff](Region-C) · [0x7001000000-0x70013fffff](Region-D) · [0x7001400000-0x70017fffff](Region-E) · [0x7001800000-0x7001c227ff](Region-F) |
+| Function map | [Function map](Function-map) · [Function census](Function-census) · [`0x7000000000-0x70005fffff`](Functions-A) · [`0x7000600000-0x7000bfffff`](Functions-B) · [`0x7000c00000-0x7000ffffff`](Functions-C) · [`0x7001000000-0x70013fffff`](Functions-D) · [`0x7001400000-0x70017fffff`](Functions-E) · [`0x7001800000-0x7001c227ff`](Functions-F) · [`0x7004c00000-0x700524e22f`](Functions-SDK) · [Read roles](Read-roles) · [Class fields](Class-fields) · [Save schema](Save-schema) · [Theming progress](Theming-progress) |
+| Game binary regions | [`0x7000000000-0x70005fffff`](Region-A) · [`0x7000600000-0x7000bfffff`](Region-B) · [`0x7000c00000-0x7000ffffff`](Region-C) · [`0x7001000000-0x70013fffff`](Region-D) · [`0x7001400000-0x70017fffff`](Region-E) · [`0x7001800000-0x7001c227ff`](Region-F) |
 | Findings | [Walk up freeze](Walk-up-freeze) · [Match start freeze](Match-start-freeze) · [Load stalls](Load-stalls) · [Frame rate and GPU waits](Frame-rate-and-GPU-waits) · [PS5 textures](PS5-textures) · [Upstream bug research](Upstream-bug-research) |
 | Reference | [History and open questions](History-and-open-questions) · [Tools and the code map](Tools-and-the-code-map) · [Reading every function body](Reading-every-function-body) · [Start here](Start-here) |
-| Read roles detail | [Read A-1](Read-A-1) · [Read A-2](Read-A-2) · [Read A-3](Read-A-3) · [Read A-4](Read-A-4) · [Read A-5](Read-A-5) · [Read B-1](Read-B-1) · [Read B-2](Read-B-2) · [Read B-3](Read-B-3) · [Read B-4](Read-B-4) · [Read B-5](Read-B-5) · [Read B-6](Read-B-6) · [Read B-7](Read-B-7) · [Read C-1](Read-C-1) · [Read C-2](Read-C-2) · [Read C-3](Read-C-3) · [Read D-1](Read-D-1) · [Read D-2](Read-D-2) · [Read D-3](Read-D-3) · [Read E-1](Read-E-1) · [Read E-2](Read-E-2) · [Read E-3](Read-E-3) · [Read F-1](Read-F-1) · [Read F-2](Read-F-2) |
+| Read roles detail | [Read A-1](Read-A-1) · [Read A-2](Read-A-2) · [Read A-3](Read-A-3) · [Read A-4](Read-A-4) · [Read A-5](Read-A-5) · [Read B-1](Read-B-1) · [Read B-2](Read-B-2) · [Read B-3](Read-B-3) · [Read B-4](Read-B-4) · [Read B-5](Read-B-5) · [Read B-6](Read-B-6) · [Read B-7](Read-B-7) · [Read C-1](Read-C-1) · [Read C-2](Read-C-2) · [Read C-3](Read-C-3) · [Read C-4](Read-C-4) · [Read D-1](Read-D-1) · [Read D-2](Read-D-2) · [Read D-3](Read-D-3) · [Read E-1](Read-E-1) · [Read E-2](Read-E-2) · [Read E-3](Read-E-3) · [Read F-1](Read-F-1) · [Read F-2](Read-F-2) |
 | Other pages | [Read SDK 1](Read-SDK-1) · [Read SDK 2](Read-SDK-2) |
 
 

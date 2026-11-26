@@ -6,58 +6,58 @@ This 4 MB range is mostly the game's own code, with one large standard library i
 
 | Band | Contents | Tag | Note |
 |---|---|---|---|
-| 0x7001400000 to 0x7001480000 | Animation and the engine's base object layer | [C] names, [I] role | Read upward in address order |
-| 0x7001480000 to 0x7001548000 | Game objects (ball, bat, stadium) and the studio's online-services client | [C] strings, [I] role | — |
-| 0x7001548000 to 0x7001648000 | OpenSSL, a standard encryption and secure-connection library compiled in | [C] source paths | About 1 MB |
-| 0x7001650000 to 0x70017fffff | The game's own content layer: character creation, equipment and uniform assets, presentation and commentary text, player and season records | [C] strings, [I] role | — |
+| `0x7001400000` to `0x7001480000` | Animation and the engine's base object layer | [C] names, [I] role | Read upward in address order |
+| `0x7001480000` to `0x7001548000` | Game objects (ball, bat, stadium) and the studio's online-services client | [C] strings, [I] role | — |
+| `0x7001548000` to `0x7001648000` | OpenSSL, a standard encryption and secure-connection library compiled in | [C] source paths | About 1 MB |
+| `0x7001650000` to `0x70017fffff` | The game's own content layer: character creation, equipment and uniform assets, presentation and commentary text, player and season records | [C] strings, [I] role | — |
 | Boundaries | Where the string families change, not from any file layout | [I] | Approximate to within a few 16 KB blocks |
-| 0x70017c0000 | 4,710 functions, but 93% of them are tiny C++ class boilerplate | [C] measured | Function counts there say little about how many features the game has |
+| `0x70017c0000` | 4,710 functions, but 93% of them are tiny C++ class boilerplate | [C] measured | Function counts there say little about how many features the game has |
 
 ## Windows
 
 | Window | Functions | Subsystem | Tag | Evidence |
 |---|---|---|---|---|
-| 0x7001400000 | 520 | Animation and locomotion state machine (player movement, batting, catching states) | [C] names, [I] role | Strings "LocoManager start trans", "LocoManager throttle", "Catcher to popup", "Working ring", "Idles" |
-| 0x7001440000 | 1045 | Studio engine base: object base class, streams (read/write), event sources, class manager; plus animation triggers in the upper half | [C] source paths, [I] role | Source path under `c:/Jenkins/.../MLBPS3/` with "ObjectDeleted", "Stream.IsRead()", "m_pEventSink", "InsertionPoint"; upper half "user dive", "Prepitch Clap", "Hit reaction" |
-| 0x7001480000 | 787 | Game objects and their rendering setup: ball, bat, bounding objects, stadium, a class-broker template | [C] strings, [I] role | "BallObject", "BallShadow", "GameBall", "BatObject", "BoundingObject", "Stadiums", "FluxClassBroker_T", "DEFINE_CLASSLABEL" |
-| 0x70014c0000 | 1542 | Mostly unlabelled C++ class code (1,081 vtable members); some sprites, debug drawing, messages | [H] role | Only 11 reference strings; "SpriteRaw", "DebugGfx", "New Message" |
-| 0x7001500000 | 1599 | Studio online-services client: connection, sockets, accounts, shop, platform web services | [C] strings, [I] role (studio code, not third-party) | "[olClient] Failed to write %d bytes", "[olPlatform] Error: nn::nifm::Initialize() faile", "ShopServiceAccessor", "PSWEB", "XBLWEB", "NSWWEB", "TLSv1" |
-| 0x7001540000 | 972 | OpenSSL, first part (elliptic-curve, ASN.1, big-number, engine code). Starts at about 0x7001548000 | [C] source paths `openssl/crypto/...` | 327 strings, 289 with "openssl/crypto"; first OpenSSL string at 0x7001549f30 |
-| 0x7001580000 | 1002 | OpenSSL: EVP (crypto front end), digests, AES, PKEY methods | [C] source paths | 236 strings, 214 with the OpenSSL path |
-| 0x70015c0000 | 802 | OpenSSL: X.509 certificates, random numbers, RSA, PEM, PKCS12 | [C] source paths | "x509v3", "rand_lib", "rsa_pmeth", "pem_lib", "pkcs12" |
-| 0x7001600000 | 847 | OpenSSL: TLS and SSL protocol (handshake state machine, record layer, extensions) | [C] source paths | "statem", "extensions_clnt", "ssl_lib", "record" |
-| 0x7001640000 | 561 | OpenSSL TLS end (SRP, TLS 1.3 key derivation) at about 0x7001648000; then studio network error dialogs from about 0x7001650000 | [C] for both parts; boundary [I] | "t1_lib", "tls_srp"; then "NetDialogs" with "%s: failed", "Attempting to cancel network error dialog." |
-| 0x7001680000 | 456 | Character creation: face scan, presets, hair colour, composite textures | [C] strings, [I] role | "CreatePlayer", "face_scan", "HairColor", "CROSS/CreatePlayer", "CreatePlayer_CompositeDefault" |
-| 0x70016c0000 | 507 | Character and equipment asset file names: clothing metadata, bodies, bats, cleats, shin guards | [C] strings, [I] role | "$(PLATFORM)/Characters/MasterFiles/", "ClothingMeta_", "BatterShinGuard_", "zMlbCleats", "bat_Marucci_Tier1" |
-| 0x7001700000 | 521 | Textures, materials and head parts for characters: colour, normal and roughness maps, eyes, helmets, masks | [C] strings, [I] role | "eye_gaze_upL", "catcherMaskNew_EVO", "helmetnew", "umpcap", "roughness" |
-| 0x7001740000 | 679 | Uniforms, team logos, crowd and staff models, equipment lists | [C] strings, [I] role | "UNIFORMS", "s_logos", "WorkCrew", "groundsCrew", "Umpire", "FRONTEND/Equipment/MlbEquipment.json" |
-| 0x7001780000 | 901 | Presentation (scene) playback and play-by-play commentary text | [C] strings, [I] role | "ERROR: pres id: ... doesn't exist", "StreamingPres", "Transitions\\TransFlash", "BAILING", "intentionally walks", "retreats to", "called out on strikes" |
-| 0x70017c0000 | 4710 | Mostly C++ class boilerplate (see below), with player appearance and season-record code | [C] for the strings, [I] for the boilerplate reading | 2,281 functions call nothing; 4,159 are in a vtable; see "The two huge windows" |
+| `0x7001400000` | 520 | Animation and locomotion state machine (player movement, batting, catching states) | [C] names, [I] role | Strings "LocoManager start trans", "LocoManager throttle", "Catcher to popup", "Working ring", "Idles" |
+| `0x7001440000` | 1045 | Studio engine base: object base class, streams (read/write), event sources, class manager; plus animation triggers in the upper half | [C] source paths, [I] role | Source path under `c:/Jenkins/.../MLBPS3/` with "ObjectDeleted", "Stream.IsRead()", "m_pEventSink", "InsertionPoint"; upper half "user dive", "Prepitch Clap", "Hit reaction" |
+| `0x7001480000` | 787 | Game objects and their rendering setup: ball, bat, bounding objects, stadium, a class-broker template | [C] strings, [I] role | "BallObject", "BallShadow", "GameBall", "BatObject", "BoundingObject", "Stadiums", "FluxClassBroker_T", "DEFINE_CLASSLABEL" |
+| `0x70014c0000` | 1542 | Mostly unlabelled C++ class code (1,081 vtable members); some sprites, debug drawing, messages | [H] role | Only 11 reference strings; "SpriteRaw", "DebugGfx", "New Message" |
+| `0x7001500000` | 1599 | Studio online-services client: connection, sockets, accounts, shop, platform web services | [C] strings, [I] role (studio code, not third-party) | "[olClient] Failed to write %d bytes", "[olPlatform] Error: nn::nifm::Initialize() faile", "ShopServiceAccessor", "PSWEB", "XBLWEB", "NSWWEB", "TLSv1" |
+| `0x7001540000` | 972 | OpenSSL, first part (elliptic-curve, ASN.1, big-number, engine code). Starts at about `0x7001548000` | [C] source paths `openssl/crypto/...` | 327 strings, 289 with "openssl/crypto"; first OpenSSL string at `0x7001549f30` |
+| `0x7001580000` | 1002 | OpenSSL: EVP (crypto front end), digests, AES, PKEY methods | [C] source paths | 236 strings, 214 with the OpenSSL path |
+| `0x70015c0000` | 802 | OpenSSL: X.509 certificates, random numbers, RSA, PEM, PKCS12 | [C] source paths | "x509v3", "rand_lib", "rsa_pmeth", "pem_lib", "pkcs12" |
+| `0x7001600000` | 847 | OpenSSL: TLS and SSL protocol (handshake state machine, record layer, extensions) | [C] source paths | "statem", "extensions_clnt", "ssl_lib", "record" |
+| `0x7001640000` | 561 | OpenSSL TLS end (SRP, TLS 1.3 key derivation) at about `0x7001648000`; then studio network error dialogs from about `0x7001650000` | [C] for both parts; boundary [I] | "t1_lib", "tls_srp"; then "NetDialogs" with "%s: failed", "Attempting to cancel network error dialog." |
+| `0x7001680000` | 456 | Character creation: face scan, presets, hair colour, composite textures | [C] strings, [I] role | "CreatePlayer", "face_scan", "HairColor", "CROSS/CreatePlayer", "CreatePlayer_CompositeDefault" |
+| `0x70016c0000` | 507 | Character and equipment asset file names: clothing metadata, bodies, bats, cleats, shin guards | [C] strings, [I] role | "$(PLATFORM)/Characters/MasterFiles/", "ClothingMeta_", "BatterShinGuard_", "zMlbCleats", "bat_Marucci_Tier1" |
+| `0x7001700000` | 521 | Textures, materials and head parts for characters: colour, normal and roughness maps, eyes, helmets, masks | [C] strings, [I] role | "eye_gaze_upL", "catcherMaskNew_EVO", "helmetnew", "umpcap", "roughness" |
+| `0x7001740000` | 679 | Uniforms, team logos, crowd and staff models, equipment lists | [C] strings, [I] role | "UNIFORMS", "s_logos", "WorkCrew", "groundsCrew", "Umpire", "FRONTEND/Equipment/MlbEquipment.json" |
+| `0x7001780000` | 901 | Presentation (scene) playback and play-by-play commentary text | [C] strings, [I] role | "ERROR: pres id: ... doesn't exist", "StreamingPres", "Transitions\\TransFlash", "BAILING", "intentionally walks", "retreats to", "called out on strikes" |
+| `0x70017c0000` | 4710 | Mostly C++ class boilerplate (see below), with player appearance and season-record code | [C] for the strings, [I] for the boilerplate reading | 2,281 functions call nothing; 4,159 are in a vtable; see "The two huge windows" |
 
 ### Note on the window list
 
 | Window | Brief said | In this range | Note |
 |---|---|---|---|
-| 0x7001780000 | About 5,600 functions | 901 functions | Together with 0x70017c0000 that makes 5,611, which is the figure the brief attributed to this window alone |
-| 0x70017c0000 | — | 4,710 functions | Holds the bulk of the 5,611; this window is the huge one, not 0x7001780000 |
-| 0x7001800000 | About 5,400 functions | Not examined | Outside this region |
+| `0x7001780000` | About 5,600 functions | 901 functions | Together with `0x70017c0000` that makes 5,611, which is the figure the brief attributed to this window alone |
+| `0x70017c0000` | — | 4,710 functions | Holds the bulk of the 5,611; this window is the huge one, not `0x7001780000` |
+| `0x7001800000` | About 5,400 functions | Not examined | Outside this region |
 
 ## The two huge windows
 
 | Window | Functions | Contents | Tag | Evidence |
 |---|---|---|---|---|
-| 0x7001780000 | 901 | Presentation (scene) playback and play-by-play commentary text | [C] strings, [I] role | Has real strings; see the next table |
-| 0x70017c0000 | 4,710 | Mostly C++ class boilerplate, with player appearance and season-record code | [C] for the strings, [I] for the boilerplate reading | 2,281 functions call nothing, 4,159 are in a vtable; see *Boilerplate measurements* |
-| Both | 5,611 | 901 + 4,710 | [C] counts | Only these two windows are inside this region, and 0x7001780000 is not huge: the size is concentrated in 0x70017c0000 |
+| `0x7001780000` | 901 | Presentation (scene) playback and play-by-play commentary text | [C] strings, [I] role | Has real strings; see the next table |
+| `0x70017c0000` | 4,710 | Mostly C++ class boilerplate, with player appearance and season-record code | [C] for the strings, [I] for the boilerplate reading | 2,281 functions call nothing, 4,159 are in a vtable; see *Boilerplate measurements* |
+| Both | 5,611 | 901 + 4,710 | [C] counts | Only these two windows are inside this region, and `0x7001780000` is not huge: the size is concentrated in `0x70017c0000` |
 
-### Presentation and commentary (0x7001780000)
+### Presentation and commentary (`0x7001780000`)
 
 | Part | What it does | Strings | Tag |
 |---|---|---|---|
-| Presentation (scene) playback | Logs "pres id" errors, streams presentation data, and plays transitions such as "Transitions\\TransFlash" | "ERROR: pres id: ... doesn't exist, but was requested to play." at 0x7001794030; "StreamingPres"; "Transitions\\TransInning" at 0x7001796f8c | [C] |
-| Commentary generator, about 0x70017b2978 to 0x70017b65b4 | Each function formats a short sentence from a template with "%s %s %s%s" plus phrases such as "throws to" and "is hit by the pitch" | "BAILING", "intentionally walks", "retreats to", "called out on strikes" | [C] for the strings, [I] that this is the game's broadcast text generator |
+| Presentation (scene) playback | Logs "pres id" errors, streams presentation data, and plays transitions such as "Transitions\\TransFlash" | "ERROR: pres id: ... doesn't exist, but was requested to play." at `0x7001794030`; "StreamingPres"; "Transitions\\TransInning" at `0x7001796f8c` | [C] |
+| Commentary generator, about `0x70017b2978` to `0x70017b65b4` | Each function formats a short sentence from a template with "%s %s %s%s" plus phrases such as "throws to" and "is hit by the pitch" | "BAILING", "intentionally walks", "retreats to", "called out on strikes" | [C] for the strings, [I] that this is the game's broadcast text generator |
 
-### Boilerplate measurements (0x70017c0000)
+### Boilerplate measurements (`0x70017c0000`)
 
 Measured from the index, not by reading the code.
 
@@ -68,89 +68,89 @@ Measured from the index, not by reading the code.
 | Functions 500 lines or longer | 11 | — |
 | Members of a virtual-method table (a vtable) | 4,159 (88%) | A vtable is the list of function pointers a C++ class uses for its virtual methods, so being in one means the function is called through an object, not by a direct address |
 | Call nothing | 2,281 | — |
-| Call only `operator delete` | 1,364 | The C++ memory-free function at 0x70005b19d0 |
-| Call `operator new` | 682 | The memory-allocate function at 0x70005b30a0 |
+| Call only `operator delete` | 1,364 | The C++ memory-free function at `0x70005b19d0` |
+| Call `operator new` | 682 | The memory-allocate function at `0x70005b30a0` |
 | Make other calls | 383 | — |
 
-### Example bodies (0x70017c0000)
+### Example bodies (`0x70017c0000`)
 
 All three read from `work/gen/main/main_0167.c`.
 
 | Function | Address | Lines | What it does | Tag |
 |---|---|---|---|---|
-| f_70017d71b0 | 0x70017d71b0 | 9 | Reads a pointer stored at offset 8 of its object, reads a 32-bit value through it, and returns its lowest bit. A one-line getter; it is in vtable 0x700223a550 at slot 6 of 7 | [I] |
-| f_70017d71c4 | 0x70017d71c4 | About 20 | Allocates 16 bytes with `operator new`, stores two pointers into it (a vtable address 0x700223a598 and a second value), and returns the new object. An object factory or copy | [I] |
-| f_70017d71ac | 0x70017d71ac | 5 | Tail-calls `operator delete`. A deleting destructor: it frees the object's memory when it is destroyed | [I] |
+| `f_70017d71b0` | `0x70017d71b0` | 9 | Reads a pointer stored at offset 8 of its object, reads a 32-bit value through it, and returns its lowest bit. A one-line getter; it is in vtable `0x700223a550` at slot 6 of 7 | [I] |
+| `f_70017d71c4` | `0x70017d71c4` | About 20 | Allocates 16 bytes with `operator new`, stores two pointers into it (a vtable address `0x700223a598` and a second value), and returns the new object. An object factory or copy | [I] |
+| `f_70017d71ac` | `0x70017d71ac` | 5 | Tail-calls `operator delete`. A deleting destructor: it frees the object's memory when it is destroyed | [I] |
 
 ### What the boilerplate means
 
 | Claim | Evidence | Tag |
 |---|---|---|
-| These are many small C++ classes with virtual methods (getters, factories, destructors) that the game's class system generates from templates | The studio's source includes template macros named "DEFINE_CLASSLABEL" and "YourClassName" in the neighbouring window 0x7001480000 | [C] for the macros, [I] for the reading |
+| These are many small C++ classes with virtual methods (getters, factories, destructors) that the game's class system generates from templates | The studio's source includes template macros named "DEFINE_CLASSLABEL" and "YourClassName" in the neighbouring window `0x7001480000` | [C] for the macros, [I] for the reading |
 | The index cannot say which class each small method belongs to | The game has no symbol names and no runtime type records, so the classes are unnamed | [I] |
 
-### Larger functions with strings (0x70017c0000)
+### Larger functions with strings (`0x70017c0000`)
 
 The larger functions in this window do have readable strings, and they are the game's own data records.
 
 | Area | Functions | Strings | Role | Tag |
 |---|---|---|---|---|
-| Player profile and appearance | 0x70017c690c (5,057 lines) and 0x70017c6740 | "D_PLAYER_ACC", "D_PLR_PROFILE", "PACKED_U32", "ACCESSORY_COLORS", "FACE_HAIR_STYLE", "NAME_STYLE", "NUMBER_STYLE"; a face loader reports "GetFaceAppearanceFromSerialized_FROMJSON : ERROR" | Reads player appearance from JSON | [C] strings, [I] role |
+| Player profile and appearance | `0x70017c690c` (5,057 lines) and `0x70017c6740` | "D_PLAYER_ACC", "D_PLR_PROFILE", "PACKED_U32", "ACCESSORY_COLORS", "FACE_HAIR_STYLE", "NAME_STYLE", "NUMBER_STYLE"; a face loader reports "GetFaceAppearanceFromSerialized_FROMJSON : ERROR" | Reads player appearance from JSON | [C] strings, [I] role |
 | Season and game records | — | "GAME_DATA", "D_SINGLE_G_DATA", "m_singleGameData", "D_PLAYOFF_ROUND", "LOSING_PIT", "WINNING_PIT", "AT_BATS", "STAT_VAL", "FIRST_NAME", "LAST_NAME" | Save and roster data | [C] strings, [I] role |
-| Table walker | 0x70017c1d20 (127 lines); helpers 0x70017c1ee0 and 0x7001c1fb40 | "s9Amp", which occurs in 27 functions across the window | Loops over a table of 32-byte records, reading 16-bit and 32-bit fields, and calls the two helpers; what "s9Amp" means is not confirmed, and the function's purpose is not confirmed | [C] structure, [H] meaning |
-| Scouting and interest | 0x70017da880 | "INTEREST_LEVEL", "SCOUTED_VALUE" | Scouting logic | [C] strings, [I] scouting logic |
+| Table walker | `0x70017c1d20` (127 lines); helpers `0x70017c1ee0` and `0x7001c1fb40` | "s9Amp", which occurs in 27 functions across the window | Loops over a table of 32-byte records, reading 16-bit and 32-bit fields, and calls the two helpers; what "s9Amp" means is not confirmed, and the function's purpose is not confirmed | [C] structure, [H] meaning |
+| Scouting and interest | `0x70017da880` | "INTEREST_LEVEL", "SCOUTED_VALUE" | Scouting logic | [C] strings, [I] scouting logic |
 
 ## Key functions
 
 | Address | Role | Tag | Evidence |
 |---|---|---|---|
-| 0x70005b19d0 | C++ `operator delete` (memory free), called 7,741 times across the binary | [C] | Symbol name from the index; `fn` shows 1 callee |
-| 0x70005b30a0 | C++ `operator new` (memory allocate), 4,060 callers | [C] | Symbol name from the index |
-| 0x70017d71b0 | One-line getter through a vtable (slot 6 of 7) | [I] | Body read in `main_0167.c:31741`; 0 direct callers, so it is reached through the vtable |
-| 0x70017d71c4 | Object factory: allocates 16 bytes, stores vtable pointers | [I] | Body read in `main_0167.c` |
-| 0x70017d71ac | Deleting destructor (tail-calls `operator delete`) | [I] | Body read in `main_0167.c:31736` |
-| 0x70017c1d20 | Table walker over 32-byte records, string "s9Amp" | [C] structure, [H] meaning | Body read in `main_0167.c:5992`; 127 lines |
-| 0x70017c690c | Face appearance JSON loader, error messages | [C] strings, [I] role | 5,057 lines; "GetFaceAppearanceFromSerialized_FROMJSON : ERROR" |
-| 0x70017dadd0 | Player profile record code | [C] strings, [I] role | "D_PLR_PROFILE", "D_PLAYER_ACC" |
-| 0x70017d406c | Large appearance serializer | [C] strings, [I] role | 3,497 lines; "m_nCapStyle", "m_nPantsType" |
-| 0x70017da880 | Scouting value record | [C] strings, [I] role | "INTEREST_LEVEL", "SCOUTED_VALUE" |
-| 0x70017b2978 | Commentary sentence builder | [C] strings, [I] role | " ^c%d^%s %s^c0^ scores." |
-| 0x70017b4340 | Commentary sentence builder (walks) | [C] strings, [I] role | "intentionally walks" |
-| 0x7001794030 | Presentation playback error | [C] string | "ERROR: pres id: ... doesn't exist, but was requested to play." |
-| 0x7001796f8c | Transition picker | [C] strings | "Transitions\\TransFlash", "Transitions\\TransInning" |
-| 0x700141b090 | Animation state transitions (1,871 lines, 8 callers) | [C] strings, [I] role | "LocoManager start trans", "Breakdown" |
-| 0x700147b250 | Event sink invoke (engine events) | [C] string, [I] role | "m_pEventSink", "Invoke" |
-| 0x7001477260 | Engine object model helper | [C] strings | "InsertionPoint", "ObjectDeleted" (MLBPS3 source path) |
-| 0x7001480e9c | Game object set-up (ball and bat models) | [C] strings | "$(PLATFORM)/objects/GameBall" |
-| 0x700151d2a0 | Online client message write error | [C] string | "[olClient] Failed to write %d bytes of transform" |
-| 0x700151ef5c | Platform network initialisation error | [C] string | "[olPlatform] Error: nn::nifm::Initialize() faile" (Nintendo SDK call) |
-| 0x7001537d68 | Lock/unlock helper for online client | [C] string | "1u == olAtomic::Load(&m_nLockVar)" |
-| 0x70015dfa10 | OpenSSL DH check (crypto) | [C] source path | "openssl/crypto/dh/dh_check.c" |
-| 0x7001654444 | Network error dialog | [C] strings | "NetDialogs", "%s: failed" |
-| 0x700169578c | Character composite texture set-up | [C] strings | "CreatePlayer_CompositeFourChannelMask" |
-| 0x700169d620 | nlohmann JSON library header (third-party) | [C] string | "nlohmann/json.hpp" |
+| `0x70005b19d0` | C++ `operator delete` (memory free), called 7,741 times across the binary | [C] | Symbol name from the index; `fn` shows 1 callee |
+| `0x70005b30a0` | C++ `operator new` (memory allocate), 4,060 callers | [C] | Symbol name from the index |
+| `0x70017d71b0` | One-line getter through a vtable (slot 6 of 7) | [I] | Body read in `main_0167.c:31741`; 0 direct callers, so it is reached through the vtable |
+| `0x70017d71c4` | Object factory: allocates 16 bytes, stores vtable pointers | [I] | Body read in `main_0167.c` |
+| `0x70017d71ac` | Deleting destructor (tail-calls `operator delete`) | [I] | Body read in `main_0167.c:31736` |
+| `0x70017c1d20` | Table walker over 32-byte records, string "s9Amp" | [C] structure, [H] meaning | Body read in `main_0167.c:5992`; 127 lines |
+| `0x70017c690c` | Face appearance JSON loader, error messages | [C] strings, [I] role | 5,057 lines; "GetFaceAppearanceFromSerialized_FROMJSON : ERROR" |
+| `0x70017dadd0` | Player profile record code | [C] strings, [I] role | "D_PLR_PROFILE", "D_PLAYER_ACC" |
+| `0x70017d406c` | Large appearance serializer | [C] strings, [I] role | 3,497 lines; "m_nCapStyle", "m_nPantsType" |
+| `0x70017da880` | Scouting value record | [C] strings, [I] role | "INTEREST_LEVEL", "SCOUTED_VALUE" |
+| `0x70017b2978` | Commentary sentence builder | [C] strings, [I] role | " ^c%d^%s %s^c0^ scores." |
+| `0x70017b4340` | Commentary sentence builder (walks) | [C] strings, [I] role | "intentionally walks" |
+| `0x7001794030` | Presentation playback error | [C] string | "ERROR: pres id: ... doesn't exist, but was requested to play." |
+| `0x7001796f8c` | Transition picker | [C] strings | "Transitions\\TransFlash", "Transitions\\TransInning" |
+| `0x700141b090` | Animation state transitions (1,871 lines, 8 callers) | [C] strings, [I] role | "LocoManager start trans", "Breakdown" |
+| `0x700147b250` | Event sink invoke (engine events) | [C] string, [I] role | "m_pEventSink", "Invoke" |
+| `0x7001477260` | Engine object model helper | [C] strings | "InsertionPoint", "ObjectDeleted" (MLBPS3 source path) |
+| `0x7001480e9c` | Game object set-up (ball and bat models) | [C] strings | "$(PLATFORM)/objects/GameBall" |
+| `0x700151d2a0` | Online client message write error | [C] string | "[olClient] Failed to write %d bytes of transform" |
+| `0x700151ef5c` | Platform network initialisation error | [C] string | "[olPlatform] Error: nn::nifm::Initialize() faile" (Nintendo SDK call) |
+| `0x7001537d68` | Lock/unlock helper for online client | [C] string | "1u == olAtomic::Load(&m_nLockVar)" |
+| `0x70015dfa10` | OpenSSL DH check (crypto) | [C] source path | "openssl/crypto/dh/dh_check.c" |
+| `0x7001654444` | Network error dialog | [C] strings | "NetDialogs", "%s: failed" |
+| `0x700169578c` | Character composite texture set-up | [C] strings | "CreatePlayer_CompositeFourChannelMask" |
+| `0x700169d620` | nlohmann JSON library header (third-party) | [C] string | "nlohmann/json.hpp" |
 
 ## Third-party versus studio code
 
 | Part | Where | Evidence |
 |---|---|---|
-| OpenSSL (encryption and secure connections) | about 0x7001548000 to 0x7001648000 (about 1 MB) | 1,169 strings with "openssl/" source paths, for example `openssl/crypto/dh/dh_check.c`; version not determined [H] |
-| nlohmann/json (C++ JSON library) | one header at 0x700169d620, the iterator header at 0x700169d2f0 | string paths [C] |
-| Studio (MLBPS3) code | 0x7001440000 up to 0x7001540000 at least | the Jenkins path `c:/Jenkins/workspace/MLB26PATCH/.../MLBPS3/` appears throughout the game's own code [C] |
+| OpenSSL (encryption and secure connections) | about `0x7001548000` to `0x7001648000` (about 1 MB) | 1,169 strings with "openssl/" source paths, for example `openssl/crypto/dh/dh_check.c`; version not determined [H] |
+| nlohmann/json (C++ JSON library) | one header at `0x700169d620`, the iterator header at `0x700169d2f0` | string paths [C] |
+| Studio (MLBPS3) code | `0x7001440000` up to `0x7001540000` at least | the Jenkins path `c:/Jenkins/workspace/MLB26PATCH/.../MLBPS3/` appears throughout the game's own code [C] |
 | Online-services client (`ol` prefix: olClient, olPlatform, olAtomic, ShopServiceAccessor) | studio code | names and source paths come from the studio's build [I]; they call Nintendo's network library (`nn::nifm`), which is in the SDK module [C] |
-| libwebp (image decoder) | not in this range: about 0x70011468b0, below it | source path `libwebp/src/dec/webp_dec.c` [C] |
-| libcurl | not in this range: its strings start at 0x7001a7ec94, above it | strings [C] |
+| libwebp (image decoder) | not in this range: about `0x70011468b0`, below it | source path `libwebp/src/dec/webp_dec.c` [C] |
+| libcurl | not in this range: its strings start at `0x7001a7ec94`, above it | strings [C] |
 
 ## Unknown / not examined
 
 | Item | Status | Note |
 |---|---|---|
-| Window 0x7001800000 and above | Not checked | Outside this region; the strings "Frontend" and "SubstitutionLogic", which the brief listed here, do not occur in this range |
-| The vtable-to-class link | Unknown | The index does not give class names, so the 4,159 vtable members in 0x70017c0000 are unnamed; which game feature each class serves is unknown [H] |
-| Window 0x70014c0000 | Role unknown | 1,542 functions, 1,081 vtable members, few strings [H] |
-| Meaning of "s9Amp" and "S_CONTACT_HUM" / "S_CONTACT_CPU" | Unknown | "S_CONTACT_HUM" / "S_CONTACT_CPU" are in f_70017c19d0 (0x70017c19d0) [H] |
-| OpenSSL boundaries | Approximate | The first and last string hits were used, and the end at about 0x7001648000 is inferred from where the OpenSSL strings thin out |
-| Generated C read | Only a few functions | f_70017d71ac, f_70017d71b0, f_70017d71c4, f_70017c1d20; callees of the online-client and animation functions were not traced |
+| Window `0x7001800000` and above | Not checked | Outside this region; the strings "Frontend" and "SubstitutionLogic", which the brief listed here, do not occur in this range |
+| The vtable-to-class link | Unknown | The index does not give class names, so the 4,159 vtable members in `0x70017c0000` are unnamed; which game feature each class serves is unknown [H] |
+| Window `0x70014c0000` | Role unknown | 1,542 functions, 1,081 vtable members, few strings [H] |
+| Meaning of "s9Amp" and "S_CONTACT_HUM" / "S_CONTACT_CPU" | Unknown | "S_CONTACT_HUM" / "S_CONTACT_CPU" are in `f_70017c19d0` (`0x70017c19d0`) [H] |
+| OpenSSL boundaries | Approximate | The first and last string hits were used, and the end at about `0x7001648000` is inferred from where the OpenSSL strings thin out |
+| Generated C read | Only a few functions | `f_70017d71ac`, `f_70017d71b0`, `f_70017d71c4`, `f_70017c1d20`; callees of the online-client and animation functions were not traced |
 | Call counts | Direct calls only | Calls through a vtable are invisible in `callers`, so "0 callers" for vtable methods means "not called directly", not "not used" |
 | Game runs | None | No game was run; all claims come from the static index and generated code |
 

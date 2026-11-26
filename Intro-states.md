@@ -49,7 +49,7 @@ Each state keeps its position in a phase number on the object; the offset differ
 | 7 (step 2 of 3) | virtual +0x60 on `[0x700227e688]` | — | makes a virtual call at offset 0x60 on the object behind `[0x700227e688]` with arguments (2, 0, 0) | [C] |
 | Phase change | `f_700108adb0` | `main_0120.c:51324-51358` | event 0x7e arrives at `f_700108adb0`, which stores 4 into `[state+0xc]` when the event id is 0x7e | [C] |
 | Phase change (listener) | `f_700108adb0` | slot 9 registers 0x7d and 0x7e on the state and the function sits next to it | that the function is the registered listener | [I] |
-| Helper | `f_700108ab40`, `f_7000231000`, `f_7000d558b0` | `main_0120.c:51171-51259`; `[0x700227e128]`, `[0x700227e708]` | gets the singleton at `[0x700227e128]`, sets bit 0x800000 in a flag word at `[obj+0x34]` of `[0x700227e708]`, makes virtual calls at +0x20 and +0x88, calls `f_7000231000(.., 0x16)`, posts to `f_7000d558b0`, then sets step 1 | [C] |
+| Helper | `f_700108ab40`, `f_7000231000`, `f_7000d558b0` | `main_0120.c:51171-51259`; `[0x700227e128]`, `[0x700227e708]` | gets the singleton at `[0x700227e128]`, sets bit `0x800000` in a flag word at `[obj+0x34]` of `[0x700227e708]`, makes virtual calls at +0x20 and +0x88, calls `f_7000231000(.., 0x16)`, posts to `f_7000d558b0`, then sets step 1 | [C] |
 | Next state | virtual +0x60 on `[0x700227e688]` | — | only the +0x60 call at the end of phase 4 | [C] |
 | Next state (argument) | — | — | what the 2 means | [H] |
 
@@ -57,7 +57,7 @@ Each state keeps its position in a phase number on the object; the offset differ
 
 | Slot | Function | Evidence | What it does | Tag |
 |---|---|---|---|---|
-| 5 (enter) | `f_70005748ac` | `main_0121.c:2801-2802`; multiplier `0x358637bd`, about 1e-6 | zeroes phase and step, stores a start time at `+0x8` (seconds: `f_70005748ac` returns an integer tick count, the slot converts it to float and multiplies by 0x358637bd, about 1e-6), zeroes `+0x20`, then makes the +0x60 call with (3, 0, 0) | [C] |
+| 5 (enter) | `f_70005748ac` | `main_0121.c:2801-2802`; multiplier `0x358637bd`, about 1e-6 | zeroes phase and step, stores a start time at `+0x8` (seconds: `f_70005748ac` returns an integer tick count, the slot converts it to float and multiplies by `0x358637bd`, about 1e-6), zeroes `+0x20`, then makes the +0x60 call with (3, 0, 0) | [C] |
 | 7 (step 0 of 3) | `f_70010e6318`, `f_7000e23cec`, `[0x7002295b40]`, object `[0x7003b22ad0]` | — | drives the presentation object at `[0x7003b22ad0]` through three steps; step 0 starts it: virtual call at +0x80 on the object at `[0x7002295b40]`, `f_70010e6318`, `f_7000e23cec` | [C] |
 | 7 (step 1 of 3) | virtuals +0xa0, +0xd0, +0x98 | — | calls its virtual +0xa0 every frame and +0xd0 to ask if a part finished, then +0x98 and step 2 | [C] |
 | 7 (step 2 of 3) | virtual +0xe0 | — | waits for virtual +0xe0 to return true | [C] |

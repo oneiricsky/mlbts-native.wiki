@@ -11,8 +11,8 @@ Every recompiled function belongs to exactly one 256 KB window of its module. Th
 ## main
 | Window | Functions | C | I | H | Read | Imports | Strings | Top strings |
 |---|---|---|---|---|---|---|---|---|
-| 0x7000000000 | 676 | 214 | 462 | 0 | 321 | 0 | 116 | assert_invariant; this->constructed() |
-| 0x7000040000 | 292 | 159 | 130 | 3 | 247 | 0 | 113 | handle_value; !keep_stack.empty() |
+| 0x7000000000 | 676 | 229 | 447 | 0 | 676 | 0 | 116 | assert_invariant; this->constructed() |
+| 0x7000040000 | 292 | 160 | 129 | 3 | 292 | 0 | 113 | handle_value; !keep_stack.empty() |
 | 0x7000080000 | 1167 | 58 | 1109 | 0 | 1167 | 0 | 39 | thread constructor failed; MSDF took %.4fms for %ux%u (not including SDF) |
 | 0x70000c0000 | 675 | 123 | 546 | 6 | 675 | 0 | 44 | plate_appearance_id; VIRTUAL ASSERT: Minor problem with pitcher logic.  Let bma know. |
 | 0x7000100000 | 465 | 93 | 367 | 5 | 465 | 0 | 25 | Working ring; turn-to-catch end trans |
@@ -23,14 +23,14 @@ Every recompiled function belongs to exactly one 256 KB window of its module. Th
 | 0x7000240000 | 445 | 75 | 370 | 0 | 445 | 0 | 55 | STANDING IDLE; TURN_TO_FACE |
 | 0x7000280000 | 490 | 70 | 420 | 0 | 490 | 0 | 48 | Hit reaction; Working ring |
 | 0x70002c0000 | 413 | 102 | 311 | 0 | 413 | 0 | 83 | Working ring; Working Ring |
-| 0x7000300000 | 771 | 59 | 712 | 0 | 489 | 0 | 45 | Working ring; Working Ring |
-| 0x7000340000 | 411 | 59 | 352 | 0 | 257 | 0 | 38 | OFF IDFF RATE %f; Broken Bat Chance: %.3f, Speed %.2f, Location %.2f, Timing %.2f |
-| 0x7000380000 | 508 | 58 | 449 | 1 | 306 | 0 | 26 | Working catch ring; predictive idle |
-| 0x70003c0000 | 1019 | 210 | 805 | 4 | 652 | 0 | 95 | SL_EXIT_STOP_ALL; Audio\%s.bnk |
-| 0x7000400000 | 582 | 62 | 520 | 0 | 533 | 0 | 31 | calendar_date; evaluation_duration |
-| 0x7000440000 | 968 | 204 | 764 | 0 | 650 | 0 | 135 | D_PITCHER_STATS; calendar_date |
-| 0x7000480000 | 619 | 259 | 358 | 2 | 364 | 0 | 158 | HOME_RUNS; RUNS_BATTED_IN |
-| 0x70004c0000 | 973 | 249 | 724 | 0 | 600 | 0 | 167 | Leave_Tutorial; PlayerCard_Old |
+| 0x7000300000 | 771 | 162 | 609 | 0 | 771 | 0 | 45 | Working ring; Working Ring |
+| 0x7000340000 | 411 | 74 | 337 | 0 | 411 | 0 | 38 | OFF IDFF RATE %f; Broken Bat Chance: %.3f, Speed %.2f, Location %.2f, Timing %.2f |
+| 0x7000380000 | 508 | 60 | 447 | 1 | 508 | 0 | 26 | Working catch ring; predictive idle |
+| 0x70003c0000 | 1019 | 208 | 807 | 4 | 1019 | 0 | 95 | SL_EXIT_STOP_ALL; Audio\%s.bnk |
+| 0x7000400000 | 582 | 62 | 520 | 0 | 582 | 0 | 31 | calendar_date; evaluation_duration |
+| 0x7000440000 | 968 | 203 | 765 | 0 | 968 | 0 | 135 | D_PITCHER_STATS; calendar_date |
+| 0x7000480000 | 619 | 258 | 359 | 2 | 619 | 0 | 158 | HOME_RUNS; RUNS_BATTED_IN |
+| 0x70004c0000 | 973 | 280 | 693 | 0 | 973 | 0 | 167 | Leave_Tutorial; PlayerCard_Old |
 | 0x7000500000 | 559 | 197 | 359 | 3 | 559 | 0 | 191 | (size_t)(fmt_end - fmt_in + 1) < fmt_out_size; pop_back |
 | 0x7000540000 | 856 | 134 | 714 | 8 | 856 | 0 | 79 | regex_error was thrown in -fno-exceptions mode; Attempting to Free memory from a read-only DataAl... |
 | 0x7000580000 | 639 | 182 | 445 | 12 | 639 | 0 | 81 | hang in kick %u; .$(EXT_TEX) |
@@ -129,12 +129,12 @@ Every recompiled function belongs to exactly one 256 KB window of its module. Th
 ## sdk
 | Window | Functions | C | I | H | Read | Imports | Strings | Top strings |
 |---|---|---|---|---|---|---|---|---|
-| 0x7004c00000 | 719 | 470 | 67 | 182 | 0 | 0 | 2 | Wrong JPEG library version: library is %d, caller expects %d; basic_string |
-| 0x7004c40000 | 706 | 607 | 40 | 59 | 0 | 0 | 202 | out of place; invalid after png_start_read_image or png_read_update_info |
-| 0x7004c80000 | 1486 | 997 | 282 | 207 | 0 | 0 | 141 | 1.3.1.f-NINTENDO-SDK-v1; , offset: %ld, size: %zu, read_size: %zu |
-| 0x7004cc0000 | 1361 | 718 | 250 | 393 | 0 | 0 | 381 | , savedataspaceid: %s, savedataid: 0x%lX; , savedataid: 0x%lX |
-| 0x7004d00000 | 1294 | 938 | 248 | 108 | 0 | 0 | 109 | EESP_E6ObjectE; lterTagEEEvEESP_E6ObjectE |
-| 0x7004d40000 | 1978 | 1064 | 523 | 391 | 0 | 0 | 81 | TagEEEvEESM_E6ObjectE; Error string is not available |
+| 0x7004c00000 | 719 | 355 | 364 | 0 | 719 | 0 | 2 | Wrong JPEG library version: library is %d, caller expects %d; basic_string |
+| 0x7004c40000 | 706 | 585 | 121 | 0 | 706 | 0 | 202 | out of place; invalid after png_start_read_image or png_read_update_info |
+| 0x7004c80000 | 1486 | 1016 | 470 | 0 | 1486 | 0 | 141 | 1.3.1.f-NINTENDO-SDK-v1; , offset: %ld, size: %zu, read_size: %zu |
+| 0x7004cc0000 | 1361 | 744 | 595 | 22 | 1161 | 0 | 381 | , savedataspaceid: %s, savedataid: 0x%lX; , savedataid: 0x%lX |
+| 0x7004d00000 | 1294 | 888 | 406 | 0 | 1294 | 0 | 109 | EESP_E6ObjectE; lterTagEEEvEESP_E6ObjectE |
+| 0x7004d40000 | 1978 | 1039 | 818 | 121 | 1634 | 0 | 81 | TagEEEvEESM_E6ObjectE; Error string is not available |
 | 0x7004d80000 | 2200 | 1011 | 467 | 722 | 0 | 0 | 74 | unnamed-%lld-%d; (size >= (SIZE_MAX - sizeof(SharedBuffer))) |
 | 0x7004dc0000 | 1958 | 638 | 855 | 465 | 0 | 0 | 72 | 19ProcessModifierImplINS2_21DefaultProxyFilterTagEEEvEE; , entry_count: %d |
 | 0x7004e00000 | 1609 | 1092 | 325 | 192 | 0 | 0 | 58 | Not Requested; Numerator: %.2f %.2f %.2f Denominator: %.2f %.2f |

@@ -38,10 +38,10 @@ changed and the game was not run. Every claim is tagged [C] (string, symbol or c
 | Signature | `f_7000e0fb10` | `main_0099.c`:78 | The function takes (`x0` = context object, `x1` = record kind, `x2` = index) and allocates `sp_ - 0x740`. | [C] |
 | Local map | `f_7000e0fb10` | `main_0099.c`:83 zeroes its header | Builds a local `std::map` at `x29-0x68`. | [C] |
 | Destroy | `f_70000e895c` | `main_0099.c`:21077 | Destroys the map with the recursive tree destructor `f_70000e895c` at the end. | [C] |
-| Node format | `f_70000e8a00` | disasm `0xe8af4` `mov w1, #0x50` | Read from `f_70000e8a00`: nodes are `0x50` bytes, the key is a 24-byte libc++ `std::string` at node+`0x20` and the value is another at node+`0x38`. | [C] |
+| Node format | `f_70000e8a00` | disasm `0xe8af4` `mov w1, #0x50` | Read from `f_70000e8a00`: nodes are `0x50` bytes, the key is a 24-byte libc++ `std::string` at node`+0x20` and the value is another at node`+0x38`. | [C] |
 | Pair step 1 | `f_70000e8a00` | `main_0099.c`:619 | `f_70000e8a00(c);` — map[key] node (returns node in `x0`). The function's pattern is always this pair of steps. | [C] |
 | Pair step 2 | — | `main_0099.c`:620 | `x0 = x0 + 0x38;` | [C] |
-| Pair step 3 | `f_70000e3b50` | `main_0099.c`:622 | `f_70000e3b50(c);` — assign node+`0x38` (the value string). | [C] |
+| Pair step 3 | `f_70000e3b50` | `main_0099.c`:622 | `f_70000e3b50(c);` — assign node`+0x38` (the value string). | [C] |
 | Inlining | `f_70000e8a00` | 334 sequences | 334 such lookup+assign sequences are inlined. | [C] |
 | String table | — | 388 distinct strings | The string table behind them has 388 distinct strings (164 `stat_*`, 46 `pinpoint_*`, 12 `option_*`, plus `batter_*`, `pitcher_*`, `game_mode`, `play_mode`, `home_score`, …). | [C] |
 | Key building | — | `main_0099.c`:603-617 | Keys are built in place as libc++ short strings: e.g. `x9 = 0x1c` (28 = 14<<1) then the bytes of `"pitches_played"`. | [C] |
@@ -104,7 +104,7 @@ After the ladder, the chosen name and the numeric mode ids go into their keys:
 | Step | Function | Evidence | What it does | Tag |
 |---|---|---|---|---|
 | Pass map | `f_7000df63a0` | `main_0099.c`:21069-21072 | At the end the map is passed with a `{ptr,len}` section name: `x1 = x29-0x68; x0 = {ptr,len}; f_7000df63a0(c)`. | [C] |
-| Iterate | `f_7000df63a0` | `main_0094.c`:43285-43306 | Iterates the map (node key at +`0x20`, value at +`0x38`, children +0/+8/+`0x10`). | [C] |
+| Iterate | `f_7000df63a0` | `main_0094.c`:43285-43306 | Iterates the map (node key at `+0x20`, value at `+0x38`, children +0/+8/`+0x10`). | [C] |
 | Append | `f_7000a3bcac` | begin/end calls `f_7000a3c6e8` / `f_7000a3b7e0` / `f_7000a3c190` | Appends each pair, wrapped by the begin/end calls. | [C] |
 | Section name | "EndGameTeams" (12), "EndGameBatters" (14) or "EndGamePitchers" (15) | live path | These names are used on the live path. | [C] |
 | Mbl names | "MblEndGame*" names (17/15/18) | disasm `0xa7fa0`: `mov w0, wzr; ret` | Sit on a branch guarded by `f_70000a7fa0`, which is a stub returning 0. | [C] |
@@ -150,7 +150,7 @@ Each value is `std::to_string(...)` into the map; the row tag covers the whole e
 
 | Step | Function | Evidence | What it does | Tag |
 |---|---|---|---|---|
-| Only computation | `local_player_win` | key 7240; `main_0096.c`:7210-7213 | If `game_over` is 0 the answer is 0; otherwise it compares away score with home score to pick the winning team index (`CC_LE` → 0 else 1), walks to that team's record through the global at `0x700227e128`, reads the team id at +`0x128`, and returns 0 only when that id is 4 or 5: the code computes `(id - 6) + 2` and maps the carry to 0. | [C] |
+| Only computation | `local_player_win` | key 7240; `main_0096.c`:7210-7213 | If `game_over` is 0 the answer is 0; otherwise it compares away score with home score to pick the winning team index (`CC_LE` → 0 else 1), walks to that team's record through the global at `0x700227e128`, reads the team id at `+0x128`, and returns 0 only when that id is 4 or 5: the code computes `(id - 6) + 2` and maps the carry to 0. | [C] |
 | 4/5 exclusion | — | not known | The meaning of the 4/5 exclusion is not known; it is not a plain "id ≥ 6" test. | [H] |
 
 ### Text produced
@@ -198,7 +198,7 @@ Each value is `std::to_string(...)` into the map; the row tag covers the whole e
 
 | Item | Finding | Evidence | Tag |
 |---|---|---|---|
-| Lists | `f_7000e54c00` initialises **92 top-10 lists**: four consecutive loops with `x19 = 0x17` (23) and entries `0x1e0` bytes apart (`main_0101.c`:5358-5442), at bases this+`0x1b0b8`, +`0x1dd88`, +`0x208a8` and +`0x233c8`. | `main_0101.c`:5358-5442 | [C] |
+| Lists | `f_7000e54c00` initialises **92 top-10 lists**: four consecutive loops with `x19 = 0x17` (23) and entries `0x1e0` bytes apart (`main_0101.c`:5358-5442), at bases this`+0x1b0b8`, `+0x1dd88`, `+0x208a8` and `+0x233c8`. | `main_0101.c`:5358-5442 | [C] |
 | List layout | 4 × 23 = 92; each list is `0x1e0` = 10 × `0x30` bytes. Three gaps are `0x2b20` = 23 × `0x1e0`; the first is `0x2cd0`. | — | [C] |
 | Group stride | The collector's group stride is `0x2b20`. | disasm `0xe5509c` `mov w10, #0x2b20` | [C] |
 | Stat type | For each of the 23 stats it picks a stat type from a 23-byte table at `0x7001d96784` (`switch` at `main_0101.c`:5526; bytes `0x69`,`0x00`,`0x04`,…,`0x64` are jump-table offsets). | `main_0101.c`:5526 | [C] |
@@ -222,9 +222,9 @@ string, disassembly or generated-C line that supports the role; the tag applies 
 | `0x7000e0fb10` | Builds one game-record telemetry event: local map of 334 key→text fields, 19-name mode ladder, section name at end | [C] | 21,030L; `334` × `f_70000e8a00`+`f_70000e3b50`; `main_0099.c`:21069-21072; `"game_mode_description"` |
 | `0x7000df7fc0` | Drives the record builder: 2 team calls, the end-of-game summary, then 80 batter + 80 pitcher calls; vtable `0x7002295ae0` slot 2 | [C] | `main_0094.c`:45245-45335; callers=1; `f_7000e0fb10` ×162, `f_7000e03ea0` ×1 |
 | `0x7000df7d2c` | Telemetry emitter: formats audio/presentation/frame-rate XML and `<TELEMETRY_MAN_ENDED …>` | [C] | `'<TELEMETRY_MAN_ENDED PLAY_MODE=`"%d"` GAME_MODE=`"%d"` GAME_UUID=`"%s"` >'`; `'FrameRateSummary'`; calls `f_7000df7fc0` at `main_0094.c`:45205 |
-| `0x7000df63a0` | Emits a named telemetry event from a `std::map` (iterates key+`0x20` / value+`0x38`) | [C] | `main_0094.c`:43285-43306; callees `'data'`, `'event_type'`; 112 callers |
-| `0x70000e8a00` | `std::map<std::string,std::string>` node lookup/insert (`0x50`-byte node, key +`0x20`, value +`0x38`) | [C] | disasm `0xe8af4` `mov w1,#0x50`; `memcmp` at `0xe8a90`; `main_0099.c`:619 |
-| `0x70000e3b50` | Assigns a `std::string` value into map node +`0x38` | [C] | `main_0099.c`:622; callees `0x70000e3c74`/`0x7001c1fc40`/`0x70000e3894` |
+| `0x7000df63a0` | Emits a named telemetry event from a `std::map` (iterates key`+0x20` / value`+0x38`) | [C] | `main_0094.c`:43285-43306; callees `'data'`, `'event_type'`; 112 callers |
+| `0x70000e8a00` | `std::map<std::string,std::string>` node lookup/insert (`0x50`-byte node, key `+0x20`, value `+0x38`) | [C] | disasm `0xe8af4` `mov w1,#0x50`; `memcmp` at `0xe8a90`; `main_0099.c`:619 |
+| `0x70000e3b50` | Assigns a `std::string` value into map node `+0x38` | [C] | `main_0099.c`:622; callees `0x70000e3c74`/`0x7001c1fc40`/`0x70000e3894` |
 | `0x70000e895c` | Recursive `std::map` destructor (frees left/right, key, value, node) | [C] | disasm `0xe895c` recursion; `main_0099.c`:21077 |
 | `0x70000e0e58` | Constructs a `std::string` from a C string (used for every key and label) | [C] | 105 callers; `main_0099.c`:333; disasm builds SSO |
 | `0x70000e38a8` | Builds a temporary `std::string` from (data,length) for the value side | [C] | `main_0099.c`:597; 342 callers |
@@ -234,7 +234,7 @@ string, disassembly or generated-C line that supports the role; the tag applies 
 | `0x7000e03ea0` | Builds the end-of-game summary: ~40 fields, `game_over`, `local_player_win`, scores, teams, mode | [C] | `'EndOfGameSummary'`, `'average_ping'`, `'home_score'`; `main_0096.c`:6278-7257 |
 | `0x7000e07820` | Builds the end-of-plate-appearance summary: ~100 fields and the `ballpip_type`/`ballhitscored_type` text | [C] | `'EndPlateAppearanceSummary'`; `main_0097.c`:4975-5162 |
 | `0x7000e02b98` | Writes the `game_mode` / `arena_submode` / ball-state event (ball_state, ball_location_x/y/z) | [C] | `'ball_state'`, `'ball_location_x'`; 811L, 4 callers |
-| `0x7000e03780` | Writes the `game_mode` / `play_time` / OnlineHangRecover event | [C] | `'play_time'`, `'OnlineHangRecover'`; 489L |
+| `0x7000e03780` | Writes the `game_mode` / `play_time` / `OnlineHangRecover` event | [C] | `'play_time'`, `'OnlineHangRecover'`; 489L |
 | `0x7000e003a0` | Writes the plate-appearance control event (`plate_appearance_id`, `local_control`, `remote_control`) | [C] | 1196L; strings as listed |
 | `0x7000e02264` | Classifies a pitch/play outcome: "Unknown", "No Pitch Play", "Hit By Pitch" | [C] | 211L; strings as listed |
 | `0x7000e54c00` | Initialises and fills 92 top-10 leader lists (4 × 23 stats) | [C] | `main_0101.c`:5358-5442; 4 × `0x17`; stride `0x1e0` |
@@ -274,7 +274,7 @@ string, disassembly or generated-C line that supports the role; the tag applies 
 | Topic | Not mapped |
 |---|---|
 | Field semantics | The exact field semantics of most of the 334 keys in `0x7000e0fb10`. I identified the source for a handful (`pitches_played` from a stack counter, `home_score`/`away_score`/`game_over` from the game-state object, the mode ladder) and the destination for all of them, but each `LD32/LD64` offset into the incoming record is not named. |
-| Record layout | The incoming record layout for the three builders (what `x0` points at, and the meaning of the +`0x3e` flags used for `ballpip_type`). Only the bit positions used for the labels are known. |
+| Record layout | The incoming record layout for the three builders (what `x0` points at, and the meaning of the `+0x3e` flags used for `ballpip_type`). Only the bit positions used for the labels are known. |
 | Leader groups | I confirmed 4 × 23 and the collector's group stride `0x2b20`, but not which group is which board (league/division/team/player) or the 23 stat ids behind the jump table at `0x7001d96784`. |
 | qsort vs qsort_r | The call I found in `f_70006753d0` is the PLT entry for `qsort` (`0x1c20160`). The 0.2.0 patch text says `qsort_r`; that text is the doc's, not re-derived here. |
 | Unexplained function | `f_7000e4c0d4` (148L, 67 callers, only string `"9AGQ_"`) is still unexplained. |

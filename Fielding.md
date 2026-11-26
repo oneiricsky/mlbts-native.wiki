@@ -79,7 +79,7 @@ callees; [H] guess.
 | 6 | `0x7000274360` | prints the same `"--- DISPATCHING throw cancel - thrower = %s, target = %s, orig base = %d, new base = %d"` line | Second throw-cancel layer (ring logic), so a throw can be cancelled from two layers | [I] |
 | 7 | `0x70001b50a0` | `"%s at %s -> %s at %s"` with `"BASE_NULL"`; caller `0x70001c0c9c` | Prints the throw's base-to-base target | [C] |
 | 8 | `0x700015d400` | `"User cutoff ring"`; calls `0x700140e908` and `0x7000d97cbc` (`"ACT_CUTOFF_END"`) | User-controlled cutoff (relay) ring | [C] |
-| 9 | `0x70002bf884` | `"RoleCutoff working ring"`; calls `0x70002c14ec` (`"Fake cutoff catch"`) and `0x70002c1864` (`"OLE catch"`) | RoleCutoff working ring: the relay man (the relay, or "cutoff", layer) | [C] |
+| 9 | `0x70002bf884` | `"RoleCutoff working ring"`; calls `0x70002c14ec` (`"Fake cutoff catch"`) and `0x70002c1864` (`"OLE catch"`) | `RoleCutoff` working ring: the relay man (the relay, or "cutoff", layer) | [C] |
 
 ### Step 5: the runner's advance
 
@@ -194,11 +194,11 @@ callees; [H] guess.
 | `0x70002052a0` | Throw-cancel dispatch (play layer) with state gate | [C] | string `"--- DISPATCHING throw cancel - thrower = %s, target = %s, orig base = %d, new base = %d"`; `main_0016.c:21118` mask `0x46` |
 | `0x70001b50a0` | Prints the throw's base-to-base target | [C] | strings `"%s at %s -> %s at %s"`, `"BASE_NULL"`; caller `0x70001c0c9c` |
 | `0x700015d400` | User-controlled cutoff (relay) ring | [C] | string `"User cutoff ring"`; calls `0x700140e908`, `0x7000d97cbc` (`"ACT_CUTOFF_END"`) |
-| `0x70002bf884` | RoleCutoff working ring: the relay man | [C] | string `"RoleCutoff working ring"`; calls `0x70002c14ec` (`"Fake cutoff catch"`), `0x70002c1864` (`"OLE catch"`) |
-| `0x7000320f18` | RoleSupport working ring: backing up a throw | [C] | string `"RoleSupport working ring"`; calls `0x7000322644` (`"Avoid Throw"`), `0x70003258ec` (`"Move out of baseline"`) |
-| `0x70002ad324` | RoleCover working ring: covering a base | [C] | string `"RoleCover working ring"`; calls `0x70002af6c0`, `0x70002a8920`, `0x70002aef88` |
-| `0x70002dea98` | RoleOutOfPlay working ring: foul territory / out of play | [C] | string `"RoleOutOfPlay working ring"`; calls `0x70002e0444` (`"foul reaction"`) |
-| `0x70002f3f50` | RolePostPlay working ring: celebrations, post-play idles | [C] | string `"RolePostPlay working ring"`; calls `0x70002be070` (`"Celebrate Great Catch"`), `0x70002f7cc8` (`"post-play clap"`) |
+| `0x70002bf884` | `RoleCutoff` working ring: the relay man | [C] | string `"RoleCutoff working ring"`; calls `0x70002c14ec` (`"Fake cutoff catch"`), `0x70002c1864` (`"OLE catch"`) |
+| `0x7000320f18` | `RoleSupport` working ring: backing up a throw | [C] | string `"RoleSupport working ring"`; calls `0x7000322644` (`"Avoid Throw"`), `0x70003258ec` (`"Move out of baseline"`) |
+| `0x70002ad324` | `RoleCover` working ring: covering a base | [C] | string `"RoleCover working ring"`; calls `0x70002af6c0`, `0x70002a8920`, `0x70002aef88` |
+| `0x70002dea98` | `RoleOutOfPlay` working ring: foul territory / out of play | [C] | string `"RoleOutOfPlay working ring"`; calls `0x70002e0444` (`"foul reaction"`) |
+| `0x70002f3f50` | `RolePostPlay` working ring: celebrations, post-play idles | [C] | string `"RolePostPlay working ring"`; calls `0x70002be070` (`"Celebrate Great Catch"`), `0x70002f7cc8` (`"post-play clap"`) |
 | `0x70002bcd60` | Post-catch-miss reaction (1,319 lines) | [C] | strings `"post-catch-miss"`, `"Working ring"`; 5 callers |
 | `0x70002be828` | Turn to face the ball | [C] | string `"Turn to face ball"`, 3 callers |
 | `0x70002c14ec` | Fake cutoff catch (deke) | [C] | string `"Fake cutoff catch"` |

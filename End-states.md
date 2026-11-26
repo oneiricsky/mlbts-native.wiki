@@ -270,7 +270,7 @@ Game 1.0.20. `PLAY_OVER`, `INNING_OVER` and `GAME_OVER` are the three game state
 |---|---|---|
 | `f_7000ed562c` | 148 lines, one caller (`f_700109276c`); it holds the prompts "Do you still want %s %s to come in? You have 15 seconds ..." and "Do you still want to change pitchers?" | [C] |
 | Reading | so `CHECK_SUB` is where a pending pitching change or substitution is confirmed with a 15 second limit | [I] |
-| Substitution logic | by a call-tree search, no function with the SubstitutionLogic strings is reachable within two calls of any `INNING_OVER` handler; where the substitution is decided is therefore not in these handlers | [C] |
+| Substitution logic | by a call-tree search, no function with the `SubstitutionLogic` strings is reachable within two calls of any `INNING_OVER` handler; where the substitution is decided is therefore not in these handlers | [C] |
 | Slot 6 `f_70010934d8` | 7560-7602: clears byte `[state+0x20]` and, through the object at `0x7002296000+0x848`, calls `f_7000eb466c` | — |
 | Slot 32 `f_7001093558` | was not read | — |
 

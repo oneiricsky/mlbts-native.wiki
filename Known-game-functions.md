@@ -25,8 +25,8 @@ Tags: [C] confirmed by a doc measurement, code, symbol or string; [I] inferred. 
 | `0x70005a1300` | GPU kick/submit (called with 2 in the lighting loop) | C | `walkup-freeze.md` |
 | `0x70005a5388` (1.0.15 `0x70005a5368`) | returns entry min(level,4) of the five {w,h} render-size pairs; loads table pointer from `0x7002284df0`, table at `0x7001d82910` | C | `resolution.c` |
 | 1.0.15 `0x70005a4634`, `0x70005a4b88` (1.0.20 addresses not recorded; find with `tools/addrmap.py` or by calling `0x70005a5388`'s callers) | resize the scene's render targets (colour, depth, third target, all 1440x810) | C | `resolution.c` |
-| `0x7000095390` (1083 lines) | MSDF (distance-field) generator driver: logs "MSDF took %.4fms for %ux%u"; sits in the studio's external GraphicsUtils library | C | string, msdf-skip report |
-| `0x7000030ec0`, `0x7000031e70`, `0x7000033530`, `0x70000339a0`, `0x70000336bc` | MSDF error-correction pass and its helpers; the pass divides `(a-0.5)/(a-b)` for every pixel and makes ~67 million NaNs at match start; `msdf_skip` patch at `main+0x311a0` skips pixels whose three channels are all infinite (683 to 189 ms) | C | msdf-skip report |
+| `0x7000095390` (1083 lines) | MSDF (distance-field) generator driver: logs "MSDF took %.4fms for %ux%u"; sits in the studio's external `GraphicsUtils` library | C | string, msdf-skip report |
+| `0x7000030ec0`, `0x7000031e70`, `0x7000033530`, `0x70000339a0`, `0x70000336bc` | MSDF error-correction pass and its helpers; the pass divides `(a-0.5)/(a-b)` for every pixel and makes ~67 million `NaNs` at match start; `msdf_skip` patch at `main+0x311a0` skips pixels whose three channels are all infinite (683 to 189 ms) | C | msdf-skip report |
 | `0x7000000f10` | helper called in the allocator failure report | I | call tree |
 
 ## Game flow
@@ -102,7 +102,7 @@ Patch `walkup_light`: 6 sites (`main+0x108bbb4`, `0x12d1f74`, `0x12d1f7c`, `0x12
 | Address | What | Tag | Source |
 |---|---|---|---|
 | `0x7001341c20` (1.0.15 `0x7001340720`) | pad update; repeats a held d-pad/stick; pad records array at `main+0x45aef28` (up to 8, 7 seen) | C | `hid.c` |
-| `main+0x1343380` | PlayStation-to-Switch face-button map applied after `GetNpadState` (Switch A is circle, B cross, X triangle, Y square) | C | `hid.c` |
+| `main+0x1343380` | `PlayStation`-to-Switch face-button map applied after `GetNpadState` (Switch A is circle, B cross, X triangle, Y square) | C | `hid.c` |
 | `main+0x4a36f4` | `BUTTON_MASK_UI_ACCEPT` = `0x2000` (menus confirm with circle) | C | `hid.c` |
 | `0x7000de7c28` | Road to the Show career autosave after a played game (no arguments) | C | `rtts_autosave.c` |
 | `0x700045c724` | returns the career record; trigger tokens stored as u16 at `+0x12c0` | C | `rtts_autosave.c` |
@@ -113,7 +113,7 @@ Patch `walkup_light`: 6 sites (`main+0x108bbb4`, `0x12d1f74`, `0x12d1f7c`, `0x12
 | `0x7000570280` (1.0.15) | mounts cache storage 0 as `FS_GameData` | C | `cache_storage.c` |
 | `0x7000570c50` (1.0.15) | the game's file layer (location 3 = cache storage) | C | `cache_storage.c` |
 | `0x7000d197fc`, `0x7000d199bc` (1.0.15) | find / write custom batting cameras `CUSTOMCAMS_<n>.CAM` | C | `cache_storage.c` |
-| `main+0xf020` .. `main+0xfa0c` | inline software keyboard wrapper state machine (Appear, ChangedString, DecidedEnter, Cancel) | C | `swkbd.c` |
+| `main+0xf020` .. `main+0xfa0c` | inline software keyboard wrapper state machine (Appear, `ChangedString`, `DecidedEnter`, Cancel) | C | `swkbd.c` |
 | `main+0x152e844` | game modes menu asks the eShop for consumables (refused offline) | C | `services.c` |
 | `main+0xaa201c` | time-zone rule request site | C | `time.c` |
 
@@ -216,10 +216,10 @@ Detail on [Lighting](Lighting) (which covers the animation core it found next do
 
 | Address | What | Tag | Source |
 |---|---|---|---|
-| `0x700140e900`-`0x7001437e00` | LocoManager: motion transitions, throttle, idles, ring containers | C strings, I extent | the strings |
+| `0x700140e900`-`0x7001437e00` | `LocoManager`: motion transitions, throttle, idles, ring containers | C strings, I extent | the strings |
 | `0x70013af7fc` / `0x70013a8250` / `0x7001383e80` | `KineCore::CoreAnimationState::SetupNewAnimation` / `AnimWrap::InitByMem` / `Kinematics::Update` | C | names |
 | `0x7000d4e560` | `LoadAnimBin`: loads an animation clip | C | the name |
-| `0x7001500000`-`0x7001547fff` | studio online services (olClient, socket, OpenSSL), not animation | C | string themes |
+| `0x7001500000`-`0x7001547fff` | studio online services (olClient, socket, `OpenSSL`), not animation | C | string themes |
 
 ## Corrections to earlier pages (2026-11-23)
 
@@ -243,15 +243,15 @@ Detail on [Lighting](Lighting) (which covers the animation core it found next do
 | `[[main+0x227e6b8]]` = count object O | `+0x8` away score, `+0xc` home score, `+0x10` balls, `+0x14` strikes, `+0x18` outs, `+0x20` half-inning index (even top, odd bottom): all write-proven; `+0x19c/+0x1ac/+0x1bc` base array is rebuilt from the real runners within about 3 s | C (live writes) | `tools/scenario.py`, five passing scenarios |
 | `0x70001824b74` | `GetConfig(k)`: byte `settings+0x3e+k`; k=1 home team, k=2 away team. The rosters, cards and scorebug follow them only when they are written as the menus leave team select (`tools/exhibition.py`); `f_7001824c18` is the game's matching setter, `f_7001824fa0(block,k,v)` the block-level writer. The read is `f_7000bab324` (next rows) | C | live runs, screenshots, first-call trace |
 | `0x7000bab324` | Game-entry handler (vtable method, no direct caller in the generated C): reads option 2 (away) then option 1 (home) and hands both ids to `f_700066f324`; the settings write has to land before this call | C | body, `main_0081.c`:41346-41359; first call at 61.426 s in `work/runs/sonnet/logs/mlb.log` |
-| `0x700181ad34` | Team-table accessor: base `[x0+8]`, count `[x0+0x3c]`, stride `0x550`, team id at record+0xc; 57 callers | C | body, `main_0169.c` |
+| `0x700181ad34` | Team-table accessor: base `[x0+8]`, count `[x0+0x3c]`, stride `0x550`, team id at record`+0xc`; 57 callers | C | body, `main_0169.c` |
 | `0x700066f390` | Game-entry builder: fills the match's two `0x550`-byte team slots with `f_700185d058` (once per side), then builds each side with `f_700066f770` | C | body, `main_0050.c`; first call at 61.426 s with `x0` = the away team record |
-| `0x700185d058` | Copies one whole `0x550`-byte team record into a match slot: `0x368`-byte block at +`0x50` (via `f_70018492c4`: `0x2f8` memcpy plus fields through +`0x364`), `0x148` bytes at +`0x3b8`, `0x39` bytes at +`0x500`, pointers at +`0x540`/+`0x548` | C | body, `main_0170.c`; 3 callers |
+| `0x700185d058` | Copies one whole `0x550`-byte team record into a match slot: `0x368`-byte block at `+0x50` (via `f_70018492c4`: `0x2f8` memcpy plus fields through `+0x364`), `0x148` bytes at `+0x3b8`, `0x39` bytes at `+0x500`, pointers at `+0x540`/`+0x548` | C | body, `main_0170.c`; 3 callers |
 | `0x700066f770` | Builds one side's player entries from the player list in the copied team block, `0x138` bytes each into a 40-slot array; carries the "ERROR: Entering MLB game when minor leagues are not active but player is not on an MLB team" check | C body, I role | `main_0050.c`; first call at 61.426 s |
 
 ## Main-menu data object (2026-11-24, hides the offline panel)
 
-- `f_7000c0da4c` (vtable `0x70021bd438` slot 6) sets obj+`0x129` (online) and obj+`0x128` (server allows panels). [C, read, logged 0/0 offline]
-- `f_7000c0dc6c` (slot 8) hands field values to the menu script; `SHOW_DYNAMIC_PANELS` = obj+`0x129` && obj+`0x128`. [C]
+- `f_7000c0da4c` (vtable `0x70021bd438` slot 6) sets obj`+0x129` (online) and obj`+0x128` (server allows panels). [C, read, logged 0/0 offline]
+- `f_7000c0dc6c` (slot 8) hands field values to the menu script; `SHOW_DYNAMIC_PANELS` = obj`+0x129` && obj`+0x128`. [C]
 - Fields of the class "GameModesMain" (slot 4 `f_7000c0df84`): HAS_ANNOUNCEMENTS, `ANNOUNCMENT_NUMBER`, `SHOW_DYNAMIC_PANELS`, `STUBS_CAP` (`f_7000c0d970`). [C]
 - See `docs/menu-offline-panel.md` and `runtime/mlb/menu_offline.c.`
 

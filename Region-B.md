@@ -64,7 +64,7 @@ Notes on the table:
 | `0x7000939338` | CPartyManager state update | [C] for the string, [I] for the role | "CPartyManager::UpdateState : timed out waiting for party server connection" [C] | Updates the party state; it times out while it waits for the party server |
 | `0x70009baed0` | CNetSessionManager error path | [C] for the strings | "[CNetSessionManager] : Invalid COnline pointer encountered!" [C] | Handles an invalid online object pointer, and failed session connect calls |
 | `0x70009e6458` | CPluginAuth login and registration | [C] for the strings, [I] for the role | "CPluginAuth::RegisterAccount: session not connected" [C] | Login and account registration, with state checks |
-| `0x70009e6610` | CPluginAuth::SetState | [C] | "CPluginAuth::SetState %s => %s" [C] | Logs each state change |
+| `0x70009e6610` | CPluginAuth::`SetState` | [C] | "CPluginAuth::SetState %s => %s" [C] | Logs each state change |
 | `0x7000a1fb10` | Texture-download state machine | [I] | "kStateInit MD5 PASSED. State changed to kStateDisc", "Loading (online) Webp texture" [C]; 46 callees [C] | Check disk, then check MD5, then fetch from the server, then load the .webp |
 | `0x7000a62db4` | Online response parser | [I] | "ResultObject FAILED TO PARSE" [C]; 32 callers [C] | Parses an online response; prints an error if the parse fails |
 | `0x7000a5da00` | Mixed function, role unclear | [H] | "There are [%u] tokens", "central", "east", "west", `"snd_stream_scream.cpp"` [C] | Prints a token count, but also has region names and a sound-stream file path; role unclear |
@@ -73,7 +73,7 @@ Notes on the table:
 | `0x700095c2a8` | Player appearance field serializer | [I] | `"m_nCapStyle"`, `"m_nPantsType"`, `"m_nJerseyType"`, `"m_nBatKnob"` [C] | A very large function (2,542 lines) with 77 indirect branches |
 | `0x700098c530` | Large stats-field function | [I] | `"AT_BATS_RHP"`, `"AT_BATS_LHP"` [C] | 11,826 lines; carries batting and pitching stat keys |
 | `0x7000b5eee0` | Mini-season awards | [I] | "AWARDS", `"avg_leader"`, `"era_leader"`, `"AVG_CARD%d"` [C] | Builds leader cards for average, ERA, OPS and home runs |
-| `0x70007a1a70` | Uniform catalogue loader | [I] | `"FRONTEND/Uniforms/MlbUnis.json"` [C]; 6 callers [C] | Loads the uniform catalogue (`MlbUnis.json`) and reads its entries |
+| `0x70007a1a70` | Uniform catalogue loader | [I] | `"FRONTEND/Uniforms/MlbUnis.json"` [C]; 6 callers [C] | Loads the uniform catalogue (`MlbUnis`.json) and reads its entries |
 | `0x70006eaea0` | Schedule file loader | [I] | `"Frontend\\Schedule\\162.bin"` and three others [C] | Loads the schedule files for each league level (162-game, spring, triple-A, double-A) |
 | `0x700069ba30` | Create-player animation definitions loader | [I] | `"FRONTEND\\CreatePlayer\\CreatePlayerAnimDefns.xml"` [C] | A 1,218-line function that loads the create-player animation definitions |
 | `0x7000b9fa70` | Vault player-creation list request | [I] | `"+CVaultView::PlayerCreationList"`, `"VAULT_SEARCH_OPTIONS"` [C] | Sets up the player-creation list request, with search filters |
@@ -112,7 +112,7 @@ The 25-vtable series with 36 methods each looks like a family of field-accessor 
 
 | Area | Note |
 |---|---|
-| Online and Diamond Dynasty classes | Out of scope for the offline port (`CONTRIBUTING`: online play and Diamond Dynasty are out of scope). This note only names them: CPartyManager, `CHALLENGESYSTEM`, CNetSessionManager, CNetPlayer, CPluginAuth, OnlineQueryView, CRosterCache, CContentDownloader, CNetPlayerAuthRegister, CVaultView, CLiveRosterEngine, the Raids challenge modules, and the mini-season and leaderboard code. |
+| Online and Diamond Dynasty classes | Out of scope for the offline port (`CONTRIBUTING`: online play and Diamond Dynasty are out of scope). This note only names them: CPartyManager, `CHALLENGESYSTEM`, CNetSessionManager, CNetPlayer, CPluginAuth, `OnlineQueryView`, CRosterCache, CContentDownloader, CNetPlayerAuthRegister, CVaultView, CLiveRosterEngine, the Raids challenge modules, and the mini-season and leaderboard code. |
 | `0x7000600000` "Flux" archive | The name is confirmed by strings, but its reading as a general serialization layer is [I]. |
 | Road to the Show upgrade menu | The brief's `0x7000bd1a4c` to `0x7000bd35e0` was only checked by its neighbour strings. Its commands were not read one by one. |
 | Vtables at `0x70008bfd60` to `0x70008c23a8` and at `0x7000914dfc` to `0x7000933ac8` | `0x70021893b8` and others, 18 to 25 methods each; and `0x7002196a90` and `0x7002196b40`. Not read by string. |

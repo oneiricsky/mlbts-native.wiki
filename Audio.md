@@ -184,7 +184,7 @@ The event name is the selector. In `DoPickoffResultPXP` (`0x7000e37630`) the str
 | `0xe37a38` | `mov w2, wzr` | — |
 | `0xe37a3c` | `ldr x8, [x8, #0x48]` | vtable slot 9 |
 | `0xe37a40` | `blr x8` | the call with the event name |
-| `0xe37a44` | `ldr x0, [x19, #0x18]` | engine+`0x18` holds the sound-system pointer |
+| `0xe37a44` | `ldr x0, [x19, #0x18]` | engine`+0x18` holds the sound-system pointer |
 
 | Step | What it does | Tag |
 |---|---|---|

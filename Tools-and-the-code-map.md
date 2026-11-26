@@ -58,7 +58,7 @@ The game's saves carry their own class and field names. `tools/save_schema.py` r
 | `runtime/gfx` | NVN-to-Vulkan graphics layer, shader handling, textures, upscalers, UI |
 | `runtime/mlb` | MLB-specific hooks: input, saves, resolution, dev harness |
 | `runtime/shaders` | Shader sources |
-| `runtime/third_party` | Vendored Dear ImGui and AMD FidelityFX headers |
+| `runtime/third_party` | Vendored Dear `ImGui` and AMD `FidelityFX` headers |
 | `recomp` | Recompiler: ARM64 lifter and C emitter (`gen.py`) |
 | `installer` | Setup and updater |
 | `tools` | Build, dev harness, test and analysis scripts |

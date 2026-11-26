@@ -117,8 +117,8 @@ This page covers 16 windows of 256 KB, about 4 MB, of module `main`, where most 
 | `0x700104dba0` | Game crowd sound (23 lines) | [C] string | "GameCrowdSound". Single caller. |
 | `0x7001022090` | Run-scoring play text (1155 lines) | [C] strings | "RunnerScores", "RunnerScoresWinning". |
 | `0x70010254cc` | Fly-ball catch text (995 lines) | [C] string | "CatchFly". |
-| `0x700102a2b4` | PxP audio table loader | [C] strings | `"Audio\\PXP.MRK"`, `"Audio\\PXP.TBL"`. |
-| `0x700102b1d8` | Save-data reload for PxP | [C] strings | `"PXP_SAVE.BIN"`, "ReloadSaveData". |
+| `0x700102a2b4` | `PxP` audio table loader | [C] strings | `"Audio\\PXP.MRK"`, `"Audio\\PXP.TBL"`. |
+| `0x700102b1d8` | Save-data reload for `PxP` | [C] strings | `"PXP_SAVE.BIN"`, "ReloadSaveData". |
 | `0x70012c54ec` | Stadium lighting manager accessor; 173 callers | [I] | Callers count (173) makes this a central getter. Neighbour string `"kLightingMode_Normal"`. Lighting role [I] from the names in the region. |
 | `0x70012d0fcc` | Lighting bake request (91 lines), calls `0x70012d1e04` | [I] | 9 callers; neighbouring string "UNSET LATITUDE LONGITUDE FOR STADIUM". |
 | `0x70012d1e04` | Lighting bake or mode switch (187 lines), calls `0x70019fb800` (stadium props) | [I] | 10 callers; callee `0x70019fb800` is a 43-line function outside this region. |

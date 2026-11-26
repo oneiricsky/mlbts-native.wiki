@@ -15,7 +15,7 @@ Game 1.0.20, class vtable `0x70021e2708` (36 slots), read from the recompiler's 
 | Part | Function | What it does | Tag |
 |---|---|---|---|
 | Per-frame update | slot 7 | adds the frame time into a timer at `[this+0x8]`, then runs a two level state machine: the sub-state at `[this+0x18]` and a step counter at `[this+0x1c]`, calling a different function for each pair | none |
-| Start-of-batter handler | slot 5 | asks for the stadium lighting, resets fields (including the timer at +0x8, which slot 7 would never grow if slot 5 ran every frame), then dispatches on the sub-state; it adds no frame time | [I] |
+| Start-of-batter handler | slot 5 | asks for the stadium lighting, resets fields (including the timer at `+0x8`, which slot 7 would never grow if slot 5 ran every frame), then dispatches on the sub-state; it adds no frame time | [I] |
 | Sub-states | 0 to 11 | nine have names in the game's own log strings; 4, 6 and 11 are used but never logged | none |
 | Event ids | slots 9, 10 | the same object subscribes itself to 17 event ids and removes them again | [C] |
 | Event handler | `0x700108debc` | turns those events into field changes | [C] |
@@ -81,18 +81,18 @@ Read as a path:
 
 | Offset | Meaning | Tag | Evidence |
 |---|---|---|---|
-| +`0x08` | seconds in the state | [C] | slot 7 adds its time argument (`main_0120.c`:52962 to 52963); zeroed by slot 31 and by events `0x8b`, `0x11a`, `0x135`, `0x290` |
-| +`0x10` | start of a second base class | [I] | slot 32's copy `0x700108ea54` reads +0x8 where slot 32 reads +`0x18` |
-| +`0x18` | sub-state | [C] | slot 7, the setter |
-| +`0x1c` | step inside the sub-state | [C] | slot 7 writes it at `main_0120.c`:53005 to 53386 |
-| +`0x20` | integer, set to -1 at start and by event `0xdc` | [C] | `main_0120.c`:52007, `main_0121.c`:1052 |
-| +`0x24` | byte flag, zero at start, read by slot 5 and `cf34` | [C] | `main_0120.c`:51997; meaning [H] |
-| +`0x27` | byte set to 1 by event `0x163` | [C] | `main_0121.c`:1038 jump table, case `e064` |
-| +`0x28` | byte flag; slot 5 stores a call result here, outside code sets it 1 or 0, `e4ec` returns it | [C] | `f_7000f282b4`, `f_7000f281b0`; meaning [H] |
-| +`0x29` | byte set to 1 by event `0x11b`, cleared at start and in slot 6 | [C] | case `df18` |
-| +`0x2a` to +`0x2c` | bytes set by event `0x22f`; +`0x2c` is the low bit of a virtual call | [C] | `main_0121.c`:1065 and the `e114` block |
-| +`0x2f` | byte set when event `0x167` has payload field `0x20` equal to 5 | [C] | case `e07c` |
-| +`0x31`, +`0x32` | bytes slot 5 fills from other calls | [C] | slot 5 |
+| `+0x08` | seconds in the state | [C] | slot 7 adds its time argument (`main_0120.c`:52962 to 52963); zeroed by slot 31 and by events `0x8b`, `0x11a`, `0x135`, `0x290` |
+| `+0x10` | start of a second base class | [I] | slot 32's copy `0x700108ea54` reads `+0x8` where slot 32 reads `+0x18` |
+| `+0x18` | sub-state | [C] | slot 7, the setter |
+| `+0x1c` | step inside the sub-state | [C] | slot 7 writes it at `main_0120.c`:53005 to 53386 |
+| `+0x20` | integer, set to -1 at start and by event `0xdc` | [C] | `main_0120.c`:52007, `main_0121.c`:1052 |
+| `+0x24` | byte flag, zero at start, read by slot 5 and `cf34` | [C] | `main_0120.c`:51997; meaning [H] |
+| `+0x27` | byte set to 1 by event `0x163` | [C] | `main_0121.c`:1038 jump table, case `e064` |
+| `+0x28` | byte flag; slot 5 stores a call result here, outside code sets it 1 or 0, `e4ec` returns it | [C] | `f_7000f282b4`, `f_7000f281b0`; meaning [H] |
+| `+0x29` | byte set to 1 by event `0x11b`, cleared at start and in slot 6 | [C] | case `df18` |
+| `+0x2a` to `+0x2c` | bytes set by event `0x22f`; `+0x2c` is the low bit of a virtual call | [C] | `main_0121.c`:1065 and the `e114` block |
+| `+0x2f` | byte set when event `0x167` has payload field `0x20` equal to 5 | [C] | case `e07c` |
+| `+0x31`, `+0x32` | bytes slot 5 fills from other calls | [C] | slot 5 |
 
 ## Timing globals
 
@@ -125,12 +125,12 @@ Handler `0x700108debc` takes (id, payload, this):
 | `0xdc` | if payload field 0xc is non-zero, `[this+0x20]` set to -1 | [C] |
 | `0x11b` | `[this+0x29]` set to 1 | [C] |
 | `0x5b` | subscribed by slot 9 (`main_0121.c:54994`); what its handler does was not read | [C] for the subscription |
-| `0x150`, `0x151` | a call on the object at `[0x700227e000+0x688]` with 5 or 6, then sub-state set to 0 and NONE logged (`0x150` also sets a byte at +`0xba` of the object at `[0x700227e000+0x128]`) | [C] |
+| `0x150`, `0x151` | a call on the object at `[0x700227e000+0x688]` with 5 or 6, then sub-state set to 0 and NONE logged (`0x150` also sets a byte at `+0xba` of the object at `[0x700227e000+0x128]`) | [C] |
 | `0x152` | calls `f_70004d2aac(7)` and `f_7000d9b008` with 4.0 | [C] |
 | `0x163` | `[this+0x27]` set to 1 | [C] |
 | `0x167` | if payload field `0x20` is 5, `[this+0x2f]` set to 1 | [C] |
 | `0x1a6` | if payload field `0x20` is 5, the sub-state is 5 and the step is 5 to 7, step set to 5 | [C] |
-| `0x22f` | queries two virtual calls and sets +`0x2a`, +`0x2b`, +`0x2c` | [C] |
+| `0x22f` | queries two virtual calls and sets `+0x2a`, `+0x2b`, `+0x2c` | [C] |
 | `0x209`, `0x2a3` | subscribed but no case in this handler | [C] |
 
 Case targets for `0x11a` to `0x167` come from the byte table at `0x7001d9c8e9` (`main_0121.c`:1038).
@@ -142,7 +142,7 @@ Case targets for `0x11a` to `0x167` come from the byte table at `0x7001d9c8e9` (
 | `f_7000574c40` | writes a log line; always followed by a newline call | [I] | 343 callers |
 | `f_7000e23cec(this, sub, flag)` | posts event `0x13d` with the sub-state | [C] | `main_0100.c`:1538 to 1550 |
 | `f_70005e6b40` | posts an event | [I] | 964 callers |
-| `f_70000a7360` | true when the pointer at `0x7003abfa98` is set and its field +`0x18c` is 1 | [C] | `main_0006.c`:29808; same pointer `tutorials.c` documents as the universal profile |
+| `f_70000a7360` | true when the pointer at `0x7003abfa98` is set and its field `+0x18c` is 1 | [C] | `main_0006.c`:29808; same pointer `tutorials.c` documents as the universal profile |
 | `f_7000a49df8` | called with that profile pointer and a built record in `cf34` | [C] | `main_0120.c`:54070; meaning [H] |
 | `f_7000f2598c(obj, id, flag)` | stores the id at `[obj+0x28]` when it is 1 to `0x12` and the byte at `+0xc0` is clear, and 0 otherwise (`main_0109.c:1326-1330`); called with `0x10`, 4, `0x11`, `0x12`, 9 | [C] | `main_0109.c`:1312 |
 | `f_7000daea5c` | logs `"ACT_UPDATE"`; called by `cd24`, `d340`, `d808` | [C] | strings |
@@ -164,7 +164,7 @@ Case targets for `0x11a` to `0x167` come from the byte table at `0x7001d9c8e9` (
 | 24 | `e73c` | query: false in sub-states 4 and 6, the inverse of `f_70000a7360` in 9, true otherwise | [I] |
 | 26 | `e784` | query tied to sub-states 3, 5 and 7 | [I] |
 | 27 | `e820` | query: a virtual call on this, `[this+0x28]`, several globals, a float against 1.5 | role [H] |
-| 28 | `e900` | query: five global byte flags, tail call to this vtable +`0x88` | role [H] |
+| 28 | `e900` | query: five global byte flags, tail call to this vtable `+0x88` | role [H] |
 | 31 | `eca0` | zero timer; store a float from a 3 entry table (2.0, 4.0, 6.0 at `0x7001d9c938`) chosen by a 1 to 3 setting | [C] |
 | 32 | `e9d8` | in sub-state 2, if a queried byte is set, post event `0x72` | [C] |
 | 33 | `ead0` | when two virtual queries pass and the sub-state is 0xb or 2, call `f_7000d1eef4(global, 1)`; always set step 3 | [C] |

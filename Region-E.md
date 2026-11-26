@@ -1,6 +1,6 @@
 `_Generated` by `tools/wiki_build.py` from `docs/map/regions/E-0x7001400000-0x70017fffff.md` in the repo. The page is rewritten on every build._
 
-This 4 MB range is mostly the game's own code, with one large standard library in the middle. It holds 17,451 functions in 16 windows of 256 KB each, read from the local index (`work/map/index/`) rather than from any file layout, and the generated C was opened for only a few functions. Tags: [C] confirmed by a string, SDK symbol or direct structure; [I] inferred from a strong pattern; [H] guess. Reading upward in address order gives animation and the engine's base object layer, then game objects and the studio's online-services client, then OpenSSL, then the game's own content layer. The band boundaries come from where the string families change, so they are approximate to within a few 16 KB blocks.
+This 4 MB range is mostly the game's own code, with one large standard library in the middle. It holds 17,451 functions in 16 windows of 256 KB each, read from the local index (`work/map/index/`) rather than from any file layout, and the generated C was opened for only a few functions. Tags: [C] confirmed by a string, SDK symbol or direct structure; [I] inferred from a strong pattern; [H] guess. Reading upward in address order gives animation and the engine's base object layer, then game objects and the studio's online-services client, then `OpenSSL`, then the game's own content layer. The band boundaries come from where the string families change, so they are approximate to within a few 16 KB blocks.
 
 ## Bands
 
@@ -8,7 +8,7 @@ This 4 MB range is mostly the game's own code, with one large standard library i
 |---|---|---|---|
 | `0x7001400000` to `0x7001480000` | Animation and the engine's base object layer | [C] names, [I] role | Read upward in address order |
 | `0x7001480000` to `0x7001548000` | Game objects (ball, bat, stadium) and the studio's online-services client | [C] strings, [I] role | — |
-| `0x7001548000` to `0x7001648000` | OpenSSL, a standard encryption and secure-connection library compiled in | [C] source paths | About 1 MB |
+| `0x7001548000` to `0x7001648000` | `OpenSSL`, a standard encryption and secure-connection library compiled in | [C] source paths | About 1 MB |
 | `0x7001650000` to `0x70017fffff` | The game's own content layer: character creation, equipment and uniform assets, presentation and commentary text, player and season records | [C] strings, [I] role | — |
 | Boundaries | Where the string families change, not from any file layout | [I] | Approximate to within a few 16 KB blocks |
 | `0x70017c0000` | 4,710 functions, but 93% of them are tiny C++ class boilerplate | [C] measured | Function counts there say little about how many features the game has |
@@ -22,11 +22,11 @@ This 4 MB range is mostly the game's own code, with one large standard library i
 | `0x7001480000` | 787 | Game objects and their rendering setup: ball, bat, bounding objects, stadium, a class-broker template | [C] strings, [I] role | "BallObject", "BallShadow", "GameBall", "BatObject", "BoundingObject", "Stadiums", `"FluxClassBroker_T"`, `"DEFINE_CLASSLABEL"` |
 | `0x70014c0000` | 1542 | Mostly unlabelled C++ class code (1,081 vtable members); some sprites, debug drawing, messages | [H] role | Only 11 reference strings; "SpriteRaw", "DebugGfx", "New Message" |
 | `0x7001500000` | 1599 | Studio online-services client: connection, sockets, accounts, shop, platform web services | [C] strings, [I] role (studio code, not third-party) | "[olClient] Failed to write %d bytes", "[olPlatform] Error: nn::nifm::Initialize() faile", "ShopServiceAccessor", "PSWEB", "XBLWEB", "NSWWEB", "TLSv1" |
-| `0x7001540000` | 972 | OpenSSL, first part (elliptic-curve, ASN.1, big-number, engine code). Starts at about `0x7001548000` | [C] source paths `openssl/crypto/...` | 327 strings, 289 with `"openssl/crypto"`; first OpenSSL string at `0x7001549f30` |
-| `0x7001580000` | 1002 | OpenSSL: EVP (crypto front end), digests, AES, PKEY methods | [C] source paths | 236 strings, 214 with the OpenSSL path |
-| `0x70015c0000` | 802 | OpenSSL: X.509 certificates, random numbers, RSA, PEM, PKCS12 | [C] source paths | "x509v3", `"rand_lib"`, `"rsa_pmeth"`, `"pem_lib"`, "pkcs12" |
-| `0x7001600000` | 847 | OpenSSL: TLS and SSL protocol (handshake state machine, record layer, extensions) | [C] source paths | "statem", `"extensions_clnt"`, `"ssl_lib"`, "record" |
-| `0x7001640000` | 561 | OpenSSL TLS end (SRP, TLS 1.3 key derivation) at about `0x7001648000`; then studio network error dialogs from about `0x7001650000` | [C] for both parts; boundary [I] | `"t1_lib"`, `"tls_srp"`; then "NetDialogs" with "%s: failed", "Attempting to cancel network error dialog." |
+| `0x7001540000` | 972 | `OpenSSL`, first part (elliptic-curve, ASN.1, big-number, engine code). Starts at about `0x7001548000` | [C] source paths `openssl/crypto/...` | 327 strings, 289 with `"openssl/crypto"`; first `OpenSSL` string at `0x7001549f30` |
+| `0x7001580000` | 1002 | `OpenSSL`: EVP (crypto front end), digests, AES, PKEY methods | [C] source paths | 236 strings, 214 with the `OpenSSL` path |
+| `0x70015c0000` | 802 | `OpenSSL`: X.509 certificates, random numbers, RSA, PEM, PKCS12 | [C] source paths | "x509v3", `"rand_lib"`, `"rsa_pmeth"`, `"pem_lib"`, "pkcs12" |
+| `0x7001600000` | 847 | `OpenSSL`: TLS and SSL protocol (handshake state machine, record layer, extensions) | [C] source paths | "statem", `"extensions_clnt"`, `"ssl_lib"`, "record" |
+| `0x7001640000` | 561 | `OpenSSL` TLS end (SRP, TLS 1.3 key derivation) at about `0x7001648000`; then studio network error dialogs from about `0x7001650000` | [C] for both parts; boundary [I] | `"t1_lib"`, `"tls_srp"`; then "NetDialogs" with "%s: failed", "Attempting to cancel network error dialog." |
 | `0x7001680000` | 456 | Character creation: face scan, presets, hair colour, composite textures | [C] strings, [I] role | "CreatePlayer", `"face_scan"`, "HairColor", `"CROSS/CreatePlayer"`, `"CreatePlayer_CompositeDefault"` |
 | `0x70016c0000` | 507 | Character and equipment asset file names: clothing metadata, bodies, bats, cleats, shin guards | [C] strings, [I] role | `"$(PLATFORM)/Characters/MasterFiles/"`, `"ClothingMeta_"`, `"BatterShinGuard_"`, "zMlbCleats", `"bat_Marucci_Tier1"` |
 | `0x7001700000` | 521 | Textures, materials and head parts for characters: colour, normal and roughness maps, eyes, helmets, masks | [C] strings, [I] role | `"eye_gaze_upL"`, `"catcherMaskNew_EVO"`, "helmetnew", "umpcap", "roughness" |
@@ -125,7 +125,7 @@ The larger functions in this window do have readable strings, and they are the g
 | `0x700151d2a0` | Online client message write error | [C] string | "[olClient] Failed to write %d bytes of transform" |
 | `0x700151ef5c` | Platform network initialisation error | [C] string | "[olPlatform] Error: nn::nifm::Initialize() faile" (Nintendo SDK call) |
 | `0x7001537d68` | Lock/unlock helper for online client | [C] string | "1u == olAtomic::Load(&m_nLockVar)" |
-| `0x70015dfa10` | OpenSSL DH check (crypto) | [C] source path | `"openssl/crypto/dh/dh_check.c"` |
+| `0x70015dfa10` | `OpenSSL` DH check (crypto) | [C] source path | `"openssl/crypto/dh/dh_check.c"` |
 | `0x7001654444` | Network error dialog | [C] strings | "NetDialogs", "%s: failed" |
 | `0x700169578c` | Character composite texture set-up | [C] strings | `"CreatePlayer_CompositeFourChannelMask"` |
 | `0x700169d620` | nlohmann JSON library header (third-party) | [C] string | `"nlohmann/json.hpp"` |
@@ -134,10 +134,10 @@ The larger functions in this window do have readable strings, and they are the g
 
 | Part | Where | Evidence |
 |---|---|---|
-| OpenSSL (encryption and secure connections) | about `0x7001548000` to `0x7001648000` (about 1 MB) | 1,169 strings with `"openssl/"` source paths, for example `openssl/crypto/dh/dh_check.c`; version not determined [H] |
+| `OpenSSL` (encryption and secure connections) | about `0x7001548000` to `0x7001648000` (about 1 MB) | 1,169 strings with `"openssl/"` source paths, for example `openssl/crypto/dh/dh_check.c`; version not determined [H] |
 | nlohmann/json (C++ JSON library) | one header at `0x700169d620`, the iterator header at `0x700169d2f0` | string paths [C] |
 | Studio (MLBPS3) code | `0x7001440000` up to `0x7001540000` at least | the Jenkins path `c:/Jenkins/workspace/MLB26PATCH/.../MLBPS3/` appears throughout the game's own code [C] |
-| Online-services client (`ol` prefix: olClient, olPlatform, olAtomic, ShopServiceAccessor) | studio code | names and source paths come from the studio's build [I]; they call Nintendo's network library (`nn::nifm`), which is in the SDK module [C] |
+| Online-services client (`ol` prefix: olClient, olPlatform, olAtomic, `ShopServiceAccessor`) | studio code | names and source paths come from the studio's build [I]; they call Nintendo's network library (`nn::nifm`), which is in the SDK module [C] |
 | libwebp (image decoder) | not in this range: about `0x70011468b0`, below it | source path `libwebp/src/dec/webp_dec.c` [C] |
 | libcurl | not in this range: its strings start at `0x7001a7ec94`, above it | strings [C] |
 
@@ -149,7 +149,7 @@ The larger functions in this window do have readable strings, and they are the g
 | The vtable-to-class link | Unknown | The index does not give class names, so the 4,159 vtable members in `0x70017c0000` are unnamed; which game feature each class serves is unknown [H] |
 | Window `0x70014c0000` | Role unknown | 1,542 functions, 1,081 vtable members, few strings [H] |
 | Meaning of "s9Amp" and `"S_CONTACT_HUM"` / `"S_CONTACT_CPU"` | Unknown | `"S_CONTACT_HUM"` / `"S_CONTACT_CPU"` are in `f_70017c19d0` (`0x70017c19d0`) [H] |
-| OpenSSL boundaries | Approximate | The first and last string hits were used, and the end at about `0x7001648000` is inferred from where the OpenSSL strings thin out |
+| `OpenSSL` boundaries | Approximate | The first and last string hits were used, and the end at about `0x7001648000` is inferred from where the `OpenSSL` strings thin out |
 | Generated C read | Only a few functions | `f_70017d71ac`, `f_70017d71b0`, `f_70017d71c4`, `f_70017c1d20`; callees of the online-client and animation functions were not traced |
 | Call counts | Direct calls only | Calls through a vtable are invisible in `callers`, so "0 callers" for vtable methods means "not called directly", not "not used" |
 | Game runs | None | No game was run; all claims come from the static index and generated code |

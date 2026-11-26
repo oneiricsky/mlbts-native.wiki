@@ -30,5 +30,6 @@ These roles are unverified. They were written by a model reading each function's
 | [Read E part 3](Read-E-3) | 346 | `0x70017efa14` to `0x70017ff9b8` |
 | [Read F](Read-F-1) | 5,922 | `0x7001804014` to `0x7001c1f8b0` |
 | [Read F part 2](Read-F-2) | 2422 | `0x70019c8b9c` to `0x7001c1f8b0` |
-| [Read SDK](Read-SDK-1) | 7,000 | `0x7004c00000` to `0x7004d75718` |
-| [Read SDK part 2](Read-SDK-2) | 3500 | `0x7004cd5d00` to `0x7004d75718` |
+| [Read SDK](Read-SDK-1) | 10,000 | `0x7004c00000` to `0x7004dcd4f8` |
+| [Read SDK part 2](Read-SDK-2) | 3500 | `0x7004cd5d00` to `0x7004d719e0` |
+| [Read SDK part 3](Read-SDK-3) | 3000 | `0x7004d719e8` to `0x7004dcd4f8` |

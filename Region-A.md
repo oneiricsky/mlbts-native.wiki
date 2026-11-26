@@ -9,8 +9,8 @@ This 6 MB block holds about 15,200 of the game's functions and is the most mixed
 | `0x7000000000` to about `0x7000300000` | Lower half: core match simulation and AI — fielders chasing and throwing the ball, runners leading off and advancing, pitch timing, the batter's contact model, and the catcher and umpire state machines | [I] |
 | `0x7000300000` to `0x7000400000` | Middle: more fielding and runner behaviour, then the audio stream system | [I] |
 | `0x7000400000` to `0x70004fffff` | Upper part: Road To The Show and franchise UI, stats, player and stadium data fields, and save handling | [I] |
-| `0x7000500000` to `0x70005fffff` | Top: Dear ImGui debug UI, the memory allocator, the NVN graphics driver and kick wait, the Scream audio synth, and a class-registration framework | [C] names, [I] roles |
-| Scattered through the block | Third-party libraries: an ASTC texture decoder, tinyexr, nlohmann JSON, stb_image, the msdfgen/mesh-repair code for the field distance texture, and Dear ImGui | [C] |
+| `0x7000500000` to `0x70005fffff` | Top: Dear `ImGui` debug UI, the memory allocator, the NVN graphics driver and kick wait, the Scream audio synth, and a class-registration framework | [C] names, [I] roles |
+| Scattered through the block | Third-party libraries: an ASTC texture decoder, tinyexr, nlohmann JSON, stb_image, the msdfgen/mesh-repair code for the field distance texture, and Dear `ImGui` | [C] |
 
 ## Windows
 
@@ -20,7 +20,7 @@ Each row is one 256 KB window (start address). Subsystem and tag describe the wi
 |---|---|---|---|
 | `0x7000000000` | Texture decoding: ASTC codec (trits/quints tables), with a frontend loop near `0x70000008f0` | [C] ASTC, [I] rest | "astc-codec" path; "trits != nullptr"; "Frontend Active"; "Outer FE-Game Loop" |
 | `0x7000040000` | JSON parsing (nlohmann), image loading (stb_image), texture helpers | [C] nlohmann, stb_image | `"nlohmann/detail"`; `"stb_image"`; "GraphicsUtils" |
-| `0x7000060000` | OpenEXR image writer/reader (tinyexr) plus JSON number formatting | [C] tinyexr, [C] nlohmann | "Invalid argument for ParseEXRHeaderFromFile"; `"to_chars.hpp"` |
+| `0x7000060000` | `OpenEXR` image writer/reader (tinyexr) plus JSON number formatting | [C] tinyexr, [C] nlohmann | "Invalid argument for ParseEXRHeaderFromFile"; `"to_chars.hpp"` |
 | `0x7000080000` | Scene/mesh loading and field-distance (MSDF) generation, with mesh repair | [C] msdfgen, [C] mesh repair; [I] stadium field use | "MSDF took %.4fms"; "smesh is%s not manifold"; "edge coloring = %.4fms"; "msdfgen (SDF)" |
 | `0x70000a0000` | Scene instances and mesh warnings | [I] | "instance of %s has non-uniform scale"; "WARNING: mesh contains duplicate triangles" |
 | `0x70000c0000` | Pitch and play analysis helpers ("analyzer" objects, weighted random choice) | [I] | "BounceAnalyzer: Pos %d"; "Weight2Chance() was given weights"; "pBest" |
@@ -41,12 +41,12 @@ Each row is one 256 KB window (start address). Subsystem and tag describe the wi
 | `0x7000400000` | Road To The Show (RTTS) frontend data and calendar | [C] | `"frontend//rtts//Goals.xml"`; "College"; "Draft" |
 | `0x7000440000` | Stats, training, player-card data, attributes | [C] names; [I] roles | `"D_PITCHER_STATS"`; `"TRAINING_LEVELS"`; `"years_played"` |
 | `0x7000480000` | Player, team and stadium database fields | [C] | `"FULL_NAME"`; "CAPACITY"; "Grass"; `"HOME_RUNS"` |
-| `0x7000500000` | Dear ImGui debug UI (windows, docking) | [C] | `"imgui_widgets"`; "[docking] DockNodeAddWindow" |
-| `0x7000540000` | nlohmann JSON and exceptions, DataStream threads | [C] | "DataStream Process Thread"; `"regex_error"`; `"nlohmann/detail"` |
+| `0x7000500000` | Dear `ImGui` debug UI (windows, docking) | [C] | `"imgui_widgets"`; "[docking] DockNodeAddWindow" |
+| `0x7000540000` | nlohmann JSON and exceptions, `DataStream` threads | [C] | "DataStream Process Thread"; `"regex_error"`; `"nlohmann/detail"` |
 | `0x7000580000` | NVN graphics device, kick wait, display, Scream audio synth | [C] | "hang in kick %u"; "Display Engine"; "ScreamSynthParams" |
 | `0x70005c0000` | Class registration framework (Flux), ABS challenge, JSON iterators | [C] Flux names; [I] roles | `"FluxClassBroker_T"`; `"Method_Broadcaster"`; "ABSChallengeStart"; `"object_iterator"` |
 
-Windows `0x7000540000` and `0x7000580000` also hold the memory allocator (`0x700055a820`, MemAlign) and the NVN kick code (`0x70005a1a90`), both listed under Key functions.
+Windows `0x7000540000` and `0x7000580000` also hold the memory allocator (`0x700055a820`, `MemAlign`) and the NVN kick code (`0x70005a1a90`), both listed under Key functions.
 
 ## Key functions
 
@@ -75,8 +75,8 @@ Windows `0x7000540000` and `0x7000580000` also hold the memory allocator (`0x700
 | `0x70003df4b8` | Manual music fade: asks the audio system to stop | [C] string | "Manual fade: Issuing fade request to audio system." (48 callers) |
 | `0x7000423680` | Validates RTTS goal data | [C] strings | "Invalid Goal ID of %d, expected ID %d" |
 | `0x70004dde54` | Save-data load: branch on a cancelled load | [C] strings | "SaveUtil", "BranchOnCancelledLoad" (10 callers) |
-| `0x700050e340` | Dear ImGui internal (an assertion on an iterator) | [I] | "p < end()" with ImGui paths in the same window |
-| `0x700055a820` | Memory allocator: MemAlign, falls back to another pool | [C] | "MemAlign - Unable to allocate %zu bytes from the %s pool"; 544 callers |
+| `0x700050e340` | Dear `ImGui` internal (an assertion on an iterator) | [I] | "p < end()" with `ImGui` paths in the same window |
+| `0x700055a820` | Memory allocator: `MemAlign`, falls back to another pool | [C] | "MemAlign - Unable to allocate %zu bytes from the %s pool"; 544 callers |
 | `0x70005a1a90` | GPU kick wait: waits for the GPU to finish a submitted frame | [C] | "hang in kick %u"; 47 callers |
 | `0x70005a1700` | Start-kick marker used around GPU submission | [C] | "Start Kick %d"; 179 callers |
 | `0x70005b30a0` | Operator new (C++ allocation) | [C] | Symbol `operator new(unsigned long)`; 4060 callers |
@@ -119,10 +119,10 @@ The Flux framework sits in the `0x70005c0000` window: the names are [C], the sys
 |---|---|---|
 | FluxClassBroker_T | Name found in the index | [C] |
 | Method_Broadcaster | Name found in the index | [C] |
-| FluxDependency | Name found in the index | [C] |
-| FluxGroup | Name found in the index | [C] |
+| `FluxDependency` | Name found in the index | [C] |
+| `FluxGroup` | Name found in the index | [C] |
 | Method_RecurseGroup | Name found in the index | [C] |
-| ClassBroker | Name found in the index | [C] |
+| `ClassBroker` | Name found in the index | [C] |
 | Template comment | "Cut and paste this in for the most minimal Class" | [C] |
 
 Vtable density by window, counting tables with at least three functions in the window where their first function sits:
@@ -132,7 +132,7 @@ Vtable density by window, counting tables with at least three functions in the w
 | `0x7000300000` | 91 | Fielding and runner block | [I] |
 | `0x7000080000` | 73 | Scene/mesh loading and MSDF block | [I] |
 | `0x70004c0000` | 70 | Save and UI block | [I] |
-| `0x7000540000` | 57 | JSON, DataStream and allocator block | [I] |
+| `0x7000540000` | 57 | JSON, `DataStream` and allocator block | [I] |
 | `0x70003c0000` | 56 | Audio stream block | [I] |
 
 ## Unknown / not examined

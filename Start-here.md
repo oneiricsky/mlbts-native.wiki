@@ -81,7 +81,7 @@ the read roles in a second pass, and add what you verify to `known-functions.md`
 | Rule | Why |
 |---|---|
 | Diagnose before fixing; numbers before and after, with run counts | The pitch hitch was first written off as "inherent GPU waits" and was one redundant lighting bake (fixed by a code patch: 6 sites for the lighting plus 1 for the league-leader lists). Never call a game behaviour inherent until you have asked why the game does that work |
-| 1.0.15 and 1.0.20 differ | Code addresses moved by +`0x20` to +`0x1500`, data by about +`0x1000`. Comments in `runtime/` are 1.0.15's unless they say otherwise. `tools/addrmap.py` maps an address between versions, and every patch and game-address hook picks its address per version. All addresses in this skill are 1.0.20 unless marked |
+| 1.0.15 and 1.0.20 differ | Code addresses moved by `+0x20` to `+0x1500`, data by about `+0x1000`. Comments in `runtime/` are 1.0.15's unless they say otherwise. `tools/addrmap.py` maps an address between versions, and every patch and game-address hook picks its address per version. All addresses in this skill are 1.0.20 unless marked |
 | The game steps by measured frame time | Frame-rate work does not need game patches (see port-architecture) |
 | No env or config lookup in a per-draw or per-call path | Even in diagnostics: it cost 12 ms a frame once |
 | The dev harness drifts | Compare fixed-from-frame-0 configurations or matched game events, never frame numbers |
@@ -91,7 +91,7 @@ the read roles in a second pass, and add what you verify to `known-functions.md`
 
 ## The wiki
 
-The same knowledge is published as the GitHub wiki of `oneiricsky/mlbts-native`. The skill is the source for the game-code pages (this page is Start-here, the
+The same knowledge is published as the `GitHub` wiki of `oneiricsky/mlbts-native`. The skill is the source for the game-code pages (this page is Start-here, the
 references become How-the-port-works, The-game-binary, Known-game-functions, Tracing-playbook and History-and-open-questions, and the region notes become Region-A to
 Region-F). The findings pages (walk-up freeze, match-start freeze, load stalls, frame rate, PS5 textures, upstream bugs, dev harness) are written by hand in `docs/wiki/`.
 Rebuild every page with `python -I tools/wiki_build.py` (writes `work/wiki/`, checks that all links resolve); never edit a generated page in the wiki, edit its source
@@ -99,7 +99,7 @@ here. Publishing is a push to `git@github.com:oneiricsky/mlbts-native.wiki.git` 
 `wiki_build.py`; with `GIT_TERMINAL_PROMPT=0` and `GIT_SSH_COMMAND="C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes -o ConnectTimeout=15"` clone the wiki to `work/wikirepo`
 (the clone and `ls-remote` print a harmless "IO is still pending on closed socket" line; if a clone fails, run it again); `cp work/wiki/*.md work/wikirepo/`; commit there with
 `git -c user.name="Sky Miles" -c user.email=`"14169181+oneiricsky@users.noreply.github.com"` commit` (signing comes from the global config; do not change config); `git push origin master`.
-GitHub creates the wiki repository only when someone saves a first page in the web UI, and the owner has to be signed in for that. Check the result by fetching each page
+`GitHub` creates the wiki repository only when someone saves a first page in the web UI, and the owner has to be signed in for that. Check the result by fetching each page
 (`/oneiricsky/mlbts-native/wiki/<Page>` should return 200).
 
 ## Keeping this skill true

@@ -24,7 +24,7 @@ Read-only analysis of the stadium lighting and the player animation in `main` 1.
 |---|---|---|---|---|
 | 1 Request | `0x70012d0fcc` | "same scenario" and nothing dirty/forced; `+0xc2d`; `0x70012d1e04(manager, force, s0, s1)` | If the game state says "same scenario" and nothing is dirty/forced, return; else tick the clock when needed, clear `+0xc2d`, and call `0x70012d1e04(manager, force, s0, s1)`. | [C] |
 | 2 Decide | `0x70012d1e04` | `s9` = wanted hour (`[manager+0x670]`, or the `s1` argument when >= 0), clamped to 14.5 h when the current view object's type is 48; `s8` = that, or 13.0 h if the (always-true) predicate fails | Compare with the two `+0x101400` slots: current -> nothing; spare -> flip `+0xd38` and `+0xd3c` = 0; neither -> **bake**: write `[+0x674+4*spare]` = requested, `[+0x101400+4*spare]` = wanted, `+0xd3c` = `0xef01`, reset `+0x10` = 0, and tail-call `0x70019fb800` (light-rig event) unless a bake was already running. | [C] |
-| 3 Step | `0x70012e0150` (only caller `0x700000b140`, a MainSystem render-job vtable slot) | stages 1..28 from the jump table; named scratch targets (`ScratchZBuffer`, `CloudCastShadows2018`, `StadiumShadowmapEnergy`, `CRadialInwardBlurX`, `phgrassshadow`, ...) | Each stage renders into its named scratch targets, then `+0x10` advances (`counter >= 25 -> 29`, else `counter+1`). | [C] |
+| 3 Step | `0x70012e0150` (only caller `0x700000b140`, a `MainSystem` render-job vtable slot) | stages 1..28 from the jump table; named scratch targets (`ScratchZBuffer`, `CloudCastShadows2018`, `StadiumShadowmapEnergy`, `CRadialInwardBlurX`, `phgrassshadow`, ...) | Each stage renders into its named scratch targets, then `+0x10` advances (`counter >= 25 -> 29`, else `counter+1`). | [C] |
 | 4 GPU wait | `f_70005a1300(2)` then `f_70005a1a90()` | flag bit 9; spin-wait whose log string is `hang in kick %u`; command buffer `0x700054aab8`, `0x70005f6190`, `0x700054b114` | With flag bit 9, kick graphics job group 2 and spin-wait; the kick is bracketed by a command buffer: `0x700054aab8`, `0x70005f6190`, `0x700054b114`. | [C] |
 | 5 Finish | counter == 29 | `+0x288` = 1, `[manager+0x10]` = 0, `[x25+0x7c0]` = 1; flags bit 8 or 9 | If flags bit 8 or 9 is set it flips `+0xd38`, sets `[0x700229fdb80]` = 1.0f, bumps `[0x700229d620]` and `[0x7002284890]`, toggles the scene object's `+0x1320` bool and clears `+0xd3c`; otherwise `+0xd3c` = **2** ("baked, not shown yet"). | [C] |
 | 6 Show later | `+0xd3c` = 2 | the next unforced request; spare holds the wanted hour | The next unforced request finds the spare holding the wanted hour and takes the instant-flip path from step 2. | [C] |
@@ -40,7 +40,7 @@ Read-only analysis of the stadium lighting and the player animation in `main` 1.
 | `0x70012c66f0` | Depth-only / bent-AO bake passes | strings "BakeDepthOnly", "BakeBentDao", "UseShadowMap" | [C] |
 | `0x70012c7ed4` | Predicate: stadium lighting in use | `LD8([x0+0xc43])`; else `[x0+8]` and `[x8+0xb8] == 0x78` | [C] |
 | `0x70012c7f04` | Exposure weighting profiles | strings `"$(PLATFORM)/lighting/ExposureWeightingBase"` ... "FaceRecog" | [C] |
-| `0x70012c9440` | LightingProxy load/apply per location | strings "lightingproxy main", "LightingProxy milb_locker_room", "HomeDugout" | [C] |
+| `0x70012c9440` | `LightingProxy` load/apply per location | strings "lightingproxy main", "LightingProxy milb_locker_room", "HomeDugout" | [C] |
 | `0x70012cb3c0` | Baked-lighting locals loader | string `"$(WORLD_PLATFORM)/stadiums/Nowhere/BAKEDLIGHTING_ENVIRONMENT_LOCALS"` | [C] |
 | `0x70012cc470` | HDRI probes + exposure buffers | strings `"m_pExposureBuffer1"`, `"m_pExposureBuffer2"`, `"$(WORLD_PLATFORM)/Lighting/HDRIProbes/%s_specular.$(EXT_WORLD_TEX)"` | [C] |
 | `0x70012cf660` | Season-based sun path (lat/long) | "SeasonBasedMode :", "UNSET LATITUDE LONGITUDE FOR STADIUM %d!! Tell Pinzy or PHager" | [C] |
@@ -59,9 +59,9 @@ Read-only analysis of the stadium lighting and the player animation in `main` 1.
 | `0x70012daee8` | Night-probe texture load | `"CROSS/Stadiums/Lighting/%s_NightProbe.dds"` | [C] |
 | `0x70012dbc30` | Grow border lighting | strings "GrowBorderLighting", `"phmoundColor.culling=true"` | [C] |
 | `0x70012d5bd0` | PS4Lighting per-frame TOD update (2897 L, 27 callers) | "HELP! DEMO MODE BROKEN HERE PS4Lighting if m_bTODemoEnabled" | [C] |
-| `0x70012d9590` | SkyOnly lighting reset | string "SkyOnly"; `ST64` of `0x40a0000000000000` (2048.0) at `0x70045a9c1c` | [C] |
-| `0x70012d9690` | ObjectLightingStructure node alloc | "IDL: NodeAllopcated to 0x%p, index: %d", "ObjectLightingStructure" | [C] |
-| `0x70012d9900` | ObjectLightingStructure node free | "IDL: deleting node 0x%p, index: %d" | [C] |
+| `0x70012d9590` | `SkyOnly` lighting reset | string "SkyOnly"; `ST64` of `0x40a0000000000000` (2048.0) at `0x70045a9c1c` | [C] |
+| `0x70012d9690` | `ObjectLightingStructure` node alloc | "IDL: NodeAllopcated to 0x%p, index: %d", "ObjectLightingStructure" | [C] |
+| `0x70012d9900` | `ObjectLightingStructure` node free | "IDL: deleting node 0x%p, index: %d" | [C] |
 | `0x70012e64c0` | Season date decoder | "S_decode ==> Please fix the year: %d [1950-2050]" | [C] |
 | `0x700128d2a0` | Indirect-light probe task | nearby strings "IRTSample: %d (%d) Texel:%d, subsample %d. st[%d", "AtlasIrradiance", "DrawInstancedProbes" | [C] |
 | `0x70019fb800` | Light-rig event broadcast (tail-called by 1e04) | tail `return f_70019fb800(c)` with s0 = new hour; `"Method_Broadcaster"` neighbours | [C] |
@@ -78,8 +78,8 @@ Read-only analysis of the stadium lighting and the player animation in `main` 1.
 
 | Address | Role | Evidence | Tag |
 |---|---|---|---|
-| `0x700141a424` | LocoManager turn transition | "LocoManager turn trans"; reads `[x21+0x104]` count / `[x21+0xc0]` array | [C] |
-| `0x700141b090` | LocoManager start transition (1871 L, 8 callers) | "LocoManager start trans", "Breakdown"; 29 indirect calls | [C] |
+| `0x700141a424` | `LocoManager` turn transition | "LocoManager turn trans"; reads `[x21+0x104]` count / `[x21+0xc0]` array | [C] |
+| `0x700141b090` | `LocoManager` start transition (1871 L, 8 callers) | "LocoManager start trans", "Breakdown"; 29 indirect calls | [C] |
 | `0x70014206e8` | End transition / compressed loco motion | "LocoManager end trans", "Error building compressed loco motion for %s!  Should always find a solution." | [C] |
 | `0x7001423410` | End transition (1694 L, 9 callers) | "LocoManager end trans" | [C] |
 | `0x7001422220` | Loco throttle | "LocoManager throttle" | [C] |
@@ -92,26 +92,26 @@ Read-only analysis of the stadium lighting and the player animation in `main` 1.
 | `0x7001436950` | Time-to-location for a ring | "GetTimeToLoc ring"; `FOP_SQRT` of `[+0x190]`/`[+0x198]` deltas | [C] |
 | `0x700140e908` | Catch-loco ring constructor (21 callers) | "Catch Loco Ring"; `c->x[2] = 0xc363` class tag | [C] |
 | `0x7001409660` | Stopped-pickup idle | string "Stopped pickup idle" | [C] |
-| `0x70013af7fc` | KineCore::CoreAnimationState::SetupNewAnimation | "KineCore::CoreAnimationState::SetupNewAnimation: Invalid animation! State dump follows:" | [C] |
-| `0x70013a8250` | AnimWrap::InitByMem (bind an anim's bones) | "ERROR: In AnimWrap::InitByMem() ... we allocated %d bones from a prev anim" | [C] |
+| `0x70013af7fc` | `KineCore`::`CoreAnimationState`::`SetupNewAnimation` | "KineCore::CoreAnimationState::SetupNewAnimation: Invalid animation! State dump follows:" | [C] |
+| `0x70013a8250` | `AnimWrap`::`InitByMem` (bind an anim's bones) | "ERROR: In AnimWrap::InitByMem() ... we allocated %d bones from a prev anim" | [C] |
 | `0x7001383e80` | Kinematics::Update (vtable slot 8) | "Kinematics::Update() - UPDATING UNINITIALIZED KINEMATICS"; in vtable `0x70021cfbc0` slot 8 | [C] |
-| `0x7001385220` | Kinematics::UpdateSkeletonOnly | "Kinematics::UpdateSkeletonOnly() - UPDATING UNINITIALIZED KINEMATICS" | [C] |
-| `0x7000d4e560` | Kinematics::LoadAnimBin | string "Kinematics::LoadAnimBin (%p)" | [C] |
-| `0x700136bbc0` | BatterStreamerAlt::CheckMaxMoveSize | `"BatterStreamerAlt::CheckMaxMoveSize"`, `"MAX_MOVE_SLOT_SI"` | [C] |
+| `0x7001385220` | Kinematics::`UpdateSkeletonOnly` | "Kinematics::UpdateSkeletonOnly() - UPDATING UNINITIALIZED KINEMATICS" | [C] |
+| `0x7000d4e560` | Kinematics::`LoadAnimBin` | string "Kinematics::LoadAnimBin (%p)" | [C] |
+| `0x700136bbc0` | `BatterStreamerAlt`::`CheckMaxMoveSize` | `"BatterStreamerAlt::CheckMaxMoveSize"`, `"MAX_MOVE_SLOT_SI"` | [C] |
 
 ## What is not mapped
 
 | Topic | Evidence | What is open | Tag |
 |---|---|---|---|
-| Stage contents | jump table `0x7001da572e` (stage order); callee names (the passes); `MLB_DRAWLOG`/RenderDoc on a bake frame | No stage was traced to its render targets, textures or shaders; `MLB_DRAWLOG`/RenderDoc on a bake frame would settle it. | [H] |
+| Stage contents | jump table `0x7001da572e` (stage order); callee names (the passes); `MLB_DRAWLOG`/`RenderDoc` on a bake frame | No stage was traced to its render targets, textures or shaders; `MLB_DRAWLOG`/`RenderDoc` on a bake frame would settle it. | [H] |
 | The buffer objects | `+0x1011c0`/`+0x1011c8` are the two buffer slots (`x25` plus `(1-2*buffer) ? 8 : 0`); `+0x1011c0+0x6d8/0x6e0/0x7c0/0x254` are touched | Nothing here says what a buffer *contains* (render-target set, irradiance cube, shadow atlas) or how big it is; only the two time arrays are proven. | [H] |
 | Per-frame bake granularity | 29-slot counter predicts 29 calls; `docs/walkup-freeze.md` measured about 50 frames (0.9-1.2 s) for a background bake; counter update (`csinc`, `0x12e09f8`) and the two bit-9 gates (`0x12e0668 tbz w8,#1 -> 0x12e141c`, `0x12e0a30 tbz w8,#9 -> 0x12e0ca4`) are read | Which frames run which stage was not traced, so do not treat "one step a frame" as proven. | [H] |
 | Flag bits | bit 0 = bake active, bit 1 = "baked, not shown" (`+0xd3c` = 2), bit 8 = flip on finish, bit 9 = blocking; bit 2 (`\|= 4`, `0x70012e0c70`) and the bytes `+0xc3c/-c3d/-c3e` | Bit 2 and those bytes are only located, not explained. | [I] |
 | Other manager fields | `+0x288` (bake-complete), `+0x10` (stage), `+0x14`, `+0x464`, `+0x101408` (last wanted hour), `+0x101d30` (int fed to `0x700076ce78`), `+0xb60/+0xb64` are seen used | Their full meaning is not known. | [H] |
 | Clock ABI | `0x7000d52680` reads a rate at `0x700227e470` and the clock at `0x700227e460`; `0x7000d529c0` writes a *different* pointer `0x700227e468` | The relation between the two floats is unproven, and the `1264.0f` branch in `0x7000d529c0` is unexplained. | [H] |
 | Predicates are stubs here | `0x7001a3c270` returns constant 1 in 1.0.20, so the 13.0 h default and the 14.5 h clamp in `0x70012d1e04` are unreachable | What they were for, and whether a build variant changes it, is unknown. | [C/I] |
-| LocoManager layout | the objects these functions drive have `+0xc0` (pointer array), `+0x104` (count), `+0x30`, `+0x9c` (type 6 checks), `+0x190/+0x198` (2-D position), `+0x574` flags | Which of those is the manager and which is the player/actor was not separated; the manager's constructor and vtable were not found. | [H] |
+| `LocoManager` layout | the objects these functions drive have `+0xc0` (pointer array), `+0x104` (count), `+0x30`, `+0x9c` (type 6 checks), `+0x190/+0x198` (2-D position), `+0x574` flags | Which of those is the manager and which is the player/actor was not separated; the manager's constructor and vtable were not found. | [H] |
 | Clip/blend math | `KineCore::CoreAnimationState::SetupNewAnimation` (`0x70013af7fc`) and `AnimWrap::InitByMem` (`0x70013a8250`) are the entry points; the actual clip sampling/blend graph (`BlendGraphDb::Unpack`, `0x70003cc110`; `AnimBlock report`, `0x700134af00`; `KineCore_MT`, `0x70013ad320`) was not read | The clip sampling and blend graph itself is unread. | [H] |
 | Probe cluster | only `0x700128d2a0` is listed; its neighbours `0x700128c16c` ("AtlasIrradiance"), `0x700128df40` ("IRTSample: ...") and `0x700128e7b8` ("DrawInstancedProbes") were matched by string only | Their bodies were not read, so their roles are guesses. | [H] |
-| Range correction | `0x7001500000`-`0x7001548000` is Ollsc/socket/OpenSSL code ("olClient", "Socket", "ShopServiceAccessor", "OpenSSL"), not animation; `0x7001440000`+ is the engine object/stream layer; the animation and lighting work in this task's ranges is the `0x70012c0000`-`0x7001300000` lighting block and the `LocoManager` cluster `0x700140e900`-`0x7001437e00`, plus `KineCore` just below at `0x7001340000`-`0x70013b0000` | The ranges named in the task map onto these blocks, not onto the `0x7001400000`-`0x7001548000` band. | [C] |
+| Range correction | `0x7001500000`-`0x7001548000` is Ollsc/socket/`OpenSSL` code ("olClient", "Socket", "ShopServiceAccessor", "OpenSSL"), not animation; `0x7001440000`+ is the engine object/stream layer; the animation and lighting work in this task's ranges is the `0x70012c0000`-`0x7001300000` lighting block and the `LocoManager` cluster `0x700140e900`-`0x7001437e00`, plus `KineCore` just below at `0x7001340000`-`0x70013b0000` | The ranges named in the task map onto these blocks, not onto the `0x7001400000`-`0x7001548000` band. | [C] |
 | Not in the table, named only by a caller or stage link (role is a guess) | `0x70012e4374`, `0x70012dcf74`, `0x70012dd350`, `0x70012df3f8`, `0x7001426410`, `0x7001413da0`, `0x7001408888`, `0x7001427a4c` | Each is named only by a caller or a stage link, so its role is a guess. | [H] |

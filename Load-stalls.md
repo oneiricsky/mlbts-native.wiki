@@ -11,7 +11,7 @@ There are four separate stalls, not one, and only one is caused by the fork.
 
 ## Stall 2: cold reads on the replay thread
 
-Reading the 58 colour-map files of a match (the part of each file the loader keeps, 0.67 MiB):
+Reading the 58 colour-map files of a match (the part of each file the loader keeps, 0.67 `MiB`):
 
 | Read | Median | Total |
 |---|---|---|

@@ -84,13 +84,13 @@
 <text x="822" y="372" font-size="10" class="f2">bodies read 41%</text>
 <text x="10" y="409" font-size="12" font-weight="600" class="f1">sdk</text>
 <text x="10" y="424" font-size="10" class="f2">40,069 functions</text>
-<rect x="210.0" y="396" width="381.7" height="15" rx="3" class="c"/>
-<rect x="591.7" y="396" width="150.6" height="15" rx="3" class="i"/>
-<rect x="742.2" y="396" width="67.8" height="15" rx="3" class="h"/>
-<rect x="210.0" y="416" width="104.8" height="6" rx="3" class="read"/>
-<rect x="314.8" y="416" width="495.2" height="6" rx="3" class="unread"/>
-<text x="822" y="408" font-size="10" class="f2">C 64% · I 25% · H 11%</text>
-<text x="822" y="422" font-size="10" class="f2">bodies read 17%</text>
+<rect x="210.0" y="396" width="385.2" height="15" rx="3" class="c"/>
+<rect x="595.2" y="396" width="160.1" height="15" rx="3" class="i"/>
+<rect x="755.3" y="396" width="54.7" height="15" rx="3" class="h"/>
+<rect x="210.0" y="416" width="149.7" height="6" rx="3" class="read"/>
+<rect x="359.7" y="416" width="450.3" height="6" rx="3" class="unread"/>
+<text x="822" y="408" font-size="10" class="f2">C 64% · I 27% · H 9%</text>
+<text x="822" y="422" font-size="10" class="f2">bodies read 25%</text>
 <rect x="210" y="459" width="10" height="10" rx="2" class="c"/>
 <text x="225" y="468" font-size="10" class="f2">C: string, symbol or import</text>
 <rect x="407" y="459" width="10" height="10" rx="2" class="i"/>

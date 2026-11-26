@@ -10,7 +10,7 @@ The game has no symbols for its own code, so understanding comes from several in
 |---|---|---|---|
 | Strings | `python -I tools/map_find.py str "<text>"` (built from the original `adrp`+`add` pairs by `tools/map_strings.py`) | which function uses a message, asset name, UI screen name or state name | about 12,800 of `main`'s 94,991 functions reference a string; pure compute code (like the MSDF pass) has none |
 | Neighbours | `map_find.py near <addr>`, `region <addr>` | the linker lays one source file's functions together, so an anonymous function shares its neighbours' subsystem | inference [I], not proof |
-| Vtables | `work/map/index/vtables.jsonl` (5,813 runs in `main`) | a run of function pointers is a class's virtual methods; its members' strings name the class's role; the same slot across sibling vtables shows the interface (the 12 game states) | no RTTI, so no class names; the studio's reflection system ("Flux", ClassBroker) holds names as strings |
+| Vtables | `work/map/index/vtables.jsonl` (5,813 runs in `main`) | a run of function pointers is a class's virtual methods; its members' strings name the class's role; the same slot across sibling vtables shows the interface (the 12 game states) | no RTTI, so no class names; the studio's reflection system ("Flux", `ClassBroker`) holds names as strings |
 | Calls | `map_find.py fn <addr>`, `callers <addr>` | direct callees (named when they have strings or SDK names) and callers | indirect branches (`rt_dispatch`, 31,920 functions) are not in the graph; PLT stubs near `0x7001c1fb50` fan out to libc and the SDK |
 | SDK names | `map_find.py name <text>` (19,260 named `sdk` functions) | `main` calls them through the PLT, so a game function calling `nn::fs::ReadFile`, `nvnQueueSubmitCommands` or `nn::hid::GetNpadState` is that kind of code | only the SDK is named, not the game's own code |
 | Disassembly | `python -I tools/disasm.py work/build/game/exefs/main <addr> <len>` | the original ARM64, PLT targets named | offsets are module-relative in some tools (`sdk+0x13e700`; for `main` subtract `0x7000000000`) |
@@ -48,7 +48,7 @@ sed -n <line>,<line+N>p work/gen/main/<file> | sed -E 's/x30 = 0x[0-9a-f]+ull;.*
 | `MLB_STATEDUMP=1` and F8 | main's data and bss, for diffing situations | |
 | `MLB_WATCH=<addr>,<size>;...` | texture creations and GPU writes in a guest range | |
 | harness `dump = ...` | `buffer:addr=...` or `texture:fmt=0x25,size=512x512` | |
-| F12 capture, RenderDoc | draw log and render targets; `pixel_history`, `debug_pixel`; `MLB_DRAWTEX` | |
+| F12 capture, `RenderDoc` | draw log and render targets; `pixel_history`, `debug_pixel`; `MLB_DRAWTEX` | |
 | scenarios | `tools/scenario.py` and `tools/scenarios/*.txt` drive the harness into a situation | `tools/game.py` runs it in a slot, `tools/harness.py compare` byte-compares dumps, `tools/bench.py` alternates configurations |
 
 ## 3. From finding to fix

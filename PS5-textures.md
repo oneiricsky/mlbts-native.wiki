@@ -4,9 +4,9 @@ An optional feature, `MLB_HD_TEXTURES`, uses a player's face texture from a PS5 
 
 The game does not take a texture's size from the `.TEX` file's header. It creates the texture at the Switch size (Ohtani's colour map is 512x256, his normal map 256x128) and copies the file's decompressed storage into it. A bigger file cannot just replace the Switch one; a converted file with the right header still came out as noise. So the swap happens in the port, at upload (`hd_apply` in `vk_texture.c`):
 
-1. A texture whose size and mip count are in the index has the first 16 KiB of its storage hashed (FNV-1a). The index holds that hash for each Switch texture.
+1. A texture whose size and mip count are in the index has the first 16 `KiB` of its storage hashed (FNV-1a). The index holds that hash for each Switch texture.
 2. A match reads the PS5 file (`runtime/mlb/hdtex.c`), rearranges its blocks into plain rows and creates a second image. That image takes the place of the Switch-sized one for the next binding.
-3. Ohtani's normal map becomes 1024x512 BC7 (0.7 MiB) in place of 256x128.
+3. Ohtani's normal map becomes 1024x512 BC7 (0.7 `MiB`) in place of 256x128.
 
 `tools/make_hd_index.py --all-heads` builds the index from the Switch files and the dump's headers. 2,411 heads have a normal map in both, and 2,370 entries remain after 41 are dropped because their Switch textures share a hash with another entry. It takes about 70 s. `--check` validates an index.
 
@@ -26,7 +26,7 @@ Found by decoding the files; none of it is documented. Same TX12 container as th
 
 ## Normal maps: done
 
-The PS5 normal map is a visible gain up close (stubble on Ohtani). A match swaps about 58 heads with no errors in the log and VRAM unchanged at about 2,593 MiB. Cold reads went from 31 ms to 12 ms per file after the loader was changed to read the header plus one block holding only the levels it keeps.
+The PS5 normal map is a visible gain up close (stubble on Ohtani). A match swaps about 58 heads with no errors in the log and VRAM unchanged at about 2,593 `MiB`. Cold reads went from 31 ms to 12 ms per file after the loader was changed to read the header plus one block holding only the levels it keeps.
 
 Performance: three configurations on the harness match, two runs of 400 s each (about 21,000 frames). Each cell gives run 1 and run 2.
 
@@ -60,5 +60,5 @@ An earlier conclusion in the investigation, that every reader group needs the sm
 
 - Colour maps stay opt-in in the index tool. The fix was checked on two players' faces. The other 2,300 heads, the 2048 level, crowds, uniforms and stadiums are not checked. The branch's gate for making colour maps default is a check on about two dozen heads from both teams with the known-bad control, plus one full match.
 - A PS5 file is read on first use on the replay thread, from the dump's drive. From a hard disk, cold, that cost 200 to 670 ms frames. A prefetch thread fixes it (see [Load stalls](Load-stalls)).
-- Two Switch textures with the same first 16 KiB would share an index entry.
+- Two Switch textures with the same first 16 `KiB` would share an index entry.
 - A compute dispatch binds PS5 images from the Switch-size level, so a new PS5 category needs its compute consumers checked first.

@@ -23,13 +23,13 @@ Subsystems
 - [Game modes](Game-modes)
 
 Function map\
-A. [0x7000000000-0x70005fffff](Functions-A)\
-B. [0x7000600000-0x7000bfffff](Functions-B)\
-C. [0x7000c00000-0x7000ffffff](Functions-C)\
-D. [0x7001000000-0x70013fffff](Functions-D)\
-E. [0x7001400000-0x70017fffff](Functions-E)\
-F. [0x7001800000-0x7001c227ff](Functions-F)\
-SDK: [0x7004c00000-0x700524e22f](Functions-SDK)
+Functions: A. [0x7000000000-0x70005fffff](Functions-A)\
+Functions: B. [0x7000600000-0x7000bfffff](Functions-B)\
+Functions: C. [0x7000c00000-0x7000ffffff](Functions-C)\
+Functions: D. [0x7001000000-0x70013fffff](Functions-D)\
+Functions: E. [0x7001400000-0x70017fffff](Functions-E)\
+Functions: F. [0x7001800000-0x7001c227ff](Functions-F)\
+Functions SDK: [0x7004c00000-0x700524e22f](Functions-SDK)
 
 - [Function map](Function-map)
 - [Function census](Function-census)
@@ -39,12 +39,12 @@ SDK: [0x7004c00000-0x700524e22f](Functions-SDK)
 - [Theming progress](Theming-progress)
 
 Game binary regions\
-A. [0x7000000000-0x70005fffff](Region-A)\
-B. [0x7000600000-0x7000bfffff](Region-B)\
-C. [0x7000c00000-0x7000ffffff](Region-C)\
-D. [0x7001000000-0x70013fffff](Region-D)\
-E. [0x7001400000-0x70017fffff](Region-E)\
-F. [0x7001800000-0x7001c227ff](Region-F)
+Regions: A. [0x7000000000-0x70005fffff](Region-A)\
+Regions: B. [0x7000600000-0x7000bfffff](Region-B)\
+Regions: C. [0x7000c00000-0x7000ffffff](Region-C)\
+Regions: D. [0x7001000000-0x70013fffff](Region-D)\
+Regions: E. [0x7001400000-0x70017fffff](Region-E)\
+Regions: F. [0x7001800000-0x7001c227ff](Region-F)
 
 Findings
 - [Walk up freeze](Walk-up-freeze)

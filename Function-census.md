@@ -12,44 +12,44 @@ Every recompiled function belongs to exactly one 256 KB window of its module. Th
 | Window | Functions | C | I | H | Read | Imports | Strings | Top strings |
 |---|---|---|---|---|---|---|---|---|
 | 0x7000000000 | 676 | 214 | 462 | 0 | 321 | 0 | 116 | assert_invariant; this->constructed() |
-| 0x7000040000 | 292 | 158 | 131 | 3 | 154 | 0 | 113 | handle_value; !keep_stack.empty() |
-| 0x7000080000 | 1167 | 57 | 1110 | 0 | 475 | 0 | 39 | thread constructor failed; MSDF took %.4fms for %ux%u (not including SDF) |
-| 0x70000c0000 | 675 | 82 | 587 | 6 | 403 | 0 | 44 | plate_appearance_id; VIRTUAL ASSERT: Minor problem with pitcher logic.  Let bma know. |
-| 0x7000100000 | 465 | 68 | 392 | 5 | 323 | 0 | 25 | Working ring; turn-to-catch end trans |
-| 0x7000140000 | 366 | 15 | 339 | 12 | 305 | 0 | 9 | canceled catch ring; Avoid OF collision |
-| 0x7000180000 | 482 | 50 | 391 | 41 | 377 | 0 | 28 | working throw ring; Working Ring |
-| 0x70001c0000 | 343 | 35 | 308 | 0 | 259 | 0 | 26 | play candidate tag ring; Unresolved contact..what gives? We'll assume it's foul |
-| 0x7000200000 | 801 | 44 | 756 | 1 | 501 | 0 | 13 | FRONTEND\tutorial\InGame\OnRamp.xml; $(PLATFORM)/PRESENTATION/EmoSitchTree.sit |
-| 0x7000240000 | 445 | 75 | 370 | 0 | 318 | 0 | 55 | STANDING IDLE; TURN_TO_FACE |
-| 0x7000280000 | 490 | 57 | 433 | 0 | 249 | 0 | 48 | Hit reaction; Working ring |
-| 0x70002c0000 | 413 | 95 | 318 | 0 | 193 | 0 | 83 | Working ring; Working Ring |
-| 0x7000300000 | 771 | 59 | 712 | 0 | 426 | 0 | 45 | Working ring; Working Ring |
+| 0x7000040000 | 292 | 159 | 130 | 3 | 247 | 0 | 113 | handle_value; !keep_stack.empty() |
+| 0x7000080000 | 1167 | 58 | 1109 | 0 | 1167 | 0 | 39 | thread constructor failed; MSDF took %.4fms for %ux%u (not including SDF) |
+| 0x70000c0000 | 675 | 123 | 546 | 6 | 675 | 0 | 44 | plate_appearance_id; VIRTUAL ASSERT: Minor problem with pitcher logic.  Let bma know. |
+| 0x7000100000 | 465 | 93 | 367 | 5 | 465 | 0 | 25 | Working ring; turn-to-catch end trans |
+| 0x7000140000 | 366 | 16 | 338 | 12 | 366 | 0 | 9 | canceled catch ring; Avoid OF collision |
+| 0x7000180000 | 482 | 54 | 387 | 41 | 482 | 0 | 28 | working throw ring; Working Ring |
+| 0x70001c0000 | 343 | 35 | 308 | 0 | 343 | 0 | 26 | play candidate tag ring; Unresolved contact..what gives? We'll assume it's foul |
+| 0x7000200000 | 801 | 60 | 740 | 1 | 801 | 0 | 13 | FRONTEND\tutorial\InGame\OnRamp.xml; $(PLATFORM)/PRESENTATION/EmoSitchTree.sit |
+| 0x7000240000 | 445 | 75 | 370 | 0 | 445 | 0 | 55 | STANDING IDLE; TURN_TO_FACE |
+| 0x7000280000 | 490 | 70 | 420 | 0 | 490 | 0 | 48 | Hit reaction; Working ring |
+| 0x70002c0000 | 413 | 102 | 311 | 0 | 413 | 0 | 83 | Working ring; Working Ring |
+| 0x7000300000 | 771 | 59 | 712 | 0 | 489 | 0 | 45 | Working ring; Working Ring |
 | 0x7000340000 | 411 | 59 | 352 | 0 | 257 | 0 | 38 | OFF IDFF RATE %f; Broken Bat Chance: %.3f, Speed %.2f, Location %.2f, Timing %.2f |
 | 0x7000380000 | 508 | 58 | 449 | 1 | 306 | 0 | 26 | Working catch ring; predictive idle |
 | 0x70003c0000 | 1019 | 210 | 805 | 4 | 652 | 0 | 95 | SL_EXIT_STOP_ALL; Audio\%s.bnk |
 | 0x7000400000 | 582 | 62 | 520 | 0 | 533 | 0 | 31 | calendar_date; evaluation_duration |
 | 0x7000440000 | 968 | 204 | 764 | 0 | 650 | 0 | 135 | D_PITCHER_STATS; calendar_date |
 | 0x7000480000 | 619 | 259 | 358 | 2 | 364 | 0 | 158 | HOME_RUNS; RUNS_BATTED_IN |
-| 0x70004c0000 | 973 | 212 | 761 | 0 | 403 | 0 | 167 | Leave_Tutorial; PlayerCard_Old |
-| 0x7000500000 | 559 | 205 | 351 | 3 | 198 | 0 | 191 | (size_t)(fmt_end - fmt_in + 1) < fmt_out_size; pop_back |
-| 0x7000540000 | 856 | 117 | 731 | 8 | 409 | 0 | 79 | regex_error was thrown in -fno-exceptions mode; Attempting to Free memory from a read-only DataAl... |
-| 0x7000580000 | 639 | 161 | 466 | 12 | 408 | 0 | 81 | hang in kick %u; .$(EXT_TEX) |
-| 0x70005c0000 | 717 | 142 | 574 | 1 | 440 | 0 | 88 | Method_Broadcaster; Method_RecurseGroup |
-| 0x7000600000 | 780 | 307 | 467 | 6 | 429 | 0 | 207 | no FluxAttributeConversion for type %s; function or expression needs too many registers |
-| 0x7000640000 | 700 | 203 | 495 | 2 | 505 | 0 | 146 | attempt to use a closed file; calendar_date |
-| 0x7000680000 | 617 | 41 | 567 | 9 | 569 | 0 | 15 | ERROR! Invalid position for player in GeneratePlayer!; FRONTEND\CreatePlayer\CreatePlayerAnimDefn... |
-| 0x70006c0000 | 1070 | 96 | 974 | 0 | 630 | 0 | 67 | who is a picher. Resetting all matchups to 0's; $(PLATFORM)/PRESENTATION/PresAudio_RF.paf |
-| 0x7000700000 | 465 | 51 | 414 | 0 | 430 | 0 | 22 | Notification System; Error: Unable to remove player when trying to promote him to CP. |
-| 0x7000740000 | 746 | 56 | 685 | 5 | 698 | 0 | 11 | Looping over all teams to find a player; FEMALE_ROSTERS game option is enabled |
-| 0x7000780000 | 642 | 60 | 534 | 48 | 570 | 0 | 31 | ERROR: Unable to place player on waivers! team=%s player=%s %s; Trying to set uniform color on a... |
-| 0x70007c0000 | 1012 | 95 | 917 | 0 | 870 | 0 | 33 | CURRENT_ROW_TEMPLATE_INSTANCE_NZ; UpdateContracts looping over %d players |
-| 0x7000800000 | 432 | 32 | 400 | 0 | 391 | 0 | 17 | CURRENT_INDEX_NZ; CURRENT_INDEX |
-| 0x7000840000 | 548 | 29 | 519 | 0 | 479 | 0 | 14 | basic_string; CURRENT_ROW |
-| 0x7000880000 | 1075 | 176 | 887 | 12 | 779 | 0 | 88 | option index out of range; .$(EXT_TEX) |
-| 0x70008c0000 | 806 | 234 | 572 | 0 | 406 | 0 | 176 | arena_player; roster_player_id |
-| 0x7000900000 | 1158 | 301 | 855 | 2 | 362 | 0 | 265 | mini_season; league_id |
-| 0x7000940000 | 603 | 161 | 441 | 1 | 212 | 0 | 150 | CRosterCache: data transform failed for %d; CRosterCache: Received roster player id %d |
-| 0x7000980000 | 1246 | 158 | 1088 | 0 | 344 | 0 | 135 | [CNetSessionManager] : Invalid COnline pointer encountered!; unhandled state |
+| 0x70004c0000 | 973 | 249 | 724 | 0 | 600 | 0 | 167 | Leave_Tutorial; PlayerCard_Old |
+| 0x7000500000 | 559 | 197 | 359 | 3 | 559 | 0 | 191 | (size_t)(fmt_end - fmt_in + 1) < fmt_out_size; pop_back |
+| 0x7000540000 | 856 | 134 | 714 | 8 | 856 | 0 | 79 | regex_error was thrown in -fno-exceptions mode; Attempting to Free memory from a read-only DataAl... |
+| 0x7000580000 | 639 | 182 | 445 | 12 | 639 | 0 | 81 | hang in kick %u; .$(EXT_TEX) |
+| 0x70005c0000 | 717 | 177 | 539 | 1 | 717 | 0 | 88 | Method_Broadcaster; Method_RecurseGroup |
+| 0x7000600000 | 780 | 341 | 433 | 6 | 780 | 0 | 207 | no FluxAttributeConversion for type %s; function or expression needs too many registers |
+| 0x7000640000 | 700 | 214 | 484 | 2 | 700 | 0 | 146 | attempt to use a closed file; calendar_date |
+| 0x7000680000 | 617 | 40 | 568 | 9 | 617 | 0 | 15 | ERROR! Invalid position for player in GeneratePlayer!; FRONTEND\CreatePlayer\CreatePlayerAnimDefn... |
+| 0x70006c0000 | 1070 | 103 | 967 | 0 | 1070 | 0 | 67 | who is a picher. Resetting all matchups to 0's; $(PLATFORM)/PRESENTATION/PresAudio_RF.paf |
+| 0x7000700000 | 465 | 45 | 420 | 0 | 465 | 0 | 22 | Notification System; Error: Unable to remove player when trying to promote him to CP. |
+| 0x7000740000 | 746 | 54 | 687 | 5 | 746 | 0 | 11 | Looping over all teams to find a player; FEMALE_ROSTERS game option is enabled |
+| 0x7000780000 | 642 | 60 | 534 | 48 | 642 | 0 | 31 | ERROR: Unable to place player on waivers! team=%s player=%s %s; Trying to set uniform color on a... |
+| 0x70007c0000 | 1012 | 106 | 906 | 0 | 1012 | 0 | 33 | CURRENT_ROW_TEMPLATE_INSTANCE_NZ; UpdateContracts looping over %d players |
+| 0x7000800000 | 432 | 37 | 395 | 0 | 432 | 0 | 17 | CURRENT_INDEX_NZ; CURRENT_INDEX |
+| 0x7000840000 | 548 | 35 | 513 | 0 | 548 | 0 | 14 | basic_string; CURRENT_ROW |
+| 0x7000880000 | 1075 | 194 | 869 | 12 | 1075 | 0 | 88 | option index out of range; .$(EXT_TEX) |
+| 0x70008c0000 | 806 | 236 | 570 | 0 | 806 | 0 | 176 | arena_player; roster_player_id |
+| 0x7000900000 | 1158 | 395 | 761 | 2 | 1112 | 0 | 265 | mini_season; league_id |
+| 0x7000940000 | 603 | 187 | 415 | 1 | 449 | 0 | 150 | CRosterCache: data transform failed for %d; CRosterCache: Received roster player id %d |
+| 0x7000980000 | 1246 | 175 | 1071 | 0 | 707 | 0 | 135 | [CNetSessionManager] : Invalid COnline pointer encountered!; unhandled state |
 | 0x70009c0000 | 817 | 276 | 541 | 0 | 414 | 0 | 205 | unhandled state; [CPluginChallenge] State changed to %s |
 | 0x7000a00000 | 513 | 127 | 376 | 10 | 342 | 0 | 104 | store_session_id; universal_profile |
 | 0x7000a40000 | 567 | 186 | 381 | 0 | 393 | 0 | 93 | arena_submode; rarity_id |

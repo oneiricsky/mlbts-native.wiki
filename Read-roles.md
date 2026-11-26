@@ -6,13 +6,15 @@ These roles are unverified. They were written by a model reading each function's
 
 | Page | Functions | Range |
 |---|---|---|
-| [Read A](Read-A-1) | 8,924 | 0x7000000350 to 0x70005ff7a0 |
-| [Read A part 2](Read-A-2) | 3500 | 0x700028c7c8 to 0x70004b9c1c |
-| [Read A part 3](Read-A-3) | 1924 | 0x70004b9c74 to 0x70005ff7a0 |
-| [Read B](Read-B-1) | 11,225 | 0x70006003a0 to 0x7000bffff0 |
-| [Read B part 2](Read-B-2) | 3500 | 0x70007a7374 to 0x700092e440 |
-| [Read B part 3](Read-B-3) | 3500 | 0x700092e45c to 0x7000b93170 |
-| [Read B part 4](Read-B-4) | 725 | 0x7000b9330c to 0x7000bffff0 |
+| [Read A](Read-A-1) | 12,837 | 0x7000000350 to 0x70005ff7a0 |
+| [Read A part 2](Read-A-2) | 3500 | 0x70001a45f0 to 0x70003896b4 |
+| [Read A part 3](Read-A-3) | 3500 | 0x7000389808 to 0x7000535e20 |
+| [Read A part 4](Read-A-4) | 2337 | 0x7000535ed0 to 0x70005ff7a0 |
+| [Read B](Read-B-1) | 14,712 | 0x70006003a0 to 0x7000bffff0 |
+| [Read B part 2](Read-B-2) | 3500 | 0x700072be9c to 0x700087f77c |
+| [Read B part 3](Read-B-3) | 3500 | 0x700087f88c to 0x700099a308 |
+| [Read B part 4](Read-B-4) | 3500 | 0x700099a320 to 0x7000b93bac |
+| [Read B part 5](Read-B-5) | 712 | 0x7000b94f94 to 0x7000bffff0 |
 | [Read C](Read-C-1) | 6,057 | 0x7000c00254 to 0x7000ffa368 |
 | [Read C part 2](Read-C-2) | 2557 | 0x7000dec550 to 0x7000ffa368 |
 | [Read D](Read-D-1) | 7,834 | 0x7001009210 to 0x70013ffd20 |

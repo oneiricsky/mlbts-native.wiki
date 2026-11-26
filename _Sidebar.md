@@ -56,4 +56,5 @@ Findings
 Reference
 - [History and open questions](History-and-open-questions)
 - [Tools and the code map](Tools-and-the-code-map)
+- [Reading every function body](Reading-every-function-body)
 - [Start here](Start-here)

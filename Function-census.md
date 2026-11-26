@@ -47,13 +47,13 @@ Every recompiled function belongs to exactly one 256 KB window of its module. Th
 | 0x7000840000 | 548 | 35 | 513 | 0 | 548 | 0 | 14 | basic_string; CURRENT_ROW |
 | 0x7000880000 | 1075 | 194 | 869 | 12 | 1075 | 0 | 88 | option index out of range; .$(EXT_TEX) |
 | 0x70008c0000 | 806 | 236 | 570 | 0 | 806 | 0 | 176 | arena_player; roster_player_id |
-| 0x7000900000 | 1158 | 395 | 761 | 2 | 1112 | 0 | 265 | mini_season; league_id |
-| 0x7000940000 | 603 | 187 | 415 | 1 | 449 | 0 | 150 | CRosterCache: data transform failed for %d; CRosterCache: Received roster player id %d |
-| 0x7000980000 | 1246 | 175 | 1071 | 0 | 707 | 0 | 135 | [CNetSessionManager] : Invalid COnline pointer encountered!; unhandled state |
-| 0x70009c0000 | 817 | 276 | 541 | 0 | 414 | 0 | 205 | unhandled state; [CPluginChallenge] State changed to %s |
-| 0x7000a00000 | 513 | 127 | 376 | 10 | 342 | 0 | 104 | store_session_id; universal_profile |
-| 0x7000a40000 | 567 | 186 | 381 | 0 | 393 | 0 | 93 | arena_submode; rarity_id |
-| 0x7000a80000 | 1360 | 372 | 986 | 2 | 567 | 0 | 257 | Focus FAILED to Change to '%s'; UNIVERSAL_PROFILE |
+| 0x7000900000 | 1158 | 404 | 752 | 2 | 1158 | 0 | 265 | mini_season; league_id |
+| 0x7000940000 | 603 | 204 | 398 | 1 | 603 | 0 | 150 | CRosterCache: data transform failed for %d; CRosterCache: Received roster player id %d |
+| 0x7000980000 | 1246 | 176 | 1070 | 0 | 1246 | 0 | 135 | [CNetSessionManager] : Invalid COnline pointer encountered!; unhandled state |
+| 0x70009c0000 | 817 | 285 | 532 | 0 | 817 | 0 | 205 | unhandled state; [CPluginChallenge] State changed to %s |
+| 0x7000a00000 | 513 | 129 | 374 | 10 | 513 | 0 | 104 | store_session_id; universal_profile |
+| 0x7000a40000 | 567 | 187 | 380 | 0 | 567 | 0 | 93 | arena_submode; rarity_id |
+| 0x7000a80000 | 1360 | 424 | 934 | 2 | 1280 | 0 | 257 | Focus FAILED to Change to '%s'; UNIVERSAL_PROFILE |
 | 0x7000ac0000 | 1540 | 315 | 1217 | 8 | 375 | 0 | 286 | league_id; CURRENT_PLAYER |
 | 0x7000b00000 | 1371 | 440 | 929 | 2 | 291 | 0 | 354 | squad_type; DD_LINEUP_DATA |
 | 0x7000b40000 | 1478 | 385 | 1081 | 12 | 355 | 0 | 333 | DATA_CC_CURRENT; collection_id |

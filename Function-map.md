@@ -8,7 +8,7 @@ A function's name *is* its address: `f_70012c54ec` is `main + 0x12c54ec`. Addres
 
 | Module | Functions | C | I | H | Read | Named | Strings | In a vtable |
 |---|---|---|---|---|---|---|---|---|
-| main | 94,991 | 18,628 | 76,030 | 333 | 54,708 | 7,626 | 12,803 | 33,403 |
+| main | 94,991 | 18,719 | 75,939 | 333 | 56,908 | 7,626 | 12,803 | 33,403 |
 | sdk | 40,069 | 25,656 | 8,691 | 5,722 | 0 | 26,777 | 2,015 | 5,424 |
 
 | Tag | Meaning |
@@ -30,7 +30,7 @@ A function's name *is* its address: `f_70012c54ec` is `main + 0x12c54ec`. Addres
 
 An import thunk is nine lines of generated C that load a pointer from the import table and jump through it. Its row names the function it reaches, so the 724 thunks of `main` and the 7,961 of `sdk` are named exactly.
 
-Every function with no string, symbol or shape was then read from its own code: the generated C was normalised to its meaningful operations and read in batches (54,708 functions). Those rows are on [Read roles](Read-roles); their tag says which evidence stands behind the role: C a string, symbol or import, I the shape of the code or the call graph, H the neighbours. The audit on that page says how often they were right.
+Every function with no string, symbol or shape was then read from its own code: the generated C was normalised to its meaningful operations and read in batches (56,908 functions). Those rows are on [Read roles](Read-roles); their tag says which evidence stands behind the role: C a string, symbol or import, I the shape of the code or the call graph, H the neighbours. The audit on that page says how often they were right.
 
 Those roles also label the per-class field index on [Class fields](Class-fields): every field of a class, with the functions that read and write it, in plain words.
 

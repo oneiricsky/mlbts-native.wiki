@@ -23,7 +23,7 @@ Throughout the wiki, functions are tagged with the following letters to indicate
 
 ## How complete the map is
 
-![Function map coverage](completeness-77157b80.svg)
+![Function map coverage](completeness-6979821d.svg)
 
 <br>
 

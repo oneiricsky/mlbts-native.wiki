@@ -134,18 +134,18 @@ callees; [H] guess.
 
 | Ring | States (exact strings) | Role | Tag |
 |---|---|---|---|
-| `0x70002d6b30` | WATCH PLAY TURN, WATCH PLAY STAND->STAND, WATCH PLAY CROUCH->STAND, WATCH PLAY HIPS->STAND, WATCH PLAY KNEES->STAND, WATCH PLAY DUCK, WATCH PLAY DUCK IDLE, WATCH PLAY DUCK TO STAND, WATCH PLAY AVOID, WATCH PLAY TO KNEES, WATCH PLAY KNEES IDLE, WATCH PLAY IDLE | 12 states; named only by its state strings, no per-function role claimed | [C] |
-| `0x70002d0a40` | SAFE TURN, SAFE CALL, SAFE STAND, OUT TURN, OUT CALL, OUT STAND, POST SAFE IDLE, POST OUT IDLE, BREAKDOWN, WATCH PLAY CROUCH->STAND | 60 callees; named only by its state strings | [C] |
-| `0x70002d3370` | WATCH PLAY IDLE, BREAKDOWN | named only by its state strings | [C] |
-| `0x70002d58c0` | WATCH PLAY STAND, RETURN TO POS IDLE, RETURN TO POS TURN | named only by its state strings | [C] |
-| `0x70002dca50` | RETURN TO POS FACE HOME, RETURN TO POS, RETURN TO POS EOI, RETURN TO POS IDLE | named only by its state strings | [C] |
-| `0x70002cfa40` | PICKOFF DUCK, PICKOFF TURN, PICKOFF PRE_TURN_IDLE, PICKOFF DUCK IDLE, PICKOFF CROUCH IDLE, PICKOFF KNEES IDLE, PICKOFF IDLE | named only by its state strings | [C] |
+| `0x70002d6b30` | `WATCH` PLAY TURN, `WATCH` PLAY `STAND`->`STAND`, `WATCH` PLAY `CROUCH`->`STAND`, `WATCH` PLAY HIPS->`STAND`, `WATCH` PLAY `KNEES`->`STAND`, `WATCH` PLAY DUCK, `WATCH` PLAY DUCK IDLE, `WATCH` PLAY DUCK TO `STAND`, `WATCH` PLAY `AVOID`, `WATCH` PLAY TO `KNEES`, `WATCH` PLAY `KNEES` IDLE, `WATCH` PLAY IDLE | 12 states; named only by its state strings, no per-function role claimed | [C] |
+| `0x70002d0a40` | SAFE TURN, SAFE CALL, SAFE `STAND`, OUT TURN, OUT CALL, OUT `STAND`, POST SAFE IDLE, POST OUT IDLE, `BREAKDOWN`, `WATCH` PLAY `CROUCH`->`STAND` | 60 callees; named only by its state strings | [C] |
+| `0x70002d3370` | `WATCH` PLAY IDLE, `BREAKDOWN` | named only by its state strings | [C] |
+| `0x70002d58c0` | `WATCH` PLAY `STAND`, `RETURN` TO POS IDLE, `RETURN` TO POS TURN | named only by its state strings | [C] |
+| `0x70002dca50` | `RETURN` TO POS FACE HOME, `RETURN` TO POS, `RETURN` TO POS EOI, `RETURN` TO POS IDLE | named only by its state strings | [C] |
+| `0x70002cfa40` | `PICKOFF` DUCK, `PICKOFF` TURN, `PICKOFF` PRE_TURN_IDLE, `PICKOFF` DUCK IDLE, `PICKOFF` `CROUCH` IDLE, `PICKOFF` `KNEES` IDLE, `PICKOFF` IDLE | named only by its state strings | [C] |
 | `0x70002ce7b0` | PRE FAIR IDLE, FAIR CALL, POST FAIR IDLE, PRE FOUL IDLE, FOUL CALL, POST FOUL IDLE | named only by its state strings | [C] |
-| `0x70002cf420` | PRE HOMERUN IDLE, HOMERUN CALL, HOMERUN TURN, HOMERUN STAND, HOMERUN IDLE | named only by its state strings | [C] |
-| `0x70002cde88` | APPEAL SWING, APPEAL NO SWING, POST APPEAL SWING IDLE, POST APPEAL NO SWING IDLE | named only by its state strings | [C] |
-| `0x70002db718` | SAFE CALL, SAFE CALL CLOSE, OUT CALL, OUT CALL CLOSE, NO CALL, MAKE CALL IDLE | named only by its state strings | [C] |
-| `0x70002ddd00` | WARMUP, CLEAN PLATE, PRE_SET, WALKUP | named only by its state strings | [C] |
-| `0x70002d9cc4` | BALL STAND, BALL IDLE | named only by its state strings | [C] |
+| `0x70002cf420` | PRE `HOMERUN` IDLE, `HOMERUN` CALL, `HOMERUN` TURN, `HOMERUN` `STAND`, `HOMERUN` IDLE | named only by its state strings | [C] |
+| `0x70002cde88` | `APPEAL` `SWING`, `APPEAL` NO `SWING`, POST `APPEAL` `SWING` IDLE, POST `APPEAL` NO `SWING` IDLE | named only by its state strings | [C] |
+| `0x70002db718` | SAFE CALL, SAFE CALL `CLOSE`, OUT CALL, OUT CALL `CLOSE`, NO CALL, MAKE CALL IDLE | named only by its state strings | [C] |
+| `0x70002ddd00` | `WARMUP`, `CLEAN` `PLATE`, PRE_SET, `WALKUP` | named only by its state strings | [C] |
+| `0x70002d9cc4` | BALL `STAND`, BALL IDLE | named only by its state strings | [C] |
 
 ## 3. Functions mapped here
 
@@ -237,4 +237,4 @@ callees; [H] guess.
 | Shared leaf | `0x700033a5f0` has 105 callers and **zero** callees, so it looks like a shared leaf (timer or random), not verified | [H] |
 | Version and evidence | Everything here is 1.0.20: no row was checked against 1.0.15 (`tools/addrmap.py` was not run), and no game run or runtime trace was used, so every role above rests on static evidence only | [C] version, [I] roles |
 
-<!-- `table_check.py` reads raw text, so the two strings the original wrapped across lines also leave the fragments it sees: "\`, \`" (from "RUNNER COMMAND SET TO FOUL / BALL!!!!") and "), 0x7000377230 (" (from the "Canned catch" caller list). Both are artifacts, not game strings; every real string above is quoted in full on one line. -->
+<!-- `table_check.py` reads raw text, so the two strings the original wrapped across lines also leave the fragments it sees: "`, `" (from "RUNNER COMMAND SET TO FOUL / BALL!!!!") and "), 0x7000377230 (" (from the "Canned catch" caller list). Both are artifacts, not game strings; every real string above is quoted in full on one line. -->

@@ -54,12 +54,12 @@ This page covers the front end / Road To The Show range of the 1.0.20 `main` ima
 | `0x7000423680` | validates goal definitions | Checks each definition and warns on the bad ones: 11 warnings | e.g. `"WARNING!!! Invalid Goal ID of %d, expected ID %d.\n"`, `"WARNING!!! Invalid goal Duration for Goal ID %d.\n"`; 2193 lines | C |
 | `0x700041c3a8` | completes a goal and emits a calendar event | Builds the date string, then emits `"RTTSGoalCompletion"` with the duration and the success/cancellation flags | builds `"%d-%d-%d"` with `"calendar_date"`, fields `"evaluation_duration"`, `"is_success"`, `"is_cancellation"`, event `"RTTSGoalCompletion"` | C |
 | `0x700041eb7c` | adds a selectable goal slot | Warns when a goal is added with a slot count it cannot use | `"WARNING!!! Goal ID: %d trying to be added with %d selectable Goa..."` | C |
-| `0x70004254b0` | loads GameQuests.xml | Stores the path and reads the quest records, including their reward tiers | `"frontend//rtts//GameQuests.xml"`, `"reward tier: %d, reward type: %s, attribute: %s..."` | C |
-| `0x7000460070` | loads TrainingFocus.xml | Reads the training-focus table; 2441 lines, one caller | `"frontend//rtts//TrainingFocus.xml"` | C |
+| `0x70004254b0` | loads `GameQuests.xml` | Stores the path and reads the quest records, including their reward tiers | `"frontend//rtts//GameQuests.xml"`, `"reward tier: %d, reward type: %s, attribute: %s..."` | C |
+| `0x7000460070` | loads `TrainingFocus.xml` | Reads the training-focus table; 2441 lines, one caller | `"frontend//rtts//TrainingFocus.xml"` | C |
 | `0x7000463250` | builds the offered training-focus list | Fills the fields of the offer event and emits it | `"num_focuses"`, `"calendar_date"`, `"years_played"`, event `"RTTSTrainingFocusesOffered"` | C |
 | `0x7000464ed0` | applies the chosen training focus | Records the choice under the season and pitcher-role fields, then emits the selected event | `"choice_category"`, `"calendar_date"`, `"regular_season"`, `"part_season"`, `"pitcher_role"`, event `"RTTSTrainingFocusSelected"` | C |
 | `0x7000462570` | detects a training attribute cap | Emits the cap-met event when the attribute has reached its limit; 3 callers | `"attribute"`, `"years_played"`, event `"RTTSTrainingFocusAttrCAPMet"` | C |
-| `0x700044ef90` | D_GOALS_DATA block | The goal save/load record set, keyed by its block name; the save-side counterpart of the Goals.xml load | 7056 lines keyed by `"D_GOALS_DATA"` | C |
+| `0x700044ef90` | D_GOALS_DATA block | The goal save/load record set, keyed by its block name; the save-side counterpart of the `Goals.xml` load | 7056 lines keyed by `"D_GOALS_DATA"` | C |
 
 ## Hub up-grade grid
 

@@ -215,7 +215,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70014277d0` | if speed +`0x30` >0 does virtual call and `f_7001442e18` | I |
 | `0x7001427960` | tests +`0x9c`==6 then runs 668-op reaction logic | I |
 | `0x7001428510` | virtual dispatch then tests field +`0x9c`==6 | I |
-| `0x70014285d8` | clamps with FP MAXNM then resolves reaction idle | I |
+| `0x70014285d8` | clamps with FP `MAXNM` then resolves reaction idle | I |
 | `0x700142875c` | virtual dispatch, +`0x9c`==6, calls `f_7001469620` | I |
 | `0x70014288d0` | aim/blend update: `f_700144b3c0` then radial `f_7001456040` | I |
 | `0x7001428d24` | rebuilds animation set and frees old entries | I |
@@ -2746,10 +2746,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001539cc0` | variadic prologue spilling `x3`-`x7` and V0-V7 to stack | I |
 | `0x700153a140` | tests the string flag and uppercases one character with toupper | C |
 | `0x700153a190` | unpacks string pointer and length, tail-calls `f_700153a1b0` | I |
-| `0x700153a1b0` | scans string bytes against ASCII constants `0x41`,`0x4e`,`0x61`,`0x75` | I |
+| `0x700153a1b0` | scans string bytes against `ASCII` constants `0x41`,`0x4e`,`0x61`,`0x75` | I |
 | `0x700153a260` | constructs a string copy of `x0`, allocating via `f_70008e1574` | I |
 | `0x700153a5a0` | compares a string with the field at `x1`+`0xbac` via memcmp | I |
-| `0x700153aa40` | branches on provider name via `f_700153a850` (XBLWEB), copies string | C |
+| `0x700153aa40` | branches on provider name via `f_700153a850` (`XBLWEB`), copies string | C |
 | `0x700153b110` | returns the this pointer plus `0x4fc` | I |
 | `0x700153b120` | grows a container from its +0x0/+0x8 pair via `f_700097e8f0` | I |
 | `0x700153b1a4` | constructs members: installs vtable, calls `f_7001537c84` and `f_700153b5f0` | I |
@@ -2924,11 +2924,11 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700154c990` | releases an ASN.1 item via `f_7001550030` and clears +0x8 | I |
 | `0x700154ca20` | compares two ASN.1 items by type then content | I |
 | `0x700154ca90` | duplicates then frees an ASN.1 item | I |
-| `0x700154cb80` | walks a SEQUENCE (type `0x10`) via `f_700154cd10` | I |
+| `0x700154cb80` | walks a `SEQUENCE` (type `0x10`) via `f_700154cd10` | I |
 | `0x700154cdf0` | encodes the item at +0x8 and rewrites +0x0, returns 1 | I |
 | `0x700154d6f0` | writes `x1` as 8 big-endian bytes then calls `f_700154a9e0` | I |
 | `0x700154d780` | reads an ASN.1 value with `f_700154d3e0` using type 2 | I |
-| `0x700154da10` | checks ASN.1 type 0xa (ENUMERATED) and size 8 | I |
+| `0x700154da10` | checks ASN.1 type 0xa (`ENUMERATED`) and size 8 | I |
 | `0x700154dd50` | writes an integer as big-endian bytes via `f_700154a9e0` | I |
 | `0x700154df80` | copies an ASN.1 string payload (type +0, data +`0x10`) | I |
 | `0x700154e3e0` | tests the `x1` sign bit and compares +0x0 with `x1`>>3 | I |
@@ -2999,7 +2999,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700155f9a0` | converts number via `f_700164c100`, compares with `f_70015566a0` | I |
 | `0x700155fbc0` | tests `x1` against `0x100000001`, calls `f_700155fc90` | I |
 | `0x700155fc90` | reads field +8, calls `f_7001555510` then `f_700164adf0` | I |
-| `0x7001560680` | tests whether byte `x0` is an ASCII digit 0-9 | I |
+| `0x7001560680` | tests whether byte `x0` is an `ASCII` digit 0-9 | I |
 | `0x70015606a0` | reads +`0x48`/+`0x4c` after `f_700156b6b0`, checks value `0x197` | I |
 | `0x7001562550` | frees pointers at +0/+8 then tail-calls `f_7001551fc0` | I |
 | `0x7001562b50` | allocates via `f_7001555870` and stores result at [`x19`] | I |

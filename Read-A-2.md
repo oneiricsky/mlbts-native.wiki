@@ -32,7 +32,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700016bd14` | calls `f_700176612c` on subobject at +`0x16f0` | I |
 | `0x700016bdc4` | computes address of `0x5a8`-stride record plus offset | I |
 | `0x700016bdd8` | resets fields of `0x5a8`-stride record with many stores | I |
-| `0x700016bdf0` | vtable slot 17: initialises the batter-hit prediction record at +`0x570` (FairCall/BallAttach/Picko... | C |
+| `0x700016bdf0` | vtable slot 17: initialises the batter-hit prediction record at +`0x570` (`FairCall`/`BallAttach`/... | C |
 | `0x700016c090` | advances counter +`0x18` then dispatches through `f_7000206020` | I |
 | `0x700016c0d0` | vtable slot 0: walks the pair of 64-bit pointers at +`0x18` while they differ (container iteration) | I |
 | `0x700016c178` | vtable slot 1: copies the +`0xa48` record into +0x4/+0xc and tail-dispatches the callback stored at... | I |
@@ -42,7 +42,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700016c260` | vtable slot 2: installs the +`0x720` vtable and registers the +`0x18` object through `f_700055b040` | I |
 | `0x700016c298` | destructor resetting vtable from +`0x840` and freeing | I |
 | `0x700016c2ec` | grows buffer, allocates and memmoves existing elements | I |
-| `0x700016c460` | `std::vector` helper: throws length_error for the vector at +`0x4c0`, then tail `f_700016c474` | C |
+| `0x700016c460` | `std::vector` helper: throws length_error for the `vector` at +`0x4c0`, then tail `f_700016c474` | C |
 | `0x700016c474` | builds two-int key and calls `f_70013eda54` | I |
 | `0x700016c538` | resolves object at +`0x190` then calls `f_700166ed40` | I |
 | `0x700016c7c4` | computes zeroed vectors then calls `f_70013f0260` | I |
@@ -89,8 +89,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000172440` | queries action ids `0xc361` and `0xc378` via `f_700143bf44` | I |
 | `0x7000172480` | resolves node via flag bit then calls `f_7001385abc` | I |
 | `0x70001724e8` | resolves node then reads 16-bit id for dispatch | I |
-| `0x7000172590` | builds the "Working Ring" fielder ring and runs the "Moving avoid" case (memset plus `f_7001434290`... | C |
-| `0x70001731c8` | large runner-animation dispatcher for the run-to-stand transition (1544 elided ops, 1710 lines) | C |
+| `0x7000172590` | builds the "`Working Ring`" fielder ring and runs the "`Moving avoid`" case (memset plus `f_700143`... | C |
+| `0x70001731c8` | large runner-animation dispatcher for the `run-to-stand` transition (1544 elided ops, 1710 lines) | C |
 | `0x7000174ad0` | tests state +`0xbc` equals `0x1f` | I |
 | `0x7000174b30` | tests flag and type value +0xc against zero | I |
 | `0x7000174b98` | tests type value +0xc equals 7 | I |
@@ -101,9 +101,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000174ef4` | calls `f_70001b0b68` and `f_70000bebe4` after `f_70000c2edc` | I |
 | `0x7000175090` | handles +`0x148` record, calls `f_700143de88` | I |
 | `0x700017535c` | checks guard then calls `f_7000185d6c` for +`0x700` object | I |
-| `0x70001754dc` | handles the "canceled catch ring" state and the "Avoid OF collision" path (memset plus `f_7001386424`) | C |
+| `0x70001754dc` | handles the "`canceled catch ring`" state and the "`Avoid OF collision`" path (memset plus f_7001... | C |
 | `0x70001759fc` | compares nodes at +`0x40` then calls `f_700146ffa0` | I |
-| `0x7000175b0c` | builds the "Loco Ring" locomotion ring (memset plus `f_70014258f0` and `f_700144cd84`) | C |
+| `0x7000175b0c` | builds the "`Loco Ring`" locomotion ring (memset plus `f_70014258f0` and `f_700144cd84`) | C |
 | `0x70001761a4` | large fielder animation driver over the +`0x148` character: looks up `f_700146ffa0`(`0x13`) and runs th... | I |
 | `0x7000177b7c` | large play-event routine calling `f_700135027c` | I |
 | `0x7000178950` | resolves node and calls `f_70001b1f50` with found target | I |
@@ -112,7 +112,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000178b28` | fielding check calling `f_700018310c`, returns low bit | I |
 | `0x7000178c40` | tests type value +0xc equals 7 | I |
 | `0x7000178c94` | tails `f_700143cbe0` with +`0x148` record and 1 | I |
-| `0x7000178ca0` | the "Working ring" ring solver over the +`0x148` character (memset plus `f_7001435b40`) | C |
+| `0x7000178ca0` | the "`Working ring`" ring solver over the +`0x148` character (memset plus `f_7001435b40`) | C |
 | `0x7000178f84` | runs action with four arguments through `f_7001470468` | I |
 | `0x7000179080` | huge routine updating via `f_70000b1f40` and `f_700135027c` | I |
 | `0x700017b4fc` | compares `f_70013f7b88` float result with 1.0 | I |
@@ -122,7 +122,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700017c278` | large routine computing vectors via `f_7001442e18` | I |
 | `0x700017c888` | checks state `0x1f` then byte +0xb in `0x2b`..`0x2d` | I |
 | `0x700017c94c` | looks up array at +`0x9e8` after flag test | I |
-| `0x700017c9d0` | runs the "Canned deflection" play and returns the deflection result (`f_70013fabb8`, `f_700017d330`) | C |
+| `0x700017c9d0` | runs the "`Canned deflection`" play and returns the deflection result (`f_70013fabb8`, `f_700017d330`) | C |
 | `0x700017d18c` | builds from list at +`0x128` and calls `f_7001869df4` | I |
 | `0x700017d330` | jump table dispatch on `x0`-4 in range 0..`0x64` | I |
 | `0x700017d364` | computes float difference from `f_70013f7b88` result | I |
@@ -164,7 +164,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000180e78` | walks +`0x358` container and returns 1 on match | I |
 | `0x7000180ed4` | computes ring vectors with sinf and cosf | I |
 | `0x7000180f90` | updates ring through `f_7000203b5c` and `f_70001b0c6c` | I |
-| `0x70001810cc` | computes the "Throw Ring" and "Catch Ring" rings for the fielder (`f_70013f8210`, `f_7001469d50`) | C |
+| `0x70001810cc` | computes the "`Throw Ring`" and "`Catch Ring`" rings for the fielder (`f_70013f8210`, `f_7001469d50`) | C |
 | `0x7000181640` | validates node +0x8 and +`0x10` then tests a value | I |
 | `0x70001816c0` | tests node kind 1 at +0x8 with nonzero +`0x10` | I |
 | `0x7000181730` | tests node kind 6 then computes via `f_7001469620` | I |
@@ -260,8 +260,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700018b08c` | tail-calls `f_700025a5d0` with `x1` = 1 (6 call sites) | I |
 | `0x700018b098` | ring visual update via `f_7001436c00` and `f_7001436de0` | H |
 | `0x700018b250` | forwards object +0x0 to `f_70001b0c6c`, reads +0x8 | I |
-| `0x700018b2b8` | plays the "Emotion pitcher back up" animation over the +`0x148` character | C |
-| `0x700018b518` | plays the "Emotion pitcher start to dugout" animation (reads the +`0x718` floats at +`0x3c` and +`0x44`) | C |
+| `0x700018b2b8` | plays the "`Emotion pitcher back up`" animation over the +`0x148` character | C |
+| `0x700018b518` | plays the "`Emotion pitcher start to dugout`" animation (reads the +`0x718` floats at +`0x3c` and +`0x44`) | C |
 | `0x700018b724` | true when +`0xbc` is `0x23`, byte +`0x10` clear | I |
 | `0x700018b778` | true when +`0xbc` is `0x29` and +0x0 is 2 | I |
 | `0x700018b7d0` | handle type 6 predicate with payload compare | I |
@@ -276,9 +276,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700018bca8` | virtual call through +`0x268` object, slot +`0x30` | I |
 | `0x700018bd00` | ring query reading object +`0x48`, then pose compare | H |
 | `0x700018c0e4` | bitmask switch on +`0x40` minus 5, calls `f_700021b290` | I |
-| `0x700018c160` | handles the "stopped moving loc" case of the "Working Ring" (memset plus `f_70014258f0`) | C |
+| `0x700018c160` | handles the "`stopped moving loc`" case of the "`Working Ring`" (memset plus `f_70014258f0`) | C |
 | `0x700018ca2c` | large per-action dispatch calling `f_700021b290`, `f_700021a568` | H |
-| `0x700018cee4` | the largest "Working ring" handler: full ring solve with 2183 elided ops in 2448 lines | C |
+| `0x700018cee4` | the largest "`Working ring`" handler: full ring solve with 2183 elided ops in 2448 lines | C |
 | `0x700018f374` | compares float +`0x1dc` with state float +`0x710` | I |
 | `0x700018f39c` | selects code `0x41` or `0x42` from a state compare | I |
 | `0x700018f510` | Working-ring variant that returns `0x41` or `0x42` from a state compare (`f_70003a6af0`, `f_7000329fb8`) | C |
@@ -296,7 +296,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70001948fc` | matches id +0xc 5 while global +`0x808` count is low | I |
 | `0x7000194974` | true when +`0xbc` is 0xb and +0x0 is `0x1f` | I |
 | `0x70001949d0` | large ring evaluator tail-calling `f_70013f7a80` | H |
-| `0x7000194b74` | the fielder working-ring state machine: handles the "idle" and "fake throw" states (1615 elided ops) | C |
+| `0x7000194b74` | the fielder `working`-ring state machine: handles the "`idle`" and "`fake throw`" states (1615 el... | C |
 | `0x7000196720` | predicate: checks the +`0x9c` field of the +`0x60` virtual of `f_70013f7a80`'s result | I |
 | `0x7000196758` | copies a buffer with memcpy between `f_70005e8834` calls | C |
 | `0x70001967f0` | ring geometry from `f_700175db14`, `f_700175db30`, `f_700175db50` | H |
@@ -314,7 +314,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700019774c` | resolves id `0xc375` then calls `f_700144b270` | I |
 | `0x70001977a0` | type 1 handle with non-null payload predicate | I |
 | `0x7000197804` | wrapper reading +`0x268`, tail `f_7000197884` | I |
-| `0x7000197870` | `std::vector` length_error thrower for the vector at +`0x4c0`, then tail `f_7000197884` | C |
+| `0x7000197870` | `std::vector` length_error thrower for the `vector` at +`0x4c0`, then tail `f_7000197884` | C |
 | `0x7000197884` | grows a vector: allocates, memmoves, re-inits | C |
 | `0x70001979f8` | handles +`0xbc` `0x23` then writes pose fields +`0xe4`, +`0x74` | I |
 | `0x7000197b70` | vtable slot 20 override: fills the +`0x7c4` parameter block with floats (`0x3e19`..., `0x4040`... = 3.0) | I |
@@ -331,7 +331,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000198050` | zeroes +`0x10` and stores argument pair at +0x0 | I |
 | `0x7000198070` | stores the argument pair at +0x0 | I |
 | `0x7000198090` | thunk into `f_70002e235c` (Pitcher Prepitch) | C |
-| `0x70001980c0` | thunk into `f_700029c448` (SCREAM audio) | C |
+| `0x70001980c0` | thunk into `f_700029c448` (`SCREAM` audio) | C |
 | `0x70001980f0` | thunk into `f_700028ff1c` (Bullpen Catcher Receive) | C |
 | `0x7000198120` | thunk into `f_70002c3fb4` | I |
 | `0x7000198150` | thunk into `f_7000304604` (Runner reaction ring) | C |
@@ -355,8 +355,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000198bf0` | grows a `0x20`-byte-stride vector, tail `f_7000198d00` | C |
 | `0x7000198d00` | switches on element type 3 or 4 building ring pose | I |
 | `0x7000199060` | large ring build loop calling `f_7000198d00` | H |
-| `0x70001993c8` | builds the "working avoid ring" and handles the "Moving avoid" case (779 elided ops) | C |
-| `0x700019a094` | handles the "AVOID BREAKDOWN" and "POST AVOID IDLE" animation states | C |
+| `0x70001993c8` | builds the "`working avoid ring`" and handles the "`Moving avoid`" case (779 elided ops) | C |
+| `0x700019a094` | handles the "`AVOID BREAKDOWN`" and "`POST AVOID IDLE`" animation states | C |
 | `0x700019a410` | initialises three ring objects then tail `f_700019a530` | I |
 | `0x700019a530` | initialises the ring block at object +`0x8480` with memset | C |
 | `0x700019a8ac` | reads ring block +`0x8480` field +`0x30`, tails `f_7000198b70` | I |
@@ -389,16 +389,16 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700019d650` | ring allocate and init ending in `f_700019e9e0` | H |
 | `0x700019dd80` | rebuilds ring block +`0x8498`, stores span at +`0x30` | I |
 | `0x700019e480` | rebuilds ring block +`0x84b0`, stores span at +`0x18` | I |
-| `0x700019e9e0` | `std::vector` length_error thrower for the vector at +`0x4c0` (3 trap sites) | C |
+| `0x700019e9e0` | `std::vector` length_error thrower for the `vector` at +`0x4c0` (3 trap sites) | C |
 | `0x700019ea00` | reallocates ring vector storage then calls `f_700019e9e0` | C |
 | `0x700019eb60` | very large ring build, 1236 hidden operations | H |
 | `0x700019fec0` | ring interpolation pass calling `f_70001a0440` | H |
 | `0x70001a0440` | lerps three floats at +`0x14`, tail `f_70000001d0` | I |
-| `0x70001a06b8` | `std::vector` length_error thrower for the vector at +`0x4c0`, 4 callers, one trap site | C |
+| `0x70001a06b8` | `std::vector` length_error thrower for the `vector` at +`0x4c0`, 4 callers, one trap site | C |
 | `0x70001a06d0` | vtable slot 21 override: initialises the +`0x970` block then tail-calls `f_70000001d0` with `x2`+0x8 | I |
 | `0x70001a0890` | constructs object from three args, zeroes +`0x34` | I |
 | `0x70001a0930` | reads type-6 handle +`0x148` then huge 2321-op body | I |
-| `0x70001a0b00` | the big "Working" state fielder routine (2214 elided ops, 2419 lines) built on `f_7000184870`/f_700... | C |
+| `0x70001a0b00` | the big "`Working`" state fielder routine (2214 elided ops, 2419 lines) built on `f_7000184870`/f_7... | C |
 | `0x70001a2dbc` | range test above 3 selecting constant `0x18` | I |
 | `0x70001a2e20` | calls `f_700140f098` then tests +`0xbc` `0x11` | I |
 | `0x70001a2e90` | type 5 predicate then tail `f_70014661d0` | I |
@@ -446,9 +446,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70001aad30` | catch update setting `x0` = 4 and computing two bools | I |
 | `0x70001aaef0` | type 6 predicate then tail `f_700146a7f8` | I |
 | `0x70001aaf20` | 1118 hidden ops, reads pointer at +`0x20` | H |
-| `0x70001ab060` | the "rundown catch" handler with 21 indirect dispatch sites (1049 elided ops) | C |
+| `0x70001ab060` | the "`rundown catch`" handler with 21 indirect dispatch sites (1049 elided ops) | C |
 | `0x70001ac1a0` | reads third-argument handle +`0x148` then a 684-op body | H |
-| `0x70001ac268` | vtable slot 2 method that sets up a double play ("setup DP") on the working animation | C |
+| `0x70001ac268` | vtable slot 2 method that sets up a double play ("`setup DP`") on the `working` animation | C |
 | `0x70001ac770` | animation selector: maps the +`0xbc` state (9..`0x26`) through the +`0xb34` table into `f_70013f9ea8` calls | I |
 | `0x70001acd38` | matches id +0xc `0x61` guarded by global +`0x808` | I |
 | `0x70001acd98` | true when +`0xbc` is `0x17` and +0x0 is 0 | I |
@@ -457,7 +457,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70001ae260` | catch-ring setup: memsets data then calls `f_70013f912c` | C |
 | `0x70001ae9dc` | empty function, 5 lines: no operations (vtable `0x70021759f0` slot 0) | I |
 | `0x70001ae9e0` | offsets the first argument by +`0x9d8`, 16-byte leaf | I |
-| `0x70001ae9f0` | the DP bobble catch animation handler returning 1 (`f_70013fd260`, `f_700017df20`) | C |
+| `0x70001ae9f0` | the `DP bobble catch` animation handler returning 1 (`f_70013fd260`, `f_700017df20`) | C |
 | `0x70001aee70` | calls `f_70000a7770` then 50 hidden ops | I |
 | `0x70001aefc0` | deflection catch: 210 hidden ops, tail `f_70005b19d0` | H |
 | `0x70001af2b8` | vtable slot 2: null-checks the pair at +`0x18` and runs `f_70013576dc`/`f_7001350530` | I |
@@ -590,7 +590,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70001b4650` | builds a record and checks the `f_7000349ad8` lookup before finishing | I |
 | `0x70001b4a3c` | converts the event and stores a byte through the pointer at +`0x14` | I |
 | `0x70001b4e1c` | dispatches on the +`0x16` kind byte and tail-calls `f_7000574c40` | I |
-| `0x70001b50a0` | base-runner event handler: emits a `"BASE_NULL"` log line for the state at +`0x1e530` and advances th... | C |
+| `0x70001b50a0` | base-runner event handler: emits a "`BASE_NULL`" log line for the state at +`0x1e530` and advances... | C |
 | `0x70001b5410` | main ring per-frame update driving `f_70001b7760`, `f_70001b7ac4`, `f_70001b7d80`, `f_70001b7ec0` | I |
 | `0x70001b7370` | runs the +`0x1e520` sub-object through `f_70001b7ec0` | I |
 | `0x70001b74c8` | evaluates the +`0x1e000` sub-state and returns code 4 on one path | I |
@@ -600,7 +600,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70001b7d80` | reads the +`0x818` slot and updates through `f_7000329ec4` and `f_7000329cc4` | I |
 | `0x70001b7e80` | compares distances via `f_7000de8290` and returns 0 or 1 | I |
 | `0x70001b7ec0` | dispatches on the byte at `x2` into the ring sub-updaters | I |
-| `0x70001b811c` | tests the working throw ring bit at +`0x541` and returns the throw distance from `f_7000181788` | C |
+| `0x70001b811c` | tests the `working throw ring` bit at +`0x541` and returns the throw distance from `f_7000181788` | C |
 | `0x70001b8224` | runs the catch and hold update, choosing a value by float test | I |
 | `0x70001b8600` | reads the argument id at +0x4 and calls `f_70001b89a0` and `f_70001b8a40` | I |
 | `0x70001b89a0` | returns true when +`0xbc` is `0x1f` and the +`0x10` bit is set | I |
@@ -619,10 +619,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70001bb5b0` | takes the kind-6 +`0x148` record then tail-calls `f_7001469e84` | I |
 | `0x70001bb5e0` | chains `f_7001460f8c` then tail-calls `f_70014602f4` | I |
 | `0x70001bb610` | handles the +`0x148` record with kind 1, then further work | I |
-| `0x70001bb674` | resolves the working throw ring entry at +`0x6a8`+0x8 and calls `f_70001b202c`/`f_7001460f8c` | C |
+| `0x70001bb674` | resolves the `working throw ring` entry at +`0x6a8`+0x8 and calls `f_70001b202c`/`f_7001460f8c` | C |
 | `0x70001bb7c0` | computes an angle with atan2f when the +`0x4c0` state equals 1 | I |
 | `0x70001bb8b0` | checks +`0x310` in 9..10 then compares a 1.5f threshold | I |
-| `0x70001bb974` | large Working-state fielder driver (2123 lines, 1923 elided ops) built on `f_7000394930`/`f_700015a268` | C |
+| `0x70001bb974` | large `Working`-state fielder driver (2123 lines, 1923 elided ops) built on `f_7000394930`/`f_700015`... | C |
 | `0x70001bd824` | returns 1 when the +`0x1e000` state float test succeeds | I |
 | `0x70001bda4c` | reads the +`0x1e558` pointer and calls `f_70001b0c6c` when set | I |
 | `0x70001bdb00` | tests the +`0x148` record with kind 0 and non-null data | I |
@@ -659,7 +659,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70001c137c` | constructor: base, ring at +0x8, memset, then the +`0x3210` block | I |
 | `0x70001c143c` | destructor: frees +`0x35c0` and +`0x35f0` then tail-calls `f_70001b1b48` | I |
 | `0x70001c1490` | allocates `0x35f8` bytes then runs the constructor `f_70001c137c` | I |
-| `0x70001c1540` | handles the STEAL/HIT/BATTER-SWING candidate set for event `0x11e` (`f_70001c1d90`, `f_7000231000`) | C |
+| `0x70001c1540` | handles the `STEAL`/HIT/`BATTER`-`SWING` candidate set for event `0x11e` (`f_70001c1d90`, `f_7000231000`) | C |
 | `0x70001c1cb0` | destroys the +`0xa60` object then tail-calls `f_700023114c` | I |
 | `0x70001c1d3c` | calls the +`0xa60` object's +`0x10` virtual, reads the +`0x700` entry, then tail-calls `f_700023114c` | I |
 | `0x70001c1d90` | range-checks the id 6..`0x2d6` then switches via a +`0xf06` table | I |
@@ -832,7 +832,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70001d7e90` | tests +0x8==1 and walks object at +`0x10` | I |
 | `0x70001d7fe0` | tests +`0x148` type 5 then tails `f_70014661d0` | I |
 | `0x70001d8010` | tests +`0x148` type 5 then tails `f_7001466228` | I |
-| `0x70001d8038` | formats the runner-inheritance log line with the "for runner from %s" format, using `"BASE_NULL"` f... | C |
+| `0x70001d8038` | formats the runner-inheritance log line with the "`for runner from %s`" format, using "... | C |
 | `0x70001d80ec` | zeroes fields and calls `f_70005e6830` with mode 6 | I |
 | `0x70001d8534` | builds request record and calls `f_70001d80ec`, `f_70001c8500` | I |
 | `0x70001d8ab4` | creates UI elements `0x38`, `0x3e`, `0x2b7` via `f_70005e69d0` | I |
@@ -855,7 +855,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70001daff0` | shared runner-position update calling `f_70001d9c60` and `f_70001da16c` | I |
 | `0x70001db434` | calls `f_70001d967c` after `f_700055a810`, reading +0x0 | I |
 | `0x70001db5d4` | calls `f_70001da5cc` with a stack flag byte set to 1 | I |
-| `0x70001db600` | logs "Pitch History Initialized!", allocates the `0xfa8`-byte pitch-history object and stores it at... | C |
+| `0x70001db600` | logs "`Pitch History Initialized!`", allocates the `0xfa8`-byte pitch-history object and stores it... | C |
 | `0x70001db644` | frees the +`0xc70` object then calls `f_70001db6a4` | I |
 | `0x70001db6a4` | rebuilds the +`0x19f8` pitch-history block through `f_70005e69d0` | I |
 | `0x70001db950` | returns the pitch-history singleton pointer kept at global+`0xb68`; 206 callers | I |
@@ -863,7 +863,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70001db970` | clears the +`0x19f8` pitch-history block with memset and `f_70001dbcd0` | I |
 | `0x70001dbcd0` | memsets a `0x40002`-byte region then stores a pointer at +`0xfb` | I |
 | `0x70001dc0d4` | rebuilds the pitch history at +`0x19f8`, calling `f_70001dc520` for the empty case | C |
-| `0x70001dc520` | memsets the pitch list and writes the "no pitches thrown" notice, then tails to `f_70001ded70` | C |
+| `0x70001dc520` | memsets the pitch list and writes the "`no pitches thrown`" notice, then tails to `f_70001ded70` | C |
 | `0x70001dc820` | copies simulated plays into the game log, printing "Fast forward: %d plays copied from SimLog to... | C |
 | `0x70001dcce0` | SetPitchInfo: asserts the game state is valid, writes the pitch record and tails to `f_70001e2498` | C |
 | `0x70001dd438` | main at-bat resolution: the pickoff/prediction checks, logging "Runner was out on a pickoff, even... | C |
@@ -873,29 +873,29 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70001df150` | copies byte +`0x34` of the selected sim row out to `x4` | I |
 | `0x70001df238` | large sim-history event handler updating the +`0x1e9000` record | I |
 | `0x70001e0a2c` | reads the event type at +0xe and branches on `0x4f` | I |
-| `0x70001e0e90` | walks the SimLog/SimHistory stream applying each event, warning "Unhandled SimHistory event!" for... | C |
+| `0x70001e0e90` | walks the SimLog/SimHistory stream applying each event, warning "`Unhandled SimHistory event!`" f... | C |
 | `0x70001e1a84` | packs two fields into the u16 at +0x9 then tail-calls `f_70001f54d4` | I |
-| `0x70001e1ab8` | validates a substitution event, printing "Invalid sub attempted! Bad event sent" and "Repeated su... | C |
+| `0x70001e1ab8` | validates a substitution event, printing "Invalid sub attempted! Bad event sent" and "... | C |
 | `0x70001e1c24` | hashes the +0x8 value into bytes +0x0 and +0x3, tail-calls `f_70001f54d4` | I |
 | `0x70001e1ca8` | packs hash and 7-bit field into +0x1 and +0x9, tail `f_70001f54d4` | I |
 | `0x70001e1d40` | walks the +`0x900` list via four f_7001854xxx readers | I |
 | `0x70001e23d8` | clamps the dword at +0x0 or +0x4 chosen by `x1` to `0x1fff` | I |
 | `0x70001e23f8` | decodes flags packed in the 64-bit word at +`0x21` | I |
 | `0x70001e244c` | tests the +`0x1e9ac4` count and a second argument then indexes | I |
-| `0x70001e2498` | classifies swing timing ("Just Early", "Perfect", "Late") and fills the contact record for the pitch | C |
+| `0x70001e2498` | classifies swing timing ("`Just Early`", "`Perfect`", "`Late`") and fills the contact record for... | C |
 | `0x70001e3d88` | returns the pitch-history base +`0x925c` while +`0x19f8` is set | I |
 | `0x70001e3ddc` | builder reading the +`0x688` table via the f_70000axxxx helpers | I |
 | `0x70001e3f98` | returns an offset into the +`0x1e9ac4` block, 0 when +`0x19f8` is clear | I |
 | `0x70001e4018` | StartPlay: warns on a double start and begins the play from the +`0xef0` state and the +`0x19f8` flag | C |
-| `0x70001e4500` | resolves a batted ball into its play result and checks the scorer, warning "Verify: Flyball out w... | C |
+| `0x70001e4500` | resolves a batted ball into its play result and checks the scorer, warning "... | C |
 | `0x70001e64bc` | returns `x0`-1 for non-negative input, else the complement of `x0` | I |
 | `0x70001e64cc` | early-outs unless the flags at +0x8 and +`0x5b` are set | I |
-| `0x70001e6c3c` | runs the steal-attempt resolution and stops at the "Forced steal breakpoint" | C |
+| `0x70001e6c3c` | runs the steal-attempt resolution and stops at the "`Forced steal breakpoint`" | C |
 | `0x70001e73d4` | builds the at-bat record then tail-calls `f_70001ded70` | I |
 | `0x70001e7780` | dispatch gated on the +`0x19f8` byte that reads the +`0x1e9000`/+`0xac4` play record and tails to f_700... | I |
 | `0x70001e7b40` | large at-bat event handler calling `f_70002e2348` and `f_70000bb658` | I |
 | `0x70001e86e8` | walks play-record entries, calling `f_70002008b0` and `f_7000200a50` per entry | I |
-| `0x70001e8834` | builds the play-by-play sentence for an at-bat ("fouls off", "stole 3rd.", "was called out on str... | C |
+| `0x70001e8834` | builds the play-by-play sentence for an at-bat ("`fouls off`", "`stole 3rd.`", "... | C |
 | `0x70001ea600` | predicate comparing `x1` with 7, 1, 0 and `x0` with 3 | I |
 | `0x70001ea690` | formats text into a 128-byte buffer with vsnprintf | C |
 | `0x70001ea714` | stores 1 at +`0x1eb021` unless `x1` is nonzero | I |
@@ -932,19 +932,19 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70001f5790` | writes bytes at +0x0, +0x5, +0x8 then tail `f_70001f54d4` | I |
 | `0x70001f5820` | packs argument bits into +0x6 then tail-calls `f_70001f54d4` | I |
 | `0x70001f58b4` | clamps the index to 15 and loads a pointer from +`0xf68` | I |
-| `0x70001f58e0` | formats the game-log inning header "Inning %d:" and per-play text with "(Throw Hand: %d)." | C |
+| `0x70001f58e0` | formats the game-log inning header "`Inning %d:`" and per-play text with "`(Throw Hand: %d).`" | C |
 | `0x70001f7450` | bounds-checked pointer lookup in the array at +`0x228` | I |
 | `0x70001f7470` | returns 0: constant stub used by the franchise-options and unused-perk-list checks | I |
 | `0x70001f7478` | reads a counter at +`0x1e9b18` and returns count+1 | I |
 | `0x70001f7720` | forwards four arguments to `f_7000d1e798` and `f_7000d1e7b8` | I |
 | `0x70001f78c0` | large event transition calling `f_7000d1e798` and `f_70013f1050` | I |
-| `0x70001f7bd0` | 3209-line resumable state machine with a `pc` jump table via `rt_dispatch`; obfuscated literals "VEJN... | C |
+| `0x70001f7bd0` | 3209-line resumable state machine with a `pc` jump table via `rt_dispatch`; obfuscated literals "... | C |
 | `0x70001f94c0` | converts a signed 16-bit value to float and divides by 10000 | I |
 | `0x70001f94dc` | returns a 16-bit field plus a float-dependent offset | I |
 | `0x70001f9560` | clears a large block with memset and initialises lists | C |
 | `0x70001fb5b0` | memset then builds a text descriptor via `f_7000d1e798` | C |
 | `0x70001fbbd4` | event handler testing flags at +0x8, copying fields into `x1` | I |
-| `0x70001fbd80` | writes the pitch description into `x1`: pitch type ("fastball", "splitter") and location ("outside"... | C |
+| `0x70001fbd80` | writes the pitch description into `x1`: pitch type ("`fastball`", "`splitter`") and location ("... | C |
 | `0x70001fc09c` | indexes the pointer array at +`0xf90` by a byte at +`0xf08` | I |
 | `0x70001fc0c0` | walks `0x50`-byte entries at +`0x1e9984`, stores a count at +`0x24` | I |
 | `0x70001fc168` | pitch-info writer that validates the state through `f_70001fc654` (GetSectorInfo) and stores its re... | C |
@@ -987,9 +987,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70001fdbf0` | forwards `x1`/`x2` into `f_7000d1e798` and post-processes | I |
 | `0x70001fdd50` | looks up the object at +`0xda0` and calls `f_700181cac4` | I |
 | `0x70001fdeb0` | large scoring routine walking box-score entries via `f_700184abb4` | I |
-| `0x70001fe1e8` | maps a hit result code to its text ("Single", "Double", "Triple", "Home Run") into the caller's b... | C |
-| `0x70001fe3e4` | maps an out/walk result code to its text ("Groundout", "Popout", "Intentional Walk", "Walk") into... | C |
-| `0x70001fe6c0` | assembles the completed at-bat's result text ("Two-Run Home Run") and pushes it into the game log | C |
+| `0x70001fe1e8` | maps a hit result code to its text ("`Single`", "`Double`", "`Triple`", "`Home Run`") into the ca... | C |
+| `0x70001fe3e4` | maps an out/walk result code to its text ("`Groundout`", "`Popout`", "`Intentional Walk`", "... | C |
+| `0x70001fe6c0` | assembles the completed at-bat's result text ("`Two-Run Home Run`") and pushes it into the game log | C |
 | `0x70001fffc0` | formats into a 32-byte buffer with vsnprintf | C |
 
 </details>
@@ -1036,7 +1036,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000204bc0` | walks the list at +`0x230` building menu entries | I |
 | `0x7000204dd8` | guarded call to `f_700016f034` when +`0x18` and +`0x20` are set | I |
 | `0x7000204e50` | throw-cancel dispatcher logging the thrower and dispatching | C |
-| `0x70002052a0` | dispatches a throw cancel, logging "--- DISPATCHING throw cancel - thrower = %s, target = %s" | C |
+| `0x70002052a0` | dispatches a throw cancel, logging "--- `DISPATCHING` throw cancel - thrower = %s, target = %s" | C |
 | `0x7000205444` | returns the pointer at +`0x1730` of the global at +`0xa60` | I |
 | `0x7000205460` | builds a flag query from +`0x124`/+`0x126`, calls `f_7000569060` | I |
 | `0x700020557c` | resolves +`0xd8` then +`0x10` and calls `f_7000569060` | I |
@@ -1143,7 +1143,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700020b6a0` | true when `f_70001664f40` and `f_70001667c80` both succeed | I |
 | `0x700020b700` | tests bitmask `0x46` against the state at +`0x300` | I |
 | `0x700020b830` | checks +`0x20` then forwards `LD64[x1+0x128]` to `f_70000bfdf8` | I |
-| `0x700020b8f0` | resolves the "Loco Ring" locator and drives the `f_70013fd570` animation path; returns 1 | C |
+| `0x700020b8f0` | resolves the "`Loco Ring`" locator and drives the `f_70013fd570` animation path; returns 1 | C |
 | `0x700020bfb0` | flag test then calls `f_70000c1230` and `f_7000329cc4` | I |
 | `0x700020c130` | reads [`x0`+`0x10`]+`0x560` and calls `f_70002179d0` with `x0`=4 | I |
 | `0x700020c240` | reads byte flags +`0x41` and +`0x43` then returns 0 | I |
@@ -1369,7 +1369,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700021c64c` | destructor thunk of `0x7002176728`: adjusts this by -`0x320` and tail-calls `f_700021c518` | I |
 | `0x700021c654` | deleting destructor: `f_700021c518` then free | I |
 | `0x700021c678` | deleting destructor for shifted base: `f_700021c518` then free | I |
-| `0x700021c6a0` | loads the `"$(PLATFORM)/PRESENTATION/EmoSitchTree.sit"` situation tree into the name buffer at +0x7... | C |
+| `0x700021c6a0` | loads the "`$(PLATFORM)/PRESENTATION/EmoSitchTree.sit`" situation tree into the name buffer at +0... | C |
 | `0x700021c770` | vtable slot 8: rebuilds arrays with operator new[] and free | I |
 | `0x700021d470` | empty function, 5 lines: prologue and return only (slot 11 of the situation-tree table `0x7002176678`) | I |
 | `0x700021d474` | stores a mode at +`0x3ec` then calls `f_70018c4830` | I |
@@ -1559,7 +1559,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000220440` | queries two predicates, clears byte +`0x620`, calls `f_700021ffb4` | I |
 | `0x7000220480` | copies `0x170` bytes then resets sub-objects via `f_70000bd3a8` | I |
 | `0x70002204d8` | increments counter +`0x60c`, clears +`0x606`/+`0x604`, calls `f_700168856c` | I |
-| `0x7000220588` | fires the mound-visit notification, formatting the "Mound Visit: %d" line once the game-state che... | C |
+| `0x7000220588` | fires the mound-visit notification, formatting the "`Mound Visit: %d`" line once the game-state c... | C |
 | `0x7000220658` | forwards pointer at global+`0x428` to `f_7001671e50` | I |
 | `0x7000220668` | compares `x0` with 7 and calls `f_700183f6e4`/`f_700183eafc` | I |
 | `0x7000220898` | calls `f_700181a6bc` on this+`0x998`, null-checks +0x8, returns 0.5 | I |
@@ -1576,7 +1576,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000221d3c` | posts event `0xed` then calls `f_70002220d0` and `f_7000222640` | I |
 | `0x70002220d0` | copies fields from [`x1`+`0x60`] into +`0x6c`/+`0x74` | I |
 | `0x7000222640` | large per-frame update calling `f_7000223960` and `f_70003488ec` | I |
-| `0x70002233f8` | builds the base label with sprintf: "(PassThru %s)" for a live object, `"BASE_NULL"` when the slot... | C |
+| `0x70002233f8` | builds the base label with sprintf: "`(PassThru %s)`" for a live object, "`BASE_NULL`" when the s... | C |
 | `0x7000223574` | compares `x24` with 5 and calls the f_7000329xxx animation helpers | I |
 | `0x7000223960` | compares two 64-bit values and stores the bool at [`x19`] | I |
 | `0x7000224210` | tests bit +`0x10` and byte +0xb minus `0x2b` in range 2 | I |
@@ -1631,7 +1631,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700022c458` | clears the byte flag at +`0x11a3` | I |
 | `0x700022c464` | computes element address `x0` + index*`0x5b0` + `x9` | I |
 | `0x700022c478` | clears fields across the `0x5b0`-byte element of array at `x0` | I |
-| `0x700022c490` | registers the ball-event names ("BackPick", "BallHomerun", "PitchReleased", ...) and fills the +0... | C |
+| `0x700022c490` | registers the ball-event names ("`BackPick`", "`BallHomerun`", "`PitchReleased`", ...) and fills... | C |
 | `0x700022c98c` | looks up slot 3 via `f_700016c1f8` and stores object+`0x7f8` | I |
 | `0x700022c9c8` | memsets `0x528` bytes, writes id `0x2ed`, tails `f_700022cff0` | I |
 | `0x700022cce0` | guarded by `f_70000a8190`, copies a record, calls `f_70005e6820` | I |
@@ -1715,12 +1715,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000231cc0` | releases container at +`0x4b9c8` via `f_700023f29c`/`f_700023f248` | I |
 | `0x7000231d60` | checks byte +`0x230`, loads tutorial XML, compares string +`0xc80` | I |
 | `0x7000231e88` | posts events `0x45` and `0x82` via `f_70005e6830` while building state | I |
-| `0x7000232530` | loads the in-game tutorial XML and builds the OnRamp tutorial pages (header, body, footer, button... | C |
+| `0x7000232530` | loads the in-game tutorial XML and builds the OnRamp tutorial pages (`header`, `body`, `footer`,... | C |
 | `0x7000235350` | predicate returning 0 when `f_70000a7f40` is set, else 1 | I |
 | `0x70002353bc` | if byte +`0x230` set, runs `f_70002353e8` and clears it | I |
 | `0x70002353e8` | removes events `0x45`/`0x82`/`0x2df` via `f_70005e69d0` | I |
 | `0x7000235924` | builds a text record from +`0x234` using strlen/strcpy and `f_70002803f0` | I |
-| `0x7000235eb8` | composes the tutorial text that replaces the swing text model ("^replace^", "REPLACESWINGTEXT", R... | C |
+| `0x7000235eb8` | composes the tutorial text that replaces the swing text model ("`^replace^`", "`REPLACESWINGTEXT`... | C |
 | `0x7000236640` | null-guards [`x0`] then calls `f_7001843da0` and tails `f_700183bb44` | I |
 | `0x7000236690` | string builder: concatenates and searches with strcat/strstr | C |
 | `0x70002368f0` | string builder: strcat/strstr/strcpy on a `0x208`-byte buffer | C |
@@ -1783,10 +1783,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002397ac` | returns float field +`0x240`, default 0.0f | I |
 | `0x70002397cc` | large switch on tutorial id +`0x234`, returns `0x39` | I |
 | `0x70002398ac` | large switch on `x0`-`0x45` over tutorial/task codes, calling the f_70000b45xx helpers and producing... | I |
-| `0x700023b0d0` | tutorial setup reading byte +`0x680` and loading OnRamp.xml | C |
+| `0x700023b0d0` | tutorial setup reading byte +`0x680` and loading `OnRamp.xml` | C |
 | `0x700023b3b0` | indexes `0x464`-byte tutorial records and runs a long routine | I |
-| `0x700023b3c0` | builds the plate-coverage and PCI tutorial widgets from the OnRamp definitions (`"Zone_Prepitch"`,... | C |
-| `0x700023ec94` | maps controller button names ("accept", "triangle", "circle", "square", "left") to glyphs in the... | C |
+| `0x700023b3c0` | builds the plate-coverage and PCI tutorial widgets from the OnRamp definitions ("`Zone_Prepitch`"... | C |
+| `0x700023ec94` | maps controller button names ("`accept`", "`triangle`", "`circle`", "`square`", "`left`") to glyp... | C |
 | `0x700023f0f0` | stores `x1` at +`0x18` and flag 1, calls `f_700023f570` | I |
 | `0x700023f248` | recursive tree free: walks both children then releases the node | I |
 | `0x700023f29c` | recursive tree free: walks children, releases node, calls `f_700000e650` | I |
@@ -1818,7 +1818,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000241780` | checks float +`0x1c` and selects state 7 or `0x2f` | I |
 | `0x70002418e0` | packs pose vectors and calls `f_700167557c` | I |
 | `0x7000241bd0` | maps state id `x0` to indices 7/`0x2f` then builds a pose | I |
-| `0x7000241c00` | advances the baserunner "crouch-to-run" transition, blending radially and choosing the next anima... | C |
+| `0x7000241c00` | advances the baserunner "`crouch-to-run`" transition, blending radially and choosing the next ani... | C |
 | `0x7000241fb0` | copies pose parameters from `x1` into `x8` and calls `f_7000240948` | I |
 | `0x7000242010` | initialises the `0x40`-byte block at +`0x87c` with packed colour/float constants (`0x72ff`, `0xff56`, 0xf... | I |
 | `0x7000242060` | forwards `LD32[x0+0x4]` and [+`0xa60`]+8 to `f_70001b1f50` | I |
@@ -1859,7 +1859,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000246bb0` | switches on pointer, calls `f_70018450e8` and `f_7000245bb8` | I |
 | `0x7000246f94` | sets +`0xbc`=1, calls `f_7000247318` then tails `f_7000248000` | I |
 | `0x7000247004` | computes sinf/cosf from +`0xb8` and stores at +`0x138` | C |
-| `0x7000247214` | logs the stored pitch accuracy ("pitchstoreaccuracy x %.6f y %.6f, PAR %.2f") and stores the comp... | C |
+| `0x7000247214` | logs the stored pitch accuracy ("`pitchstoreaccuracy x %.6f y %.6f, PAR %.2f`") and stores the co... | C |
 | `0x7000247318` | large pitch resolution calling `f_70018450e8` and `f_700183bf50` | I |
 | `0x7000248000` | large pitch follow-through, calls `f_70018c1cf0` and `f_70001ebbc0` | I |
 | `0x70002489b8` | sets up arguments then tails `f_7000247318` | I |
@@ -1868,7 +1868,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000248e5c` | copies 12-byte vector from `x2` to +`0x38`, tails `f_7000247318` | I |
 | `0x7000248e70` | indexes table via `f_7000253dcc`, returns float at +`0x24` | I |
 | `0x7000248e8c` | indexes table via `f_7000253dcc`, returns float at +`0x14` | I |
-| `0x7000248ea8` | pitch-meter update: accumulates into the float at +`0x94` and labels the result "Meter slightly ear... | C |
+| `0x7000248ea8` | pitch-meter update: accumulates into the float at +`0x94` and labels the result "... | C |
 | `0x7000249948` | if flag +`0x12` set, blends +`0x50` pair via `f_70013f1050` | I |
 | `0x7000249cc8` | reads +`0x78` and +`0xe0`, calls `f_700024b6a8` and `f_70018c1360` | I |
 | `0x7000249e38` | AI pitch-accuracy solver; honours the debug widget that forces the AI to throw inside the strike... | C |
@@ -1906,17 +1906,17 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700024e8e8` | turns the analog stick into a pitch angle with sinf/cosf and logs "Analog Pitching Resolved Stick... | C |
 | `0x700024ede0` | tests +`0xcc` then calls `f_70002803f0` and `f_700027c760` | I |
 | `0x700024efa0` | large update calling `f_7000d1ee18` and `f_7000d45984` | I |
-| `0x700024f7c8` | computes the pitch-meter position and pixel and logs "PITCH METER PositionPct: %.3f, Meter pixel:... | C |
+| `0x700024f7c8` | computes the pitch-meter position and pixel and logs "... | C |
 | `0x700024fa20` | advances the float accumulator at +`0x3c` and selects among six virtual meter callbacks from the st... | I |
 | `0x700024fccc` | uses sub-object at +`0x9654`, calls `f_7000251b50` and `f_700025223c` | I |
 | `0x700024fe08` | reads +`0x54` pair, calls `f_70018c16b0` and `f_7000252c18` | I |
 | `0x70002500b8` | reads [+8]+`0x148`, calls `f_700143dbb0`, clears +`0xd4` | I |
 | `0x7000250148` | sets flag +`0xcc`=1 and state 3, zeroes `0x20` bytes | I |
-| `0x70002501b4` | prints "Pitch Meter Initialized!", allocates the `0x96c8`-byte meter object and zeroes its small ve... | C |
+| `0x70002501b4` | prints "`Pitch Meter Initialized!`", allocates the `0x96c8`-byte meter object and zeroes its small... | C |
 | `0x7000250284` | frees pointer at +`0x8a8` and clears the slot | C |
 | `0x70002502b4` | initialises state at +0x8..+`0x40`, clears +`0x8b0` | I |
 | `0x70002502f4` | large pitch-meter update: `f_7000250b60`, `f_7000250f28`, `f_7000251470` | I |
-| `0x7000250a60` | formats a three-character key with snprintf `"%c%c%c"` from the meter fields and looks up its glyph | C |
+| `0x7000250a60` | formats a three-character key with snprintf "`%c%c%c`" from the meter fields and looks up its glyph | C |
 | `0x7000250b60` | loops calling `f_7000250f28` and `f_70000a8c50` | I |
 | `0x7000250f28` | indexes `0x14`-stride table at +`0xdb0` by byte +0xc, returns count+1 | I |
 | `0x700025121c` | indexes `0x14`-stride table at +`0xdb0` and sums float fields | I |
@@ -1972,9 +1972,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002561f0` | reads [+`0x818`]+`0x220`, tails `f_7000197724` with 2.0f | I |
 | `0x7000256270` | checks [+`0x148`]+8 equals 6, calls `f_7001468f04` | I |
 | `0x70002562d0` | runs only when +0x8 and +`0x14` are zero, calls `f_7001667c80` | I |
-| `0x7000256530` | picks the "Working throw ring" or "Working catch ring" animation state for the fielder object at... | C |
+| `0x7000256530` | picks the "`Working throw ring`" or "`Working catch ring`" animation state for the fielder object... | C |
 | `0x70002567fc` | calls `f_700016f0c0` and `f_700143bf44` after `f_7000d1cd98` | I |
-| `0x70002569b0` | builds the "Throw Ring"/"Catch Ring" overlay rings; the map's ASTC-codec label looks wrong for th... | C |
+| `0x70002569b0` | builds the "`Throw Ring`"/"`Catch Ring`" overlay rings; the map's ASTC-codec label looks wrong fo... | C |
 | `0x7000256f40` | tests the child at +`0x148`: needs kind +0x8 == 6 with a live +`0x10` pointer, else the kind 1 fallback | I |
 | `0x7000257004` | walks the ring list indexed by the +0xc count and checks the byte at +0x1 of the fetched record | I |
 | `0x7000257200` | dispatches slot +`0x60` on `x0` and reports whether the result has +`0x9c` == 1 | I |
@@ -2007,10 +2007,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000259cc4` | registry lookup at +`0x700`, calls `f_70002310a4` then `f_7000253e04` | I |
 | `0x7000259fa0` | registry lookup +`0x700`, calls `f_7000253e78`, virtual +`0x30` | I |
 | `0x700025a260` | zeroes the `0x8728`-byte block at +`0x9b8` (tail to memset) | I |
-| `0x700025a280` | per-frame "working" state update: reads the interpolant at `x2`, calls `f_700025a5d0` and dispatches... | C |
+| `0x700025a280` | per-frame "`working`" state update: reads the interpolant at `x2`, calls `f_700025a5d0` and dispatche... | C |
 | `0x700025a5d0` | initialises +`0xc0`..+`0xd4` fields, calls `f_700025aaa0` | I |
-| `0x700025a7c0` | compares the +`0x40` state words of two ring objects and updates the "working throw ring" animation | C |
-| `0x700025aaa0` | advances the "working" animation: calls `f_70013576dc`, `f_7001440d60` and the `f_70000bebe4`/`f_70000bf`... | C |
+| `0x700025a7c0` | compares the +`0x40` state words of two ring objects and updates the "`working throw ring`" animation | C |
+| `0x700025aaa0` | advances the "`working`" animation: calls `f_70013576dc`, `f_7001440d60` and the `f_70000bebe4`/f_70000... | C |
 | `0x700025b130` | vtable slot 27: fills the `0xd8`-byte descriptors at +`0xe0` and +`0x1a0` from the pointer at +`0xcb0` (f... | I |
 | `0x700025b1e0` | reads [+0]+`0x258`, tails `f_70000b4070` with +`0x128` | I |
 | `0x700025b210` | tests id `0xc364`, calls `f_700144b270` and `f_7001469620` | I |
@@ -2047,7 +2047,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700025dd94` | propagates +0x4 state, calls `f_70000ecdc0` and `f_7001664f40` | I |
 | `0x700025df58` | calls `f_7001469adc` and `f_700146ba34` for the +0x4 state | I |
 | `0x700025e350` | checks [+`0x148`]+8 equals 1, calls `f_7000262aa0` | I |
-| `0x700025e3b4` | the "working ring" per-frame update: resolves the ring via `f_7001453dec` and `f_7000260c70` and repo... | C |
+| `0x700025e3b4` | the "`working ring`" per-frame update: resolves the ring via `f_7001453dec` and `f_7000260c70` and re... | C |
 | `0x700025ed50` | large update: `f_700165c5a8`, `f_700166fbc0`, tests +0x1 against `0x1e` | I |
 | `0x700025f530` | large update selecting code `0x1a`/`0x1b`, calls `f_7001664f40` | I |
 | `0x700025fe90` | true when +0x8 is 6 and +0x1 matches | I |
@@ -2098,10 +2098,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700026517c` | forwards the +`0xde8`/+`0xdf0` pair with offset +`0x10` | I |
 | `0x7000265224` | same shape as `f_700026517c`: forwards +`0xde8`/+`0xdf0` with +`0x10` | I |
 | `0x70002652cc` | gathers +`0xde8`/+`0xdf0` scene data and processes it at length | I |
-| `0x7000265380` | builds the "Loco Ring" locomotion overlay and returns state `0x12` or `0x13` from the branch test | C |
+| `0x7000265380` | builds the "`Loco Ring`" locomotion overlay and returns state `0x12` or `0x13` from the branch test | C |
 | `0x7000265a6c` | vtable slot 5: for `x1` in 6..8 reads the +`0xb0` word behind +`0x728` and returns its adjusted value | I |
 | `0x7000265aec` | vtable slot 3: 5-entry float table lookup at +`0xd90` with the `x1`-6 fallback (sibling of `0x7000264e0c`) | I |
-| `0x7000265b5c` | instantiates the bat-boy and ball-boy stools ("LFBatboyStool", "RFBatboyStool", "LFBallboyStool",... | C |
+| `0x7000265b5c` | instantiates the bat-boy and ball-boy stools ("`LFBatboyStool`", "`RFBatboyStool`", "... | C |
 | `0x7000265ea0` | vtable slot 0 stores object base at [`x0`] and tests +`0x1f8` | I |
 | `0x7000265f14` | deleting destructor: calls `f_7000265ea0` then free | C |
 | `0x7000265f38` | vtable slot 3: tail-calls `f_7000265f50` only when the kind word at +`0x10` is 4 | I |
@@ -2109,13 +2109,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000266164` | vtable slot 4: runs the ballboy decision chain when the flag byte at +`0xaa0` is set, via `f_7000348`... | I |
 | `0x7000266338` | slot-6 predicate: rejects `x1` above `0xb9`, then tails `f_7000266360` when `LD32[x1+0x594]` equals LD32[... | I |
 | `0x7000266360` | ballboy/working-ring state dispatcher: reads child +`0x148` and +`0x540`, then calls the stand and si... | C |
-| `0x7000266690` | sets up the SITTING IDLE pose on the player reached through [`x0`+0x8] and its child +`0x148` | C |
+| `0x7000266690` | sets up the `SITTING IDLE` pose on the player reached through [`x0`+0x8] and its child +`0x148` | C |
 | `0x7000266918` | empty function, 5 lines: prologue and return only (4-byte body) | I |
-| `0x700026691c` | runs the sit-to-stand transition (SIT 2 STAND) back into the standing idle pose | C |
-| `0x7000266ad0` | SIT 2 STAND transition state: full v8-v15 save plus 482 lines of pose and turn work | C |
+| `0x700026691c` | runs the sit-to-stand transition (`SIT 2 STAND`) back into the standing idle pose | C |
+| `0x7000266ad0` | SIT 2 `STAND` transition state: full v8-v15 save plus 482 lines of pose and turn work | C |
 | `0x70002671a8` | FOUL OVER WALL reaction: drives the standing idle pose while the foul ball is out of play | C |
-| `0x70002675b0` | return-to-position sequence: handles the RETURN TO POS delay and turn phases | C |
-| `0x7000267ee0` | stand-to-sit transition into the SITTING IDLE pose | C |
+| `0x70002675b0` | return-to-position sequence: handles the `RETURN` TO POS delay and turn phases | C |
+| `0x7000267ee0` | stand-to-sit transition into the `SITTING IDLE` pose | C |
 | `0x70002681d0` | working-ring state step: memsets the scratch block, reads child +`0x148` and calls the ring pose he... | C |
 | `0x7000268c60` | second working-ring step with only a v8 save: memset plus the `f_700135027c`/`f_7001435640` sequence... | C |
 | `0x7000269428` | const stub, 7 lines: returns 1 in vtable `0x7002176c58` slot 2 | I |
@@ -2169,7 +2169,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000270fac` | clears +0x8 then tails `f_70000c06a8` on global +`0xa60` | I |
 | `0x7000270fcc` | handler for mode +`0x5b0` == `0x15`, calls `f_70003488a8` | I |
 | `0x70002713f0` | guards +`0xbc` == `0x23` then runs a 2069-op body | I |
-| `0x7000271448` | Get ball in ring state (2370 lines): fetches the ball into the working ring and writes the +0x8 byte | C |
+| `0x7000271448` | Get ball in ring state (2370 lines): fetches the ball into the `working ring` and writes the +0x8... | C |
 | `0x7000273730` | predicate: non-null, type at +0x8 is 1 and +`0x10` set | I |
 | `0x7000273798` | vtable slot 3 memsets a buffer and tail-calls `f_700055a810` twice | C |
 | `0x7000273984` | shifts four arguments into `x2`..`x5` and calls `f_700144b3c0` | I |
@@ -2205,20 +2205,20 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000276904` | decides between standing idle and post-play idle after a play; 2 callers, indirect=17 | C |
 | `0x7000276c44` | sets flag bits at +`0x28` and calls `f_70013f1200` | I |
 | `0x7000276d88` | jump-table dispatch on `x0`-`0x14` (nine cases), calls `f_700146ff90` | I |
-| `0x700027701c` | requests the STAND_TO_HIPS into HIPS IDLE pose with timing args `0x14` / `0xb4` / `0x1e` | C |
+| `0x700027701c` | requests the `STAND_TO_HIPS` into `HIPS IDLE` pose with timing args `0x14` / `0xb4` / `0x1e` | C |
 | `0x7000277134` | stance selector: picks a hips / turn / crouch / facing transition from the child +`0x148` state byte | C |
-| `0x7000277660` | batter-facing idle: handles CROUCH_TO_FACE_BATTER and drives FACE_BATTER IDLE with the ARB ring u... | C |
+| `0x7000277660` | batter-facing idle: handles `CROUCH_TO_FACE_BATTER` and drives `FACE_BATTER IDLE` with the ARB ri... | C |
 | `0x7000277b88` | falls back from the batter-facing crouch to standing idle when the +`0x660` query says so | C |
-| `0x7000277da0` | pickoff out: plays CROUCH_TO_PICKOFF_OUT (args `0x2a`, 0x7, `0xb4`) then returns to standing idle | C |
+| `0x7000277da0` | pickoff out: plays `CROUCH_TO_PICKOFF_OUT` (args `0x2a`, 0x7, `0xb4`) then returns to standing idle | C |
 | `0x7000277ebc` | pickoff safe variant of the crouch-to-stand recovery, same `0x2a` / 0x7 argument setup | C |
-| `0x7000277fe0` | post-play sequence: PRE_POST_PLAY then POST_PLAY phases before standing idle | C |
-| `0x7000278410` | reaction state: turn-to-face, PRE REACTION IDLE and HR_REACTION clips for the home-run reaction | C |
+| `0x7000277fe0` | post-play sequence: `PRE_POST_PLAY` then `POST_PLAY` phases before standing idle | C |
+| `0x7000278410` | reaction state: turn-to-face, `PRE REACTION IDLE` and `HR_REACTION` clips for the home-run reaction | C |
 | `0x70002788c0` | slap-hands celebration, then back to the standing idle pose | C |
 | `0x7000278f90` | second return-to-position handler (delay then turn) for the working-ring player | C |
 | `0x70002796a8` | post-play idle pose update reading the child +`0x148` chain | C |
 | `0x7000279a80` | crouch-to-stand recovery into standing idle or turn-to-face; 500 lines and 2 callers | C |
 | `0x700027a1b0` | post-play stand-to-hips pose request using the same 2 / 2 / `0x1e` timing arguments | C |
-| `0x700027a338` | post-play idle: chooses STAND_TO_FAIR or STAND_TO_FOUL after the play | C |
+| `0x700027a338` | post-play idle: chooses `STAND_TO_FAIR` or `STAND_TO_FOUL` after the play | C |
 | `0x700027a654` | large update computing atan2f and calling `f_700135027c` and `f_70013f1200` | C |
 | `0x700027a8f0` | avoid-ball dodge state that afterwards turns to face the ball | C |
 | `0x700027adb0` | avoid-player sidestep state driven by the same pose helpers as the avoid-ball state | C |
@@ -2243,14 +2243,14 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700027df68` | writes float 0.1 to +`0xc0` and refreshes animation | I |
 | `0x700027e29c` | guards +`0x18` == `0x2da` then calls `f_7001386d40`/`f_7001386e48` | I |
 | `0x700027e450` | slot 13: takes the object at [`x0`+`0xc0`] and builds the pose from +`0x78`, calling `f_70014494dc` | I |
-| `0x700027e570` | stride state: sets up STRIDE IDLE and handles STRIDE CANCEL; 258 lines, 3 callers | C |
+| `0x700027e570` | stride state: sets up `STRIDE IDLE` and handles `STRIDE CANCEL`; 258 lines, 3 callers | C |
 | `0x700027e93c` | branch helper: tests `f_7001674ac8`'s result then queries the +`0x728` sub-object before `f_7000285ee8` | I |
 | `0x700027eaa4` | at-bat handler calling `f_700027de18` and `f_700135359c` | I |
 | `0x700027ed14` | slot 32: loops over the ring entries while the `0x1000000` flag bit is clear | I |
-| `0x700027ee3c` | step-out state machine: stores the owner at +`0x3f0` and cycles the StepOut pres/idle clips | C |
+| `0x700027ee3c` | step-out state machine: stores the owner at +`0x3f0` and cycles the `StepOut` pres/idle clips | C |
 | `0x700027fa24` | reads child +0x8 and computes a value via `f_7001444d10` | I |
 | `0x700027fba0` | slot 17 pose update: resolves the ring target from `x1` (`x3` = 0) and runs `f_700144b3c0` plus the loo... | I |
-| `0x700027fdf0` | bunt stance state machine: Bunt Set, Bunt Idle and Bunt Unset clips, owner stored at +`0x3f0` | C |
+| `0x700027fdf0` | bunt stance state machine: `Bunt Set`, `Bunt Idle` and `Bunt Unset` clips, owner stored at +`0x3f0` | C |
 
 </details>
 <details>
@@ -2264,23 +2264,23 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002803f0` | shared accessor: `f_7000d1cd98` then tail `f_7000206034` | I |
 | `0x7000280404` | reads child at +0x8 and tails `f_70001b0bb4` | I |
 | `0x700028040c` | slot 32: re-issues the ring pose lookup and the `f_70005e8834` / `f_70005e6b40` event calls | I |
-| `0x700028053c` | swing classification: picks Swing WayIn / Early Swing / WayOut, Swing Practice or Drag Bunt from... | C |
+| `0x700028053c` | swing classification: picks `Swing WayIn` / `Early Swing` / WayOut, `Swing Practice` or... | C |
 | `0x7000280c6c` | forwards child +0x8 to `f_70003488e0` | I |
 | `0x7000280c74` | starts a batched call using ids `0x271` and `0x2cb` | I |
-| `0x7000280ce4` | take-pitch and miss classification: Take Pitch, Bunt Miss, Bunt Take Pitch, Swing Miss Bat Slip | C |
+| `0x7000280ce4` | take-pitch and miss classification: `Take Pitch`, Bunt Miss, Bunt `Take Pitch`, Swing Miss Bat Slip | C |
 | `0x70002813fc` | wrapper: sets up 1 and calls `f_700055a810` and `f_7001443f10` | I |
 | `0x7000281480` | reads battery state at +`0x7a8` and byte +`0x86`, compares a float | I |
-| `0x70002814a8` | creates the BatterCheckSwingRing state: operator new, clears +`0xc0` and initialises the ring | C |
-| `0x7000281604` | check-swing handler: reads [`x0`+`0x400`], requests clip `0x2e` and can fall back to STRIDE IDLE | C |
+| `0x70002814a8` | creates the `BatterCheckSwingRing` state: operator new, clears +`0xc0` and initialises the ring | C |
+| `0x7000281604` | check-swing handler: reads [`x0`+`0x400`], requests clip `0x2e` and can fall back to `STRIDE IDLE` | C |
 | `0x7000281a44` | slot 17 override: builds the identity pose arguments and tails `f_700144a2d0` | I |
 | `0x7000281bac` | slot 32 query: returns 0 unless `x1` and [`x19`+`0x10`] are set, then follows the +`0x6a8` chain | I |
-| `0x7000281c3c` | hit-by-pitch reaction clips: Stride HBP, Stride HBP Miss, Bunt HBP, Bunt HBP Miss and Avoid | C |
+| `0x7000281c3c` | hit-by-pitch reaction clips: `Stride HBP`, `Stride HBP Miss`, `Bunt HBP`, `Bunt HBP Miss` and... | C |
 | `0x70002820bc` | tests argument against 3..5, stores +`0x108`, calls `f_70013f2478` | I |
 | `0x7000282158` | slot 32: refreshes the ring entry with `f_700144b3c0`, reads `LD32[x0+0x18]` and tails `f_700144b96c` | I |
 | `0x70002822c8` | decrements the +`0x108` counter unless +`0x328` is -1, then tails `f_700144b984` | I |
 | `0x70002822e0` | reads child +0x8 and its +`0x148`, calls `f_700181a6bc` | I |
 | `0x70002824ec` | reads child +0x8 then global +`0x998` and calls `f_700181a6bc` | I |
-| `0x7000282550` | walk and appeal-walk departure: plays Walk, Walk Run, Bunt Swing Miss Run and Bunt Swing Out; 199... | C |
+| `0x7000282550` | walk and appeal-walk departure: plays `Walk`, `Walk Run`, Bunt Swing Miss Run and Bunt Swing Out;... | C |
 | `0x7000284220` | adds the float at +`0x114` and writes it to +`0x10c` | I |
 | `0x7000284348` | walks +`0x260` to +`0x68` to +`0x18` and calls `f_70013f1200` | I |
 | `0x7000284470` | calls virtual slot at +`0x268` then clears +`0x148` and +`0x134` | I |
@@ -2464,11 +2464,11 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700028fef8` | empty function, 5 lines: prologue and return only, vtable `0x7002176d68` slot 0 | I |
 | `0x700028fefc` | deleting destructor for vtable `0x7002177e90` slot 1: tail to operator delete | I |
 | `0x700028ff00` | slot 12 thunk: after checking [`x0`+0x8], forwards the virtual call at vtable +`0xd0` of `x0` | I |
-| `0x700028ff1c` | builds the bullpen catcher's ring set: Bullpen Catcher Receive, Throw, Catch and Bullpen Pitcher... | C |
+| `0x700028ff1c` | builds the bullpen catcher's ring set: `Bullpen Catcher Receive`, Throw, Catch and... | C |
 | `0x7000290338` | builds formatted buffer via `f_7001443f10`, stores result at +`0x100` | I |
 | `0x70002904b8` | destructor: installs vptr +`0xf68` and frees field +`0x20` | I |
 | `0x7000290594` | deleting destructor: calls `f_70002904b8` then frees self | I |
-| `0x70002905b8` | SCREAM (Sony audio engine) cue step for the pre-pitch wait and walk-back states; 623 lines, indir... | C |
+| `0x70002905b8` | `SCREAM` (Sony audio engine) cue step for the pre-pitch wait and walk-back states; 623 lines, indir... | C |
 | `0x7000290f04` | walks the +`0x40` counter list on the [`x0`+0x8] object, calling `f_70018c1a40` per entry (audio cue path) | I |
 | `0x70002913b8` | computes sinf-driven curve and feeds `f_70013f16e0` audio helpers | I |
 | `0x70002916d8` | message-specific (`0xc35c`) dispatch that finally tails `f_7000291f18` with the +`0x100` object | I |
@@ -2510,7 +2510,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000292f60` | deleting destructor: tail-calls operator delete on this (vtable `0x70021786c0` slot 1) | C |
 | `0x7000292f64` | returns 0 unless the +`0x18` code of `x3` equals 3; on a match it tails `f_7000292f94` | I |
 | `0x7000292f94` | requires arg +`0x18` equal 3 then calls `f_7001467160` | I |
-| `0x700029307c` | creates the "Catcher Ring" reaction entry: names it through `f_7001443f10` and zeroes the +`0xc0` pair | C |
+| `0x700029307c` | creates the "`Catcher Ring`" reaction entry: names it through `f_7001443f10` and zeroes the +`0xc0` pair | C |
 | `0x700029318c` | vtable slot 4: caches the owner at +`0xb00`, resolves the +`0x998` sub-object and tails `f_700144ade0` | I |
 | `0x700029322c` | vtable slot 33: maps the +`0xb08` state code (minus 7) to index `0x1fe` and tails `f_700144b984` | I |
 | `0x70002932d8` | vtable slot 17: takes the +`0xaf8` controller and runs `f_70002934f0` with the `f_70016703f0` family | I |
@@ -2527,7 +2527,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700029403c` | indexes array at +`0x18` by computed 0/1 index | I |
 | `0x70002940f4` | vtable slot 26: returns table entry `0x76` or `0x75` from the +`0xc0` table depending on a flag | I |
 | `0x7000294154` | tests (*(*(this+`0x18`)+`0xb08`) minus 1) below 2 | I |
-| `0x700029416c` | creates the "Catcher Catch" reaction entry with `f_7001443f10` and registers it through `f_700055a810` | C |
+| `0x700029416c` | creates the "`Catcher Catch`" reaction entry with `f_7001443f10` and registers it through `f_700055a810` | C |
 | `0x7000294298` | vtable slot 3: zeroes +`0xd0`/+`0xc0`/+`0x1e2`, then allocates the clip through `f_700055a810` | I |
 | `0x70002943a4` | constructor stores args at +`0xd0`, +`0xc0` and byte +`0x1e2` | I |
 | `0x7000294564` | vtable slot 4: clears the pose state then rebuilds it through `f_70002947dc` (145 elided ops) | I |
@@ -2544,11 +2544,11 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000295854` | vtable slot 10: returns -1.0f unless a flag and +`0xc0` gate pass, else tails `f_7001442e18` | I |
 | `0x70002958c8` | tests flag at +`0xc0`/+`0x10` then dispatches at +`0x9e8` | I |
 | `0x7000295918` | vtable slot 26: returns a table entry indexed by +0xc of the +`0xc0` sub-object's +`0x38` record | I |
-| `0x700029597c` | creates the "Catcher Trans Ring" entry, allocating with operator new and a "Radial" transition | C |
+| `0x700029597c` | creates the "`Catcher Trans Ring`" entry, allocating with operator new and a "Radial" transition | C |
 | `0x7000295af8` | destructor thunk: installs the vtable at +`0x4c8` and dispatches the sub-object's destructor | I |
 | `0x7000295b20` | deleting destructor calling `f_7000295af8` then frees | I |
 | `0x7000295b44` | vtable slot 17: per-frame update of the +`0x4c0` state calling `f_700137f0d8` and `f_7001385a9c` | I |
-| `0x7000295e88` | 9672-byte animator (vtable slot 4) that selects the "Hit Reaction", "HR Watch" and "Game Over" clips | C |
+| `0x7000295e88` | 9672-byte animator (vtable slot 4) that selects the "`Hit Reaction`", "`HR Watch`" and "... | C |
 | `0x7000298450` | sets halfword flag +`0x94` and calls `f_70002a11d0` | I |
 | `0x7000298514` | computes sqrtf distance and stores float at +`0x1c` | I |
 | `0x700029867c` | switches on arg minus 1 in 0..3, calls `f_700016f0c0` | I |
@@ -2572,29 +2572,29 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700029a5b0` | builds event record then calls `f_700029b1a0` | I |
 | `0x700029a990` | reads +`0xc0` array, tails `f_700146ff90` with id 6 | I |
 | `0x700029aac0` | vtable slot 26: large dispatch on the +`0xc0` sub-object that picks a state code and calls `f_700029`... | I |
-| `0x700029b1a0` | allocates a `0x100`-byte block (align 8) from the +`0x918` pool and fills it; body quotes "333@" | C |
+| `0x700029b1a0` | allocates a `0x100`-byte block (align 8) from the +`0x918` pool and fills it; body quotes "`333@`" | C |
 | `0x700029b434` | vtable slot 4: tests the +`0x678` record with `f_7000a59138`, then tails `f_7001444f34` | I |
 | `0x700029b544` | vtable slot 26: refreshes the pose, then pushes a type-6 event into `f_700146ff90` | I |
 | `0x700029b5c8` | thunk: calls `f_7000d1cd78` then tails `f_7000206064` | I |
 | `0x700029b5dc` | vtable slot 17: allocates `0x18` bytes through the vtable +`0x50` and runs `f_70002a11d0` | I |
-| `0x700029b734` | creates the "Catcher Signs" clip with `f_7001443f10` and stores the result at +`0x28` | C |
+| `0x700029b734` | creates the "`Catcher Signs`" clip with `f_7001443f10` and stores the result at +`0x28` | C |
 | `0x700029b7c0` | returns minimum of two floats after `f_70000a8d80` check | I |
 | `0x700029b804` | vtable slot 4: dispatches the base +`0xc0` update, then chooses among three animation helpers | I |
 | `0x700029b8b4` | reset entry: fills +`0xc4`/+`0xcc`/+`0xd8`/+`0xe8` with -1.0f values and calls `f_7001444034` | I |
 | `0x700029b910` | vtable slot 17: per-frame reaction update calling `f_70002e8304`, `f_70000a86a0` and `f_7000292354` | I |
 | `0x700029bb44` | vtable slot 5: resolves the clip from +`0x25c`/+`0x258` and stores the pose pointer at +`0x28` | I |
 | `0x700029bbdc` | vtable slot 26: reads the +`0x6a8` record's +`0x31c0` field and picks the reaction state | I |
-| `0x700029be24` | creates the "Catcher Start" clip through `f_7001443f10` and stores it at the result pointer | C |
+| `0x700029be24` | creates the "`Catcher Start`" clip through `f_7001443f10` and stores it at the result pointer | C |
 | `0x700029bf50` | vtable slot 32: tests flags `0xc356`/`0x201` via `f_700143bf3c`, then tails `f_700144b96c` | I |
 | `0x700029c028` | vtable slot 28: queries the +`0x688` sub-object's vtable +`0x78` and +`0x70` and clamps against zero | I |
 | `0x700029c07c` | handler reads manager +`0x148` and calls `f_7000298450` | I |
 | `0x700029c358` | fills three 16-byte fields at +0 and +`0x10`, logs `0xc359` | I |
-| `0x700029c448` | SCREAM audio: builds the catcher reaction bank, calling `f_700029307c`, `f_700029be24` and `f_700029597c` | C |
+| `0x700029c448` | `SCREAM` audio: builds the catcher reaction bank, calling `f_700029307c`, `f_700029be24` and `f_700029597c` | C |
 | `0x700029c95c` | destructor sets two vptrs at +0 and +`0x10` then frees | I |
 | `0x700029ca90` | destructor thunk: subtracts `0x10` from this and tails the real destructor `f_700029c95c` | I |
 | `0x700029ca98` | deleting destructor: calls `f_700029c95c` then frees self | I |
 | `0x700029cabc` | deleting destructor with this adjusted by minus `0x10` | I |
-| `0x700029caf0` | catcher stance machine: drives "SQUAT", `"PRE_SET"`, `"TO_SET"`, `"SET_IDLE"` and `"PRE_CATCH"` states | C |
+| `0x700029caf0` | catcher stance machine: drives "`SQUAT`", "`PRE_SET`", "`TO_SET`", "`SET_IDLE`" and "`PRE_CATCH`"... | C |
 | `0x700029d510` | vtable slot 5: resolves the catcher's clip from +`0x25c`/+`0x258` and tests `f_700143bf3c` | I |
 | `0x700029d5d4` | empty function, 5 lines: prologue and return only (vtable `0x7002178d58` slot 4) | I |
 | `0x700029d5d8` | vtable slot 7: caches the owner at +`0xb00` and tails `f_700144ce30` after the +`0xaf8` ring lookup | I |
@@ -2607,7 +2607,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700029de4c` | getter: returns the byte flag at +`0xb0d` of the object held at +`0x18` | I |
 | `0x700029de58` | tests (*(this+`0x18`)+`0xb10`) against `0x10` and 0xe | I |
 | `0x700029de74` | getter: returns the byte flag at +`0x1e2` of the object held at +`0x78` | I |
-| `0x700029de80` | 7184-byte fielder play-resolution routine; the body quotes "erCardNextAskPlayer" | C |
+| `0x700029de80` | 7184-byte fielder play-resolution routine; the body quotes "`erCardNextAskPlayer`" | C |
 | `0x700029fa90` | large handler calling `f_700027c760` and `f_700146ff90` | I |
 | `0x70002a0500` | builds vectors and calls `f_7001661328`/`f_70013f0260` | I |
 | `0x70002a0ad8` | vtable slot 6: message handler for ids `0x21f`/`0xfa`/`0x45` that runs `f_700029de80` | I |
@@ -2658,7 +2658,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002a2bac` | deleting destructor: tail-calls operator delete (vtable `0x70021791b0` slot 1) | C |
 | `0x70002a2bb0` | empty function, 5 lines: prologue and return only (vtable `0x70021792d0` slot 0) | I |
 | `0x70002a2bb4` | deleting destructor: tail-calls operator delete (vtable `0x70021792d0` slot 1) | C |
-| `0x70002a2bb8` | `std::vector` range check: throws through `f_700000e650` for the vector at +`0x4c0` (library code) | C |
+| `0x70002a2bb8` | `std::vector` range check: throws through `f_700000e650` for the `vector` at +`0x4c0` (library code) | C |
 | `0x70002a2bd0` | vector reallocation: allocates via `f_700055a820`, moves range | I |
 | `0x70002a2d00` | 15968-byte animation clip evaluator calling `f_70002a7020` and the `f_70002a75d0`/`f_70002a7aa0` family | I |
 | `0x70002a6b60` | inserts range elements, calls `f_70002a7aa0` to grow | I |
@@ -2672,8 +2672,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002a81d8` | vtable slot 5: resolves entry +`0x40` of the +`0x6a8` table and returns its byte flag at +0x8 | I |
 | `0x70002a8228` | passes +`0x40` index and table at +`0xa60` to `f_70001b1e34` | I |
 | `0x70002a825c` | vtable slot 2: character setup reading the +`0x148` record's kind at +0x8 and pointer at +`0x10` | I |
-| `0x70002a8470` | builds the "working ring" target object (memset plus `f_7001443f10`) for the RoleCover machine | C |
-| `0x70002a8920` | 13308-byte fielder state machine driving the "Working ring" poses with "Hit reaction" and "Temp"... | C |
+| `0x70002a8470` | builds the "`working ring`" target object (memset plus `f_7001443f10`) for the RoleCover machine | C |
+| `0x70002a8920` | 13308-byte fielder state machine driving the "`Working ring`" poses with "`Hit reaction`" and "... | C |
 | `0x70002abd1c` | event handler reading manager +`0x148`, calls `f_700146e390` | I |
 | `0x70002abf24` | large handler calling `f_700146bae0` and `f_70002ac89c` | I |
 | `0x70002ac7a8` | compares +0xc through table +`0x808` against 0xf | I |
@@ -2688,20 +2688,20 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002ad01c` | branches on +`0x40` equals 1 then calls `f_70013f16e0` | I |
 | `0x70002ad2e8` | reads +0x8 and +0xc then calls `f_70002ad324` | I |
 | `0x70002ad324` | RoleCover dispatcher: chooses among the working-ring, hit-reaction and tag-setup routines | C |
-| `0x70002ad9b0` | 4600-byte "Working ring" blend calling `f_700032cf44` and `f_70002bb430`; also quotes `"1_Off"` | C |
+| `0x70002ad9b0` | 4600-byte "`Working ring`" blend calling `f_700032cf44` and `f_70002bb430`; also quotes "`1_Off`" | C |
 | `0x70002aeba8` | passes +0x8 pointer and +`0x10` count to `f_70001cf428` | I |
 | `0x70002aed50` | branches on +`0x10` equals 1 then `f_70002af6c0` with 9728.0 | I |
 | `0x70002aeea4` | reads +`0xb0` subobject and stores vectors at +`0x18`/+`0x28` | I |
-| `0x70002aef88` | plays the "hold runner shuffle to tag setup" sequence and writes the resulting transforms at +0x1... | C |
-| `0x70002af6c0` | 18184-byte fielder routine covering the "offset-to-cover 3B" and "catch-ready-to-stand" moves | C |
-| `0x70002b3dc8` | aims at the "pitcher point" for a hit reaction, then dispatches the object's vtable +`0x18` | C |
+| `0x70002aef88` | plays the "`hold runner shuffle to tag setup`" sequence and writes the resulting transforms at +0... | C |
+| `0x70002af6c0` | 18184-byte fielder routine covering the "`offset-to-cover 3B`" and "`catch-ready-to-stand`" moves | C |
+| `0x70002b3dc8` | aims at the "`pitcher point`" for a `hit reaction`, then dispatches the object's vtable +`0x18` | C |
 | `0x70002b4244` | hit-reaction player that stores the chosen clip at +`0x70`/+`0x6e` and the pose at +`0x28` | C |
 | `0x70002b5018` | hit-reaction setup reading the +`0x148` record; calls `f_700143c0e0` and `f_7000183230` | C |
-| `0x70002b5560` | the "back away on TIY" reaction: backs the fielder off through `f_7001469620`/`f_70014699e0` | C |
+| `0x70002b5560` | the "`back away on TIY`" reaction: backs the fielder off through `f_7001469620`/`f_70014699e0` | C |
 | `0x70002b65ac` | reads +0x8 and calls `f_7001438430` then `f_70014258f0` | I |
 | `0x70002b6704` | calls `f_70003488c8` and `f_700026b5e0` then `f_700144cd84` | I |
-| `0x70002b6834` | duck animation selector: picks the "duck anim"/"duck idle" clip and assigns state 3 or 5 | C |
-| `0x70002b6c6c` | plays the "Un-duck" clip and restores the stance through `f_70014344f0` | C |
+| `0x70002b6834` | duck animation selector: picks the "`duck anim`"/"`duck idle`" clip and assigns state 3 or 5 | C |
+| `0x70002b6c6c` | plays the "`Un-duck`" clip and restores the stance through `f_70014344f0` | C |
 | `0x70002b6ee4` | reads +`0x358` under +`0xb0` then calls `f_7000348c08` | I |
 | `0x70002b6ffc` | one-time init guarded by `__cxa_guard_acquire` around `f_7001436c00` | C |
 | `0x70002b7214` | sets 5.0 float then tail-dispatches through +`0x18` | I |
@@ -2715,7 +2715,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002b8140` | second equality check on +0xc via +`0x808` table | I |
 | `0x70002b81a0` | inequality check on +0xc via +`0x808` table | I |
 | `0x70002b8200` | fourth +`0x808` table test on value at +0xc | I |
-| `0x70002b8260` | 12640-byte catcher force/tag machine covering "catcher-force-to-tag-setup" and "catch-ready-to-st... | C |
+| `0x70002b8260` | 12640-byte catcher force/tag machine covering "`catcher-force-to-tag-setup`" and "... | C |
 | `0x70002bb3c0` | dispatch through vtable +`0x60` then `f_7001469620` | I |
 | `0x70002bb430` | branches on +`0x40` equals 1 then tails `f_700143a720` | I |
 | `0x70002bb670` | reads the +`0x108` field of `x1` and tails `f_700143a720` with the pose blend | I |
@@ -2733,12 +2733,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002bc5e8` | vtable slot 6: message `0xab` handler that validates the sender and calls `f_70002ad324` | I |
 | `0x70002bc668` | deleting destructor: tail-calls operator delete (vtable `0x70021793f0` slot 1) | C |
 | `0x70002bc66c` | large handler calling `f_700146b2ac` and `f_700146d9c8` | I |
-| `0x70002bcd60` | post-catch handling: plays "post-catch-miss" and then resumes the "Working ring" | C |
-| `0x70002be070` | plays the "Celebrate Great Catch" animation and dispatches a virtual call afterwards | C |
+| `0x70002bcd60` | post-catch handling: plays "`post-catch-miss`" and then resumes the "`Working ring`" | C |
+| `0x70002be070` | plays the "`Celebrate Great Catch`" animation and dispatches a virtual call afterwards | C |
 | `0x70002be618` | shared helper: zeroes float 9, calls `f_7001434290` write-back | I |
-| `0x70002be828` | turns the fielder to face the ball ("Turn to face ball") using `f_7001468f04` and `f_700146d5f4` | C |
+| `0x70002be828` | turns the fielder to face the ball ("`Turn to face ball`") using `f_7001468f04` and `f_700146d5f4` | C |
 | `0x70002bf128` | reads +`0x40` minus 9 and tails `f_700143a720` | I |
-| `0x70002bf1f4` | "Avoid outfielder" step: offsets the fielder away from the +`0x1728` blocking outfielder | C |
+| `0x70002bf1f4` | "`Avoid outfielder`" step: offsets the fielder away from the +`0x1728` blocking outfielder | C |
 | `0x70002bf408` | indexes the +`0xc0` table by `x1`'s +`0x104` field and tails `f_700143a720` with the entry | I |
 | `0x70002bf494` | uses +`0x6a8` table with id 6, calls `f_700144b270` | I |
 | `0x70002bf744` | vtable slot 3: binds the +`0xa60` object into +`0x10` and tails `f_7000208fa8` | I |
@@ -2747,7 +2747,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002bf838` | empty function, 5 lines: prologue and return only (vtable `0x7002179440` slot 4) | I |
 | `0x70002bf83c` | tests manager +`0x148` with id `0x16` via `f_7001436500` | I |
 | `0x70002bf884` | RoleCutoff entry: switches on the +0x4 sub-state (1..3) and dispatches the cutoff state machine | C |
-| `0x70002bfdc0` | transitions the cutoff fielder "to idle" through `f_70002c2e30` and `f_700018310c` | C |
+| `0x70002bfdc0` | transitions the cutoff fielder "`to idle`" through `f_70002c2e30` and `f_700018310c` | C |
 
 </details>
 <details>
@@ -2756,18 +2756,18 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | Address | Role | Tag |
 |---|---|---|
 | `0x70002c0a8c` | hit-reaction pose built from sinf/cosf offsets and applied through `f_70014733b4` | C |
-| `0x70002c1258` | "Duck idle" entry: plays the duck clip through `f_70016703f0` and stores its length | C |
-| `0x70002c13a8` | plays the "Un-duck" clip to stand the fielder back up | C |
-| `0x70002c14ec` | the "Fake cutoff catch" animation: builds the fake-catch pose via `f_700166f8f4` | C |
-| `0x70002c1864` | the "OLE catch" miss animation; tests flag `0xc361` through `f_700143bf44` | C |
-| `0x70002c19e0` | the "Trailer shuffle to ball" move toward a "Working ring" target | C |
+| `0x70002c1258` | "`Duck idle`" entry: plays the duck clip through `f_70016703f0` and stores its length | C |
+| `0x70002c13a8` | plays the "`Un-duck`" clip to stand the fielder back up | C |
+| `0x70002c14ec` | the "`Fake cutoff catch`" animation: builds the fake-catch pose via `f_700166f8f4` | C |
+| `0x70002c1864` | the "`OLE catch`" miss animation; tests flag `0xc361` through `f_700143bf44` | C |
+| `0x70002c19e0` | the "`Trailer shuffle to ball`" move toward a "`Working ring`" target | C |
 | `0x70002c2330` | cutoff-role handler calling `f_7000175090` and `f_700017fa50` | I |
 | `0x70002c28e8` | reads manager +`0x148` then calls `f_7000178c94` | I |
 | `0x70002c2a7c` | calls `f_70000c9f88` then `f_7001657330` pose update | I |
 | `0x70002c2c80` | three-pointer helper: reads `x3`'s +`0x40` and `x2`'s vtable +`0x60`, calls `f_70001b1e54` | I |
 | `0x70002c2d60` | predicate over the `0xc361` and `0xc378` flags that returns 0; 31 elided ops | I |
-| `0x70002c2e30` | full "Working ring" routine calling `f_700143c0e0` and `f_70002c2d60` for the running catch | C |
-| `0x70002c3bd0` | starts a transition ("start-trans test"), building a large float constant at `sp`+0x8 | C |
+| `0x70002c2e30` | full "`Working ring`" routine calling `f_700143c0e0` and `f_70002c2d60` for the running catch | C |
+| `0x70002c3bd0` | starts a transition ("`start-trans test`"), building a large float constant at `sp`+0x8 | C |
 | `0x70002c3f48` | vtable slot 6: message `0xb5` handler that validates the sender then calls `f_70002bf884` | I |
 | `0x70002c3fb0` | deleting destructor: tail-calls operator delete (vtable `0x7002179440` slot 1) | C |
 | `0x70002c3fb4` | zeroes +`0x18` and allocates via operator new | I |
@@ -2829,32 +2829,32 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002cc904` | batting-stance router calling the "POST APPEAL NO SWING IDLE" and "AVOID PLAYER START" state entries | C |
 | `0x70002ccd7c` | second stance router: calls `f_70002d3bb0`, `f_70002d6b30` and `f_70002d58c0` for the watch-play states | C |
 | `0x70002cd074` | thunk: clears `x1` and tails the "Crouch Trans" routine `f_70002cd07c` | C |
-| `0x70002cd07c` | the "Crouch Trans" routine: checks the +`0x10` state and calls `f_700022c478`/`f_700143b550` | C |
+| `0x70002cd07c` | the "`Crouch Trans`" routine: checks the +`0x10` state and calls `f_700022c478`/`f_700143b550` | C |
 | `0x70002cd4a0` | dispatches arg vtable +`0x60` and compares result with 0xc | I |
 | `0x70002cd558` | vtable slot 9: queries the +`0x6a8`+`0x1918` object via `f_700022c478` and `f_700146e390` | I |
 | `0x70002cd70c` | vtable slot 8 predicate: returns 1 when the +`0x6a8`+`0x1918` query result differs from 0xc | I |
 | `0x70002cd76c` | calls `f_7000d1edac` and `f_70003488e0` for state query | I |
 | `0x70002cdaa4` | large update calling `f_700022c464` and `f_7000d1edac` | I |
-| `0x70002cde88` | appeal animation set: "APPEAL SWING"/"APPEAL NO SWING" plus their post-appeal idle poses | C |
-| `0x70002ce1e0` | avoid-player start sequence with "AVOID PLAYER START" and the "INF FLY OUT"/"STANDING IDLE" poses | C |
-| `0x70002ce7b0` | fair/foul call sequences: "PRE FAIR IDLE" to "FAIR CALL" to "POST FAIR IDLE", and the foul equiva... | C |
-| `0x70002cf420` | home-run sequence: "PRE HOMERUN IDLE" to "HOMERUN STAND"/"HOMERUN TURN" to "HOMERUN IDLE" | C |
-| `0x70002cfa40` | pickoff sequence: "PICKOFF DUCK", "PICKOFF TURN", "PICKOFF PRE_TURN_IDLE" and the crouch/knees idles | C |
-| `0x70002d0400` | batting-stance "Working Ring" variant that keys the resulting pose on the `x2` argument | C |
-| `0x70002d0a40` | umpire call machine: "SAFE TURN" to "SAFE CALL" to "POST SAFE IDLE", and the out equivalents | C |
+| `0x70002cde88` | appeal animation set: "`APPEAL SWING`"/"`APPEAL NO SWING`" plus their post-appeal idle poses | C |
+| `0x70002ce1e0` | avoid-player start sequence with "`AVOID PLAYER START`" and the "`INF FLY OUT`"/"`STANDING IDLE`"... | C |
+| `0x70002ce7b0` | fair/foul call sequences: "`PRE FAIR IDLE`" to "`FAIR CALL`" to "`POST FAIR IDLE`", and the foul... | C |
+| `0x70002cf420` | home-run sequence: "`PRE HOMERUN IDLE`" to "`HOMERUN STAND`"/"`HOMERUN TURN`" to "`HOMERUN IDLE`" | C |
+| `0x70002cfa40` | pickoff sequence: "`PICKOFF DUCK`", "`PICKOFF TURN`", "`PICKOFF PRE_TURN_IDLE`" and the crouch/kn... | C |
+| `0x70002d0400` | batting-stance "`Working Ring`" variant that keys the resulting pose on the `x2` argument | C |
+| `0x70002d0a40` | umpire call machine: "`SAFE TURN`" to "`SAFE CALL`" to "`POST SAFE IDLE`", and the out equivalents | C |
 | `0x70002d23ac` | crouch-to-stand transition handler calling `f_700032a9e4` | I |
 | `0x70002d2af0` | switches on +`0x10` in 1..2 then calls `f_700015a95c` | I |
 | `0x70002d2c68` | flag test at +`0x10` then +0xc value via +`0x808` | I |
 | `0x70002d2cc0` | computes a facing angle with atan2f and pushes the result through `f_700146ff90` | I |
-| `0x70002d30a8` | "PITCH COMPLETED STAND" then "PITCH COMPLETED IDLE" transition for the batter | C |
-| `0x70002d3370` | batter stance "Working Ring" routine that also drives "BREAKDOWN" and "WATCH PLAY IDLE" | C |
-| `0x70002d3bb0` | 7440-byte reposition cycle: "REPOSITION" to "REPOSITION TURN"/"AVOID BALL" to "REPOSITION TURN IDLE" | C |
-| `0x70002d58c0` | return-to-position cycle: "WATCH PLAY STAND" to "RETURN TO POS TURN" to "RETURN TO POS IDLE" | C |
+| `0x70002d30a8` | "`PITCH COMPLETED STAND`" then "`PITCH COMPLETED IDLE`" transition for the batter | C |
+| `0x70002d3370` | batter stance "`Working Ring`" routine that also drives "`BREAKDOWN`" and "`WATCH PLAY IDLE`" | C |
+| `0x70002d3bb0` | 7440-byte reposition cycle: "`REPOSITION`" to "`REPOSITION TURN`"/"`AVOID BALL`" to "... | C |
+| `0x70002d58c0` | return-to-position cycle: "`WATCH PLAY STAND`" to "`RETURN TO POS TURN`" to "`RETURN TO POS IDLE`" | C |
 | `0x70002d68d8` | writes double 32.0 at +`0xe4` and +`0x74` after `f_7000329c38` | I |
-| `0x70002d6b30` | 6172-byte watch-play cycle through "WATCH PLAY TURN", "WATCH PLAY DUCK" and the knees/hips-to-sta... | C |
-| `0x70002d834c` | the "Crouch Trans" transition for the batter, dispatched through the +`0x688` sub-object | C |
+| `0x70002d6b30` | 6172-byte watch-play cycle through "`WATCH PLAY TURN`", "`WATCH PLAY DUCK`" and the knees/hips-to... | C |
+| `0x70002d834c` | the "`Crouch Trans`" transition for the batter, dispatched through the +`0x688` sub-object | C |
 | `0x70002d8544` | deleting destructor: tail-calls operator delete (vtable `0x70021795d0` slot 1) | C |
-| `0x70002d8548` | umpire call sequence: "SAFE CALL"/"OUT CALL" then "POST CALL IDLE"; sets flag `0x2000` at +`0x28` | C |
+| `0x70002d8548` | umpire call sequence: "`SAFE CALL`"/"`OUT CALL`" then "`POST CALL IDLE`"; sets flag `0x2000` at +`0x28` | C |
 | `0x70002d89a0` | initialises the +`0x5b0` defaults block of the global object (vtable `0x700215c000` slot 33) | I |
 | `0x70002d8b28` | constructor sets vptr and zeroes +`0x10`, +`0x18`, +`0x20` | I |
 | `0x70002d8b48` | empty function, 5 lines: prologue and return only (vtable `0x70021795f8` slot 0) | I |
@@ -2865,36 +2865,36 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002d8f90` | batter stance dispatcher on the `x1` event id (`0xde`, `0xbc`, ...) that plays the matching clip | C |
 | `0x70002d96ec` | calls `f_70000c4a90` and `f_700146ff90` for pose blend | I |
 | `0x70002d9960` | checks arg tag `0x1c` then calls `f_700144b270` | I |
-| `0x70002d9b6c` | "APPEAL STAND" then "APPEAL IDLE" pose for the batter's appeal | C |
-| `0x70002d9cc4` | "BALL STAND" / "BALL IDLE" pose with code 4 or 2 chosen from bit 0 of `x2` | C |
-| `0x70002d9e0c` | "HAND BALL" and "HAND BALL IDLE" poses using the +`0x148` record | C |
+| `0x70002d9b6c` | "`APPEAL STAND`" then "`APPEAL IDLE`" pose for the batter's appeal | C |
+| `0x70002d9cc4` | "`BALL STAND`" / "`BALL IDLE`" pose with code 4 or 2 chosen from bit 0 of `x2` | C |
+| `0x70002d9e0c` | "`HAND BALL`" and "`HAND BALL IDLE`" poses using the +`0x148` record | C |
 | `0x70002da030` | selects 0xc or `0x19` by compare, calls `f_70002d9cc4` | I |
-| `0x70002da204` | "BALK STAND" / "BALK IDLE" pose, gated on the `f_70002803f0` and `f_700027c760` checks | C |
-| `0x70002da3b0` | "CHECK SWING POINT" and "CHECK SWING IDLE" poses driven by `f_700032c8c4` | C |
-| `0x70002da578` | "DROP 3RD STRIKE STAND" then "DROP 3RD STRIKE IDLE" poses | C |
-| `0x70002da6e4` | "HIT REACT" then "HIT REACT IDLE" batter reaction, choosing code `0x19` or 0xc | C |
+| `0x70002da204` | "`BALK STAND`" / "`BALK IDLE`" pose, gated on the `f_70002803f0` and `f_700027c760` checks | C |
+| `0x70002da3b0` | "`CHECK SWING POINT`" and "`CHECK SWING IDLE`" poses driven by `f_700032c8c4` | C |
+| `0x70002da578` | "`DROP 3RD STRIKE STAND`" then "`DROP 3RD STRIKE IDLE`" poses | C |
+| `0x70002da6e4` | "`HIT REACT`" then "`HIT REACT IDLE`" batter reaction, choosing code `0x19` or 0xc | C |
 | `0x70002dadb8` | reads +0x8 and calls `f_7000205444`/`f_700016c9b8` | I |
-| `0x70002dafd4` | "HBP POINT" and "HBP IDLE" reaction to being hit by a pitch | C |
-| `0x70002db110` | "BALL HIT UMP" and "BALL HIT UMP IDLE" umpire reactions | C |
-| `0x70002db2ec` | "WALK STAND"/"WALK IDLE" and "IBB POINT"/"IBB IDLE" batter poses | C |
-| `0x70002db498` | "FAIR CALL" and "FAIR CALL IDLE" umpire call, code `0x21` or `0x22` from `x2` | C |
-| `0x70002db5dc` | "FOUL CALL" and "FOUL CALL IDLE" umpire call | C |
-| `0x70002db718` | "SAFE CALL"/"OUT CALL" umpire call with the close variants and "MAKE CALL IDLE"; uses atan2f | C |
-| `0x70002dbb50` | "MOVE TO CALL" walk-in then "MOVE TO CALL IDLE", facing "FACE HOME" | C |
-| `0x70002dc13c` | "PASSED BALL" / "PASSED BALL STRIKE" then "PASSED BALL IDLE" for the batter | C |
-| `0x70002dc49c` | "PICKOFF STAND"/"PICKOFF AVOID"/"PICKOFF IDLE" batter reaction to a pickoff attempt | C |
-| `0x70002dc6c8` | "PITCH CLOCK VIOLATION REACTION" then "PITCH CLOCK VIOLATION IDLE" | C |
-| `0x70002dc830` | "Crouch Trans" entry that resolves the +`0x688` sub-object and ends in "SET IDLE" | C |
-| `0x70002dca50` | "RETURN TO POS FACE HOME" to "RETURN TO POS" to "RETURN TO POS EOI"/"RETURN TO POS IDLE" walk back | C |
-| `0x70002dcde8` | "STEPOFF" then "STEPOFF IDLE" for the batter after a step-off | C |
-| `0x70002dcfc0` | builds the STRIKE IDLE strike stance: sets vector constants and calls `f_70018c1360` with 0xb and 0... | C |
-| `0x70002dd108` | strikeout reaction: walks `x0`+0x8 to +`0x148` to +`0xb0` and selects the STRIKEOUT 3RD OUT variant | C |
+| `0x70002dafd4` | "`HBP POINT`" and "`HBP IDLE`" reaction to being hit by a pitch | C |
+| `0x70002db110` | "`BALL HIT UMP`" and "`BALL HIT UMP IDLE`" umpire reactions | C |
+| `0x70002db2ec` | "`WALK STAND`"/"`WALK IDLE`" and "`IBB POINT`"/"`IBB IDLE`" batter poses | C |
+| `0x70002db498` | "`FAIR CALL`" and "`FAIR CALL IDLE`" umpire call, code `0x21` or `0x22` from `x2` | C |
+| `0x70002db5dc` | "`FOUL CALL`" and "`FOUL CALL IDLE`" umpire call | C |
+| `0x70002db718` | "`SAFE CALL`"/"`OUT CALL`" umpire call with the close variants and "`MAKE CALL IDLE`"; uses atan2f | C |
+| `0x70002dbb50` | "`MOVE TO CALL`" walk-in then "`MOVE TO CALL IDLE`", facing "`FACE HOME`" | C |
+| `0x70002dc13c` | "`PASSED BALL`" / "`PASSED BALL STRIKE`" then "`PASSED BALL IDLE`" for the batter | C |
+| `0x70002dc49c` | "`PICKOFF STAND`"/"`PICKOFF AVOID`"/"`PICKOFF IDLE`" batter reaction to a pickoff attempt | C |
+| `0x70002dc6c8` | "`PITCH CLOCK VIOLATION REACTION`" then "`PITCH CLOCK VIOLATION IDLE`" | C |
+| `0x70002dc830` | "`Crouch Trans`" entry that resolves the +`0x688` sub-object and ends in "`SET IDLE`" | C |
+| `0x70002dca50` | "`RETURN TO POS FACE HOME`" to "`RETURN TO POS`" to "`RETURN TO POS EOI`"/"`RETURN TO POS IDLE`"... | C |
+| `0x70002dcde8` | "`STEPOFF`" then "`STEPOFF IDLE`" for the batter after a step-off | C |
+| `0x70002dcfc0` | builds the `STRIKE IDLE` strike stance: sets vector constants and calls `f_70018c1360` with 0xb and... | C |
+| `0x70002dd108` | strikeout reaction: walks `x0`+0x8 to +`0x148` to +`0xb0` and selects the `STRIKEOUT 3RD OUT` variant | C |
 | `0x70002dd340` | guards object+`0x148`+`0x98`, then calls `f_700144b3c0` | I |
-| `0x70002dd390` | watch-play stance state machine: chooses WATCH PLAY STAND/TURN/IDLE and drives the fielder ring t... | C |
+| `0x70002dd390` | watch-play stance state machine: chooses `WATCH PLAY STAND`/TURN/IDLE and drives the fielder ring... | C |
 | `0x70002dd904` | early-outs on equal float args, reads `LD32[x2+0x18]` | I |
-| `0x70002dd92c` | initialises the working-ring buffer (memset) and registers the AVOID TRANS transition to `f_70002d`... | C |
+| `0x70002dd92c` | initialises the working-ring buffer (memset) and registers the `AVOID TRANS` transition to f_7000... | C |
 | `0x70002ddc0c` | vtable slot 7: refreshes the working-ring pose state at +`0x268` of the player object via `f_7000348`... | I |
-| `0x70002ddd00` | batter walkup/pre-set stance dispatch (WARMUP, CLEAN PLATE, PRE_SET, WALKUP); ends by setting bit... | C |
+| `0x70002ddd00` | batter walkup/pre-set stance dispatch (`WARMUP`, `CLEAN PLATE`, `PRE_SET`, `WALKUP`); ends by set... | C |
 | `0x70002de310` | vtable slot 8 predicate: compares the timer at +0x8 of the +`0x148` object with 6 and with the +0xa... | I |
 | `0x70002de3b4` | vtable slot 9: loops over the `0x3058`-entry table at +`0x6a8` testing one bit per entry and stops at... | I |
 | `0x70002de514` | loads +`0x148` sub-object and calls `f_700176629c` | I |
@@ -2906,13 +2906,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002dea98` | out-of-play working-ring handler: switches on the event code at `x1`+0x8 (compare 0xc) and rebuilds... | C |
 | `0x70002dee8c` | dispatch hub of the out-of-play ring: reads the player kind at +`0x40` and forwards to `f_70002e2348`... | I |
 | `0x70002df244` | checks flag at +`0x40`, calls `f_70002e0bb8`, tails `f_70002dee8c` | I |
-| `0x70002df308` | large out-of-play working ring evaluator (1005 lines): blends the ring poses through `f_700165c6bc`... | C |
+| `0x70002df308` | large out-of-play `working ring` evaluator (1005 lines): blends the ring poses through `f_700165c6`... | C |
 | `0x70002e0218` | branches on state +`0x40` (2 or 4), calls `f_7001668dc0` | I |
-| `0x70002e0444` | plays the foul reaction ring on the fielder at +`0x148`, keyed by the +`0x258` animation id | C |
+| `0x70002e0444` | plays the `foul reaction` ring on the fielder at +`0x148`, keyed by the +`0x258` animation id | C |
 | `0x70002e0670` | locomotion update calling `f_700018f39c`, `f_700018c160`, `f_70014258f0` | I |
 | `0x70002e080c` | calls `f_70000c9f88`, `f_7001657330`, `f_700165b6d8` in sequence | I |
 | `0x70002e0a00` | reads +`0x40` via global +`0x6a8`, calls `f_70001b1e94` | I |
-| `0x70002e0a8c` | plays the Hit reaction ring when both ring ids are non-null; guards `x1`/`x2` then reads the kind at... | C |
+| `0x70002e0a8c` | plays the `Hit reaction` ring when both ring ids are non-null; guards `x1`/`x2` then reads the kind a... | C |
 | `0x70002e0bb8` | calls `f_70003488c8` then `f_700165c708` and `f_70001b1f50` | I |
 | `0x70002e0e90` | reads +`0x148`, calls `f_700135027c` and `f_700167557c` | I |
 | `0x70002e0fbc` | 1204-byte routine calling `f_70003488c8` and `f_7000de8094` | I |
@@ -2922,12 +2922,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002e169c` | destructor tail: frees the object through operator delete `f_70005b19d0` | I |
 | `0x70002e16a0` | sets byte +`0xa4` of the object fetched through the +`0xda0` handle to `x2` | I |
 | `0x70002e16e8` | switches on the message id at +`0x18` (`0xc354` / `0xc353`) and forwards to the StartWindup handler f_7... | I |
-| `0x70002e1888` | StartWindup handler: prints "StartWindup - %s (#%d)" and drives the pitcher's windup ring (408 op... | C |
+| `0x70002e1888` | StartWindup handler: prints "`StartWindup - %s (#%d)`" and drives the pitcher's windup ring (408... | C |
 | `0x70002e1f90` | calls `f_7000248a78`, `f_700024c560` and `f_7000349a78` | I |
 | `0x70002e2320` | multiplies, square-roots, tails `f_7001c203f0` on negative | I |
 | `0x70002e2330` | sqrt wrapper: computes FOP_SQRT and returns 1.0 for negative input, otherwise tail-calls sqrtf | C |
 | `0x70002e2348` | calls `f_7000d1cd78` then tails `f_7000206094` | I |
-| `0x70002e235c` | builds the pitcher prepitch state graph: Pitcher Loop / Pitcher Signs / Pitcher Prepitch / Step O... | C |
+| `0x70002e235c` | builds the pitcher prepitch state graph: `Pitcher Loop` / `Pitcher Signs` / `Pitcher Prepitch` /... | C |
 | `0x70002e2de4` | calls `f_7001443f10`(0), `f_7001450dc8` and `f_700055a810` | I |
 | `0x70002e2fb4` | memsets `0x1254` bytes and clears +`0xa0` of a state block | C |
 | `0x70002e4288` | pitcher object destructor body: restores the vtable at +0x0 and releases the +`0x1f0` sub-object th... | I |
@@ -2937,10 +2937,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002e45c4` | calls `f_70002e4650` twice and adds the two results | I |
 | `0x70002e4650` | indexes table by `x1` up to 4, calls `f_700181a6bc` | I |
 | `0x70002e47d0` | empty function, 5 lines: prologue and return only (called from `0x7000e2ca0c`) | I |
-| `0x70002e47d4` | Post pitch idle entry: clears +`0x13c` and selects among the Pitch / To Catch / Catch / Walk back /... | C |
+| `0x70002e47d4` | Post pitch idle entry: clears +`0x13c` and selects among the `Pitch` / `To Catch` / `Catch` /... | C |
 | `0x70002e4f54` | calls `f_70013f16e0` and `f_7001442e18` with +0x8, +`0xe70` | I |
 | `0x70002e5184` | vtable slot 5: compares the +`0xa0` field of the +`0x148` object with the cached +`0x1f0` pointer and c... | I |
-| `0x70002e51d4` | pickoff AI: rolls the pickoff and back-pick chances and logs them under the {PITCHING-PICKOFFCHAN... | C |
+| `0x70002e51d4` | pickoff AI: rolls the pickoff and back-pick chances and logs them under the {`PITCHING`-... | C |
 | `0x70002e5c90` | compares +`0x148` type with 5, calls `f_700028c618` | I |
 | `0x70002e5d90` | returns true when `x0`==1 and byte +`0x10` of `x1` set | I |
 | `0x70002e5dec` | tests +`0x1d0` field, calls `f_7000243db8` and `f_70000a7d10` | I |
@@ -2959,7 +2959,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002e7268` | windup setup calling `f_700144343c`, then tails `f_70002e76e0` | I |
 | `0x70002e7580` | vtable slot 7: hands the +`0x728` sub-object and the +`0x148` player to `f_70002e76e0` by tail call | I |
 | `0x70002e76e0` | reads +`0x148`, calls `f_700166180c`, `f_70016617c0`, `f_7001661d9c` | I |
-| `0x70002e77ec` | To Catch / Catch / Walk back state: reads the +`0x148` player and dispatches the catcher ring throu... | C |
+| `0x70002e77ec` | To `Catch` / `Catch` / `Walk back` state: reads the +`0x148` player and dispatches the catcher ring... | C |
 | `0x70002e7b18` | calls `f_700135359c`, `f_7001356190`, then `f_7001357860` | I |
 | `0x70002e8084` | tests `f_70001b0bb4` then compares `LD32[x8+0x8]`, returns bool | I |
 | `0x70002e8160` | forwards object+0x8 to `f_70001b0bb4` | I |
@@ -3077,7 +3077,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002efe40` | vtable slot 32 pose step: sets +`0x410` = 1 and +`0x412` = 0 and indexes the +`0xc0` array by +`0x108` | C |
 | `0x70002f044c` | setter: forces the +`0x108` index to 1 | I |
 | `0x70002f0464` | destructor tail: frees the step-off ring object via operator delete | I |
-| `0x70002f0468` | vtable slot 4: enters the Stepoff / Stepoff Ready ring, registering it with `f_7001443f10` and play... | C |
+| `0x70002f0468` | vtable slot 4: enters the `Stepoff` / `Stepoff Ready` ring, registering it with `f_7001443f10` and... | C |
 | `0x70002f08b8` | vtable slot 5: decides whether the step-off timer at +`0x100`/+`0x108` has elapsed, then tail-calls f... | I |
 | `0x70002f0958` | vtable slot 17: step-off blend update gated by bit 1 of byte +`0x28`, calling `f_700144a2d0` and f_70... | I |
 | `0x70002f0b6c` | writes double 32.0 at +`0x74` and +`0xe4` | I |
@@ -3095,30 +3095,30 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002f3b24` | post-play slot 3: resolves the actor at +`0x148` and, when present, plays the post-play animation v... | I |
 | `0x70002f3cf4` | calls `f_70001b1e84` and `f_700146d4d4` on player object | I |
 | `0x70002f3f00` | vtable slot 5: tests the +`0x178` count and re-enters the post-play ring builder `f_70002f3f50` with... | I |
-| `0x70002f3f50` | builds the RolePostPlay working ring: memsets the ring, wires the branch-out and pitcher-emo tran... | C |
-| `0x70002f4584` | post-play catcher emotion ring: chooses between catcher emo, catcher knees emo and post play idle... | C |
+| `0x70002f3f50` | builds the `RolePostPlay working ring`: memsets the ring, wires the branch-out and pitcher-emo tr... | C |
+| `0x70002f4584` | post-play catcher emotion ring: chooses between `catcher emo`, `catcher knees emo` and... | C |
 | `0x70002f4868` | pitcher emotion transition: blends the pitcher emo ring, using the transition variant when the co... | C |
-| `0x70002f4af4` | post-play crouch-to-stand transition for the catcher, event id `0xc377` | C |
+| `0x70002f4af4` | post-play `crouch-to-stand` transition for the catcher, event id `0xc377` | C |
 | `0x70002f4eac` | post-play routine calling `f_7001445f00` and `f_7000d42e6c` | I |
-| `0x70002f54b4` | post-play hit-reaction branch: looks the ring up through `f_7000190498` and plays the Hit reaction... | C |
+| `0x70002f54b4` | post-play hit-reaction branch: looks the ring up through `f_7000190498` and plays the... | C |
 | `0x70002f55c0` | strikeout reaction: tests bit `0x10` of the +`0x104` flags on the +`0x148` player before playing the re... | C |
-| `0x70002f56c0` | post-play positional ring chooser: picks Catcher at position or Fielder at position and drives th... | C |
+| `0x70002f56c0` | post-play positional ring chooser: picks `Catcher at position` or `Fielder at position` and drive... | C |
 | `0x70002f7020` | reads +`0x7e8`, sets float 10000.0, calls `f_70002fb190` | I |
 | `0x70002f71a4` | calls `f_700016f0c4` and `f_7000378780` | I |
 | `0x70002f77b0` | event routine calling `f_700143bf44` and `f_7001441110` | I |
 | `0x70002f7cc8` | post-play clap entry: runs `f_70002f8e9c` then plays the clap with throw-ring blending | C |
 | `0x70002f7fc0` | reads +`0x148`, calls `f_70002f8e9c` and `f_70014258f0` | I |
-| `0x70002f81ec` | timing variant of the post-play clap, seeded with the `0x461c0000` constant and -1.0 sentinels | C |
+| `0x70002f81ec` | timing variant of the `post-play clap`, seeded with the `0x461c0000` constant and -1.0 sentinels | C |
 | `0x70002f83c8` | calls `f_70013f13b0` and `f_700145ac6c` with 2.0 constant | I |
 | `0x70002f86f0` | post-play branch-out transition: gates on the +`0x148` actor and its +0x8 field, then runs `f_700143`... | C |
-| `0x70002f88f4` | post-play Working ring evaluator (383 lines) built around `f_70013f850c` and the `f_7000349ad8` helpers | C |
+| `0x70002f88f4` | post-play `Working` ring evaluator (383 lines) built around `f_70013f850c` and the `f_7000349ad8` hel... | C |
 | `0x70002f8e9c` | reads +0x8, calls `f_70001b0b68` and `f_70001593f4` | I |
 | `0x70002f9060` | switches on `LD32[+0x258]` against 7, calls `f_700181c83c` | I |
 | `0x70002f9350` | guards null `x0`, calls `f_700143de88` and `f_70002f9c90` | I |
 | `0x70002f9c90` | virtual call slot +`0x60` then checks +`0x9c` | I |
-| `0x70002f9d14` | catcher Working Ring builder (755 lines): lays out the ring nodes and blends them through f_70013... | C |
+| `0x70002f9d14` | catcher `Working Ring` builder (755 lines): lays out the ring nodes and blends them through f_700... | C |
 | `0x70002fa85c` | calls `f_70001b09c8` and `f_7001664f40` on +0x8 object | I |
-| `0x70002fad20` | hold-runner ring: reads the actor at +`0x148` and the +`0x660` table entry, plays hold runner stand o... | C |
+| `0x70002fad20` | hold-runner ring: reads the actor at +`0x148` and the +`0x660` table entry, plays `hold runner stand`... | C |
 | `0x70002fb054` | tests bit +`0x10` and compares vtable type +0xc | I |
 | `0x70002fb0d0` | helper: virtual-resolves the object at `x0` and returns it only when its +`0x9c` kind is 6 | I |
 | `0x70002fb10c` | forwards `x1`, `x2` and float `x8` to `f_7001443010` | I |
@@ -3127,21 +3127,21 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002fb4d0` | branches on `x1`==0 and calls `f_700016fad0` | I |
 | `0x70002fb5c4` | vtable slot 6 message filter: handles ids `0xde` and `0x22b` and tail-re-enters `f_70002f3f50` | I |
 | `0x70002fb684` | destructor tail: frees the object via operator delete | I |
-| `0x70002fb688` | constructor of the Prepitch Ring: zeroes +`0x10`/+`0x18`, allocates with operator new and builds the... | C |
+| `0x70002fb688` | constructor of the `Prepitch Ring`: zeroes +`0x10`/+`0x18`, allocates with operator new and builds th... | C |
 | `0x70002fb944` | loads +`0x1a0` and +`0xdc8`, calls TLS init `f_7001c1fb80` | C |
 | `0x70002fbc10` | destructor calling `f_70002fb944` then freeing | C |
-| `0x70002fbc34` | PREPITCH WAIT emotion state: initialises the EMO_PRE_WAIT ring via `f_70002fc288` and hands the pos... | C |
+| `0x70002fbc34` | `PREPITCH` WAIT emotion state: initialises the `EMO_PRE_WAIT` ring via `f_70002fc288` and hands the p... | C |
 | `0x70002fc288` | clears +`0x30` and +`0x54` when +`0x30` is set | I |
 | `0x70002fc37c` | calls `f_700027c760` then tails `f_70000b5274` | I |
 | `0x70002fc560` | prepitch-wait sub-step: takes the +`0x60` object of the `f_70000c9f88` context and tail-calls f_70000... | I |
 | `0x70002fc7c8` | when +`0x170`==1 calls `f_70002fc37c` | I |
 | `0x70002fc870` | prepitch routine calling `f_70002fc37c` and `f_70002fe65c` | I |
 | `0x70002fcdcc` | setter: clears the byte at +`0x3e` (7 lines) | I |
-| `0x70002fcdd4` | PREPITCH WAIT vtable slot 4: per-frame entry that gathers the batter/pitcher state via `f_70003488`... | I |
+| `0x70002fcdd4` | `PREPITCH` WAIT vtable slot 4: per-frame entry that gathers the batter/pitcher state via `f_70003488`... | I |
 | `0x70002fd204` | tests byte +`0x3b`, calls `f_7000178b28` and `f_700018f39c` | I |
 | `0x70002fd33c` | reads dwords +`0x190`/+`0x194`/+`0x198`, calls `f_70002fe7c8` | I |
 | `0x70002fd708` | gated on byte +`0x39`, calls `f_700146b2ac` | I |
-| `0x70002fda5c` | the PREPITCH WAIT work loop (304 lines, 11 indirect calls) that samples the input/pose state each... | C |
+| `0x70002fda5c` | the `PREPITCH WAIT` work loop (304 lines, 11 indirect calls) that samples the input/pose state ea... | C |
 | `0x70002fdee8` | branches on state +`0x40` range 2..4, calls `f_70002fe360` | I |
 | `0x70002fe014` | calls `f_70003488c8`, compares +`0x40` with 2, calls `f_7000178ca0` | I |
 | `0x70002fe0c4` | vtable slot 7: when bit 0 of `x1` is set, re-runs the emotion ring init `f_70002fc288` and `f_7000184a`... | I |
@@ -3193,7 +3193,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70003017cc` | destructor tail: frees the runner ring object via operator delete | I |
 | `0x70003017d0` | switch on `x0`-`0x27` (0..`0x77`) via byte jump table | I |
 | `0x7000301804` | initialises object: 0xc at +`0x10`, `x1` at +`0x20` | I |
-| `0x700030182c` | base-running reaction dispatcher: picks among Branch reaction at base / at home / tagged out / sa... | C |
+| `0x700030182c` | base-running reaction dispatcher: picks among `Branch reaction at base` / at home / tagged out /... | C |
 | `0x700030254c` | Branch reaction at base: branches on the +`0x1c` kind against 1 and plays the base-runner reaction | C |
 | `0x7000302848` | forwards `LD32[+0x40]` and +`0x80` to `f_7000d43560` | I |
 | `0x7000302880` | tests type +`0x10` and vtable +0xc against +`0x808` | I |
@@ -3216,7 +3216,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70003041fc` | checks (+`0x170` & ~4)==`0x10`, calls `f_7000d43350` | I |
 | `0x7000304320` | calls `f_700032b790` on +`0x158` and `f_7000303a68` | I |
 | `0x70003045c0` | calls `f_7000304320`/`f_7000303280` then tails `f_700055a810` | I |
-| `0x7000304604` | constructs the Runner reaction ring: zeroes +`0x20`/+`0x50`/+`0x60`, registers it with `f_7001443f10` and... | C |
+| `0x7000304604` | constructs the `Runner reaction ring`: zeroes +`0x20`/+`0x50`/+`0x60`, registers it with `f_7001443f10` a... | C |
 | `0x70003049c0` | large routine calling `f_700028bfb8` and `f_7001360094` | I |
 | `0x7000305598` | resets +`0x16c` and +`0x120`, tails `f_700055a810` | I |
 | `0x70003056a8` | sets vtable pointer +`0x10` and destroys +`0x1a0` | I |
@@ -3238,17 +3238,17 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000308234` | forwards `LD32[+0x40]` to `f_7000d42450` | I |
 | `0x7000308260` | forwards `LD32[+0x40]` to `f_7000d42e6c` | I |
 | `0x700030828c` | working-ring helper (345 lines, 9 indirect) that composes the ring tables and tail-calls `f_700144`... | I |
-| `0x7000308780` | the large runner animation selector (1928 lines): chooses among Working, Working ring 2 and Avoid... | C |
+| `0x7000308780` | the large runner animation selector (1928 lines): chooses among `Working`, `Working ring 2` and... | C |
 | `0x700030a454` | gated on byte +`0x186`, tails `f_700030a804` with 1 | I |
 | `0x700030a594` | calls `f_70003411c0` then `f_7000329c38` | I |
 | `0x700030a618` | compares a float with 1.0 after `f_7001674d7c` | I |
-| `0x700030a804` | runner slide/avoid decision: chooses avoid, jump run, hesitate or TouchedBase and ends in f_70003... | C |
+| `0x700030a804` | runner slide/`avoid` decision: chooses `avoid`, `jump run`, `hesitate` or `TouchedBase` and ends... | C |
 | `0x700030be70` | shared helper for 11 callers: masks bit 2 of the flags at +`0x170` and compares against `0x10` to pic... | I |
 | `0x700030c030` | virtual call slot +`0x60` then reads +`0x9c` | I |
 | `0x700030c0e0` | tests type +0x8==6 and a +`0x10` field | I |
-| `0x700030c1c8` | the Change-of-direction test: the largest runner steering routine (2456 lines), choosing Working... | C |
+| `0x700030c1c8` | the `Change-of-direction test`: the largest runner steering routine (2456 lines), choosing... | C |
 | `0x700030e5d0` | tests +`0x10`/+0xc then virtual call via +`0xf0` | I |
-| `0x700030e630` | the shared Working ring driver used by 13 callers (563 lines): dispatches through a virtual +`0xf0`... | C |
+| `0x700030e630` | the shared `Working ring` driver used by 13 callers (563 lines): dispatches through a virtual +0x... | C |
 | `0x700030ee70` | tests vtable type +0xc against 4 | I |
 | `0x700030eedc` | tests vtable type +0xc against `0x14` | I |
 | `0x700030ef3c` | tests vtable type +0xc against 6 | I |
@@ -3330,7 +3330,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000319dd0` | calls `f_7000319cc8` then works only if +`0x148` present | I |
 | `0x7000319eb0` | predicate: +0x8 object type 6 with +`0x10` field | I |
 | `0x7000319f30` | 748-op body after type-6 test, float sub/add blend | I |
-| `0x7000319fc0` | large Working Ring builder (846 lines): builds a temporary ring through `f_70003115ec` and `f_700032`... | C |
+| `0x7000319fc0` | large `Working Ring` builder (846 lines): builds a temporary ring through `f_70003115ec` and f_7000... | C |
 | `0x700031ac00` | predicate returning 1 unless +`0x148` type-6 test differs | I |
 | `0x700031ac80` | predicate on state +0xc and byte +0xf masked `0xfe` | I |
 | `0x700031ad10` | virtual call through vtable +`0x60` then reads +`0x9c` | I |
@@ -3363,7 +3363,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700031f5fc` | 289-op routine calling `f_7000316950` and `f_7001657330` | I |
 | `0x700031fad0` | 802-op body after flag and state +0xc check | I |
 | `0x700031fc28` | Working ring evaluation taking four arguments that reuses the `f_700030be70` mask test (260 ops eli... | C |
-| `0x70003200c0` | builds a Working Ring through `f_70003115ec`, then runs the change-of-direction test `f_700030c1c8` o... | C |
+| `0x70003200c0` | builds a `Working Ring` through `f_70003115ec`, then runs the change-of-direction test `f_700030c1c8`... | C |
 | `0x7000320480` | working-ring pair sampler: calls `f_7000329c24` and `f_7000329c38` for the two halves and compares th... | C |
 | `0x70003208b0` | if +`0x148` type 3, stores 32.0 at +`0x74` and +`0xe4` | I |
 | `0x700032094c` | destructor tail: frees the reaction ring object via operator delete | I |
@@ -3381,27 +3381,27 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000320de0` | table lookup, returns record +0x4 or -1 | I |
 | `0x7000320e20` | table lookup then 317-op body calling `f_70002bf1f4` | I |
 | `0x7000320e60` | RoleSupport slot 4: gates on +`0x300` == 1 and +`0x310` == 2 to pick the support ring action | I |
-| `0x7000320f18` | builds the RoleSupport working ring: registers it with `f_7001443f10` and wires `f_70003256d8` and f_... | C |
+| `0x7000320f18` | builds the `RoleSupport working ring`: registers it with `f_7001443f10` and wires `f_70003256d8` and... | C |
 | `0x7000321440` | 610-op routine: table lookup then `f_70003265f0`, `f_700018310c` | I |
 | `0x7000321e84` | very large 2784-op routine with six callees | I |
 | `0x70003221ac` | support hit reaction: resolves the +`0x148` actor and its +`0x6a8` table, then sets byte +`0x1c7` to `x22` | C |
 | `0x7000322644` | Avoid Throw reaction: chooses the avoid-throw variant by comparing the +`0x40` kind to 4 | C |
-| `0x700032281c` | Duck reaction state: chooses between Duck and Duck idle and runs the ducked idle loop (341 ops el... | C |
+| `0x700032281c` | Duck reaction state: chooses between `Duck` and `Duck idle` and runs the ducked idle loop (341 op... | C |
 | `0x7000322e14` | Un-duck reaction: ends the ducked pose using the +`0x40` kind through `f_700146e4e4` and `f_700146fd54` | C |
-| `0x700032310c` | avoid-puppet steering routine (1551 lines): drives the Duck / Hit reaction avoidance and returns... | C |
-| `0x70003247e8` | work-ring state routine for the "Hit reaction" node: reads the +`0x148` object off `x0`+0x8 and runs... | C |
-| `0x7000324a90` | work-ring state routine for the "stand after pitch" node: +`0x148` object off `x0`+0x8, then `f_700143`... | C |
+| `0x700032310c` | avoid-puppet steering routine (1551 lines): drives the `Duck` / `Hit reaction` avoidance and retu... | C |
+| `0x70003247e8` | work-ring state routine for the "`Hit reaction`" node: reads the +`0x148` object off `x0`+0x8 and run... | C |
+| `0x7000324a90` | work-ring state routine for the "`stand after pitch`" node: +`0x148` object off `x0`+0x8, then f_7001... | C |
 | `0x7000324e80` | computes atan2f angle then `f_70003488c8` and `f_70002be618` | C |
 | `0x700032506c` | reads +`0x148` and global +`0x6a8`, selects on `x22`==4 | I |
-| `0x70003251fc` | work-ring state routine for the "pitcher emo trans" node: reads +`0x148` and ends in a float compar... | C |
+| `0x70003251fc` | work-ring state routine for the "`pitcher emo trans`" node: reads +`0x148` and ends in a float comp... | C |
 | `0x70003256d8` | reads +`0x148` then `f_700145ac6c` and `f_70002be618` | I |
-| `0x70003258ec` | work-ring routine for "Move out of baseline": loads the +`0x148` object and the +`0x6a8` field off `x0`... | C |
-| `0x7000325a2c` | work-ring routine for "Point ball in dirt": walks +`0x148`, tests `LD32[x8+0x8]` and calls `f_700146ed`... | C |
+| `0x70003258ec` | work-ring routine for "`Move out of baseline`": loads the +`0x148` object and the +`0x6a8` field off... | C |
+| `0x7000325a2c` | work-ring routine for "`Point ball in dirt`": walks +`0x148`, tests `LD32[x8+0x8]` and calls `f_700146`... | C |
 | `0x7000325d58` | 274-op handler calling `f_700144cd84`, `f_700146b618`, `f_70014699e0` | I |
 | `0x7000326274` | 107-op routine calling `f_70003488c8` and `f_7000348c08` | I |
 | `0x700032648c` | reads +`0x148` from `x3` argument, calls `f_700146dd7c`, `f_700146ee48` | I |
 | `0x70003265f0` | reads +`0x258` then time-to-location via `f_7001436950` | C |
-| `0x70003268a4` | work-ring routine for "pitcher move off mound", reached from the avoid-puppet steering routine at... | C |
+| `0x70003268a4` | work-ring routine for "`pitcher move off mound`", reached from the avoid-puppet steering routine... | C |
 | `0x7000326c90` | predicate: +`0x148` record type 1 with +`0x10` field | I |
 | `0x7000326d00` | predicate then tail `f_70005b19d0` after 53 ops | I |
 | `0x7000326d90` | vtable `0x700217a280` slot 6 handler: compares its id argument with `0x2ad`, then builds the RoleSupp... | I |
@@ -3411,9 +3411,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000326e30` | destructor: calls `f_7000326e2c` then frees object | C |
 | `0x7000326e54` | initialiser: zeroes the byte at +`0x14` and stores `x8` into the 32-bit fields at +`0x10` and +`0x20` | I |
 | `0x7000326e6c` | empty virtual, vtable `0x700217a2d0` slot 5: 5 lines, prologue and return only | I |
-| `0x7000326e70` | slot 4 state update for the "Test trans" node: 1090 lines, memset and 9 indirect calls, ends stor... | C |
+| `0x7000326e70` | slot 4 state update for the "`Test trans`" node: 1090 lines, memset and 9 indirect calls, ends st... | C |
 | `0x7000327e64` | clears the halfword at +`0x20` and the two 64-bit words at +`0x10` and +`0x18` | I |
-| `0x7000327e70` | builds the "working" ring node from `x0`+0x8: memset, registers it via `f_7001443f10`, then `f_7001444da4` | C |
+| `0x7000327e70` | builds the "`working`" ring node from `x0`+0x8: memset, registers it via `f_7001443f10`, then f_70014... | C |
 | `0x700032826c` | virtual update: reads +`0x40` and the +`0xb70` list off `x0`+0x8, then tail-jumps into `f_7000328e84` | I |
 | `0x70003284d0` | tests byte +`0x1b` then 63-op update calling `f_70013f16e0` | I |
 | `0x7000328634` | tests byte +`0x19` then `f_7001411540` and `f_7000184260` | I |

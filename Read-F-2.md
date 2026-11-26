@@ -26,7 +26,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70019cee50` | copies the node range via operator new then `f_70019d5490` | I |
 | `0x70019ceff0` | frees the tree at +`0x30` via `f_70019d0264` and MemAlign | I |
 | `0x70019cf270` | index-map lookup on the masked +0x8 bits, copies via `f_70019d57c0` | I |
-| `0x70019cf800` | zeroes five out-params then fills them via `f_70019cfb70`(POSITION) | C |
+| `0x70019cf800` | zeroes five out-params then fills them via `f_70019cfb70`(`POSITION`) | C |
 | `0x70019d0180` | guarded on +`0x3c`, calls `f_70019cf270` and compares +`0x24` | I |
 | `0x70019d0250` | frees the +`0x10` buffer and the object | I |
 | `0x70019d0264` | recursively releases the tree at `x1` through +0x0 and +0x8 | I |
@@ -221,7 +221,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70019f1510` | formats and parses floats with snprintf and atof | C |
 | `0x70019f1b30` | blends fields +`0xf0` and +`0xf8`, writes +`0x28`/+`0x2c` flags | I |
 | `0x70019f1d8c` | reads flag bit 1 of +`0xd3` and stores it at +`0xc3c` | I |
-| `0x70019f1de0` | loads prop textures under $(WORLD_PLATFORM)/stadiums/props/textures | C |
+| `0x70019f1de0` | loads prop textures under $(`WORLD_PLATFORM`)/stadiums/props/textures | C |
 | `0x70019f2204` | allocates `0x24d` record when mode field equals 7 | I |
 | `0x70019f2244` | allocates `0x24d` record carrying size 0xd | I |
 | `0x70019f2280` | branches on mode index into +`0xb0` array, updates animator | I |
@@ -530,7 +530,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001a26600` | UI render pass building output from +`0x10` and drawing | I |
 | `0x7001a26b7c` | UI draw helper using minus 1.0f when the +`0x461` flag is set | I |
 | `0x7001a26c50` | lazily allocates the sub-object at +`0xec8` via `f_70019c644c` | I |
-| `0x7001a274c0` | builds a SCOREBOARD path and allocates a `0x238`-byte object | C |
+| `0x7001a274c0` | builds a `SCOREBOARD` path and allocates a `0x238`-byte object | C |
 | `0x7001a27f98` | registers the object under +`0x180` and returns 0 | I |
 | `0x7001a28208` | clears a `0x204`-byte buffer and sets handles at +`0x2c0`/+`0x420` | I |
 | `0x7001a29a58` | deleting destructor: calls sizzle cleanup `f_7001a282f4` then frees | C |
@@ -972,12 +972,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001a76948` | compares the 32-bit keys at +0x0, returning 1 when equal | I |
 | `0x7001a76960` | clears +`0x10` then clears the splay node | C |
 | `0x7001a76968` | checks the +`0x60` state of the +`0x40` handler, then removes it | I |
-| `0x7001a769e0` | builds and sends the CONNECT request for an HTTP proxy tunnel | C |
+| `0x7001a769e0` | builds and sends the `CONNECT` request for an HTTP proxy tunnel | C |
 | `0x7001a7760c` | tests the +`0x4020` field of the +`0x658` object against 2 | I |
 | `0x7001a77630` | returns 1 only when the +`0x4020` field is not 2 | I |
 | `0x7001a77654` | frees the +`0x658` object held by the context at +`0x10` | I |
 | `0x7001a77680` | allocates a `0x2a0`-byte transfer object and wires its callbacks | I |
-| `0x7001a78ee4` | runs the proxy CONNECT handshake and reports the result | I |
+| `0x7001a78ee4` | runs the proxy `CONNECT` handshake and reports the result | I |
 | `0x7001a79048` | copies the 32-bit field at +`0x258` to the out pointer | I |
 | `0x7001a79058` | tests `f_7001a91864` then aborts through `f_7001a6ba00` | I |
 | `0x7001a79098` | tails `f_7001a91a00` when bit 0 of +`0x84` is set | I |
@@ -1191,32 +1191,32 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001a942a0` | walks a list via +`0x88` freeing each entry | I |
 | `0x7001a942f0` | resets a priority queue node and its +`0x48` field | I |
 | `0x7001a94334` | dispatches on frame type at +`0x1ac` via an 8-entry table | I |
-| `0x7001a944c8` | flushes buffered HEADERS or DATA through `f_7001a94640` | I |
-| `0x7001a94640` | submits a HEADERS frame into the outbound queue | I |
+| `0x7001a944c8` | flushes buffered `HEADERS` or DATA through `f_7001a94640` | I |
+| `0x7001a94640` | submits a `HEADERS` frame into the outbound queue | I |
 | `0x7001a94a7c` | starts a stream, storing id at +`0x78` and flag at +`0x7c` | I |
 | `0x7001a94b98` | closes a stream and records its id at +`0x908` | I |
-| `0x7001a94d34` | returns the next queued frame or emits a WINDOW_UPDATE | I |
+| `0x7001a94d34` | returns the next queued frame or emits a `WINDOW_UPDATE` | I |
 | `0x7001a94d9c` | increments the outstanding-frame count then submits a frame | I |
 | `0x7001a94e2c` | sends at most `0x64` frames, bounded by both counters | I |
 | `0x7001a94ec8` | flushes the pending stream bookkeeping unless +`0x9ab` is set | I |
 | `0x7001a94f10` | finds a queued item at +`0x108` or +`0x120` and unlinks it | I |
 | `0x7001a94f94` | packs and flushes all queued frames into the write buffer | I |
-| `0x7001a95a1c` | handles a HEADERS frame for an existing stream | I |
+| `0x7001a95a1c` | handles a `HEADERS` frame for an existing stream | I |
 | `0x7001a95e00` | drains the outbound queue until it is empty | I |
-| `0x7001a965a0` | applies a SETTINGS payload entry by entry | I |
-| `0x7001a96aa0` | creates or resets a stream entry after PING or GOAWAY | I |
+| `0x7001a965a0` | applies a `SETTINGS` payload entry by entry | I |
+| `0x7001a96aa0` | creates or resets a stream entry after PING or `GOAWAY` | I |
 | `0x7001a96f6c` | handles a PING ack and updates the timer at +`0x920` | I |
-| `0x7001a97100` | applies a GOAWAY to all open streams | I |
+| `0x7001a97100` | applies a `GOAWAY` to all open streams | I |
 | `0x7001a97330` | applies a RST_STREAM-style reset to one stream | I |
-| `0x7001a973f8` | handles a HEADERS frame, creating or reusing the stream | I |
+| `0x7001a973f8` | handles a `HEADERS` frame, creating or reusing the stream | I |
 | `0x7001a98de4` | sums +`0x908` and +`0x910` unless the +`0x9ab` bit is set | I |
 | `0x7001a98e3c` | formats an error via vsnprintf and records code at +`0x1d8` | C |
-| `0x7001a99204` | decodes a HEADERS payload then processes it | I |
-| `0x7001a99238` | decodes RST_STREAM and PUSH_PROMISE payloads | I |
+| `0x7001a99204` | decodes a `HEADERS` payload then processes it | I |
+| `0x7001a99238` | decodes RST_STREAM and `PUSH_PROMISE` payloads | I |
 | `0x7001a992c4` | decodes a PING frame and validates its stream id | I |
-| `0x7001a992f8` | decodes a WINDOW_UPDATE frame and applies it | I |
-| `0x7001a9932c` | queues a WINDOW_UPDATE when the window at +`0x950` runs out | I |
-| `0x7001a993c4` | handles a WINDOW_UPDATE for a single stream | I |
+| `0x7001a992f8` | decodes a `WINDOW_UPDATE` frame and applies it | I |
+| `0x7001a9932c` | queues a `WINDOW_UPDATE` when the window at +`0x950` runs out | I |
+| `0x7001a993c4` | handles a `WINDOW_UPDATE` for a single stream | I |
 | `0x7001a99488` | adds a stream window increment clamped at `0x7fffffff` | I |
 | `0x7001a99524` | decides whether a pending DATA frame may be sent | I |
 | `0x7001a995ac` | copies header name and value pairs into a stream buffer | I |
@@ -1226,12 +1226,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001a99a04` | returns the stream field +`0xa0` when the stream is open | I |
 | `0x7001a99a3c` | validates a stream id and returns its state block | I |
 | `0x7001a99aec` | cancels a stream with an error and reports the result | I |
-| `0x7001a99bb8` | submits a SETTINGS change then verifies the stream | I |
-| `0x7001a99c08` | builds a SETTINGS frame carrying the new window sizes | I |
+| `0x7001a99bb8` | submits a `SETTINGS` change then verifies the stream | I |
+| `0x7001a99c08` | builds a `SETTINGS` frame carrying the new window sizes | I |
 | `0x7001a99dc0` | closes the stream at +`0x150` and releases its entry | I |
 | `0x7001a99e9c` | tests flag +`0xe5` after flushing via `f_7001a94ec8` | I |
 | `0x7001a99f40` | tests flag +`0xe5` after flushing via `f_7001a94ec8` | I |
-| `0x7001a99fb8` | sends a WINDOW_UPDATE capped at `0x4000` bytes | I |
+| `0x7001a99fb8` | sends a `WINDOW_UPDATE` capped at `0x4000` bytes | I |
 | `0x7001a9a020` | maps a frame type then starts the matching stream | I |
 | `0x7001a9a098` | maps values `0x215` to `0x220` to a category code | I |
 | `0x7001a9a104` | drops a stream and zeroes its window at +`0xc0` | I |
@@ -1297,18 +1297,18 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001a9d994` | packs the frame length big-endian then type and flags via `f_7001a9367c` | I |
 | `0x7001a9d9d8` | unpacks a frame header: 24-bit length, type, flags and stream id | I |
 | `0x7001a9da2c` | initialises a frame header: length, stream id, type, flags, reserved | I |
-| `0x7001a9da44` | initialises a HEADERS frame (type 1) with flags `x1` and stream `x2` | I |
+| `0x7001a9da44` | initialises a `HEADERS` frame (type 1) with flags `x1` and stream `x2` | I |
 | `0x7001a9da8c` | frees the buffer at +`0x28` via `f_7001a9a6c4` | I |
-| `0x7001a9daac` | initialises a PRIORITY frame (type 2) copying `x2` into +`0x10` | I |
+| `0x7001a9daac` | initialises a `PRIORITY` frame (type 2) copying `x2` into +`0x10` | I |
 | `0x7001a9dadc` | initialises a RST_STREAM frame (type 3) with error code `x2` | I |
-| `0x7001a9db00` | initialises a SETTINGS frame (type 4) of length 3*`x3` | I |
+| `0x7001a9db00` | initialises a `SETTINGS` frame (type 4) of length 3*`x3` | I |
 | `0x7001a9db28` | frees the payload buffer at +`0x18` via `f_7001a9a6c4` | I |
 | `0x7001a9db38` | frees the buffer at +`0x18` through `f_7001a9a6c4` | I |
 | `0x7001a9db48` | initialises a PING frame (type 6, length 8) with data pointer `x2` | I |
-| `0x7001a9db80` | initialises a GOAWAY frame (type 7) with id and error code | I |
+| `0x7001a9db80` | initialises a `GOAWAY` frame (type 7) with id and error code | I |
 | `0x7001a9dba8` | frees the +`0x18` buffer of a frame via `f_7001a9a6c4` | I |
-| `0x7001a9dbb8` | initialises a WINDOW_UPDATE frame (type 8) with increment `x3` | I |
-| `0x7001a9dbe4` | subtracts 1 from `x1` when the PADDED bit at +0xd is set | I |
+| `0x7001a9dbb8` | initialises a `WINDOW_UPDATE` frame (type 8) with increment `x3` | I |
+| `0x7001a9dbe4` | subtracts 1 from `x1` when the `PADDED` bit at +0xd is set | I |
 | `0x7001a9dc00` | initialises a type 0 frame header with flags `x1` and stream `x2` | I |
 | `0x7001a9dc24` | frees the pointer at +`0x10` first slot via `f_7001a9a6c4` | I |
 | `0x7001a9dc40` | frees the pointer at +`0x10` second slot via `f_7001a9a6c4` | I |
@@ -1381,11 +1381,11 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001aa00b4` | tests the +`0x70`/+`0x78`/+`0x80`/+`0x88` links for emptiness | I |
 | `0x7001aa00e4` | advances through entries while +`0xa8` and the 0xc flags stay clear | I |
 | `0x7001aa0148` | allocates and packs a frame using `f_7001a9e6b8` and `f_7001a9da44` | I |
-| `0x7001aa02dc` | validates `x3` against `x2` then builds a PRIORITY frame via `f_7001a9daac` | I |
+| `0x7001aa02dc` | validates `x3` against `x2` then builds a `PRIORITY` frame via `f_7001a9daac` | I |
 | `0x7001aa03c4` | rejects a negative `x3` then submits via `f_7001a93c60` and `f_7001a996dc` | I |
 | `0x7001aa048c` | checks the +`0x9aa` flag then tail-calls `f_7001aa0148` | I |
 | `0x7001aa055c` | allocates a `0x98`-byte outbound item and initialises a frame header | I |
-| `0x7001aa0614` | validates SETTINGS entries with `f_7001a9e824` then packs via `f_7001a9e02c` | I |
+| `0x7001aa0614` | validates `SETTINGS` entries with `f_7001a9e824` then packs via `f_7001a9e02c` | I |
 | `0x7001aa068c` | returns `x8`+`0x310` when `x0` is at most `0x12600` | I |
 | `0x7001aa06a8` | locks the mutex at +`0x528` and reads the +`0x548` field | C |
 | `0x7001aa0710` | allocates a `0x1f0`-byte thread object and creates the thread | C |
@@ -2403,7 +2403,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001c03c80` | applies voice and mix volumes then requests a renderer update | C |
 | `0x7001c03de0` | stops the voice, detaches its pool, releases the slot, waits | C |
 | `0x7001c04000` | packs samples when the format field at +0x4 equals 1 | I |
-| `0x7001c04250` | packs samples: shifts indices, converts with SQXTUN, stores 128 bits | I |
+| `0x7001c04250` | packs samples: shifts indices, converts with `SQXTUN`, stores 128 bits | I |
 | `0x7001c04360` | dispatches to `f_7001c08210` or `f_7001c043c0` and returns nonzero status | I |
 | `0x7001c043c0` | large bitstream decode: reads bits and builds coefficient blocks | I |
 | `0x7001c08210` | second large decode path using `f_7001c0af30` and `f_7001c16440` | I |

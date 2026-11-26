@@ -1333,7 +1333,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70011c6304` | parses a 0xc-byte chunk with tag 3 and powf | I |
 | `0x70011c64fc` | second `0x34`-byte chunk with tag 0xd selects mode 1 | I |
 | `0x70011c67c4` | loads a named sub-resource by allocating and copying | I |
-| `0x70011c69e0` | disables recording and builds POSITION/NORMAL attribute lists | C |
+| `0x70011c69e0` | disables recording and builds `POSITION`/`NORMAL` attribute lists | C |
 | `0x70011c6ad4` | constructs the face-scan container from +`0xa80`/+`0xa88` | I |
 | `0x70011c6ef8` | constructor: zeroes fields then tail calls `0x70011c6ad4` | I |
 | `0x70011c6fa0` | releases the +`0xd08` face-scan resource and allocations | I |
@@ -2431,7 +2431,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001270960` | fills BVH builder: stores mode +`0x50`/+`0xa8`, builds arrays | I |
 | `0x7001271130` | grows a 16-byte-stride vector and calls `f_7001271228` | I |
 | `0x7001271250` | reserves a vector of Models via `f_70012b7f30` | C |
-| `0x7001271420` | resizes a vector of POSITION entries via `f_70011975fc` | C |
+| `0x7001271420` | resizes a vector of `POSITION` entries via `f_70011975fc` | C |
 | `0x70012715d0` | grows an 8-byte-stride vector and tail `f_7001271720` | I |
 | `0x7001271720` | inserts an element into vector storage at +`0x20` | I |
 | `0x70012718ac` | BVH buffer grow for soft-node data via `f_7001196b3c` | I |
@@ -2778,8 +2778,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70012a6e20` | memsets a buffer then fetches an element via `f_70012bb57c` | I |
 | `0x70012a8020` | tail-forwards to `f_70012a8030` after copying 16 stack bytes | I |
 | `0x70012a8900` | tail-forwards to `f_70012a8910` after copying 16 stack bytes | I |
-| `0x70012a9cf0` | reads byte at +`0x60`, calls SCREAM audio `f_7000591760` | I |
-| `0x70012a9e50` | reads byte at +`0x60`, calls SCREAM `f_7000590ce0` | I |
+| `0x70012a9cf0` | reads byte at +`0x60`, calls `SCREAM` audio `f_7000591760` | I |
+| `0x70012a9e50` | reads byte at +`0x60`, calls `SCREAM` `f_7000590ce0` | I |
 | `0x70012a9f50` | technique setup that warns on a null technique | C |
 | `0x70012aa1a0` | returns 0 | I |
 | `0x70012aa1b0` | null-checks +`0x1c0` then builds array with operator new[] | I |
@@ -2812,7 +2812,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70012afbb0` | second ramp setup variant calling `f_70012af8bc` | C |
 | `0x70012b01b0` | reads the scalpTexture entry through `f_70012afee0` | C |
 | `0x70012b0950` | builds a basic_string copy of a C string | C |
-| `0x70012b0a60` | resolves HairColorizationDefinition under the $(PLATFORM) path | C |
+| `0x70012b0a60` | resolves HairColorizationDefinition under the $(`PLATFORM`) path | C |
 | `0x70012b0f00` | bounds-checks an index against count at +`0x610`, returns flag | I |
 | `0x70012b0f60` | string-keyed hash lookup using memcmp and memmove | I |
 | `0x70012b1110` | lazily builds the hair colorization material when +`0x618` flag is clear | C |
@@ -2910,7 +2910,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70012bbed0` | second strcasecmp search over the +`0xd0`/+`0xd8` name array | C |
 | `0x70012bc130` | strcasecmp search then calls `f_70012bc020` with the index | C |
 | `0x70012bc200` | walks a length-prefixed record list at +`0x140`, rebuilding it | I |
-| `0x70012bc2c0` | attaches the POSITION_DELTA attribute to the object | C |
+| `0x70012bc2c0` | attaches the `POSITION_DELTA` attribute to the object | C |
 | `0x70012bc4c0` | stores 16 bytes into the +`0x80` element selected by `x1` | I |
 | `0x70012bc5c0` | builds strings for each of the +`0x70` entries | I |
 | `0x70012bcac0` | case-insensitive search over the +`0xa8`/+`0xc0` name tables | C |
@@ -2921,7 +2921,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70012bce7c` | same pointer-to-index conversion for the +`0x68` array | I |
 | `0x70012bcea0` | range-checks a pointer against the +`0x1a8` buffer sized +`0x1b8` | I |
 | `0x70012bcf0c` | strncpy of a name into +`0x4b0` with NUL at +`0x3f` | C |
-| `0x70012bd0ec` | resolves the POSITION attribute then calls `f_70011f8030` | C |
+| `0x70012bd0ec` | resolves the `POSITION` attribute then calls `f_70011f8030` | C |
 | `0x70012bd1d4` | forwards eight arguments to `f_70012bd220` with +`0x1c0` buffer | I |
 | `0x70012bd220` | runs a draw using the vertex buffer from `f_70012a211c` | I |
 | `0x70012bd414` | draw-submit variant ending in a `f_70005db860` tail call | I |
@@ -3183,7 +3183,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70012fa0f0` | increments counter at +`0x198`, builds string, memcpy | I |
 | `0x70012fa610` | virtual dispatch via [obj+`0x18`]+`0x20` then tail `f_70012fa900` | I |
 | `0x70012fa900` | frees buffer at +0x0 and stores it at +0x8 | I |
-| `0x70012fa920` | rebuilds a TEXTURE_COPY_TARGET name string with new and memcpy | C |
+| `0x70012fa920` | rebuilds a `TEXTURE_COPY_TARGET` name string with new and memcpy | C |
 | `0x70012fadb0` | copies a large vector with operator new[] and memcpy | I |
 | `0x70012fb720` | copies width*height*4 bytes when strides match | I |
 | `0x70012fba88` | appends elements to a vector, growing its buffer | I |
@@ -3501,7 +3501,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700132b8a0` | constructor: sets vtable, clears +`0x250` pointer, tail `f_7000db7174` | I |
 | `0x700132b8c0` | destructor: calls `f_700132b8a0` then frees the object | I |
 | `0x700132baf0` | vtable slot 11: zeroes this+0x8..+`0x48` and allocates `0x740` bytes | I |
-| `0x700132c83c` | builds the CROSS\Movies\%s.%s path from a name | C |
+| `0x700132c83c` | builds the `CROSS`\Movies\%s.%s path from a name | C |
 | `0x700132c93c` | checks a handle via `f_700088e520` then two follow-up helpers | I |
 | `0x700132cadc` | updates flag +`0x24` and notifies `f_7000899ae4`/`f_700089c720` | I |
 | `0x700132cb8c` | destructor: calls `f_7000dc8610` then frees the object | I |
@@ -3541,7 +3541,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70013320d8` | destructor: calls `f_7000dc8610` then frees the object | I |
 | `0x700133213c` | vtable slot 2: resets +`0x3c` and allocates state via operator new | I |
 | `0x70013327d4` | clears byte +`0x2a2` and calls `f_700133fcc0`(0,`0xff`,1) | I |
-| `0x7001332834` | starts the 1ST ROUND label when flag +`0x30` is 0 | C |
+| `0x7001332834` | starts the 1ST `ROUND` label when flag +`0x30` is 0 | C |
 | `0x7001332e84` | starts the sub-object when +`0x34` is 0 and sets it to 1 | I |
 | `0x7001332f24` | when +`0x34` equals 2 calls `f_70008a18ac` on +`0x10` | I |
 | `0x7001332fac` | starts the sub-object at +`0x18` when flag +`0x38` is 0 | I |
@@ -3549,7 +3549,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001333588` | UI builder resetting +`0x410`/+`0x19` and emitting via `f_7000df0e34` | I |
 | `0x7001333d50` | destructor: calls `f_7000dc8610` then frees the object | I |
 | `0x7001334160` | returns whether the dword at global+`0xe00` equals 3 | I |
-| `0x7001334178` | parses an int with atoi and loads the CROSS\Movies path | C |
+| `0x7001334178` | parses an int with atoi and loads the `CROSS`\Movies path | C |
 | `0x7001334244` | checks a handle, then calls `f_70008936a0` and `f_7000892620` | I |
 | `0x7001334374` | returns 0 (constant, 8-byte body) | I |
 | `0x700133437c` | returns 0 (constant, 8-byte body) | I |

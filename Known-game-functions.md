@@ -15,7 +15,7 @@ Tags: [C] confirmed by a doc measurement, code, symbol or string; [I] inferred. 
 | `0x700055a820` | engine allocator, message "MemAlign - Unable to allocate %zu bytes from the %s pool"; reached from `operator new` | C | string |
 | `0x700055d340` | `DyingAssert` reporter | C | string |
 | `0x7000589b08` | crash/"dying" message writer (`MLB_DYING_MSG_START_V2`, "Built: %s %s") | C | string |
-| `0x7001ad9090` (1.0.15 `0x7001ad7bd0`) | engine print/log function; trace it with `MLB_FNTRACE` to read the game's messages | C | `AGENTS.md` |
+| `0x7001ad9090` (1.0.15 `0x7001ad7bd0`) | engine print/log function; trace it with `MLB_FNTRACE` to read the game's messages | C | `AGENTS`.md |
 
 ## Graphics functions
 
@@ -32,41 +32,41 @@ Tags: [C] confirmed by a doc measurement, code, symbol or string; [I] inferred. 
 ## Game flow
 
 The game's top-level state machine is 12 state classes with the same interface [C, vtables]: each a 32-36 slot vtable overriding a shared base
-(default stubs from `0x7000eb72c0`). Slots, read from the bodies and spot-checked (see Game-state-machine on the wiki and `docs/map/bodies/`): 0 and 1 destructor thunks; 2 returns the state name; 3 resets the state's fields; 5 enter (runs once: logs, stores a start time, requests lighting in BATTER_UP, starts the lighting bake in PLAY_OVER); 6 exit; 7 update every frame (adds the frame time into `[this+0x8]`, then a phase machine); 9 and 10 subscribe and unsubscribe to events on the bus at `[0x7002298000+0x428]`. Nothing calls slots 5 to 7 directly, so enter, exit and update are readings of the bodies [I]. Every phase change posts event `0x13d` through `f_7000e23cec`.
+(default stubs from `0x7000eb72c0`). Slots, read from the bodies and spot-checked (see Game-state-machine on the wiki and `docs/map/bodies/`): 0 and 1 destructor thunks; 2 returns the state name; 3 resets the state's fields; 5 enter (runs once: logs, stores a start time, requests lighting in `BATTER_UP`, starts the lighting bake in `PLAY_OVER`); 6 exit; 7 update every frame (adds the frame time into `[this+0x8]`, then a phase machine); 9 and 10 subscribe and unsubscribe to events on the bus at `[0x7002298000+0x428]`. Nothing calls slots 5 to 7 directly, so enter, exit and update are readings of the bodies [I]. Every phase change posts event `0x13d` through `f_7000e23cec`.
 
 | State | Vtable | Handlers |
 |---|---|---|
-| STADIUM_CREATOR | `0x70021d7400` | `0x7000eb72b4` |
-| OPTIONS_ON_RAMP | `0x70021dbed0` | `0x7000ed20d0` |
+| `STADIUM_CREATOR` | `0x70021d7400` | `0x7000eb72b4` |
+| `OPTIONS_ON_RAMP` | `0x70021dbed0` | `0x7000ed20d0` |
 | PRE_PLAY | `0x70021e1798` | `0x700106d054`-`0x700106f0d0`, `0x7001071a64` |
 | PRE_GAME | `0x70021e22c8` | `0x700108ae04` |
-| BATTER_UP | `0x70021e2708` | `0x700108b418`-`0x700108e610`, `0x700108ed0c` |
-| GAME_INTRO | `0x70021e2998` | `0x700108f7a4` |
-| GAME_OVER | `0x70021e2b00` | `0x700108f7c4`-`0x70010920f4`, `0x70010924e0` |
-| INNING_OVER | `0x70021e2d38` | `0x7001092518`, `0x700109276c`, `0x70010936d4` |
+| `BATTER_UP` | `0x70021e2708` | `0x700108b418`-`0x700108e610`, `0x700108ed0c` |
+| `GAME_INTRO` | `0x70021e2998` | `0x700108f7a4` |
+| `GAME_OVER` | `0x70021e2b00` | `0x700108f7c4`-`0x70010920f4`, `0x70010924e0` |
+| `INNING_OVER` | `0x70021e2d38` | `0x7001092518`, `0x700109276c`, `0x70010936d4` |
 | IN_PLAY | `0x70021e2ea0` | `0x70010936ec`-`0x7001094afc`, `0x70010961b8` |
-| LINEUP_INTRO | `0x70021e2fb0` | `0x700109773c` |
-| PLAY_OVER | `0x70021e3258` (+`0x70021e3378`) | `0x700109a680`-`0x700109d510`, `0x700109d8c4` |
-| WARM_UP | `0x70021e3538` | `0x70010a2e78`-`0x70010a3908`, `0x70010a3b5c` |
+| `LINEUP_INTRO` | `0x70021e2fb0` | `0x700109773c` |
+| `PLAY_OVER` | `0x70021e3258` (+`0x70021e3378`) | `0x700109a680`-`0x700109d510`, `0x700109d8c4` |
+| `WARM_UP` | `0x70021e3538` | `0x70010a2e78`-`0x70010a3908`, `0x70010a3b5c` |
 
-Sub-states named in strings [C]: BATTER_UP: NONE, WALK_UP, WALK_UP_PRES, PLAYERS_SETUP, SELECT_PITCH, MANAGER_MODE, LAUNCH_PITCH, IN_PITCH.
-IN_PLAY: NULL, IN_PLAY, IN_PITCH, POST_PITCH, ANIM_SEQUENCE, PLAY_OVER. PLAY_OVER: POST_PLAY, WAIT, EXIT, PRES_LOAD, PRES_GAMEOVER, CHALLENGE_PLAY.
-INNING_OVER: NORMAL, PRESENTATION, START_INNING_PRES, CHECK_SUB. GAME_OVER: NONE, MERCY_RULE, POST_GAME_MENU, PRES_GROUP_A, PRES_GROUP_B, PRES_REEL,
-PRES_COPYRIGHT, REPLAY_VAULT, WAIT_FOR_MESSAGE. Home Run Derby has its own `HRDERBY_STATE_IN_PLAY` near `0x7001300000`.
+Sub-states named in strings [C]: `BATTER_UP`: NONE, `WALK_UP`, `WALK_UP_PRES`, `PLAYERS_SETUP`, `SELECT_PITCH`, `MANAGER_MODE`, `LAUNCH_PITCH`, IN_PITCH.
+IN_PLAY: NULL, IN_PLAY, IN_PITCH, `POST_PITCH`, `ANIM_SEQUENCE`, `PLAY_OVER`. `PLAY_OVER`: `POST_PLAY`, WAIT, EXIT, `PRES_LOAD`, `PRES_GAMEOVER`, `CHALLENGE_PLAY`.
+`INNING_OVER`: `NORMAL`, `PRESENTATION`, `START_INNING_PRES`, `CHECK_SUB`. `GAME_OVER`: NONE, `MERCY_RULE`, `POST_GAME_MENU`, `PRES_GROUP_A`, `PRES_GROUP_B`, `PRES_REEL`,
+`PRES_COPYRIGHT`, `REPLAY_VAULT`, `WAIT_FOR_MESSAGE`. Home Run Derby has its own `HRDERBY_STATE_IN_PLAY` near `0x7001300000`.
 
 | Address | What | Tag | Source |
 |---|---|---|---|
-| `0x700108b628` (1.0.15: use `tools/addrmap.py`) | BATTER_UP slot-5 handler (587 lines). At `main+0x108bbb4` it requested stadium lighting with force=1: the walk-up freeze | C | `walkup-freeze.md` |
-| `0x700109a6a8` | PLAY_OVER WAIT handler; starts the background lighting bake after each play (calls `0x70012d20a0`) | C | `walkup-freeze.md` |
+| `0x700108b628` (1.0.15: use `tools/addrmap.py`) | `BATTER_UP` slot-5 handler (587 lines). At `main+0x108bbb4` it requested stadium lighting with force=1: the walk-up freeze | C | `walkup-freeze.md` |
+| `0x700109a6a8` | `PLAY_OVER` WAIT handler; starts the background lighting bake after each play (calls `0x70012d20a0`) | C | `walkup-freeze.md` |
 | `0x7000d52680` | advances the in-game time-of-day clock (about 17.5 s of game time per pitch, more per batter/inning) | C | `walkup-freeze.md` |
 | `main+0xd514e0` (inside a function, not its entry) | game event handler code; event `0x220` turns frame-time averaging off, `0x61`/`0x11c`/`0x213` on | C | `framerate.c` |
 | `main+0xd4f6e0` | copies the averaging byte right before the frame timer runs | C | `framerate.c` |
 | `0x700000b140` | per-frame call that runs the lighting bake step (`0x70012e0150`) | C | `walkup-freeze.md` |
 
-### Verified by reading the body of `0x700108b628` (BATTER_UP slot 5) [C]
+### Verified by reading the body of `0x700108b628` (`BATTER_UP` slot 5) [C]
 
-`x19` = the BATTER_UP state object. `[x19+0x18]` holds the sub-state number: the handler compares it with 3 (then sets 4 and runs a small call) and with 1 (then calls
-`0x700108c030`, the WALK_UP_PRES handler); otherwise it calls `0x700108cd24` (PLAYERS_SETUP); an earlier path calls `0x700108b500` (WALK_UP). So slot 5 dispatches to the
+`x19` = the `BATTER_UP` state object. `[x19+0x18]` holds the sub-state number: the handler compares it with 3 (then sets 4 and runs a small call) and with 1 (then calls
+`0x700108c030`, the `WALK_UP_PRES` handler); otherwise it calls `0x700108cd24` (`PLAYERS_SETUP`); an earlier path calls `0x700108b500` (`WALK_UP`). So slot 5 dispatches to the
 sub-state handlers listed above. Fields seen: `[x19+0x20]` a 32-bit value re-read each frame (change detection), `[x19+0x24]` a flag byte, `[x19+0x26]`, `[x19+0x28]`, `[x19+0x31]`, `[x19+0x32]` bytes.
 It asks `0x70012c54ec` for the lighting manager then calls `0x70012d0fcc`; the generated code carries both the original `x1 = 1` (force) and the patched path under `rt_patch_on[0]`,
 and a second `rt_patch_on[0]` block clears bit 9 of `[manager+0xd3c]` (patch site 3), matching `docs/walkup-freeze.md`. It also makes virtual calls through
@@ -169,7 +169,7 @@ worker prints the entry log; screens are C++ objects with a 14-slot vtable; cell
 
 ## Audio and commentary
 
-Detail on [Audio](Audio). One software mix (Sony SCREAM) goes to `audout` as 48 kHz 6-channel PCM16; music,
+Detail on [Audio](Audio). One software mix (Sony `SCREAM`) goes to `audout` as 48 kHz 6-channel PCM16; music,
 PA, umpire and commentary are streams through the game's own 7-state slot machine.
 
 | Address | What | Tag | Source |
@@ -234,7 +234,7 @@ Detail on [Lighting](Lighting) (which covers the animation core it found next do
 | Address | What | Tag | Evidence |
 |---|---|---|---|
 | global `main+0x3aeb728` | pointer to the two-team table T: team object A at `T+0x18`, team object B at `T+0x20` | C | disassembly of `0xd1cd78` / `0xd1cd98` |
-| byte `[B+0x124]` (B = `[T+0x20]`) | the BATTING side, 0 or 1: index of the batting team object in T | C | `0xd1cd78` returns `T[0x18 + 8*side]`; read live: write after the transition trick unproven |
+| byte `[B+0x124]` (B = `[T+0x20]`) | the `BATTING` side, 0 or 1: index of the batting team object in T | C | `0xd1cd78` returns `T[0x18 + 8*side]`; read live: write after the transition trick unproven |
 | `0x700d1cd78` | `GetBattingTeam()`: `[T + 0x18 + 8 * byte([[T+0x20]+0x124])]` | C | disassembly |
 | `0x700d1cd98` | `GetFieldingTeam()`: the other one: `[T + 0x18 + 8 * (byte == 0)]` | C | disassembly |
 | `[teamobj+0x120]` | the team's id (0..29) | I | `0x7000e32230` (half-inning start) loads it from both accessors |
@@ -251,8 +251,8 @@ Detail on [Lighting](Lighting) (which covers the animation core it found next do
 ## Main-menu data object (2026-11-24, hides the offline panel)
 
 - `f_7000c0da4c` (vtable `0x70021bd438` slot 6) sets obj+`0x129` (online) and obj+`0x128` (server allows panels). [C, read, logged 0/0 offline]
-- `f_7000c0dc6c` (slot 8) hands field values to the menu script; SHOW_DYNAMIC_PANELS = obj+`0x129` && obj+`0x128`. [C]
-- Fields of the class "GameModesMain" (slot 4 `f_7000c0df84`): HAS_ANNOUNCEMENTS, ANNOUNCMENT_NUMBER, SHOW_DYNAMIC_PANELS, STUBS_CAP (`f_7000c0d970`). [C]
+- `f_7000c0dc6c` (slot 8) hands field values to the menu script; `SHOW_DYNAMIC_PANELS` = obj+`0x129` && obj+`0x128`. [C]
+- Fields of the class "GameModesMain" (slot 4 `f_7000c0df84`): HAS_ANNOUNCEMENTS, `ANNOUNCMENT_NUMBER`, `SHOW_DYNAMIC_PANELS`, `STUBS_CAP` (`f_7000c0d970`). [C]
 - See `docs/menu-offline-panel.md` and `runtime/mlb/menu_offline.c.`
 
 ## Trainer targets: settings, pitcher state, contact result (2026-11-24, read only, nothing written live)

@@ -36,19 +36,19 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000000b14` | slot 7: zeroes a local at +`0x18`, calls `f_7000aa6ff4` and copies the value out on success | I |
 | `0x7000000b50` | empty function, 5 lines: 4-byte span (GameSystem vtable `0x700215e148` slot 0) | I |
 | `0x7000000b54` | returns the constant 1 (FE-loop vtable `0x70021bcf38` slot 5) | I |
-| `0x7000000b5c` | returns the "Front End" state-name pointer at `x0 + 0xd9f` | C |
+| `0x7000000b5c` | returns the "`Front End`" state-name pointer at `x0 + 0xd9f` | C |
 | `0x7000000b68` | thunk: clears the qword at `x8`, then tail-dispatches the object's +0x8 method | I |
 | `0x7000000b88` | slot 2: calls the object's +`0x40` method, stores `x0` at +0x8, then tail-dispatches +`0xf0` | I |
-| `0x7000000bcc` | GameSystem process (slot 3): logs Game Load / Game Process and the low-mem block size while stepp... | C |
+| `0x7000000bcc` | GameSystem process (slot 3): logs `Game Load` / `Game Process` and the low-mem block size while s... | C |
 | `0x7000000f10` | formats a message into a buffer with vsnprintf, returns its status | C |
 | `0x7000000f94` | GameSystem update (slot 4): dispatches the +`0xd8` method, then tail-calls `f_700055c980` | I |
 | `0x7000001010` | slot 7: zeroes a local, calls `f_7000d88db4` and copies the result out on success | I |
 | `0x700000104c` | allocates a `0xf8`-byte object, zeroes it, tail `f_7000df0950` | I |
 | `0x70000010c8` | tail-calls free, the delete of the GameSystem object | C |
 | `0x70000010cc` | returns the constant 3 (GameSystem vtable `0x700215e148` slot 5) | I |
-| `0x70000010d4` | returns the "HRDerby" mode-name pointer at `x0 + 0x769` | C |
+| `0x70000010d4` | returns the "`HRDerby`" mode-name pointer at `x0 + 0x769` | C |
 | `0x70000010e0` | tail-forwards to `f_70000010f0` with no operations of its own | I |
-| `0x70000010f0` | fills the descriptor at `x1` with the "RANK"/"ONLINE" label pointers and sizes, then tail-calls f_7... | C |
+| `0x70000010f0` | fills the descriptor at `x1` with the "`RANK`"/"`ONLINE`" label pointers and sizes, then tail-calls... | C |
 | `0x7000001140` | installs a vtable pointer derived from `f_700048a4cc` at +0x0 | I |
 | `0x7000001170` | slot 0 tail-call into `f_700048a4fc`, the OnlineQueryView base teardown | I |
 | `0x7000001174` | destructor: calls `f_7000001170` then frees this | I |
@@ -59,7 +59,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70000013a0` | tests a flag, calls `f_700059f480`, compares a float field | I |
 | `0x7000001490` | loading-screen background loader: uses the LoadingScreenBackgrounds/LoadingScreens path and bumps... | C |
 | `0x7000001610` | increments a counter at +`0x10`, builds a LoadingScreenBackgrounds path | C |
-| `0x7000001710` | loads one loading-screen texture, taking LoadingTextureLock and comparing the index with strcmp | C |
+| `0x7000001710` | loads one loading-screen texture, taking `LoadingTextureLock` and comparing the index with strcmp | C |
 | `0x7000001a20` | stores `x9` into the 64-bit field at +`0x10` of the table entry in `x8` | I |
 | `0x7000001a34` | returns the pointer this+`0x58e8` through the out-parameter `x1` | I |
 | `0x7000001a4c` | checks the counter at +`0x58c8`, calls `f_7000470f1c` and `f_7000470ef8` | I |
@@ -87,13 +87,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000003004` | dispatches the +`0xea0` object's +`0x20` method, then runs the `f_7000573964` / `f_70012aadf4` / `f_700058`... | I |
 | `0x700000309c` | slot 11: allocates and loads the frontend stats bins (`gamedata_%s_at_%s.bin`) into the +`0xdf8` slot | C |
 | `0x7000003278` | constructs a subsystem: calls `f_7001340890` then operator new | I |
-| `0x7000003378` | slot 8: runs the Before ScreenFlip Init / Texture::Global_Init step once, guarded by `__cxa_guard_`... | C |
-| `0x7000003450` | slot 7: snprintf's the UI/Movies/intro/SonyStudio_INTRO.BIK path from $(PLATFORM) and starts the... | C |
+| `0x7000003378` | slot 8: runs the `Before ScreenFlip Init` / `Texture::Global_Init` step once, guarded by `__cxa_gu`... | C |
+| `0x7000003450` | slot 7: snprintf's the `UI/Movies/intro/SonyStudio_INTRO.BIK` path from $(`PLATFORM`) and starts th... | C |
 | `0x7000003638` | slot 3: takes the thread slot at +`0xe20` and calls the main-thread startup `f_70000036f8` | I |
-| `0x70000036f8` | main-thread bootstrap: logs Begin Main Thread / mainThread, loads GameTextures and GeneralTexture... | C |
+| `0x70000036f8` | main-thread bootstrap: logs `Begin Main Thread` / `mainThread`, loads GameTextures and GeneralTex... | C |
 | `0x7000003e24` | forwards the pointer at +`0x8f0` to `f_7001956550` | I |
 | `0x7000003e48` | slot 10: 235-line routine calling `f_700053a690` with a 64-bit immediate and the `f_7000539920`/f_700... | I |
-| `0x7000004170` | startup (slot 2): reads the BOOT/CONFIG_MAIN_USER.TXT and BOOT/CONFIG_MAIN.TXT flags and sets the... | C |
+| `0x7000004170` | startup (slot 2): reads the `BOOT/CONFIG_MAIN_USER.TXT` and `BOOT/CONFIG_MAIN.TXT` flags and sets... | C |
 | `0x70000045a0` | loops over the count at +`0x18` after a guarded init | I |
 | `0x7000004654` | returns the +`0x28` method result of the object at +`0x170`, or 0 when either pointer is null | I |
 | `0x7000004680` | slot 6: allocates from the UI Engine Mem Pool and prints the module line during UI engine bring-up | C |
@@ -125,7 +125,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000004bf0` | allocates a `0x100`-byte object and zeroes its first `0x30` bytes | I |
 | `0x7000004c6c` | tail-calls free, the delete of vtable `0x700215e350` slot 1 | C |
 | `0x7000004c70` | returns the constant 2 (vtable `0x700215e350` slot 5) | I |
-| `0x7000004c78` | returns the "Game" state-name pointer at `x0 + 0xdc4` | C |
+| `0x7000004c78` | returns the "`Game`" state-name pointer at `x0 + 0xdc4` | C |
 | `0x7000004c84` | destructor: calls `f_7000573a90` then frees this | I |
 | `0x7000004cb0` | one-time init of the singleton at +`0xf88`, then virtual dispatch | I |
 | `0x7000004d0c` | clears the qword at `x8` and tail-dispatches the object's +0x8 slot (15-line thunk) | I |
@@ -135,37 +135,37 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000004fd0` | tears down render resources then tail `f_70000056a0` | I |
 | `0x70000056a0` | destroys the containers at +`0xfd8` then forwards to `f_70000056d0` | I |
 | `0x70000056d0` | destructor: releases +`0xd00`/+`0xd08` and the RenderUITask | C |
-| `0x7000005790` | UI render-task setup (slot 6): fills the RenderUITask block at +`0xd78` and its Render 0 / Render 1... | C |
+| `0x7000005790` | UI render-task setup (slot 6): fills the `RenderUITask` block at +`0xd78` and its `Render 0` /... | C |
 | `0x7000005aa0` | constructor (slot 0): stores the +`0xfa8` pointer plus `0x10` at +0x0 and initialises the +`0x109000` tree | I |
 | `0x7000005b84` | adds `0x700` to `x0` and tail-calls `f_700000e42c` | I |
 | `0x7000005b8c` | initialises the sub-object at +`0x48` and zeroes byte +`0x1e` | I |
 | `0x7000005bdc` | destructor: clears +0x0 from the table at +`0xfe0` | I |
 | `0x7000005c10` | unreachable trap stub, 4 `rt_udf` sites (MainSystem vtable `0x700215e3a8` slot 1) | I |
-| `0x7000005c20` | logs the ENTERING banner, Dan Enter and RANDOM POOL SEEDS %lx %lx when a mode is entered | C |
-| `0x7000006070` | per-frame camera render: builds the RenderCamera and RenderCamera2 passes | C |
-| `0x70000065c0` | option lookup: reads the byte flag at +`0x48` and evaluates the TRUE/FALSE setting strings | C |
-| `0x7000006738` | checks the phbunt parameter, then compares a returned value against `0x35` | C |
+| `0x7000005c20` | logs the `ENTERING` banner, `Dan Enter` and `RANDOM POOL SEEDS %lx %lx` when a mode is entered | C |
+| `0x7000006070` | per-frame camera render: builds the `RenderCamera` and `RenderCamera2` passes | C |
+| `0x70000065c0` | option lookup: reads the byte flag at +`0x48` and evaluates the `TRUE`/`FALSE` setting strings | C |
+| `0x7000006738` | checks the `phbunt` parameter, then compares a returned value against `0x35` | C |
 | `0x7000006bc4` | constructs a small object, sets byte +0x0 to 1 | I |
 | `0x7000006cc0` | writes 0xa into the status field at +`0xe0` | I |
 | `0x7000006d28` | stadium load: builds the stadiums/%s path and the Props path, then loads the stadium | C |
 | `0x70000070f0` | calls `f_7001674708` then tail `f_70016749f8` | I |
-| `0x7000007114` | logs the EXITING banner and tears down the current mode | C |
+| `0x7000007114` | logs the `EXITING` banner and tears down the current mode | C |
 | `0x7000007530` | frontend-menu screen: virtual call then `f_70005c49a0` on +`0x1c0` | C |
 | `0x70000075e0` | thread and camera update: reads the thread slot at +`0xe20` and runs 15 indirect dispatches | I |
-| `0x7000007954` | prints Full load time %3.2f and finishes the load after clearing the +`0x168` flag | C |
+| `0x7000007954` | prints `Full load time %3.2f` and finishes the load after clearing the +`0x168` flag | C |
 | `0x7000007a54` | clears the flags at +`0x160` and +`0x158`, calls `f_7001267d24` and tail-forwards to `f_700176df30` | I |
-| `0x7000007b10` | runs the FRONTEND task `f_7000007b54` after `f_70005398c0` | C |
-| `0x7000007b54` | selects a `0x20`-byte slot by the low bit at +`0x158`, runs the FRONTEND/PATCHING kick path, tail-cal... | C |
+| `0x7000007b10` | runs the `FRONTEND` task `f_7000007b54` after `f_70005398c0` | C |
+| `0x7000007b54` | selects a `0x20`-byte slot by the low bit at +`0x158`, runs the `FRONTEND`/`PATCHING` kick path, tail... | C |
 | `0x7000007ec8` | returns the constant 1 (vtable `0x700215e438` slot 14) | I |
-| `0x7000007ed0` | the frame render walk: Render_GroundPlane then Render_BeforePlayers (2959 lines, 114 indirect calls) | C |
+| `0x7000007ed0` | the frame render walk: `Render_GroundPlane` then `Render_BeforePlayers` (2959 lines, 114 indirect... | C |
 | `0x700000a968` | calls `f_700058a9f0` with `LD32[+0x70]`, tests byte +`0x1d` | I |
-| `0x700000a9a0` | dither pass (phdither) called from Render_BeforePlayers; it calls Method_Render | C |
+| `0x700000a9a0` | dither pass (`phdither`) called from Render_BeforePlayers; it calls Method_Render | C |
 | `0x700000acf8` | picks slot 0 or 1 of the table at +`0xfd8`, dispatches | I |
 | `0x700000ad84` | signals the condition variable at +`0x58b8` | C |
 | `0x700000adec` | signals the same +`0x58b8` condition under the lock | C |
 | `0x700000ae54` | third copy: signals the condition at +`0x58b8` | C |
 | `0x700000aebc` | slot 28: increments the counter at +`0x10`, stores `x0` at +`0xd70`, then tail-calls `f_7001225864` | I |
-| `0x700000af50` | per-frame setup (PerFrameSetup) run before the render walk | C |
+| `0x700000af50` | per-frame setup (`PerFrameSetup`) run before the render walk | C |
 | `0x700000b140` | slot 23: when the counter at +`0x10` is 1 it runs PtxWear, then the baked night rig step and the MR... | C |
 | `0x700000b260` | scans `0xf0`-byte records gated by the byte at +`0x1ec` | I |
 | `0x700000b3c8` | loads a PS4Wear masterfile path, reads +`0x328` | C |
@@ -173,7 +173,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700000b6ec` | virtual call through slot +`0x30` on the object at +0x0 | I |
 | `0x700000b740` | reads float +`0x14`, adds it, stores zero back | I |
 | `0x700000b750` | thunk: loads the object at +`0xea0` and tail-dispatches its +`0x20` method (slot 4) | I |
-| `0x700000b770` | command-line handler (slot 11): scans argv for debugall, stancedb=, pitchdb=, homeumpdb= and NoFE | C |
+| `0x700000b770` | command-line handler (slot 11): scans argv for `debugall`, `stancedb=`, `pitchdb=`, `homeumpdb=`... | C |
 | `0x700000b9a0` | writes two 1.0f values at +`0x530`, tests the byte at +`0x574`, then tail-calls `f_7001227084` | I |
 | `0x700000bbf8` | stores `x1` into the byte at +`0x1e`, with 9 callers | I |
 | `0x700000bc00` | tests the pointer at +`0x30` and the field at +`0x98`, returns 1 or 2, then tail-calls `f_700058a940` | I |
@@ -181,7 +181,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700000bfec` | renders players then lighting: calls `f_70012d5bd0` and `f_70011a0560` | C |
 | `0x700000c1ac` | compares the flag bytes at +`0x2a0` and +`0x368`, calls `f_70012c54ec` | I |
 | `0x700000c360` | waits then broadcasts the condition, using g_currentGraphicsPool | C |
-| `0x700000cb38` | the RenderUI pass: copies UI draw state with memcpy and submits it through the Display Engine | C |
+| `0x700000cb38` | the `RenderUI` pass: copies UI draw state with memcpy and submits it through the Display Engine | C |
 | `0x700000cdf0` | resolves GraphicsContext::s_pGraphicsContext and g_pRenderState, then runs the render-state setup | I |
 | `0x700000d008` | runs Method_Render (`f_70006072d0`) then `f_7000600fbc` | C |
 | `0x700000d1cc` | empty function, 5 lines: 4-byte span (vtable `0x700215e438` slot 21) | I |
@@ -193,7 +193,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700000d4d0` | reads +0x8 and checks the mutex owner at +`0xe20` | I |
 | `0x700000d588` | returns whether the 64-bit pointer at +0x8 is non-null | I |
 | `0x700000d598` | returns the pointer at +0x8 (slot 9 getter) | I |
-| `0x700000d5a0` | returns the "MAIN" state-name pointer at `x0 + 0xea1` | C |
+| `0x700000d5a0` | returns the "`MAIN`" state-name pointer at `x0 + 0xea1` | C |
 | `0x700000d5ac` | selects the +`0x30` or +`0x20` table by `x1`'s low bit and returns its first pointer | I |
 | `0x700000d5cc` | returns the pointer at +`0x30` (slot 4 getter) | I |
 | `0x700000d5d4` | returns the constant 0 (MainSystem vtable `0x700215e3a8` slot 5) | I |
@@ -252,7 +252,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700000e2f0` | releases one table entry: compares the two keys, calls `f_7000600e50`/`f_7000600e5c` and nulls the po... | I |
 | `0x700000e42c` | destroys four embedded containers at +`0x10`, +`0x390`, +`0x3d0` | I |
 | `0x700000e4c8` | grows a buffer: MemAlign then memmove, throws basic_string | C |
-| `0x700000e63c` | raises the basic_string length_error through `f_700000e650` at message offset `0x73b` | C |
+| `0x700000e63c` | raises the `basic_string` length_error through `f_700000e650` at message offset `0x73b` | C |
 | `0x700000e650` | aborts through `std::__1::__libcpp_verbose_abort` with the message at offset `0x1b6`, then tail-calls... | C |
 | `0x700000e668` | constructs a struct: 1.0 pairs at +0x0, zeroed blocks | I |
 | `0x700000e8a0` | fills an array at `0x18e90` and sets the byte +`0x2b5` | I |
@@ -278,11 +278,11 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700000fb90` | allocates a `0x70`-byte object then calls `f_7001a2c3cc` | I |
 | `0x700000fbc0` | allocates a `0x410`-byte object then calls `f_7001a25854` | I |
 | `0x700000fbec` | slot 27: takes `nn::os::LockMutex` and runs the 182-op asset flush keyed on the +`0x458` table | C |
-| `0x700000ff30` | UI script setup (slot 7): registers the ScriptAnimTexture / ScriptUVAnim / ScriptUIElem animation... | C |
+| `0x700000ff30` | UI script setup (slot 7): registers the `ScriptAnimTexture` / `ScriptUVAnim` / `ScriptUIElem` ani... | C |
 | `0x70000100f8` | slot 8 factory: allocates and zeroes a `0x100`-byte object | I |
 | `0x7000010174` | tail-calls free, the delete of vtable `0x7002162ae8` slot 1 (Training) | C |
 | `0x7000010178` | returns the constant 4 (Training vtable `0x7002162ae8` slot 5) | I |
-| `0x7000010180` | returns the "Training" mode-name pointer at `x0 + 0x3e9` | C |
+| `0x7000010180` | returns the "`Training`" mode-name pointer at `x0 + 0x3e9` | C |
 | `0x7000010190` | scales the three floats at +`0x38` by 0.5 | I |
 | `0x7000010270` | negates the float at +`0x10` and keeps +`0x18` | I |
 | `0x70000102d0` | scans the +`0x20` array for a free slot | I |
@@ -293,27 +293,27 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000010658` | vector helper: saves V8-V15, calls `f_70013e91e4` | I |
 | `0x7000010760` | scans for a slot then tail `f_7000010560` | I |
 | `0x70000107d0` | large vector loop over entries using `f_7000010334` | I |
-| `0x7000011390` | reads a POSITION buffer into the vector via `f_7000011840` | C |
+| `0x7000011390` | reads a `POSITION` buffer into the vector via `f_7000011840` | C |
 | `0x7000011580` | grows a vector to `x1` elements: MemAlign then `f_7000011658` | I |
-| `0x7000011658` | raises the vector length_error at message offset `0x4c0`, then tail-calls `f_700001166c` | C |
+| `0x7000011658` | raises the `vector` length_error at message offset `0x4c0`, then tail-calls `f_700001166c` | C |
 | `0x700001166c` | recursively frees both children then the node (`f_700055b040`) | I |
 | `0x70000116c0` | vector growth path: MemAlign, `f_700055b040`, `f_7000011820` | I |
-| `0x7000011820` | raises the vector length_error at offset `0x4c0` and returns without a tail call | C |
+| `0x7000011820` | raises the `vector` length_error at offset `0x4c0` and returns without a tail call | C |
 | `0x7000011840` | resizes a 16-byte-element vector (>>4) with MemAlign | I |
 | `0x70000119f0` | vector rebuild: allocates, memsets, can throw bad_array_new_length | C |
-| `0x7000011b18` | raises the vector length_error at offset `0x4c0`; 37 callers | C |
+| `0x7000011b18` | raises the `vector` length_error at offset `0x4c0`; 37 callers | C |
 | `0x7000011b30` | aborts with the bad_array_new_length no-exceptions message at offset `0x2aa` | C |
 | `0x7000011b50` | linked-list rewire: compares the `x0`/`x1` keys, sets the +`0x18` flag and splices nodes through +0x8/+... | I |
-| `0x7000011d00` | raises the vector length_error at `0x4c0`, then tail-calls `f_7000011d14` | C |
+| `0x7000011d00` | raises the `vector` length_error at `0x4c0`, then tail-calls `f_7000011d14` | C |
 | `0x7000011d14` | vector out_of_range path: adds `0x4c0` to `x0` and calls `f_7000011d30` | C |
 | `0x7000011d30` | aborts with the out_of_range no-exceptions message at offset `0x55b`, then tail-calls `f_7000011d48` | C |
 | `0x7000011d48` | vector insert/erase: memcpy and memmove the tail | I |
-| `0x7000011eb8` | raises the vector length_error at offset `0x4c0`; 8 callers, one of them SCREAM audio | C |
+| `0x7000011eb8` | raises the `vector` length_error at offset `0x4c0`; 8 callers, one of them `SCREAM` audio | C |
 | `0x7000011ed0` | vector constructor from a range: MemAlign then `f_7000011820` | I |
 | `0x7000012010` | allocates `x1`*8 bytes at +`0xf38` via MemAlign | I |
 | `0x70000122b0` | vector fill: MemAlign plus memset then `f_70000124b8` | I |
-| `0x70000124b8` | raises the vector length_error at `0x4c0`, then tail-calls `f_70000124cc` | C |
-| `0x70000124cc` | raises the vector length_error at `0x4c0`, then tail-calls `f_70000124e0`; 11 callers | C |
+| `0x70000124b8` | raises the `vector` length_error at `0x4c0`, then tail-calls `f_70000124cc` | C |
+| `0x70000124cc` | raises the `vector` length_error at `0x4c0`, then tail-calls `f_70000124e0`; 11 callers | C |
 | `0x70000124e0` | vector resize: MemAlign, memset, `f_7000011658` | I |
 | `0x7000012630` | aborts with the bad_function_call no-exceptions message at offset `0x3e3`, then tail-calls `f_700001`... | C |
 | `0x7000012644` | vector reallocation: memcpy and memmove then `f_7000012788` | I |
@@ -334,14 +334,14 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000013040` | maps a code 1..10 through the table at +`0x927` | I |
 | `0x70000131e8` | vector out_of_range path: adds `0x4c0`, calls `f_7000011d30`, then tail-calls `f_70000131fc` | C |
 | `0x70000131fc` | string copy: inline when short, else strlen plus memcpy | I |
-| `0x700001331c` | nlohmann JSON assert_invariant: checks m_type against object/array/string/binary and calls `__asse`... | C |
-| `0x7000013438` | second nlohmann JSON assert_invariant form, reading m_type from `x0` and ending in `f_7000013500` | C |
-| `0x7000013500` | raises the vector length_error at `0x4c0`, then tail-calls `f_7000013514`; 18 callers | C |
+| `0x700001331c` | nlohmann JSON `assert_invariant`: checks m_type against object/array/string/binary and calls `__as`... | C |
+| `0x7000013438` | second nlohmann JSON `assert_invariant` form, reading m_type from `x0` and ending in `f_7000013500` | C |
+| `0x7000013500` | raises the `vector` length_error at `0x4c0`, then tail-calls `f_7000013514`; 18 callers | C |
 | `0x7000013514` | allocates a node keyed by a byte up to 8 from +`0x96f` | I |
 | `0x7000013600` | JSON object lookup: memcmp key then `f_7000013788` | C |
-| `0x7000013788` | nlohmann JSON: initialises through `f_7000013864` with `x1` = 0, then runs the assert_invariant checks | C |
+| `0x7000013788` | nlohmann JSON: initialises through `f_7000013864` with `x1` = 0, then runs the `assert_invariant` checks | C |
 | `0x7000013864` | nlohmann JSON invariant check: writes the type byte at +0x0, calls `f_7000013514`, then reaches __a... | C |
-| `0x7000013940` | throw helper for the `"basic_string"` container: adds `0x73b` to `x0` and calls `f_700000e650` to report... | C |
+| `0x7000013940` | throw helper for the "`basic_string`" container: adds `0x73b` to `x0` and calls `f_700000e650` to repor... | C |
 | `0x7000013960` | large nlohmann JSON routine (541 lines): spills ten callee registers, allocates through operator... | C |
 | `0x70000140a0` | JSON array copy: new, `f_7000014188`, `f_7000013438` | C |
 | `0x7000014188` | nlohmann value copy: copies the type byte at +0x0 and the pointer at +0x8 from `x1` to `x0`, then re-... | C |
@@ -360,7 +360,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70000152a0` | checks the header tag at +`0x54`, writes to `x2` | I |
 | `0x70000152d0` | if the word at +0x0 equals `0x44442053`, copies the +`0x10` and +0xc words to `x1` and `x2` and returns 1... | I |
 | `0x7000015300` | decodes image data: allocates a buffer, memset, `f_700008f518` | I |
-| `0x7000015af8` | name dispatch for the `".dds"` extension: resolves the name with `f_70018c7600`, compares with strcas... | C |
+| `0x7000015af8` | name dispatch for the "`.dds`" extension: resolves the name with `f_70018c7600`, compares with strc... | C |
 | `0x7000015ba0` | texture file loader body (362 lines): tests the .hdr/.exr case with `f_7000068830`, then calls f_70... | C |
 | `0x70000160dc` | destroys a `std::iostream:` basic_iostream plus basic_ios | C |
 | `0x7000016168` | destroys a `std::ostream` (basic_ostream plus basic_ios) | C |
@@ -398,39 +398,39 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000017890` | allocates and clears a stream buffer, asserts on overflow | I |
 | `0x70000179f0` | basic_stringbuf constructor (151 lines): branches on the +`0x60` flag bits, allocates with operator... | C |
 | `0x7000017bf4` | basic_filebuf constructor: calls the basic_streambuf and four locale constructors, zeroing the +0... | C |
-| `0x7000017cd0` | throw helper: adds `0x73b` to `x0` and calls `f_7000011d30` to report out_of_range for the "basic_strin... | C |
-| `0x7000017cf0` | ASTC DecompressToImage (223 lines): validates non-zero block and grid sizes, then runs the image... | C |
+| `0x7000017cd0` | throw helper: adds `0x73b` to `x0` and calls `f_7000011d30` to report out_of_range for the "... | C |
+| `0x7000017cf0` | ASTC `DecompressToImage` (223 lines): validates non-zero block and grid sizes, then runs the imag... | C |
 | `0x7000017ffc` | copies a vector of blocks then calls `f_70000182b0` | I |
 | `0x700001818c` | destroys the block store: frees +`0x78` when +`0x68` set | I |
 | `0x7000018200` | decodes: `f_7000018dc0` then the ASTC decoder `f_7000017cf0` | C |
-| `0x700001829c` | throw helper: adds `0x4c0` to `x0`, calls the length_error reporter with the "vector" message, then t... | C |
+| `0x700001829c` | throw helper: adds `0x4c0` to `x0`, calls the length_error reporter with the "`vector`" message, then... | C |
 | `0x70000182b0` | vector length_error throw helper: adds `0x4c0` to `x0` and calls `f_700000e650` (13 lines, 35 callers,... | C |
-| `0x70000182d0` | ASTC DecodeColorsForMode (628 lines): decodes the endpoint colours, calls `f_700001e2e0` and assert... | C |
+| `0x70000182d0` | ASTC `DecodeColorsForMode` (628 lines): decodes the endpoint colours, calls `f_700001e2e0` and asse... | C |
 | `0x7000018c40` | ASTC helper: allocates, clears, then `f_7000018d68` | C |
-| `0x7000018d68` | ASTC GetWidthForFootprint: stores the block mode at +0x0, indexes the width table and tail-calls... | C |
+| `0x7000018d68` | ASTC `GetWidthForFootprint`: stores the block mode at +0x0, indexes the width table and tail-call... | C |
 | `0x7000018dc0` | bounds-checks a code up to 0xd then `f_7000018d68` | I |
 | `0x7000018e10` | vector of blocks: allocates and calls `f_7000018f6c` | I |
-| `0x7000018f6c` | vector throw helper: reports length_error at +`0x4c0` with the "vector" message, then tail-calls f_... | C |
-| `0x7000018f80` | ASTC GetCountsForRange: validates the trits/quints/bits pointers and a range of 1..255, then call... | C |
-| `0x70000193ec` | ASTC CHECK_COUNTS: validates that trits and quints are each 0 or 1, then calls `f_70000194c8` | C |
+| `0x7000018f6c` | vector throw helper: reports length_error at +`0x4c0` with the "`vector`" message, then tail-calls... | C |
+| `0x7000018f80` | ASTC `GetCountsForRange`: validates the trits/quints/bits pointers and a range of 1..255, then ca... | C |
+| `0x70000193ec` | ASTC `CHECK_COUNTS`: validates that trits and quints are each 0 or 1, then calls `f_70000194c8` | C |
 | `0x70000194c8` | ASTC count helper: calls `f_7000018f80` with three stack addresses and asserts the returned trits/q... | C |
-| `0x70000195a0` | ASTC DecodeISEBlock (421 lines): fills the result vector through operator new and asserts each va... | C |
+| `0x70000195a0` | ASTC `DecodeISEBlock` (421 lines): fills the `result` vector through operator new and asserts eac... | C |
 | `0x7000019bc0` | grows the block vector: memmove plus memcpy, `f_70000182b0` | I |
 | `0x7000019e40` | sorts with __1::`__sort` and resets the pairs at +`0xf80` | C |
 | `0x7000019ee0` | ASTC block decode (495 lines): checks the block flags, walks the colour list and calls `f_700001ca`... | C |
 | `0x700001a600` | block parse: calls `f_7000018f80` and `f_70000193ec` | C |
-| `0x700001a820` | ASTC UnpackVoidExtent: tests the block flags, reads the four colour values and calls `f_700001ca18`... | C |
+| `0x700001a820` | ASTC `UnpackVoidExtent`: tests the block flags, reads the four colour values and calls `f_700001ca`... | C |
 | `0x700001a9f0` | erases one element (`x4`-1) from the block vector | I |
 | `0x700001ac80` | copies block records with memcpy then `f_700001ae48` | I |
-| `0x700001ae48` | vector throw helper: adds `0x4c0` to `x0` and calls the length_error reporter with the "vector" message | C |
-| `0x700001ae60` | ASTC DecodeEndpoints: rejects endpoint_range <= 0, allocates, and calls `f_70000182d0` and `f_700001`... | C |
-| `0x700001b100` | ASTC CalculateWeights (270 lines): allocates the weight vector and calls `f_700001e830` and f_70000... | C |
+| `0x700001ae48` | vector throw helper: adds `0x4c0` to `x0` and calls the length_error reporter with the "`vector`" mes... | C |
+| `0x700001ae60` | ASTC `DecodeEndpoints`: rejects endpoint_range <= 0, allocates, and calls `f_70000182d0` and f_7000... | C |
+| `0x700001b100` | ASTC `CalculateWeights` (270 lines): allocates the weight vector and calls `f_700001e830` and f_700... | C |
 | `0x700001b4a8` | compares a `0xff01` key at `x2` then `f_700001b610` | I |
-| `0x700001b610` | ASTC ColorAt: bounds-checks p0 and p1 against the +`0x34` and +`0x38` sizes and asserts both stay bel... | C |
+| `0x700001b610` | ASTC `ColorAt`: bounds-checks p0 and p1 against the +`0x34` and +`0x38` sizes and asserts both stay b... | C |
 | `0x700001ba80` | block header parse: `f_700001ca18` then `f_700001a820` | C |
 | `0x700001bce4` | vector append: memcpy and memmove then `f_700001be28` | I |
-| `0x700001be28` | out_of_range throw helper: adds `0x4c0` to `x0` and calls `f_7000011d30` with the "vector" message (4 c... | C |
-| `0x700001be40` | ASTC GetASTCPartition: validates num_parts and the partition id, allocates the partition table an... | C |
+| `0x700001be28` | out_of_range throw helper: adds `0x4c0` to `x0` and calls `f_7000011d30` with the "`vector`" message (4... | C |
+| `0x700001be40` | ASTC `GetASTCPartition`: validates num_parts and the partition id, allocates the partition table... | C |
 | `0x700001c298` | copies two 64-bit words from `x1` into the object at `x0` (+0x0 and +0x8) | I |
 | `0x700001c2ac` | ASTC block-mode classifier: tests the `0x1fc` void-extent marker, reports reserved bits or too many... | C |
 | `0x700001c6d0` | ASTC weight-grid validation (199 lines): checks the weight bit count against the range and report... | C |
@@ -442,27 +442,27 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700001cdb0` | checks the weight-grid bit budget via `f_700001c6d0` | C |
 | `0x700001ce94` | decodes one block and stores the size at +0x4 | I |
 | `0x700001cf3c` | same block-decode path, compares the result with 8 | I |
-| `0x700001cfdc` | ASTC GetBits: extracts a bit field at an offset and asserts offset + count stays within total_bits | C |
+| `0x700001cfdc` | ASTC `GetBits`: extracts a bit field at an offset and asserts offset + count stays within total_bits | C |
 | `0x700001d19c` | decodes a block and stores +0x4 | I |
 | `0x700001d2e0` | decodes a block and stores +0x4 (short form) | I |
 | `0x700001d364` | decodes a block then `f_700001da90` with a `0x15e` assert | I |
-| `0x700001d530` | ASTC GetColorValuesInfo: saves the block header from +0x0 and fills the colour-value info via f_7... | C |
+| `0x700001d530` | ASTC `GetColorValuesInfo`: saves the block header from +0x0 and fills the colour-`value` info via... | C |
 | `0x700001d6fc` | decodes a block then `f_700001d530`, stores +0x4 | I |
 | `0x700001d824` | second copy of the `f_700001d530` block-decode stub | I |
 | `0x700001d94c` | decodes a block and zeroes the field at +0x4 | I |
 | `0x700001d9dc` | decodes a block then `f_700001da90` with `x20`=`x1` | I |
-| `0x700001da90` | ASTC DecodeEndpointMode: bounds-checks the partition against the 2-bit count and calls `f_700001cd`... | C |
-| `0x700001dd40` | ASTC GetQuantMapForValueRange: builds the 256-entry value quantisation tables once, guarded by __... | C |
-| `0x700001e2e0` | ASTC UnquantizeCEValueFromRange: validates the range 4..255 and the value bound, then maps the va... | C |
-| `0x700001e3d0` | ASTC GetQuantMapForWeightRange: builds the 32-entry weight quantisation tables once under `__cxa_g`... | C |
-| `0x700001e830` | ASTC UnquantizeWeightFromRange: validates the weight and the range 1..kWeightRangeMaxValue, then... | C |
-| `0x700001e950` | ASTC TritQuantizationMap: fills the unquantised trit table with operator new and asserts (range +... | C |
-| `0x700001efd0` | ASTC BitQuantizationMap for colour values: builds the bit-range map and asserts the total unquant... | C |
-| `0x700001f4b0` | ASTC QuintQuantizationMap: fills the unquantised quint table and asserts (range + 1) % 5 == 0 | C |
+| `0x700001da90` | ASTC `DecodeEndpointMode`: bounds-checks the partition against the 2-bit count and calls `f_700001`... | C |
+| `0x700001dd40` | ASTC `GetQuantMapForValueRange`: builds the 256-entry value quantisation tables once, guarded by... | C |
+| `0x700001e2e0` | ASTC `UnquantizeCEValueFromRange`: validates the range 4..255 and the value bound, then maps the... | C |
+| `0x700001e3d0` | ASTC `GetQuantMapForWeightRange`: builds the 32-entry weight quantisation tables once under `__cxa`... | C |
+| `0x700001e830` | ASTC `UnquantizeWeightFromRange`: validates the weight and the range 1..kWeightRangeMaxValue, the... | C |
+| `0x700001e950` | ASTC `TritQuantizationMap`: fills the unquantised trit table with operator new and asserts... | C |
+| `0x700001efd0` | ASTC `BitQuantizationMap` for colour values: builds the bit-range map and asserts the total unqua... | C |
+| `0x700001f4b0` | ASTC `QuintQuantizationMap`: fills the unquantised quint table and asserts `(range + 1) % 5 == 0` | C |
 | `0x700001f830` | allocates a shared weight object, zeroes +`0x10` | I |
 | `0x700001f9c0` | shared-pointer release: atomically decrements the refcount at +0x8, dispatches the deleter, then... | C |
 | `0x700001fa20` | second shared-pointer release: decrements the refcount at +0x8 with a compare-store loop, then ta... | C |
-| `0x700001fa80` | ASTC GenerateQuantizationMap: checks that the map at +`0x18` holds more than one entry, then rebuil... | C |
+| `0x700001fa80` | ASTC `GenerateQuantizationMap`: checks that the map at +`0x18` holds more than one entry, then rebu... | C |
 | `0x700001fc2c` | shared_ptr destructor: `__shared_weak_count` then frees | C |
 | `0x700001fc50` | destroys the child at +`0x18` then frees the node | I |
 | `0x700001fca0` | empty deleting stub, 5 lines: the whole body is a tail-call to operator delete, so it frees `x0` an... | I |
@@ -472,9 +472,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700001fd1c` | shared_ptr destructor: `__shared_weak_count` then frees | C |
 | `0x700001fd40` | destroys the child at +`0x18` then frees the node | I |
 | `0x700001fd90` | deleting stub with 3 unreachable trap sites: tail-calls operator delete | I |
-| `0x700001fda0` | ASTC BitQuantizationMap for weights: builds the weight bit map and asserts the unquantised total... | C |
-| `0x7000020280` | ASTC TritQuantizationMap for weight ranges: allocates the table and asserts (range + 1) % 3 == 0 | C |
-| `0x70000207f0` | ASTC QuintQuantizationMap for weight ranges: allocates the quint map and asserts (range + 1) % 5... | C |
+| `0x700001fda0` | ASTC `BitQuantizationMap` for weights: builds the weight bit map and asserts the unquantised tota... | C |
+| `0x7000020280` | ASTC `TritQuantizationMap` for weight ranges: allocates the table and asserts `(range + 1) % 3 == 0` | C |
+| `0x70000207f0` | ASTC `QuintQuantizationMap` for weight ranges: allocates the quint map and asserts... | C |
 | `0x7000020b10` | shared_ptr destructor: `__shared_weak_count` then frees | C |
 | `0x7000020b34` | destroys the child at +`0x18` then frees the node | I |
 | `0x7000020b84` | deleting stub, 5 lines: body is only a tail-call to operator delete `f_70005b19d0` | I |
@@ -484,7 +484,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000020c00` | shared_ptr destructor: `__shared_weak_count` then frees | C |
 | `0x7000020c24` | destroys the child at +`0x18` then frees the node | I |
 | `0x7000020c74` | 7-line deleting stub: tail-calls operator delete, with 2 unreachable trap sites in the following... | I |
-| `0x7000020c80` | ASTC BilerpGridPointFactorsForWeight (299 lines): computes the grid coordinates and asserts the g... | C |
+| `0x7000020c80` | ASTC `BilerpGridPointFactorsForWeight` (299 lines): computes the grid coordinates and asserts the... | C |
 | `0x70000210a0` | reads the block header at +`0x1a8`, copies +`0x174` into +`0x1a4` | I |
 | `0x7000021570` | reads the header at +`0x1a8` and the table at +`0x148` | I |
 | `0x70000217e0` | 602-line segment interpolation: reads the tables at +`0x1aa`, +`0x1b4` and +`0x178` and lerps with deno... | C |
@@ -655,12 +655,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000035380` | decoder cleanup: frees +`0x610` and the temp buffers | C |
 | `0x7000035470` | image decode output copy: allocates, memcpy, frees state | C |
 | `0x7000035730` | argument marshal wrapper: stashes five args on the stack, zeroes four 16-byte slots and calls f_7... | I |
-| `0x7000035780` | printf-style writer: builds the argument block for the "11 4 22 44 44 22 444444" spec and calls f... | C |
+| `0x7000035780` | printf-style writer: builds the argument block for the "`11 4 22 44 44 22 444444`" spec and calls... | C |
 | `0x7000035920` | argument marshal wrapper for the "111 221 2222 11" format: stashes four args and calls `f_7000035970` | C |
 | `0x7000035970` | 463-line variable-argument formatter: matches each spec character with memcmp and calls `f_7000041`... | C |
 | `0x7000035ff0` | argument marshal wrapper: stashes four args, zeroes the stack slots and calls `f_7000036040` | C |
 | `0x7000036040` | 489-line float formatting routine: uses sprintf and frexpf to render the numbers, asserting with... | C |
-| `0x7000036730` | stb_image_write's stbi_zlib_compress: 1269-line DEFLATE encoder that finds the best match and emi... | C |
+| `0x7000036730` | stb_image_write's `stbi_zlib_compress`: 1269-line `DEFLATE` encoder that finds the best match and e... | C |
 | `0x7000037880` | stbi_write_png_to_mem: 670-line PNG encoder that filters the rows and calls `f_7000036730` to compr... | C |
 | `0x7000038250` | 304-line pixel row copy: picks a table by the `x4` flag and writes the converted bytes at the `x6`/`x1`... | I |
 | `0x7000038680` | loads an image with stb_image then converts it | C |
@@ -669,10 +669,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000039a70` | stbi__load_and_postprocess_8bit: 259 lines converting the loaded image to 8 bits after asserting... | C |
 | `0x7000039e00` | runs the stb_image decoder over a memory stream | C |
 | `0x7000039e50` | image loader entry: `f_7000039ea0` with unknown image type | C |
-| `0x7000039ea0` | HDR image loader: 368 lines that probe the header, convert with powf and report "unknown image ty... | C |
-| `0x700003a3c0` | Radiance HDR header parser: matches "#?RADIANCE" at `x23`+`0xcf6` and returns the image descriptor (8... | C |
+| `0x7000039ea0` | HDR image loader: 368 lines that probe the header, convert with powf and report "... | C |
+| `0x700003a3c0` | Radiance HDR header parser: matches "`#?RADIANCE`" at `x23`+`0xcf6` and returns the image descriptor... | C |
 | `0x700003a860` | PNG row handling: allocates rows at +`0x610` | C |
-| `0x700003a940` | zlib inflate: 1334-line decoder that seeds the window from the header and rejects "bad zlib heade... | C |
+| `0x700003a940` | zlib inflate: 1334-line decoder that seeds the window from the header and rejects "... | C |
 | `0x700003bb50` | image decode finish: allocates the output then frees state | I |
 | `0x700003bda0` | builds a memory reader window from `x2` to `x3` | I |
 | `0x700003be00` | file image loader: fopen the path, ftell for the size, decode through `f_700003bf40` and fclose, re... | C |
@@ -698,23 +698,23 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000040b50` | stb_image helper: `f_7000040d20` then `f_7000040e90` | C |
 | `0x7000040d20` | stbiw__writefv: 114-line printf-style writer that walks the format string at `x1` and asserts on un... | C |
 | `0x7000040e90` | resampling loop calling `f_7000040d20` | I |
-| `0x7000041080` | 34-line adapter that builds the argument block for the "111 221 2222 11" spec and calls `f_7000040d20` | C |
+| `0x7000041080` | 34-line adapter that builds the argument block for the "`111 221 2222 11`" spec and calls f_70000... | C |
 | `0x70000410f0` | converts decoded image rows into the texture layout | H |
 | `0x7000041e90` | stream read at vtable slot 16 using fread | C |
 | `0x7000041ec0` | stream skip at slot 17: fseek, fgetc, ungetc | C |
 | `0x7000041f10` | stream end test at slot 18: feof then ferror | C |
 | `0x7000041f60` | stb_image format dispatcher: 2908 lines probing PNG, BMP, PSD, GIF, JPEG and TGA with 28 indirect... | C |
 | `0x70000447f0` | bit reader: advances the cursor at +`0xc0` | I |
-| `0x7000044b90` | PICT probe: calls `f_7000051760` to match "PICT" and rewinds the input cursor at +`0xc0` | C |
-| `0x7000044c70` | 764-line image loader: validates the header, rejects "bad file"/"bad format" and reports "outofme... | C |
+| `0x7000044b90` | PICT probe: calls `f_7000051760` to match "`PICT`" and rewinds the input cursor at +`0xc0` | C |
+| `0x7000044c70` | 764-line image loader: validates the header, rejects "`bad file`"/"`bad format`" and reports "... | C |
 | `0x70000456c0` | JPEG start-of-image setup: allocates the `0x4888`-byte context with operator new[] and rejects inpu... | C |
-| `0x7000045910` | JPEG decoder core: 2583 lines parsing the SOS and DHT/DQT markers, rejecting "bad SOS" and "bad D... | C |
+| `0x7000045910` | JPEG decoder core: 2583 lines parsing the SOS and DHT/DQT markers, rejecting "`bad SOS`" and "... | C |
 | `0x7000047dc0` | bit reader variant advancing +`0xc0` by one | I |
-| `0x7000047f30` | 163-line image loader: checks the input size against "too large" and converts the pixels through... | C |
-| `0x7000048170` | Radiance HDR loader: 878 lines parsing the header and rejecting "not HDR" and "unsupported data l... | C |
-| `0x7000048d80` | 281-line float-to-8-bit conversion: scales the pixels with powf and reports "outofmem" when a buf... | C |
+| `0x7000047f30` | 163-line image loader: checks the input size against "`too large`" and converts the pixels throug... | C |
+| `0x7000048170` | Radiance HDR loader: 878 lines parsing the header and rejecting "`not HDR`" and "... | C |
+| `0x7000048d80` | 281-line float-to-8-bit conversion: scales the pixels with powf and reports "`outofmem`" when a b... | C |
 | `0x7000049160` | reads a 16-bit value advancing the +`0xc0` cursor | I |
-| `0x70000495f0` | TGA loader: 1062 lines reading the header and palette, rejecting "bad palette" and asserting the... | C |
+| `0x70000495f0` | TGA loader: 1062 lines reading the header and palette, rejecting "`bad palette`" and asserting th... | C |
 | `0x700004a490` | input getter: returns the byte at the +`0xc0` cursor and advances it, restoring the cursor when the... | I |
 | `0x700004a550` | PNG decoder: 1822 lines checking the signature and the IHDR, then the PLTE and chunk type fields | C |
 | `0x700004bed0` | stbi__convert_format: converts the pixel format, asserting req_comp is 1..4 and reallocating thro... | C |
@@ -726,46 +726,46 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700004d790` | stbi__compute_transparency16: applies the 16-bit colour key and asserts the output channel count... | C |
 | `0x700004d890` | stbi__compute_transparency: applies the 8-bit colour key and asserts the output channel count is... | C |
 | `0x700004d990` | stbi__de_iphone: reorders the colour bytes of iPhone screenshots after checking img_out_n is 4 | C |
-| `0x700004db50` | PNG row decoder: 1500 lines unfiltering each row and rejecting "invalid filter" and "not enough p... | C |
+| `0x700004db50` | PNG row decoder: 1500 lines unfiltering each row and rejecting "`invalid filter`" and "... | C |
 | `0x700004f080` | allocates an image buffer after overflow checks | I |
 | `0x700004f1d0` | multiply-overflow check using udiv32 then compare | I |
 | `0x700004f230` | allocates a 2-D image buffer with overflow checks | I |
 | `0x700004f360` | reads a big-endian 16-bit value from the stream | I |
 | `0x700004f390` | input byte reader: returns the byte at the +`0xc0` cursor, advancing it, with two indirect dispatch... | I |
-| `0x700004f4e0` | BMP loader: 446 lines distinguishing BMP RLE from BMP JPEG/PNG and rejecting "not BMP" and "unkno... | C |
+| `0x700004f4e0` | BMP loader: 446 lines distinguishing `BMP RLE` from `BMP JPEG/PNG` and rejecting "`not BMP`" and... | C |
 | `0x700004fb50` | counts the bits needed for a value | I |
 | `0x700004fbc0` | population count of `x0` with a `0x3f` mask | I |
 | `0x700004fc00` | BMP header parse switching on bit depth `0x20`/`0x10` | C |
-| `0x700004fc60` | GIF decoder: 1084 lines parsing the image descriptor and colour table, rejecting "missing color t... | C |
-| `0x7000050b70` | GIF loader: 433 lines reading the screen descriptor and rejecting input with "not GIF" | C |
+| `0x700004fc60` | GIF decoder: 1084 lines parsing the image descriptor and colour table, rejecting "... | C |
+| `0x7000050b70` | GIF loader: 433 lines reading the screen descriptor and rejecting input with "`not GIF`" | C |
 | `0x7000051180` | GIF bit-stream helper: sets up the +`0x38`/+`0x39` reader state and makes three indirect calls while... | I |
 | `0x7000051360` | 86-line table lookup: reads the 16-bit entry at +`0x834` + `x1`*4 against the table base at +`0x8838` | I |
 | `0x7000051490` | decodes `x2` sample components into the row buffer | I |
 | `0x7000051760` | row decode: reads via +`0xc0`, flags at +`0x38` | C |
-| `0x70000519b0` | 243-line header reader: reports "bad file" while parsing the header fields and the interleave groups | C |
-| `0x7000051ce0` | JPEG frame setup: reads the frame header and rejects input with "no SOI" or "no SOF" | C |
+| `0x70000519b0` | 243-line header reader: reports "`bad file`" while parsing the header fields and the interleave g... | C |
+| `0x7000051ce0` | JPEG frame setup: reads the frame header and rejects input with "`no SOI`" or "`no SOF`" | C |
 | `0x7000051e60` | fills a rectangle from a value pair, 268 ops | H |
 | `0x7000052260` | writes a run of `x4` bytes with stride `x5` | I |
 | `0x7000052340` | converts a 2-bit index to RGB and stores it | I |
 | `0x7000052400` | JPEG marker scan reading the table at +`0x4828` | C |
-| `0x70000525b0` | JPEG marker loop: 1013 lines parsing DQT, DHT and SOF markers and reporting "bad DHT header" or "... | C |
-| `0x70000533b0` | JPEG SOF parser: 553 lines validating the frame length and rejecting "only 8-bit" and "0 width" | C |
-| `0x7000053b70` | Huffman table builder: 425 lines counting the code lengths with memset and rejecting "bad code le... | C |
+| `0x70000525b0` | JPEG marker loop: 1013 lines parsing DQT, DHT and SOF markers and reporting "`bad DHT header`" or... | C |
+| `0x70000533b0` | JPEG SOF parser: 553 lines validating the frame length and rejecting "`only 8-bit`" and "`0 width`" | C |
+| `0x7000053b70` | Huffman table builder: 425 lines counting the code lengths with memset and rejecting "... | C |
 | `0x7000054120` | frees the JPEG component planes | I |
 | `0x7000054410` | no operations at all: 16-byte body of 9 C lines | H |
 | `0x7000054420` | copies `x3` bytes with a 2-bit right shift | I |
 | `0x7000054460` | expands a single byte across the output then interleaves | I |
 | `0x7000054530` | planar-to-interleaved copy over `x3` by `x4` samples | I |
-| `0x70000545f0` | 188-line Huffman decode loop that reports "bad huffman code" and calls `f_7000054890` for the next... | C |
+| `0x70000545f0` | 188-line Huffman decode loop that reports "`bad huffman code`" and calls `f_7000054890` for the nex... | C |
 | `0x7000054890` | bit reader: refills from the +`0x4820` state and returns the next bits (2 indirect sites) | I |
 | `0x7000054ab0` | stbi__jpeg_huff_decode: walks the Huffman tree from the +`0x4820` state, asserting the code length... | C |
-| `0x7000054c20` | 393-line image loader: resets the +`0xc0` cursor from +`0xd0` and rejects sample ranges where "max va... | C |
+| `0x7000054c20` | 393-line image loader: resets the +`0xc0` cursor from +`0xd0` and rejects sample ranges where "... | C |
 | `0x7000055180` | checks `x0` divisible by `x1` and a size bound | I |
 | `0x70000551f0` | allocates an image buffer for a w*h product | I |
 | `0x7000055350` | scales samples by the max value fields at +`0x38` | C |
 | `0x7000055540` | PNG row filter reading the +`0xc0` cursor | I |
 | `0x70000557c0` | converts samples to float with ldexpf | C |
-| `0x7000055900` | DEFLATE Huffman builder: 356 lines zeroing the `0x400`-entry table and rejecting "bad codelengths"... | C |
+| `0x7000055900` | `DEFLATE` Huffman builder: 356 lines zeroing the `0x400`-entry table and rejecting "`bad codelengths`... | C |
 | `0x7000055e00` | reads a big-endian 16-bit header field | I |
 | `0x7000055f70` | image decode path calling `f_7000051760` and `f_700004d570` | I |
 | `0x7000056380` | parses a Radiance HDR header with strtol and strncmp | C |
@@ -800,7 +800,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000058b80` | JSON insert: allocates the node, memmove, frees the old | C |
 | `0x7000058d7c` | vector throw helper: adds `0x4c0` and calls `f_700000e650`, then tail-calls `f_7000058d90` (8 callers) | C |
 | `0x7000058d90` | 83-line json value initialiser: zeroes +0x0 through +`0x58`, then raises the length_error throw hel... | C |
-| `0x7000058ea4` | nlohmann parse_error builder: formats the "parse error" text with the adapter's line and column a... | C |
+| `0x7000058ea4` | nlohmann `parse_error` builder: formats the "`parse error`" text with the adapter's line and colu... | C |
 | `0x70000590d8` | runtime_error destructor (vtable slot 0) | C |
 | `0x7000059110` | vector growth for 64-byte elements (`x8` shifted by 6) | I |
 | `0x7000059218` | noreturn throw helper for nlohmann's `std::vector:` reports length_error for the json container at... | C |
@@ -809,19 +809,19 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700005970c` | JSON array append via `f_7000058860` | C |
 | `0x7000059900` | same sax dispatch as `0x7000059230` but on the array path: resizes the vector at `x21`+`0x78` then tail... | C |
 | `0x7000059b3c` | nlohmann JSON: closes a JSON array - asserts ref_stack and keep_stack are non-empty before poppin... | C |
-| `0x7000059c80` | builds and throws a nlohmann json out_of_range exception that carries the library's [json.excepti... | C |
-| `0x7000059d98` | nlohmann JSON handle_value / object_element: pops the key_keep_stack frame and stores the parsed... | C |
+| `0x7000059c80` | builds and throws a nlohmann json `out_of_range` exception that carries the library's [json.excep... | C |
+| `0x7000059d98` | nlohmann JSON `handle_value` / `object_element`: pops the key_keep_stack frame and stores the par... | C |
 | `0x7000059fd4` | vector length_error throw for the json value at `x0`+`0x4c0`, then a tail into the [json.exception. m... | C |
-| `0x7000059fe8` | formats a nlohmann json exception message: writes the fixed prefix `"[json.exception."` and appends... | C |
+| `0x7000059fe8` | formats a nlohmann json exception message: writes the fixed prefix "`[json.exception.`" and appen... | C |
 | `0x700005a134` | runtime_error deleting destructor | C |
 | `0x700005a170` | what() override of the json exception object: adds `0x10` to the this pointer and forwards to std::... | C |
 | `0x700005a178` | runtime_error deleting destructor (second class) | C |
-| `0x700005a1b4` | nlohmann sax handle_value overload: verifies keep_stack and key_keep_stack, then tails to the nex... | C |
-| `0x700005a3f0` | another handle_value overload of the same sax parser: identical stack checks, but continues at 0x... | C |
+| `0x700005a1b4` | nlohmann sax `handle_value` overload: verifies keep_stack and key_keep_stack, then tails to the n... | C |
+| `0x700005a3f0` | another `handle_value` overload of the same sax parser: identical stack checks, but continues at... | C |
 | `0x700005a62c` | handle_value overload that also calls the fourth stack helper `f_7000013788` before continuing into... | C |
 | `0x700005a868` | handle_value path for a 4-byte value type: same four json calls, one op shorter than its siblings... | C |
 | `0x700005aaa0` | grows the nlohmann json array: operator new plus memmove of the element block, then continues the... | C |
-| `0x700005ad7c` | last handle_value overload of the chain: stack checks then a tail to the error-message builder at... | C |
+| `0x700005ad7c` | last `handle_value` overload of the chain: stack checks then a tail to the error-message builder... | C |
 | `0x700005afb8` | builds the parse-error location text from the input adapter's line and column counters, via to_st... | C |
 | `0x700005b0f8` | runtime_error deleting destructor (third class) | C |
 | `0x700005b140` | JSON variant visit with tag 1, aborts on error | C |
@@ -842,7 +842,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700005c650` | JSON array assign variant (element-wise copy) | C |
 | `0x700005c778` | JSON document copy: memcpy plus `f_70000580e8` | C |
 | `0x700005c8c0` | `std::vector` length_error throw for the container at `x0`+`0x4c0`, tailing into the iterator check at... | C |
-| `0x700005c8d4` | nlohmann iter_impl::operator*: asserts m_object != nullptr, then returns the array or object elem... | C |
+| `0x700005c8d4` | nlohmann iter_impl::operator*: asserts `m_object != nullptr`, then returns the array or object el... | C |
 | `0x700005c9b0` | nlohmann binary input reader parse_binary: reads one typed value (float, integer, string, bytes)... | C |
 | `0x700005da5c` | shared_ptr destructor: `__shared_weak_count`, clears +0x0 | C |
 | `0x700005da70` | deleting destructor releases shared count then frees the object | I |
@@ -858,13 +858,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700005dbf0` | nlohmann serializer::dump_escaped: UTF-8 decodes each byte and writes its escaped form into the 4... | C |
 | `0x700005e030` | nlohmann serializer::dump_integer for signed 64-bit: writes the sign and decimal digits into the... | C |
 | `0x700005e240` | nlohmann serializer::dump_integer, unsigned variant: no sign test, writes the digits starting at... | C |
-| `0x700005e3c0` | nlohmann to_chars entry: checks the value is finite then runs grisu2 to get the shortest decimal... | C |
+| `0x700005e3c0` | nlohmann `to_chars` entry: checks the value is finite then runs `grisu2` to get the shortest deci... | C |
 | `0x700005e5c0` | nlohmann to_chars::format_buffer: lays the digits and exponent out in the destination buffer usin... | C |
 | `0x700005e910` | nlohmann to_chars::compute_boundaries: splits a finite double into upper and lower boundary value... | C |
-| `0x700005eaa0` | nlohmann grisu2 outer step: asserts the cached-power exponents agree, then calls `0x700005ec40` and... | C |
-| `0x700005ec40` | nlohmann get_cached_power_for_binary_exponent: asserts e in [-1500,1500] then indexes the cached... | C |
-| `0x700005eda0` | nlohmann grisu2_digit_gen: generates the decimal digits and exponent from the boundary values, th... | C |
-| `0x700005f120` | nlohmann grisu2_round: rounds the generated digits against delta while enforcing len >= 1 and dro... | C |
+| `0x700005eaa0` | nlohmann `grisu2` outer step: asserts the cached-power exponents agree, then calls `0x700005ec40` a... | C |
+| `0x700005ec40` | nlohmann `get_cached_power_for_binary_exponent`: asserts e in [-1500,1500] then indexes the cache... | C |
+| `0x700005eda0` | nlohmann `grisu2_digit_gen`: generates the decimal digits and exponent from the boundary values,... | C |
+| `0x700005f120` | nlohmann `grisu2_round`: rounds the generated digits against delta while enforcing `len >= 1` and... | C |
 | `0x700005f260` | returns a pointer to the last character of the string at `x0` (base + size - 1), honouring nlohmann... | I |
 | `0x700005f290` | compares a buffer with memcmp then allocates a copy | I |
 | `0x700005f410` | grows a container with operator new and memmove, JSON helper | I |
@@ -884,13 +884,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70000605d0` | tinyexr LoadEXRImageFromFile: opens the EXR, checks its size, parses version/header and decodes p... | C |
 | `0x7000060880` | recursively frees an image buffer tree of 2782 ops | I |
 | `0x70000609c0` | tinyexr ParseEXRHeaderFromMemory: checks the buffer is longer than 7 bytes then parses the header... | C |
-| `0x7000060d10` | tinyexr header attribute loop: matches tiles, compression, channels, dataWindow, displayWindow, l... | C |
+| `0x7000060d10` | tinyexr header attribute loop: matches `tiles`, `compression`, `channels`, `dataWindow`,... | C |
 | `0x7000061a50` | tinyexr ConvertHeader: validates info.type against tiledimage/deeptile and copies the fields into... | C |
 | `0x7000062120` | tinyexr LoadEXRFromMemory: parses an in-memory EXR and returns RGBA float pixels, warning when th... | C |
 | `0x7000062a50` | tinyexr DecodeEXRImage: decodes the channels into the requested pixel buffer, validating the data... | C |
 | `0x70000635f0` | reads a whole file with fopen, ftell and fread | C |
 | `0x70000636f0` | tinyexr SaveEXRNPartImageToMemory: serialises an EXR header plus pixel data into an in-memory EXR... | C |
-| `0x7000065f50` | assigns a `std::string` member from a C string: strnlen for the length, operator new, memset/memcpy... | C |
+| `0x7000065f50` | assigns a `std::string` member from a C `string`: strnlen for the length, operator new, memset/memc... | C |
 | `0x70000662d0` | copies a vector of records then tails `f_7000066570` | I |
 | `0x7000066570` | copies N records into fresh storage, memsets, `f_700003bda0` | I |
 | `0x70000666d4` | vector constructor zeroes head, allocates `x1` entries, throws | I |
@@ -899,10 +899,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000066d70` | allocates decode buffers, frees old ones, stores result | I |
 | `0x70000676c0` | tinyexr tile/data-window validation ahead of decoding: checks tile width and height and the data... | C |
 | `0x7000068110` | texture loader branch that rejects a component count above 4, then decodes through the format-spe... | C |
-| `0x7000068830` | case-insensitive extension test: returns 1 when the file name ends in .hdr or .exr, 0 otherwise | C |
-| `0x7000068890` | loads an image file by extension: .dds through `f_7000073050`, .exr/.hdr through LoadEXRFromMemory,... | C |
-| `0x7000068ac0` | same extension dispatch as `0x7000068890` but routing the .dds case through `f_700007cf00`, the block... | C |
-| `0x7000068cf0` | image-loader front end: picks the decoder from the file extension (.astc, .jpeg, .jpg, .dds, .exr... | C |
+| `0x7000068830` | case-insensitive extension test: returns 1 when the file name ends in `.hdr` or `.exr`, 0 otherwise | C |
+| `0x7000068890` | loads an image file by extension: `.dds` through `f_7000073050`, `.exr`/`.hdr` through LoadEXRFromM... | C |
+| `0x7000068ac0` | same extension dispatch as `0x7000068890` but routing the `.dds` case through `f_700007cf00`, the blo... | C |
+| `0x7000068cf0` | image-loader front end: picks the decoder from the file extension (`.astc`, `.jpeg`, `.jpg`,... | C |
 | `0x7000069490` | reallocates vector storage and copies elements with memcpy | I |
 | `0x7000069610` | rebuilds a string or vector buffer, copying characters | I |
 | `0x7000069790` | second image-loader entry point: same extension switch, allocates the destination and decodes thr... | C |
@@ -928,7 +928,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700006cd30` | recursively frees a binary tree of nodes | I |
 | `0x700006cd80` | tinyexr SaveEXRImageToMemory compression dispatch: zip, RLE or ZFP per tile before the data is wr... | C |
 | `0x700006edc0` | rebuilds a block vector with operator new and memset | I |
-| `0x700006efac` | vector length_error throw, tailing into the vector helper at `f_700006efc0`; 20 bytes | C |
+| `0x700006efac` | vector length_error throw, tailing into the `vector` helper at `f_700006efc0`; 20 bytes | C |
 | `0x700006efc0` | vector length_error throw helper reached from 15 call sites; no tail because the throw never returns | C |
 | `0x700006efe0` | inserts records at index `x4` with memmove | I |
 | `0x700006f2f8` | vector constructor zeroes head, allocates `x1` entries, throws | I |
@@ -952,8 +952,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000072dd0` | rebuilds a 4-byte element vector from its count | I |
 | `0x7000072ef8` | vector length_error throw with 9 callers (image loaders and FaceScan code), tailing into `f_700007`... | C |
 | `0x7000072f0c` | out_of_range throw for the container at `x0`+`0x4c0`, tailing into the LoadEXRFromMemory error routin... | C |
-| `0x7000072f20` | loads an .exr image via LoadEXRFromMemory, prints "ERROR: LoadEXRFromMemory - %s" on failure and... | C |
-| `0x7000073050` | loads a .webp or .astc file into a new buffer and forwards the .exr case to `f_700006b810` | C |
+| `0x7000072f20` | loads an `.exr` image via LoadEXRFromMemory, prints "`ERROR: LoadEXRFromMemory - %s`" on failure... | C |
+| `0x7000073050` | loads a `.webp` or `.astc` file into a new buffer and forwards the `.exr` case to `f_700006b810` | C |
 | `0x7000073450` | rebuilds a 16-byte element vector from its count | I |
 | `0x7000073574` | vector length_error throw for the container at `x0`+`0x4c0`; 12 lines, no continuation, trap=2 | C |
 | `0x7000073590` | rebuilds a 4-byte element vector from its count | I |
@@ -970,8 +970,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000074aac` | recursively frees a binary node tree | I |
 | `0x7000074aec` | recursively frees a binary node tree | I |
 | `0x7000074b30` | large switch on a packed tag returning format ids | I |
-| `0x7000074bb4` | builds a texture-format record: id at +0x8, then copies the format name after stripping the eText... | C |
-| `0x7000074c60` | one-time table build mapping every eTextureFormat name (BC1_UNORM_NO_ALPHA, R8G8B8A8_UNORM, ...)... | C |
+| `0x7000074bb4` | builds a texture-format record: id at +0x8, then copies the format name after stripping the... | C |
+| `0x7000074c60` | one-time table build mapping every eTextureFormat name (`BC1_UNORM_NO_ALPHA`, `R8G8B8A8_UNORM`, .... | C |
 | `0x7000079570` | maps a texture-format id in 1..`0x62` to a block-size/channel code through a `0x61`-entry jump table,... | I |
 | `0x7000079680` | adds 0xc after a descriptor lookup via `f_7000074c60` | I |
 | `0x70000796a0` | multiplies fields +`0x1c` and +`0x24` into a byte size | I |
@@ -1140,7 +1140,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70000a557c` | tail-forwards the handle at [`x0`] to `f_70012bcca0` | I |
 | `0x70000a5590` | releases a handle via `f_70012bcca0` then frees it | I |
 | `0x70000a5678` | fetches the `0x28`-byte record behind the handle at +`0x128` | I |
-| `0x70000a56d8` | selects field-drawing submeshes by name: phchalklines, phdepthonly, phmounddepthonly, phpreplayer... | C |
+| `0x70000a56d8` | selects field-drawing submeshes by name: `phchalklines`, `phdepthonly`, `phmounddepthonly`,... | C |
 | `0x70000a5fb0` | constructs a service holder and releases nodes | I |
 | `0x70000a6114` | recursively frees a node tree, tail free | I |
 | `0x70000a6160` | destroys a container walking the list at +`0x10` | I |
@@ -1313,8 +1313,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70000aced0` | allocates a `0xc190`-byte object, constructs members, tails `f_7000d820d0` | C |
 | `0x70000acf4c` | constructs members at +`0xc140` and +`0x97e8`, tails `f_7000d820d0` | I |
 | `0x70000acfac` | frees the +`0xf18` member then runs the long destructor | C |
-| `0x70000acfe8` | fielder AI decision: chooses SUPPORT, PUPPET, CUTOFF or COVER for a ball in play and logs the cho... | C |
-| `0x70000ae8b0` | menu action handler: emits the ACT_OpponentsBullpen entry plus the ACT_Slot1Out and ACT_Slot2Out... | C |
+| `0x70000acfe8` | fielder AI decision: chooses `SUPPORT`, `PUPPET`, `CUTOFF` or `COVER` for a ball in play and logs... | C |
+| `0x70000ae8b0` | menu action handler: emits the `ACT_OpponentsBullpen` entry plus the `ACT_Slot1Out` and... | C |
 | `0x70000af180` | reads +`0x678` pointer and calls `f_70000b2000`/`f_70000b3d20` | I |
 | `0x70000af320` | reads +`0x678` then evaluates `f_7000a57f40` and `f_7000a58368` | I |
 | `0x70000af560` | large routine ending in tail `f_700144b7fc` | I |
@@ -2270,9 +2270,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70000cc4bc` | zeros a `0x198`-byte struct then clears +`0x158` | C |
 | `0x70000cc6f0` | AI pitch decision: ccb68, cd1ec, cd570 then choice log | C |
 | `0x70000ccb68` | scores candidate pitches via `f_70000a8220` and compares weights | I |
-| `0x70000cd1ec` | computes pitchout chance, logs {PITCHING-PITCHOUTCHANCE} | C |
+| `0x70000cd1ec` | computes pitchout chance, logs {`PITCHING`-`PITCHOUTCHANCE`} | C |
 | `0x70000cd570` | reads +`0xb8` and +`0x120`, loads float at +`0xfc` | I |
-| `0x70000cd760` | AI choice routine: scores and picks the AI batter's action and logs the pick with the "AI Chose #... | C |
+| `0x70000cd760` | AI choice routine: scores and picks the AI batter's action and logs the pick with the "... | C |
 | `0x70000cf634` | pitch-selection switchboard calling six sub-scorers | I |
 | `0x70000cffd8` | clamps score against -6.0, calls `f_700168850c` | I |
 | `0x70000d0934` | Weight2Chance: sinf/cosf maths with assert on bad weights | C |
@@ -2280,12 +2280,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70000d13b4` | gates on word +`0x354` then sinf/cosf angle maths | I |
 | `0x70000d15bc` | large decision routine calling `f_70000d95b4` and `f_70000d605c` | I |
 | `0x70000d2584` | setup then tail call to chance estimator `f_70000d10c8` | I |
-| `0x70000d29c0` | chance-estimate alert: evaluates the pitch odds, prints the "Bma: ChanceEstimate alert." debug li... | C |
+| `0x70000d29c0` | chance-estimate alert: evaluates the pitch odds, prints the "`Bma: ChanceEstimate alert.`" debug... | C |
 | `0x70000d306c` | stores `f_70000d10c8` result at +`0x35c` | I |
 | `0x70000d3368` | large AI routine loading `0x3eaa0000`, calls `f_70001db950` | I |
 | `0x70000d40e0` | reads +`0x78` then calls `f_70018881c0` and `f_70018c1360` | I |
 | `0x70000d4510` | ASTC texture codec routine (the block encode/decode loop); library code, not game logic | C |
-| `0x70000d46ac` | computes the pitchout-vs-squeeze chance and logs it with "{PITCHING-PITCHOUTCHANCE} Pitchout Vs S... | C |
+| `0x70000d46ac` | computes the pitchout-vs-squeeze chance and logs it with "... | C |
 | `0x70000d48cc` | pitcher-state check through assert `f_70000d5c38` | C |
 | `0x70000d4c34` | sets flag byte +`0x64` when `f_70000d4c64` returns true | I |
 | `0x70000d4c64` | reads +`0x120` and +`0x38`, calls `f_70000d6c3c` | I |
@@ -2320,11 +2320,11 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70000db54c` | slot 11: recomputes the +`0x1c` state field and re-enters the branch when it becomes 1 | I |
 | `0x70000dbc98` | reads +`0x128` and calls `f_7000d1f640` and `f_7000d1cd78` | I |
 | `0x70000dbf54` | uses `f_7000238ef4` then calls `f_700181a6bc` | I |
-| `0x70000dc414` | classifies the batted ball as Catch, Hot-Shot or Shorthop for the play analyzer | C |
+| `0x70000dc414` | classifies the batted ball as `Catch`, `Hot-Shot` or `Shorthop` for the play analyzer | C |
 | `0x70000dc528` | resets five state words from +`0x13c` to +`0x150` | I |
 | `0x70000dc540` | reads +`0x728` pointer and returns a two-word result | I |
 | `0x70000dc68c` | indexes a table at +0x8 by count +`0xa8` | I |
-| `0x70000dc6b0` | builds the Fielding_QTE record with plate_appearance_id and Fail/Pass, copying it with memmove | C |
+| `0x70000dc6b0` | builds the `Fielding_QTE` record with `plate_appearance_id` and `Fail`/`Pass`, copying it with me... | C |
 | `0x70000dcbb8` | virtual update gated on byte +`0xac`, tails `f_70000dcd78` | I |
 | `0x70000dccec` | empty stub, 5 lines: prologue and return only (vtable slot 20) | I |
 | `0x70000dccf0` | virtual update gated on byte +`0xac` of the object at [`x0`+`0x10`]: returns 0, or tails `f_70000dcd78` | I |
@@ -2334,7 +2334,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70000dd128` | slot 10: seeds the +`0x130` float (0.149) and resets the input window for this action | I |
 | `0x70000dd240` | allocates `0xa0` via `f_7000238ef4` and reads +`0xb4` | I |
 | `0x70000dd3ec` | slot 11: loads +`0x130`/+`0x134` into the throw vectors and hands off to the swim-move QTE setup f_70... | I |
-| `0x70000dd488` | SwimMoveQTE play record: writes +`0x160`/+`0x164` and stores target_base, runner_player_id, Success | C |
+| `0x70000dd488` | SwimMoveQTE play record: writes +`0x160`/+`0x164` and stores `target_base`, `runner_player_id`,... | C |
 | `0x70000ddae4` | queues an event on +`0x128` object via `f_70013f9b44` | I |
 | `0x70000ddcb8` | forwards to +`0x128` object, calls `f_70001b20fc` | I |
 | `0x70000dddd4` | tests `f_70000ddf80`/ddff0 then calls `f_70001b20fc` | I |
@@ -2364,7 +2364,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70000dfa44` | slot 11: advances the button-combo QTE step and fires its feedback through `f_70000dffa0`/`f_70000dfdc0` | I |
 | `0x70000dfdc0` | reads +`0x10` and +`0x30` then calls `f_7000186eac` | I |
 | `0x70000dffa0` | uses size `0xa5` via `f_7000238ef4` then `f_70000b6b84` | I |
-| `0x70000e0188` | builds the Button Combo/Analog fielding record (plate_appearance_id, position_id, target_base) an... | C |
+| `0x70000e0188` | builds the `Button Combo`/`Analog` fielding record (`plate_appearance_id`, `position_id`,... | C |
 | `0x70000e0e58` | string helper: strlen and memmove, buffer `0x2202` | C |
 | `0x70000e0fdc` | slot 6 update: early-outs while `f_70000aa6c0` is true, else runs the base-running decision f_70002... | I |
 | `0x70000e1158` | requests `0x194` through `f_70005e8834` then `f_70005e6b40` | I |
@@ -2494,7 +2494,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70000e6514` | Pickoff slot 6: reads +`0x170` and consults `f_70002e2348`/`f_70002e8518` before firing the pickoff | I |
 | `0x70000e65dc` | slot 7: tests the +`0x130` float against 1.2 and tails `f_700032c8c4` when the pickoff is live | I |
 | `0x70000e664c` | slot 9: drives the BulletTime state through `f_7000329c5c` and queues its update with `f_70005e6b40` | C |
-| `0x70000e6734` | Pickoff/BulletTime action: starts the bullet-time sequence with the +`0x130` timing (`f_70000e0e58`,... | C |
+| `0x70000e6734` | Pickoff/`BulletTime` action: starts the bullet-time sequence with the +`0x130` timing (`f_70000e0e58`... | C |
 | `0x70000e6968` | deleting destructor (vtable `0x7002170138` slot 1): tails operator delete | C |
 | `0x70000e696c` | slot 3: returns 1 when ability `0x70` of the +`0x128` state is not zero | I |
 | `0x70000e699c` | slot 6: pickoff attempt driven by `f_7000d1f75c` with the throw chain `f_700032acb4`/`f_700032c8c4` | I |
@@ -2515,7 +2515,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70000e717c` | getter: returns the byte flag at +`0x18` | I |
 | `0x70000e7184` | clears the flag at +`0x18` and the five 8-byte fields +`0x2c`..+`0x4c` | I |
 | `0x70000e71a4` | slot 11: runner-sent logic that dispatches to `f_70000e7478` when the +`0x20` pointer exists | I |
-| `0x70000e7478` | builds the runner-sent play record: plate_appearance_id, player_id, BASE_NULL, fielder_position,... | C |
+| `0x70000e7478` | builds the runner-sent play record: `plate_appearance_id`, `player_id`, `BASE_NULL`,... | C |
 | `0x70000e7fe4` | deleting destructor (vtable `0x7002170318` slot 1): tails operator delete | C |
 | `0x70000e7fe8` | constant virtual: returns 1 (vtable `0x7002170318` slot 3) | I |
 | `0x70000e7ff0` | constant virtual: returns 1 (vtable `0x7002170318` slot 4) | I |
@@ -2824,7 +2824,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70000f9820` | large trajectory evaluator calling `f_70013f8ab4` and `f_70013f7be0` | I |
 | `0x70000fa9e0` | scores catch candidates via `f_70000fd1a8` and `f_7000104990` | I |
 | `0x70000fb17c` | reads floats +`0x78`/+`0x74` then calls `f_70000fd5e0` | I |
-| `0x70000fb30c` | builds the 'Working ring' interval list from the vector at `x0`+`0x38` and drives the change-of-dir e... | C |
+| `0x70000fb30c` | builds the '`Working ring`' interval list from the vector at `x0`+`0x38` and drives the change-of-dir... | C |
 | `0x70000fb880` | builds catch options calling `f_70000fd5e0` and `f_7000105670` | I |
 | `0x70000fc5a0` | calls `f_70000fd5e0` with option list at +`0x60` | I |
 | `0x70000fca50` | prepares two option vectors then tails `f_70000fda00` | I |
@@ -2992,9 +2992,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000108f00` | sets -1.0 floats at +`0x48`/+`0x50`/+`0x58`, clears +`0x15` | I |
 | `0x7000108f24` | builds working-ring animation through `f_70001090fc` | C |
 | `0x7000108fb0` | path computation using `f_70013597c0` and `f_700146336c` out-params | I |
-| `0x70001090fc` | 739-line rebuild of the 'Working ring' entry list: memsets then calls `f_700140db3c`, `f_7001443f10`... | C |
-| `0x7000109c28` | recomputes the 'working' ring: compares [`x0`+`0x48`] to zero and rebuilds through `f_700010a3d4` and f... | C |
-| `0x7000109fd0` | rebuilds 'working ring' entries from the +`0x4c` field with memset, `f_70013f16e0` and `f_7001437010` | C |
+| `0x70001090fc` | 739-line rebuild of the '`Working ring`' entry list: memsets then calls `f_700140db3c`, `f_7001443f1`... | C |
+| `0x7000109c28` | recomputes the '`working`' ring: compares [`x0`+`0x48`] to zero and rebuilds through `f_700010a3d4` and... | C |
+| `0x7000109fd0` | rebuilds '`working ring`' entries from the +`0x4c` field with memset, `f_70013f16e0` and `f_7001437010` | C |
 | `0x700010a3d4` | predicate: bit +`0x10` set and state +0xc not 0xc | I |
 | `0x700010a4dc` | releases +0x8 object after virtual call, clears pointer | I |
 | `0x700010a514` | resets interval record and allocates storage via `f_700010aae0` | I |
@@ -3043,7 +3043,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700010e8e0` | copies an element range through `f_70018c16b0` | I |
 | `0x700010ec04` | initialises record from global block at +`0xa48` | I |
 | `0x700010ec34` | stores five args and copies floats from arg5+0xc/+`0x10` | I |
-| `0x700010ec84` | 1236-line rebuild of the 'Working' interval set with 23 virtual calls; the largest routine of thi... | C |
+| `0x700010ec84` | 1236-line rebuild of the '`Working`' interval set with 23 virtual calls; the largest routine of t... | C |
 | `0x700010fef0` | evaluates pose via virtual vtable +`0xf0`, then compares | I |
 | `0x7000110390` | indexes +`0xc0` array by +0x8 with bounds +`0x10c`/+`0x110` | I |
 | `0x700011044c` | reads float +`0xac` and flag bit +`0x1a` bit2 | I |
@@ -3094,7 +3094,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000116bd0` | samples curve at +`0x10` then calls `f_700144b3c0` | I |
 | `0x7000116ce0` | builds vector of pose samples using `f_7000116620` | C |
 | `0x7000116ea0` | iterates global list +`0x808` comparing +`0x90` range | I |
-| `0x7000117010` | vtable slot 2 of `0x7002170da8`: builds the 'moving working ring', rejecting bad intervals and mems... | C |
+| `0x7000117010` | vtable slot 2 of `0x7002170da8`: builds the '`moving working ring`', rejecting bad intervals and me... | C |
 | `0x7000117700` | validates candidate intervals and logs each rejection with index and time range; uses sinf | C |
 | `0x7000118cd4` | frees +`0xf0` buffer through allocator at +`0xf38` | C |
 | `0x7000118e34` | tails `f_700010b5c0` selecting intervals when +`0x40` is `0x18`/0xb | C |
@@ -3107,7 +3107,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700011a220` | computes angle with asinf then converts via `f_70013f1200` | C |
 | `0x700011a3f4` | scores interval using +`0x258` value and maths helpers | I |
 | `0x700011a660` | iterates intervals, builds vector, evaluates via `f_700011a220` | I |
-| `0x700011af00` | resets the 'Working' ring when its +`0x10` pointer is present, memsetting and calling `f_700144cd84` | C |
+| `0x700011af00` | resets the '`Working`' ring when its +`0x10` pointer is present, memsetting and calling `f_700144cd84` | C |
 | `0x700011b204` | tests +`0x148` identity and kind +0x8==2 | I |
 | `0x700011b4b0` | tests +`0xbc`==`0x12` and nested state==`0x16` | I |
 | `0x700011b548` | evaluates catch attempt: +`0xa0` guard and state `0x1f` | I |
@@ -3118,7 +3118,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700011c5b0` | vtable slot 8 of `0x7002170da8`: runs the sort via `f_70001030f0` only when the client's +`0x1c` and +0... | I |
 | `0x700011c800` | vtable slot 9: chooses between `f_700010649c` and `f_7000119578` from the client's +`0x13` flag | I |
 | `0x700011c88c` | builds unit transform and stores result at +0x8 | I |
-| `0x700011c904` | large animation driver: blends the catch-ring puppet between 'prepitch clap idle' and the puppet... | C |
+| `0x700011c904` | large animation driver: blends the catch-ring puppet between '`prepitch clap idle`' and the puppe... | C |
 | `0x700011e320` | null-guarded state test against global at +`0x9e8` | I |
 | `0x700011e37c` | dispatches on 16-bit id `0x73` to two `f_700143f` helpers | I |
 | `0x700011e400` | returns zeroed vector unless 16-bit id exceeds `0x73` | I |
@@ -3209,11 +3209,11 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000127ea0` | table-entry initialiser: zeroes +`0x10` of the record at object+`0x380` and stores three packed 64-bi... | I |
 | `0x7000127ef0` | copies three fields from `x1` into a new record | I |
 | `0x7000127fe0` | runs the turn-to-catch end transition with atan2f heading | C |
-| `0x70001284e4` | drives the 'turn-to-catch end trans' transition, rotating the body with sinf/cosf | C |
+| `0x70001284e4` | drives the '`turn-to-catch end trans`' transition, rotating the body with sinf/cosf | C |
 | `0x70001288ec` | captures ball reference and clears tracking fields | I |
 | `0x7000128a00` | checks change of direction via `f_7000104990` | C |
 | `0x7000128d00` | dispatches to Working ring handler `f_7000128e40` | C |
-| `0x7000128e40` | 592-line rebuild of the 'Working ring' entries through the `f_700143f114` and `f_700143f254` rig helpers | C |
+| `0x7000128e40` | 592-line rebuild of the '`Working ring`' entries through the `f_700143f114` and `f_700143f254` rig he... | C |
 | `0x70001296f0` | large per-frame catch simulation clamping floats to 0/1 | I |
 | `0x700012a8e0` | large fielding step; saves v8-v15/`x19`-`x28`, calls six helpers | H |
 | `0x700012b328` | 1278-line working-ring update with 13 virtual calls, recomputing the catch path and interval ring | C |
@@ -3229,7 +3229,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700012ce00` | zeroes +0x8/+0xc and calls four cleanup helpers | I |
 | `0x700012cedc` | flag-gated type check at +0xc; calls `f_70013f9d28`, returns 1 | I |
 | `0x700012d020` | lazily initialises an allocator under a thread guard, sleeping on contention | C |
-| `0x700012d240` | builds the 'run distance cache ring': memsets it, then fills it via `f_700012dc3c` and `f_7001385fb8` | C |
+| `0x700012d240` | builds the '`run distance cache ring`': memsets it, then fills it via `f_700012dc3c` and `f_7001385fb8` | C |
 | `0x700012d910` | computes sin/cos direction and calls four fielding helpers | I |
 | `0x700012dc3c` | updates the run-distance cache ring; reads +`0x10`, six helpers | C |
 | `0x700012e05c` | allocates `0x5e8` bytes, memsets `0x5c8`, stores pointer at +0x0 | I |
@@ -3270,7 +3270,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000137204` | vtable slot 6 of `0x7002170b20`: measures from the +`0x50` sub-object, calls the reset `f_70001132f4` a... | I |
 | `0x7000137270` | vtable slot 12 of `0x7002170b20`: fills the +`0xb0` state block with 6 and 0 after `f_70000ffb9c` | I |
 | `0x7000137338` | vtable slot 13: clears bit 2 of the flag word at +0x8 of the pointer from [[`x1`+`0x70`]+`0x20`] | I |
-| `0x700013742c` | vtable slot 15: rebuilds the 'Working ring' while issuing the catch-loco-ring and stopped-pickup-... | C |
+| `0x700013742c` | vtable slot 15: rebuilds the '`Working ring`' while issuing the catch-loco-ring and stopped-picku... | C |
 | `0x7000137b04` | vtable slot 2: maps the state code at +`0x300` through a `0x46` bitmask, then clears the intervals an... | I |
 | `0x7000137b58` | vtable slot 1 deleter of `0x7002171038`: tail-calls free | C |
 | `0x7000137b5c` | stores a +`0xc8` pointer and tag 0xb on the object | I |
@@ -3444,7 +3444,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700015d134` | compares counts at +`0x14` and +`0x40`, two helper calls | I |
 | `0x700015d1a0` | invokes virtual +`0x158` on the object at +`0x128` | I |
 | `0x700015d2d0` | reads +0x8 and calls four helpers with constant 6 | I |
-| `0x700015d400` | builds and updates the "User cutoff ring" fielder avoidance ring (ring setup plus the `f_700020569`... | C |
+| `0x700015d400` | builds and updates the "`User cutoff ring`" fielder avoidance ring (ring setup plus the `f_7000205`... | C |
 | `0x700015dabc` | tests +`0x300` == 3 and +`0x30c` masked == 2 | I |
 | `0x700015dbac` | calls `f_7000d1edac` with id `0x25` on the object at +`0x128` | I |
 | `0x700015dca8` | reads +0x8, calls `f_700015e608` then tail `f_70000ec000` | I |

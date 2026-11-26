@@ -61,7 +61,7 @@ Grouping by the set of slots a table overrides (base table excluded) gives these
 | all-round | 2: `0x70021649d8` (45 overrides), `0x7002165530` (47) | these two override far more slots than any other class | C |
 | unique override sets | 20: the two all-round classes plus one-off combinations | e.g. `0x700216ce30`, `0x700216d1f8`, `0x700216d5c0`, `0x700216ec70` | C |
 | role strings | yes | `ONLINE FIELDER DECISION` + `ONLINE %s DECISION` + `SUPPORT`/`PUPPET`/`CUTOFF`/`COVER` (`0x70000acfe8`), `ONLINE RUNNER DECISION` (`0x70000b3154`), `ONLINE AI BATTER` + `GRIFFEY REANALYZE PITCH` (`0x70000c6f20`), `AI Chose #%d (%s)` (`0x70000cd760`) | C |
-| what they are for | all 47 | the per-role control sets the gameplay/AI code drives: a batter, a runner, a fielder (with SUPPORT/PUPPET/CUTOFF/COVER sub-roles), a pitcher and supporting actors; only the four role strings above and the slot-use clusters prove the mapping, no table carries its own name | I |
+| what they are for | all 47 | the per-role control sets the gameplay/AI code drives: a batter, a runner, a fielder (with `SUPPORT`/`PUPPET`/`CUTOFF`/`COVER` sub-roles), a pitcher and supporting actors; only the four role strings above and the slot-use clusters prove the mapping, no table carries its own name | I |
 
 ## Function map
 
@@ -79,7 +79,7 @@ Grouping by the set of slots a table overrides (base table excluded) gives these
 | `0x70000b6264` | public trampoline, slot 25 (catch ring) | caller `0x700038a97c`: `Working catch ring`, `Canned catch` | C |
 | `0x70000b6b84` | public trampoline, slot 28 (state query, 11 callers) | callers `0x70000b45c0`, `0x70000b4660`, `0x70000b4720`, `0x70000b47a0`, `0x70000db3fc` … | C |
 | `0x70000b6fbc` | public trampoline, slot 84 (bat/contact parameter) | caller `0x700035abec`: `Broken Bat Chance: %.3f, Speed %.2f, Location %.2f, Timing %.2f` | C |
-| `0x70000b706c` | public trampoline, slot 79 (batter decision input) | callers `0x70000c58d0`, `0x70000c6f20` (ONLINE AI BATTER), `0x70000ca4ec` | C |
+| `0x70000b706c` | public trampoline, slot 79 (batter decision input) | callers `0x70000c58d0`, `0x70000c6f20` (`ONLINE` AI `BATTER`), `0x70000ca4ec` | C |
 | `0x70000b70c4` | public trampoline, slot 80 (most-used method, 9 callers) | caller `0x70000c6f20` ("ONLINE AI BATTER"); `0x7000358520` (`{Hitchance: …}`) | C |
 | `0x70000b7764` | public trampoline, slot 89 (pitch selection input) | caller `0x70000cd760` (`AI Chose #%d (%s)`, pitch-percent warnings) | C |
 | `0x70000b7c64` | public trampoline, slot 20 (deflection) | caller `0x700038b57c`: `Deflection catch` | C |
@@ -102,8 +102,8 @@ Grouping by the set of slots a table overrides (base table excluded) gives these
 | `0x70000b8f94` | slot 5 impl: +90.0 for class id `0xbfc` | `fsub32(x0, 0xbfc)` … `x8 = (uint32_t)(0x42b40000ull)` | C |
 | `0x70000ba4d4` | slot 74 impl: second loco parameter block (35.5, 6.7, 50.25 …) | `0x420e0000` / `0x40d60000` / `0x42490000` stores at `x19+0x30..0x5c` | C |
 | `0x70000bb414` | shared helper, always returns 0 (30 callers) | `c->x[0] = x0; return;` with `x0` zeroed (`main_0006.c:56718-56722`) | C |
-| `0x70000b3154` | ONLINE RUNNER DECISION site | string `ONLINE RUNNER DECISION` (rodata `0x7001cfb0a4`) | C |
-| `0x70000c6f20` | ONLINE AI BATTER decision site | `c->x[1] = (uint64_t)(0x7001d4d000ull); c->x[1] = (c->x[1] + 0xb03ull);` → `ONLINE AI BATTER` at `0x7001d4db03` (`main_0007.c:14607-14608`) | C |
+| `0x70000b3154` | `ONLINE` `RUNNER` `DECISION` site | string `ONLINE RUNNER DECISION` (rodata `0x7001cfb0a4`) | C |
+| `0x70000c6f20` | `ONLINE` AI `BATTER` decision site | `c->x[1] = (uint64_t)(0x7001d4d000ull); c->x[1] = (c->x[1] + 0xb03ull);` → `ONLINE AI BATTER` at `0x7001d4db03` (`main_0007.c:14607-14608`) | C |
 | `0x70000acfe8` | fielder decision dispatcher (role name → `ONLINE %s DECISION`) | strings `ONLINE FIELDER DECISION`, `ONLINE %s DECISION`, `SUPPORT`, `PUPPET`, `CUTOFF`, `COVER` | C |
 | `0x70000cd760` | AI pitch-type selection | strings `AI Chose #%d (%s)` (rodata `0x7001c401ad`), `AI Pitch Type selection` | C |
 | `0x70000ae8b0` | manager/substitution decision (`ACT_*` actions) | strings `ACT_Slot1Out`, `ACT_Slot2Out`, `ACT_OpponentsBullpen` | I |

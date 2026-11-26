@@ -29,9 +29,9 @@ section below is a table; the tag legend comes first.
 |---|---|---|---|
 | Game logic | first half of the range | frontend, player and stats database, in-game substitution and inning logic | — |
 | Compiled-in libraries | after the game logic | JSON parser (nlohmann), libcurl HTTP stack, video decoder (Bink) | third-party code |
-| Sony audio stack | `0x7001a80000` to `0x7001c00000` | SCREAM audio middleware and a DSP effects graph | — |
+| Sony audio stack | `0x7001a80000` to `0x7001c00000` | `SCREAM` audio middleware and a DSP effects graph | — |
 | End of the range | — | C library and allocator (malloc, free) plus about 733 small "import thunks" | thunks are tiny code stubs that jump through a table to functions supplied by the SDK |
-| `sdk` module | — | Nintendo's SDK 19.3.11: most named code is the `nn::` system services (audio, file system, input, accounts, network), then the C++ runtime, a C library, image and zlib code, and the NVIDIA GPU driver layer | — |
+| `sdk` module | — | Nintendo's SDK 19.3.11: most named code is the `nn::` system services (audio, file system, input, accounts, network), then the C++ runtime, a C library, image and zlib code, and the `NVIDIA` GPU driver layer | — |
 | NVN (graphics API) | small named area near `0x70050b0000` to `0x70050f0bb0` | graphics API implementation | its main entry points have no names, so which game code calls which NVN function is not yet known |
 
 ## main `0x7001800000`-end
@@ -50,10 +50,10 @@ Window = 256 KB slice, as printed by `map_find.py region`; function counts are f
 | `0x70019c0000` (596 fns) | "Flux" class registry (reflection/broker for game objects) | [C] names, [I] purpose | `"FluxClassBroker_T"` (10), "ClassBroker", `"DEFINE_CLASSLABEL"`, "PropInstance", `"Method_Broadcaster"`. "YourClassName" is placeholder text from a template |
 | `0x7001a00000` (688 fns) | Flux registry continued; world, stadium, camera and lighting objects | [C] strings, [I] purpose | `"WORLD_PLATFORM"` (12), "stadiums" (16), "Camera", "lighting", "scratchBakeTexture" |
 | `0x7001a40000` (695 fns) | HTTP client (libcurl) connection and header code | [I] | "Connection", "Proxy", "header", "Couldn" and the libcurl option handler in the next window |
-| `0x7001a80000` (829 fns) | Sony audio starts: SCREAM middleware, sound handles, libcurl option handler | [C] paths and strings | `"C:/MLBPS3/SRC/TnT_Audio/SCREAM/trunk/project/..."` (67 uses of "scream"), "sndhand", "AUDIO (Scream)"; "CURLOPT_SSL_VERIFYHOST no longer supports 1 as value!" |
-| `0x7001ac0000` (540 fns) | SCREAM synth interface and voices | [C] strings | `"nca_synth_interface"`, "snd_midiProcessEventQueue(): WARNING", `"sndhand.cpp"` |
-| `0x7001b00000` (398 fns) | SCREAM master buses (standard and personal speaker outputs) | [C] strings | `"SND_SYNTH_MASTER_PERSONAL_PAD_SPEAKER"`, `"SND_SYNTH_MASTER_STANDARD_COUNT"`, `"snd_SynthQueueVoiceBuffer"` |
-| `0x7001b40000` (738 fns) | SCREAM stream threading and DSP parameter/event tables | [C] strings, [I] purpose | `"snd_stream_threading"`, `"kParam_OutputGain"`, `"kEvent_Connect_PSubmix"`, `"kConstructorParam_DelayModXFadeThreshold"` |
+| `0x7001a80000` (829 fns) | Sony audio starts: `SCREAM` middleware, sound handles, libcurl option handler | [C] paths and strings | `"C:/MLBPS3/SRC/TnT_Audio/SCREAM/trunk/project/..."` (67 uses of "scream"), "sndhand", "AUDIO (Scream)"; "CURLOPT_SSL_VERIFYHOST no longer supports 1 as value!" |
+| `0x7001ac0000` (540 fns) | `SCREAM` synth interface and voices | [C] strings | `"nca_synth_interface"`, "snd_midiProcessEventQueue(): WARNING", `"sndhand.cpp"` |
+| `0x7001b00000` (398 fns) | `SCREAM` master buses (standard and personal speaker outputs) | [C] strings | `"SND_SYNTH_MASTER_PERSONAL_PAD_SPEAKER"`, `"SND_SYNTH_MASTER_STANDARD_COUNT"`, `"snd_SynthQueueVoiceBuffer"` |
+| `0x7001b40000` (738 fns) | `SCREAM` stream threading and DSP parameter/event tables | [C] strings, [I] purpose | `"snd_stream_threading"`, `"kParam_OutputGain"`, `"kEvent_Connect_PSubmix"`, `"kConstructorParam_DelayModXFadeThreshold"` |
 | `0x7001b80000` (330 fns) | Sony `"wws_gattaca"` DSP effects graph (processors, heap, frames) | [C] paths, [I] purpose | `"dsp_processors.h"`, `"dsp_heap.h"`, "channelConfig", "numBussFrames" |
 | `0x7001bc0000` (359 fns) | DSP graph continued; Bink video file check | [C] strings | `"dsp_frame.h"`, "sampleStep <= arp.samplesPerStep", "Not a Bink file." |
 | `0x7001c00000` (936 fns) | Bink video asynchronous decoding threads; end of text: C library, allocator, import thunks | [C] strings, [I] purpose | "BinkAsy0", "HBINK", "Out of range thread number.", "CreateSemaphore", "Broken async queue."; malloc/free at 0x7001c1f9xx |
@@ -97,7 +97,7 @@ Window = 256 KB slice, as printed by `map_find.py region`; function counts are f
 | System settings, parental controls, data repositories | `0x7004ff99c0` to `0x7005149160` | 984 | `nn::settings`, `nn::pctl`, `nn::prepo`, `nn::srepo`, `nn::kpr` |
 | Accounts, network, web, crypto, security | `0x7004c00730` to `0x7005156abc` | 3,238 | `nn::account`, `nn::socket`, `nn::ssl`, `nn::web`, `nn::ec`, `nn::crypto`, `nn::nifm`, `nn::ldn`, `nn::nfp` |
 | SDK core: OS, threads, time, graphics surface, errors, images | `0x7004c14740` to `0x70051115a0` | 2,448 | `nn::os`, `nn::async`, `nn::time`, `nn::sf`, `nn::vi`, `nn::image`, `nn::err`, `nn::applet`, `nn::util` |
-| NVIDIA GPU driver and NVN bootstrap (nv*, Nv*, nvn*) | `0x7005043cf0` to `0x70050f0ba0` | 790 | "libnvrm_gpu.so: %s failed", "NvRmMemAlloc", "nvnBootstrapLoader" |
+| `NVIDIA` GPU driver and NVN bootstrap (nv*, Nv*, nvn*) | `0x7005043cf0` to `0x70050f0ba0` | 790 | "libnvrm_gpu.so: %s failed", "NvRmMemAlloc", "nvnBootstrapLoader" |
 | C++ runtime (std::, operators, unwinding) | `0x7004cbd020` to `0x7005227cb0` | 1,465 | `std::__1::...`, `operator new`, `_Unwind_*` |
 | C library and pthreads (nnmem_nlib_*, pthread_*, nnmusl) | `0x7004c963e0` to `0x7005189b90` | 514 | `nnmem_nlib_malloc`, `pthread_mutex_trylock` |
 | Image codecs (libpng, libjpeg; nndetailImage*) | `0x7004c16600` to `0x7004c727f0` | 545 | `nndetailImagePng_png_malloc`, `nndetailImageJpeg_jpeg_fdct_14x7` |
@@ -114,7 +114,7 @@ Window = 256 KB slice, as printed by `map_find.py region`; function counts are f
 | Name lookup | `name nvnQueue` returns no match | [C] |
 | SDK build tag | the string "SDK MW+Nintendo+NintendoSDK_NVN-19_3_11-Release" sits at `0x70050f0ba0` | [C] |
 | Device strings | "DeviceInitialize" and "DeviceGetProcAddress" are in `0x70050c0000` to `0x7005100000` | [C] |
-| NVN code extent | about `0x70050b0000` to `0x70050f0bb0`, next to the NVIDIA driver layer (`0x7005043cf0` to `0x70050f0b60`, which holds `"libnvrm_gpu"`, "NvOsMutexCreate" and "CommandBuffer" strings) | [I] extent, [C] driver-layer strings |
+| NVN code extent | about `0x70050b0000` to `0x70050f0bb0`, next to the `NVIDIA` driver layer (`0x7005043cf0` to `0x70050f0b60`, which holds `"libnvrm_gpu"`, "NvOsMutexCreate" and "CommandBuffer" strings) | [I] extent, [C] driver-layer strings |
 | Which main code it serves | unresolved: main reaches the SDK through the import thunks above, and the table they read from is not in the index | [H] |
 | Useful lead in `main` | function `0x700059a690` (in the window `0x7000580000`, just before this region, 3,750 generated lines, 534 indirect jumps) holds the names of NVN entry points, "nvnDeviceBuilderSetDefaults", "nvnDeviceBuilderSetFlags" and others, which suggests the game looks NVN functions up by name at start-up | [C] names, [I] suggestion |
 
@@ -126,7 +126,7 @@ Window = 256 KB slice, as printed by `map_find.py region`; function counts are f
 | `0x7001c1f990` / `0x7001c1f970` / `0x7001c1fa00` / `0x7001c1fa50` | `calloc`, `free`, `realloc`, `aligned_alloc` | [C] names | Names from `binary_names.jsonl` |
 | `0x70018ce638` to `0x7001c227e0` (733 thunks, sample `0x7001c1fb50`) | Import thunks: jump through a table at `0x70022ab000` to the real target | [C] code shape; [H] targets | Generated C; callers in the thousands |
 | `0x7001ad9090` | Engine print/log function; used with the message strings the game prints | [C] per project notes | 420 callers; neighbours print "AUDIO (Scream): %s(%d) %s: Invalid parameter." |
-| `0x7001b13890` | SCREAM audio synth start-up: registers players, sets up buses and outputs. Called once | [C] strings, [I] purpose | 8,159 generated lines; "snd_SynthStart(): Failed to register local player", "Master Standard", "3D PassThru" |
+| `0x7001b13890` | `SCREAM` audio synth start-up: registers players, sets up buses and outputs. Called once | [C] strings, [I] purpose | 8,159 generated lines; "snd_SynthStart(): Failed to register local player", "Master Standard", "3D PassThru" |
 | `0x7001bec3d0` | Audio DSP frame renderer (channel loop over the effects graph) | [C] strings, [I] purpose | 5,383 lines; `"dsp_frame.h"`, "chanIndex < frame.channelConfig.numChannels" |
 | `0x7001a81854` | libcurl option handler (sets HTTP/SSL options) | [C] strings, [I] purpose | 4,849 lines; "CURLOPT_SSL_VERIFYHOST no longer supports 1 as value!", `"Set-Cookie:"` |
 | `0x70018c1360` | Halyard / Perforce development-tool link | [C] strings, [H] purpose | 454 callers; `"PerforceInterface_CreateChangelist"`, "getDevkitFileServingDirectoryRequest", `"HalyardClientImpl.h"` |

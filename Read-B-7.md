@@ -26,14 +26,14 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000bd0828` | looks up id `0xd06` and reads its first field | I |
 | `0x7000bd08b0` | wrapper that tail-calls `f_7000bd08c0`, the interested-colleges row publisher | C |
 | `0x7000bd08c0` | writes the `0x60`-byte interested-college row at `x0`+`0xdf8` from the +`0xb00`/+`0xb18`/+`0xb20` fields and... | C |
-| `0x7000bd09a0` | builds the missions_progress table: snprintf per mission entry, sets the is_complete flag and app... | C |
+| `0x7000bd09a0` | builds the `missions_progress` table: snprintf per `mission` entry, sets the `is_complete` flag a... | C |
 | `0x7000bd0c40` | renders the Rtts_CollegeCommit tab: zeroed frame args into `f_7000df0e34`, then row work with f_700... | I |
 | `0x7000bd0d80` | constructor clearing +`0x98` and +`0xa8`, installs vtable | I |
 | `0x7000bd0db8` | virtual method qsorting entries after comparing count with 1 | I |
 | `0x7000bd1190` | compares two records' first bytes via `f_70003fddc4` | I |
 | `0x7000bd123c` | Rtts_CollegeCommit vtable slot 7: 4-byte thunk to `f_70007df4d0` | I |
 | `0x7000bd1240` | destructor: calls `f_70007e10f0` then frees the object | I |
-| `0x7000bd1264` | tab-name getter returning the Rtts_CollegeCommit label at widget offset +`0x78b` | C |
+| `0x7000bd1264` | tab-name getter returning the `Rtts_CollegeCommit` label at widget offset +`0x78b` | C |
 | `0x7000bd1270` | writes the `0x18`-byte descriptor at `x8` from the +`0x718`+`0x10` pointer and the entry at +`0xb00` | I |
 | `0x7000bd1294` | slot 1 of list vtable `0x70021b9e20`: tail-calls free on the list object | C |
 | `0x7000bd1298` | checked append for list vtable `0x70021b9e20`: +`0x18` end pointer vs `x3`, grow with `f_70008b84b0`/f_70... | I |
@@ -82,7 +82,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000bd6984` | compares two packed 16-bit values and their flag bits | I |
 | `0x7000bd69b0` | destructor freeing list at +`0x140` then calling `f_70007e10f0` | I |
 | `0x7000bd6a50` | destructor: calls `f_7000bd69b0` then frees the object | I |
-| `0x7000bd6a74` | tab-name getter returning the PerksProgression label at widget offset +`0x239` | C |
+| `0x7000bd6a74` | tab-name getter returning the `PerksProgression` label at widget offset +`0x239` | C |
 | `0x7000bd6a80` | writes the `0x18`-byte descriptor at `x8` from the +`0x718`+`0x10` pointer and the entry at +`0xa60` | I |
 | `0x7000bd6aa4` | slot 1 of list vtable `0x70021ba100`: frees the list object by tail-calling free | C |
 | `0x7000bd6aa8` | checked append for list vtable `0x70021ba100`: +`0x18` end pointer vs `x3`, grow via `f_70008b84b0`/f_700... | I |
@@ -93,7 +93,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000bd6bb8` | virtual thunk of vtable `0x70021ba140` slot 2: call the `x0`+`0x10` pointer biased by (`x0`+`0x20`)>>1 | I |
 | `0x7000bd6be0` | rehash: counts bits, `__next_prime`, calls `f_7000bd6f60` | I |
 | `0x7000bd6f60` | allocates bucket nodes and relinks the list at +0x0 | I |
-| `0x7000bd71b0` | `std::vector` range guard: hands `x0`+`0x4c0` plus the vector length-error message to `f_700000e650` | C |
+| `0x7000bd71b0` | `std::vector` range guard: hands `x0`+`0x4c0` plus the `vector` length-error message to `f_700000e650` | C |
 | `0x7000bd71d0` | sorts/rebuilds the perk rows: 35 indirect calls plus the five `f_7000bd7c90`..`f_7000bd8650` helpers... | I |
 | `0x7000bd7c90` | container helper reading `LD32[x0]` and `LD32[x1-0x4]` | I |
 | `0x7000bd7e40` | loops over entries seeded from `LD32[x0+0x0]` | I |
@@ -120,7 +120,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000bdb290` | memsets `0x106` bytes then builds an alternate record | I |
 | `0x7000bdb374` | RTTSOutlook constructor: installs the vtable from +`0xc00`+`0x10`, releases the +`0x98` vector and tail... | I |
 | `0x7000bdb3b4` | destructor freeing the +`0x98` vector then the object | I |
-| `0x7000bdb3fc` | tab-name getter returning the RTTSOutlook label at widget offset +`0x149` | C |
+| `0x7000bdb3fc` | tab-name getter returning the `RTTSOutlook` label at widget offset +`0x149` | C |
 | `0x7000bdb408` | writes the `0x18`-byte descriptor at `x8` from the +`0x718`+`0x10` pointer and the entry at +`0xc08` | I |
 | `0x7000bdb42c` | slot 1 of list vtable `0x70021ba1d0`: frees the list object with a tail call to free | C |
 | `0x7000bdb430` | checked append for list vtable `0x70021ba1d0`: compares the +`0x18` end pointer with `x3`, grows via f_... | I |
@@ -135,7 +135,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000bdb5a4` | destructor: calls `f_7000bdb5a0` then frees the object | I |
 | `0x7000bdb5c8` | empty function, 5 lines with no operations: a no-op slot 6 of the PostseasonStateMode vtable | I |
 | `0x7000bdb5cc` | empty function, 5 lines with no operations: a no-op slot 7 of the PostseasonStateMode vtable | I |
-| `0x7000bdb5d0` | tab-name getter returning the PostseasonStateMode label at widget offset +`0xb7d` | C |
+| `0x7000bdb5d0` | tab-name getter returning the `PostseasonStateMode` label at widget offset +`0xb7d` | C |
 | `0x7000bdb5dc` | writes the `0x18`-byte descriptor at `x8` from the +`0x718`+`0x10` pointer and the entry at +`0xb30` | I |
 | `0x7000bdb600` | slot 1 of list vtable `0x70021ba2e8`: tail-calls free on the list object | C |
 | `0x7000bdb604` | checked append for list vtable `0x70021ba2e8`: +`0x18` end pointer vs `x3`, grow via `f_70008b84b0`/f_700... | I |
@@ -160,7 +160,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000bdbfa0` | indexes 8-byte entries at +`0x110` for ids below 0xe | I |
 | `0x7000bdbff4` | formats a name string from an id using two helpers | I |
 | `0x7000bdc590` | destructor: calls `f_70007e10f0` then frees the object | I |
-| `0x7000bdc5b4` | tab-name getter returning the StadiumAssign label at widget offset +`0xcd1` | C |
+| `0x7000bdc5b4` | tab-name getter returning the `StadiumAssign` label at widget offset +`0xcd1` | C |
 | `0x7000bdc5c0` | writes the `0x18`-byte descriptor at `x8` from the +`0x718`+`0x10` pointer and the entry at +`0xde8` | I |
 | `0x7000bdc5e4` | slot 1 of list vtable `0x70021ba448`: frees the list object by tail-calling free | C |
 | `0x7000bdc5e8` | checked append for list vtable `0x70021ba448`: +`0x18` end pointer vs `x3`, grow via `f_70008b84b0`/f_700... | I |
@@ -172,13 +172,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000bdc714` | parses atoi and compares it with halfword +`0x98` | I |
 | `0x7000bdc778` | player-card page step: reads the 16-bit index at +`0x98`, calls `f_700181a7e8` on +`0x760` and routes t... | C |
 | `0x7000bdc7d0` | wrapper that tail-calls `f_7000bdc7e0`, the player-profile page publisher | C |
-| `0x7000bdc7e0` | fills the `0x80`-byte player-profile row at `x0`+`0xa20` with the PLAYER/PLAYER_INDEX/PLAYER_TEAM point... | C |
+| `0x7000bdc7e0` | fills the `0x80`-byte player-profile row at `x0`+`0xa20` with the `PLAYER`/`PLAYER_INDEX`/`PLAYER_TEAM`... | C |
 | `0x7000bdc898` | renders the CommonQueries tab: zeroed frame args into `f_7000df0e34`, then query rows using f_70018... | I |
 | `0x7000bdc9f4` | constructor installing vtable from +`0x4d0` and clearing +`0x98` | I |
 | `0x7000bdca28` | CommonQueries on-enter: calls `f_70007df4cc` and clears the 16-bit field at +`0x98` when `x1`-1 stays b... | I |
 | `0x7000bdca58` | CommonQueries vtable slot 7: 4-byte thunk to `f_70007df4d0` | I |
 | `0x7000bdca5c` | destructor: calls `f_70007e10f0` then frees the object | I |
-| `0x7000bdca80` | tab-name getter returning the CommonQueries label at widget offset +`0x959` | C |
+| `0x7000bdca80` | tab-name getter returning the `CommonQueries` label at widget offset +`0x959` | C |
 | `0x7000bdca8c` | writes the `0x18`-byte descriptor at `x8` from the +`0x718`+`0x10` pointer and the entry at +`0xbf8` | I |
 | `0x7000bdcab0` | slot 1 of list vtable `0x70021ba548`: tail-calls free on the list object | C |
 | `0x7000bdcab4` | checked append for list vtable `0x70021ba548`: +`0x18` end pointer vs `x3`, grow through `f_70008b84b0`/f... | I |
@@ -249,7 +249,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000be1290` | fills and qsorts a `0x5d0`-byte table based at +`0x6dbc` | I |
 | `0x7000be1b88` | virtual formatter printing entry fields with %s, %s | C |
 | `0x7000be23a0` | destructor: calls `f_70007e10f0` then frees the object | I |
-| `0x7000be23c4` | tab-name getter returning the DepthChart label at widget offset +`0x807` | C |
+| `0x7000be23c4` | tab-name getter returning the `DepthChart` label at widget offset +`0x807` | C |
 | `0x7000be23d0` | writes the `0x18`-byte descriptor at `x8` from the +`0x718`+`0x10` pointer and the entry at +`0x558` | I |
 | `0x7000be23f4` | slot 1 of the 3-slot vtable `0x70021ba8a0`: frees the object by tail-calling free | C |
 | `0x7000be23f8` | virtual thunk of vtable `0x70021ba8a0` slot 2: call the `x0`+`0x10` pointer biased by (`x0`+`0x20`)>>1 | I |
@@ -268,13 +268,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000be2788` | calls `f_7000be29d0` with the `f_700076c680` context | I |
 | `0x7000be27a8` | constructor installing vtable from +`0x980`, clears +`0x98`/+`0x9c` | I |
 | `0x7000be27e0` | GmGoals slot 6 setter: zeroes the +`0x98` field, then tail-calls `f_7000be27ec` to rebuild the goals... | C |
-| `0x7000be27ec` | builds the GM goals screen from the "GOALS"/`"GM_DATA"` block, adding a progress row through f_7000... | C |
+| `0x7000be27ec` | builds the GM goals screen from the "`GOALS`"/"`GM_DATA`" block, adding a progress row through f_... | C |
 | `0x7000be28e4` | empty function, 5 lines: prologue and return only (GmGoals vtable slot 7) | I |
 | `0x7000be28e8` | slot 8 widget pass: runs the `f_7000df0e34`/`f_7000df0aa0` layout helpers and steps the item list off... | I |
 | `0x7000be29d0` | extracts an object via `f_70007cf940` then queries variants | I |
-| `0x7000be2ab0` | builds one goal row's text from "level", "description", "progress"/"total"/"count" and the "show_... | C |
+| `0x7000be2ab0` | builds one goal row's text from "`level`", "`description`", "`progress`"/"`total`"/"`count`" and... | C |
 | `0x7000be2d04` | destructor: calls `f_70007e10f0` then frees the object | I |
-| `0x7000be2d28` | returns the embedded GmGoals sub-object at `x0`+`0x7cc` (vtable slot 4 accessor) | C |
+| `0x7000be2d28` | returns the embedded `GmGoals` sub-object at `x0`+`0x7cc` (vtable slot 4 accessor) | C |
 | `0x7000be2d34` | writes a `0x18`-byte descriptor {string pointer, length, +`0x738` pointer} into `x8` (slot 10) | I |
 | `0x7000be2d58` | deleting destructor (vtable `0x70021ba9f8` slot 1): tail-calls free(`x0`) | C |
 | `0x7000be2d5c` | type-checked cast helper: bails with CC_LS on the +`0x18` id compare, else calls `f_700089b3c0` with... | I |
@@ -283,27 +283,27 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000be2e40` | constant getter returning 1 (vtable `0x70021ba9f8` slot 5) | I |
 | `0x7000be2e48` | two-stage teardown: saves `x19`, calls `f_700088feb8`, then tail-calls `f_70008b8530` | I |
 | `0x7000be2e6c` | callable-invoke thunk: offsets `x0` by the +`0x20` tag bit and dispatches the vtable entry held in `x4` | I |
-| `0x7000be2e88` | "HasInventoryData" probe: looks up "PS_DATA" and rebuilds the inventory from "items" and "bonus_p... | C |
+| `0x7000be2e88` | "HasInventoryData" probe: looks up "`PS_DATA`" and rebuilds the inventory from "items" and "bonus... | C |
 | `0x7000be2f2c` | parses atoi into a byte field and returns 2 | I |
 | `0x7000be2f74` | getter for the 32-bit counter at +`0x9c` | I |
-| `0x7000be2f7c` | reads the INV_DATA "item" entry's `"brand_id"` and returns 2 when the key is found | C |
+| `0x7000be2f7c` | reads the `INV_DATA` "`item`" entry's "`brand_id`" and returns 2 when the key is found | C |
 | `0x7000be30ac` | reads the bonus_per_game field via `f_7000be39d8` | C |
-| `0x7000be3114` | looks up the caller's key in the INV_DATA "item" array, returning 2 when found and 0 otherwise | C |
+| `0x7000be3114` | looks up the caller's key in the `INV_DATA` "`item`" array, returning 2 when found and 0 otherwise | C |
 | `0x7000be31c4` | "InventoryView" save path: compares the item counts and writes the user inventory through f_7000d... | C |
 | `0x7000be3260` | 9-line thunk that tail-calls the "EQUIPPED" menu builder `f_7000be3270` | C |
-| `0x7000be3270` | builds the 6-entry "EQUIPPED"/"EARNINGS" text table at +`0xed8` (`0x40`-byte stride) and tail-calls f... | C |
+| `0x7000be3270` | builds the 6-entry "`EQUIPPED`"/"`EARNINGS`" text table at +`0xed8` (`0x40`-byte stride) and tail-cal... | C |
 | `0x7000be331c` | constructor installing vtable from +`0xaf8` and clearing +`0x98` | I |
 | `0x7000be3358` | Partnerships constructor stub: tail-calls `f_70007e10f0` to set the vtable and the +`0x20` subtree | C |
 | `0x7000be335c` | destructor: calls `f_7000be3358` then frees the object | I |
 | `0x7000be3380` | Partnerships slot 6 init: calls `f_70007df4cc`, then clears the byte at +`0x98` and stores the result... | I |
 | `0x7000be33ac` | Partnerships slot 7 update: runs the "FranchiseSponsorshipUpdate" refresh when the +`0x98` flag is... | C |
-| `0x7000be33f8` | writes the "sponsorships" table: walks `"num_items"` entries, tests each with the has_item lookup a... | C |
+| `0x7000be33f8` | writes the "`sponsorships`" table: walks "`num_items`" entries, tests each with the has_item look... | C |
 | `0x7000be36d4` | Partnerships slot 8 render: starts the df0e34 layout pass and fills the item rows through f_7000b... | C |
-| `0x7000be37e4` | builds the `"item[%d].id"` key (offset +`0x6b`) and reads that field out of INV_DATA | C |
-| `0x7000be38f0` | allocates a `0x70`-byte "items" record, fills it from INV_DATA and registers it via `f_7000d25404`/f_... | C |
-| `0x7000be39d8` | parses the "items" table into PS_DATA, reading each entry's "type" and `"bonus_per_game"` | C |
-| `0x7000be3c50` | has_item test: builds key text in a `0x200`-byte memset buffer with sprintf/strcat and searches INV... | C |
-| `0x7000be3e78` | returns the embedded Partnerships sub-object at `x0`+`0x9cc` | C |
+| `0x7000be37e4` | builds the "`item[%d].id`" key (offset +`0x6b`) and reads that field out of `INV_DATA` | C |
+| `0x7000be38f0` | allocates a `0x70`-byte "`items`" record, fills it from `INV_DATA` and registers it via `f_7000d2540`... | C |
+| `0x7000be39d8` | parses the "`items`" table into `PS_DATA`, reading each entry's "`type`" and "`bonus_per_game`" | C |
+| `0x7000be3c50` | has_item test: builds key text in a `0x200`-byte memset buffer with sprintf/strcat and searches... | C |
+| `0x7000be3e78` | returns the embedded `Partnerships` sub-object at `x0`+`0x9cc` | C |
 | `0x7000be3e84` | writes a `0x18`-byte descriptor built from the +`0x770` and +`0x718` fields into `x8` (slot 10) | I |
 | `0x7000be3ea8` | deleting destructor of the Partnerships helper vtable `0x70021bab70` (slot 1): tail-calls free(`x0`) | C |
 | `0x7000be3eac` | type-checked cast helper for vtable `0x70021bab70`: id compare at +`0x18`, then `f_700089b3c0` with siz... | I |
@@ -322,12 +322,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000be43d4` | allocates a `0x20`-byte object, points it at the `0xc08`+`0x10` vtable and copies two fields of `x19` int... | I |
 | `0x7000be4418` | equality predicate: compares the +0x8 key and then the +`0x10` pair, returning 1 when both match | I |
 | `0x7000be4458` | parses an atoi value and checks it via `f_70008bb110` | I |
-| `0x7000be44ec` | hands the "PlayerCardPrevPlayer"/"NextPlayer" command to the PlayerCard view `f_70004d76d0` when +0... | C |
+| `0x7000be44ec` | hands the "`PlayerCardPrevPlayer`"/"NextPlayer" command to the PlayerCard view `f_70004d76d0` when... | C |
 | `0x7000be4520` | reads a halfword then builds a record via `f_7000be5480` | I |
 | `0x7000be4590` | calls `f_7000be5150` and returns 0 | I |
 | `0x7000be45b0` | 16-byte thunk that tail-calls the `"TOTAL_PLYRSTAFF_PAYROLL_STR"` line builder `f_7000be45c0` | C |
-| `0x7000be45c0` | fills the front-office payroll panel (BUDGET_TAB, YEAR, EST_REVENUE, REVENUE_SHARING_STR, LUXURY_... | C |
-| `0x7000be4854` | Budget slot 8 rebuild: runs the df0e34 layout pass and rewrites the `"%d/%d"` progress rows | C |
+| `0x7000be45c0` | fills the front-office payroll panel (`BUDGET_TAB`, `YEAR`, `EST_REVENUE`, `REVENUE_SHARING_STR`,... | C |
+| `0x7000be4854` | Budget slot 8 rebuild: runs the df0e34 layout pass and rewrites the "`%d/%d`" progress rows | C |
 | `0x7000be50b0` | constructor clearing +`0x98` to +`0x3c8` and memsetting from +`0xa0` | I |
 | `0x7000be511c` | Budget slot 6 init: calls `f_7000be5150` first, then tail-calls `f_70007df4cc` with the saved `x1` | C |
 | `0x7000be5150` | memsets `0x310` bytes at +`0xa0` then loads keys | I |
@@ -336,7 +336,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000be56a8` | looks up two keys and compares their ids | I |
 | `0x7000be57dc` | compares two objects by their leading 32-bit field and returns the difference | I |
 | `0x7000be57ec` | destructor: calls `f_70007e10f0` then frees the object | I |
-| `0x7000be5810` | returns the embedded Budget sub-object at `x0`+`0xe01` | C |
+| `0x7000be5810` | returns the embedded `Budget` sub-object at `x0`+`0xe01` | C |
 | `0x7000be581c` | writes a `0x18`-byte descriptor {pointer, 0, +`0x6c8` pointer} into `x8` (slot 10) | I |
 | `0x7000be5840` | deleting destructor (vtable `0x70021bad18` slot 1): tail-calls free(`x0`) | C |
 | `0x7000be5844` | type-checked cast helper for vtable `0x70021bad18`: id compare at +`0x18`, then `f_700089b3c0` with siz... | I |
@@ -363,19 +363,19 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000be603c` | parses atoi, reads +`0x15e`, calls `f_7001824b74` | I |
 | `0x7000be6150` | parses atoi and recomputes counters from +`0x12c` | I |
 | `0x7000be6280` | 16-byte thunk that tail-calls the `"SELECTED_AMATEUR"` panel builder `f_7000be6290` | C |
-| `0x7000be6290` | fills the amateur draft panel (SELECTED_FA, SELECTED_AMATEUR, FA_RANK, DRAFT_SIGNINGS, ASKING_SAL... | C |
+| `0x7000be6290` | fills the amateur draft panel (`SELECTED_FA`, `SELECTED_AMATEUR`, `FA_RANK`, `DRAFT_SIGNINGS`,... | C |
 | `0x7000be691c` | constructor storing +`0xb0`/+`0xf8` then calling `f_7000be84cc` | I |
 | `0x7000be69c0` | ContractOffer slot 6 init: fills +`0x110` and +`0x13c` from `f_700076c680`/`f_700071c900`, then calls f_7... | C |
 | `0x7000be6ab0` | loops up to `0xc7` entries accumulating list statistics | I |
 | `0x7000be6c20` | walks the +`0x98` list summing via `f_7000668ac0` | I |
 | `0x7000be6d10` | sets +`0xb0` and updates the +`0xa0`/+`0xa8` record | I |
-| `0x7000be6e38` | big-board table copy: per row strcpy/strncpy "franchise_id" and "calendar_date" and read "big_boa... | C |
+| `0x7000be6e38` | big-board table copy: per row strcpy/strncpy "`franchise_id`" and "`calendar_date`" and read "... | C |
 | `0x7000be84cc` | switches on +`0xb0` value 1 or 2 and sets +`0x168` | I |
 | `0x7000be8664` | slot 7 init: calls `f_70007df4d0`, clears the +`0xa0` pair and stores the result at +`0x114` | I |
 | `0x7000be8690` | resets +`0x154`/+`0x130`/+`0x162` from the byte at +`0x15e` | I |
 | `0x7000be87b0` | ContractOffer slot 8 render: df0e34 pass, then edits the offer rows through `f_7000769680`/`f_700076`... | C |
 | `0x7000be8b98` | deleting destructor: base teardown `f_70007e10f0` then frees object | C |
-| `0x7000be8bbc` | returns the embedded ContractOffer sub-object at `x0`+`0xd68` | C |
+| `0x7000be8bbc` | returns the embedded `ContractOffer` sub-object at `x0`+`0xd68` | C |
 | `0x7000be8bc8` | writes a `0x18`-byte descriptor built from the +`0xfa0` pointer into `x8` (slot 10) | I |
 | `0x7000be8bec` | deleting destructor (vtable `0x70021baf80` slot 1): tail-calls free(`x0`) | C |
 | `0x7000be8bf0` | type-checked cast helper for vtable `0x70021baf80`: id compare at +`0x18`, then `f_700089b3c0` with siz... | I |
@@ -387,7 +387,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000be8d1c` | parses the prev/next-player request with `f_70008bb110` and the table lookups, then opens the Playe... | C |
 | `0x7000be8e3c` | parses int with atoi then forwards to `f_7000be9110` | C |
 | `0x7000be8ea0` | 16-byte thunk that tail-calls the `"NUM_SIGNINGS"` panel builder `f_7000be8eb0` | C |
-| `0x7000be8eb0` | fills the signings list panel (LIST_PLAYER, FILTER_TAB, ICON_TAB, IS_ALL, NUM_SIGNINGS, SALARY) a... | C |
+| `0x7000be8eb0` | fills the signings list panel (`LIST_PLAYER`, `FILTER_TAB`, `ICON_TAB`, `IS_ALL`, `NUM_SIGNINGS`,... | C |
 | `0x7000be8fc8` | constructor: zeroes +`0x98`,+`0xb2`,+`0xb0`,+`0xa0` then compares float | I |
 | `0x7000be9008` | LeagueSignings slot 6 setup: rebuilds the +`0x308` list, memsets the scratch buffer and stores the... | C |
 | `0x7000be9110` | fills record: memsets storage then calls `f_7001865014` and `f_700186518c` | C |
@@ -396,7 +396,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000be9388` | LeagueSignings slot 8 render: df0e34 pass, then rebuilds each signing row from `f_700183a0b0`/f_700... | C |
 | `0x7000be9660` | iterates records calling `f_700181a81c` per entry after `f_7001864fe4` | I |
 | `0x7000be9744` | deleting destructor: base teardown then frees object | C |
-| `0x7000be9768` | returns the embedded LeagueSignings sub-object at `x0`+`0xf53` | C |
+| `0x7000be9768` | returns the embedded `LeagueSignings` sub-object at `x0`+`0xf53` | C |
 | `0x7000be9774` | writes a `0x18`-byte descriptor built from the +`0xd0` pointer into `x8` (slot 10) | I |
 | `0x7000be9798` | deleting destructor (vtable `0x70021bb080` slot 1): tail-calls free(`x0`) | C |
 | `0x7000be979c` | type-checked cast helper for vtable `0x70021bb080`: id compare at +`0x18`, then `f_700089b3c0` with siz... | I |
@@ -453,7 +453,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000beb43c` | reads object at +`0x350`, tests word +`0x34` via `f_7000678d44` | I |
 | `0x7000beb480` | reads slot +`0x358e` then tail-calls formatter `f_7000df0950` | I |
 | `0x7000beb510` | 16-byte thunk that tail-calls the `"FALIST_PLYR_PTR"` panel builder `f_7000beb520` | C |
-| `0x7000beb520` | fills the free-agent big board (FREE_AGENT, FALIST_PLYR_PTR, REMOVED_FA_PTR, BB_SELECTION, FA_LIS... | C |
+| `0x7000beb520` | fills the free-agent big board (`FREE_AGENT`, `FALIST_PLYR_PTR`, `REMOVED_FA_PTR`, `BB_SELECTION`... | C |
 | `0x7000beba4c` | constructor: memsets `0x3427` bytes to `0xff` at +`0x13c` | C |
 | `0x7000bebb10` | virtual update: if param >= 1 rebuilds via `f_7000bebc60` and `f_7000bec064` | I |
 | `0x7000bebc60` | fills slot record: memset, store at +`0xc4`, may log duplicate assignment | I |
@@ -464,7 +464,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000beca4c` | validates index below 3, writes result through out pointer `x4` | I |
 | `0x7000becb1c` | compares slot word +`0xdc` with 1 for index below 3 | I |
 | `0x7000becba0` | large rebuild: zeroes +`0xdc`, calls accessors, tails `f_7000bee844` | I |
-| `0x7000bed530` | team FA write-back: writes "budget_remaining" and "has_swap_occured" next to "franchise_id"/"big_... | C |
+| `0x7000bed530` | team FA write-back: writes "`budget_remaining`" and "`has_swap_occured`" next to "`franchise_id`"... | C |
 | `0x7000bee844` | indexed accessor: validates index below 3, stride `0x28` | I |
 | `0x7000bee95c` | iterates container calling `f_7000beeba0` per entry | I |
 | `0x7000beeba0` | sorts array with qsort and compares id at +`0x3570` | C |
@@ -473,7 +473,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000beef50` | rebuilds list at +`0x78`: memset, qsort, `f_7000742b70` | C |
 | `0x7000bef1ac` | large virtual handler: parses via `f_7000df0e34` then long dispatch | I |
 | `0x7000bf0340` | deleting destructor: base teardown then frees object | C |
-| `0x7000bf0364` | returns the embedded FreeAgencyBigBoard sub-object at `x0`+`0x78b` | C |
+| `0x7000bf0364` | returns the embedded `FreeAgencyBigBoard` sub-object at `x0`+`0x78b` | C |
 | `0x7000bf0370` | writes a `0x18`-byte descriptor built from the +`0x60` pointer into `x8` (slot 10) | I |
 | `0x7000bf0394` | deleting destructor (vtable `0x70021bb5b8` slot 1): tail-calls free(`x0`) | C |
 | `0x7000bf0398` | type-checked cast helper for vtable `0x70021bb5b8`: id compare at +`0x18`, then `f_700089b3c0` with siz... | I |
@@ -486,7 +486,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000bf05bc` | tests AND of dwords +`0xa0`,+`0xa8`,+`0xb0` is zero | I |
 | `0x7000bf05dc` | looks up +`0x760` entry by word +`0xc4`, calls `f_7000682b7c` | I |
 | `0x7000bf0624` | getter for the 32-bit field at +`0xbc` | I |
-| `0x7000bf062c` | parses one offseason-opportunity row: atoi's player_id, copies franchise_id/calendar_date, writes... | C |
+| `0x7000bf062c` | parses one offseason-opportunity row: atoi's `player_id`, copies `franchise_id`/`calendar_date`,... | C |
 | `0x7000bf1118` | looks up +`0x760` entry by +`0xc4` and tests first pointer | I |
 | `0x7000bf117c` | branches on `f_700067e500` equal 15 then calls four setters | I |
 | `0x7000bf12c0` | loops over list at +`0x6c0` calling `f_7000680c20` | I |
@@ -494,12 +494,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000bf1500` | walks +`0x760` list by +`0xc4` and stores a dword | I |
 | `0x7000bf15d8` | finds PlayerCard for +`0xc4` entry then tails `f_7000df0950` | C |
 | `0x7000bf1630` | 16-byte thunk that tail-calls the `"CALLING_AGENT_INX"` panel builder `f_7000bf1640` | C |
-| `0x7000bf1640` | fills the free-agency opportunity panel (OPPORTUNITY_TYPE, PLAYER_INDEX, IS_RIVAL_OPP, RIVAL_ORG,... | C |
+| `0x7000bf1640` | fills the free-agency opportunity panel (`OPPORTUNITY_TYPE`, `PLAYER_INDEX`, `IS_RIVAL_OPP`,... | C |
 | `0x7000bf1774` | constructor sets state byte +`0x98` to 3, clears +`0xbc` | I |
 | `0x7000bf17cc` | FreeAgencyOpportunity slot 6 init: for `x1` >= 1 stores `f_700076c680`'s result at +`0xb4`, zeroes +0xb... | C |
 | `0x7000bf1824` | FreeAgencyOpportunity slot 8 render: df0e34 pass, then indexes the opportunity array with (`x20` +... | C |
 | `0x7000bf1a68` | deleting destructor: base teardown then frees object | C |
-| `0x7000bf1a8c` | returns the embedded FreeAgencyOpportunity sub-object at `x0`+`0x78b` | C |
+| `0x7000bf1a8c` | returns the embedded `FreeAgencyOpportunity` sub-object at `x0`+`0x78b` | C |
 | `0x7000bf1a98` | writes a `0x18`-byte descriptor built from the +`0x98` pointer into `x8` (slot 10) | I |
 | `0x7000bf1abc` | deleting destructor (vtable `0x70021bb790` slot 1): tail-calls free(`x0`) | C |
 | `0x7000bf1ac0` | type-checked cast helper for vtable `0x70021bb790`: id compare at +`0x18`, then `f_700089b3c0` with siz... | I |
@@ -541,7 +541,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000bf2bf0` | stores `f_700076c680` result at +`0xd3fc` then refreshes | I |
 | `0x7000bf2c24` | calls `f_7000bf3814` and returns 0 | I |
 | `0x7000bf2c40` | 16-byte thunk that tail-calls the `"FAKE_TWITTER_HNDL"` panel builder `f_7000bf2c50` | C |
-| `0x7000bf2c50` | fills the trade panel (PENDING_PLYR, SELECTED_PLYR, ACTIVE_TRADE_IDX, ARE_NEUTRAL_MKTS, BUDGET_AF... | C |
+| `0x7000bf2c50` | fills the trade panel (`PENDING_PLYR`, `SELECTED_PLYR`, `ACTIVE_TRADE_IDX`, `ARE_NEUTRAL_MKTS`,... | C |
 | `0x7000bf321c` | initializes nested object at +`0x40` and zeroes its fields | I |
 | `0x7000bf3260` | sorts list sized by byte +`0x8c` with qsort | C |
 | `0x7000bf33d0` | sorts second list sized by byte +`0x90` with qsort | C |
@@ -567,10 +567,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000bf6140` | builds entry: stores byte +`0x64` and pointer at +`0x3a8` | I |
 | `0x7000bf63b0` | formats two strings with %s %s into caller buffer | C |
 | `0x7000bf6538` | formats two strings with %s %s and sets color | C |
-| `0x7000bf6790` | copies name with strncpy, falls back to EMPTY label | C |
+| `0x7000bf6790` | copies name with strncpy, falls back to `EMPTY` label | C |
 | `0x7000bf68ec` | formats two strings with %s %s and applies color | C |
 | `0x7000bf6a40` | deleting destructor: base teardown then frees object | C |
-| `0x7000bf6a64` | returns the embedded TradeManagement sub-object at `x0`+`0x370` | C |
+| `0x7000bf6a64` | returns the embedded `TradeManagement` sub-object at `x0`+`0x370` | C |
 | `0x7000bf6a70` | writes a `0x18`-byte descriptor built from the +`0x108` pointer into `x8` (slot 10) | I |
 | `0x7000bf6a94` | deleting destructor (vtable `0x70021bbb60` slot 1): tail-calls free(`x0`) | C |
 | `0x7000bf6a98` | type-checked cast helper for vtable `0x70021bbb60`: id compare at +`0x18`, then `f_700089b3c0` with siz... | I |
@@ -583,13 +583,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000bf6cec` | reads flag +`0xad`, calls `f_700185a150` on +`0x4f8c8` object | I |
 | `0x7000bf6d88` | parses argument then dispatches virtual method at vtable+`0x40` | I |
 | `0x7000bf6ed4` | forwards flag byte +`0xe8` to `f_7000bfade0` | I |
-| `0x7000bf6f00` | colour-picker command handler: strcmp's the name, then rebuilds the `"FavoriteColorSpriteUE_%d"` `sp`... | C |
+| `0x7000bf6f00` | colour-picker command handler: strcmp's the name, then rebuilds the "`FavoriteColorSpriteUE_%d`"... | C |
 | `0x7000bf7380` | returns the byte at +`0xe8` only when it is at least 0xb, else 0 | I |
 | `0x7000bf7390` | returns the word at +`0xbc` only when it is at least 5, else 0 | I |
 | `0x7000bf73a0` | getter for the byte flag at +`0xc8` | I |
 | `0x7000bf73a8` | calls `f_700185a150`(`0x4c`) on +`0x4f8b8` object then `f_7000bfaf48` | I |
 | `0x7000bf7404` | if object +`0x4f8b8` alive calls `f_70007ad8b0` with +`0xac` | I |
-| `0x7000bf7440` | rebuilds every `"FavoriteColorSpriteUE_%d"` sprite from the current colour table under +`0x4f000` | C |
+| `0x7000bf7440` | rebuilds every "`FavoriteColorSpriteUE_%d`" sprite from the current colour table under +`0x4f000` | C |
 | `0x7000bf7944` | resets object at +`0x4f8c8` via `f_70007ad8fc`(0) | I |
 | `0x7000bf7970` | parses argument, updates selector object +`0x4f8e0` via `f_7000bfb2d0` | I |
 | `0x7000bf7a74` | getter for the byte flag at +`0xab` | I |
@@ -606,9 +606,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000bf850c` | calls `f_7000bfba48` and returns 0 | I |
 | `0x7000bf8524` | calls `f_7000bfbe0c` and returns 0 | I |
 | `0x7000bf8540` | colour-picker setup gated on the +`0xaa` flag: finds the Hue/SatVal selector widgets by name and po... | C |
-| `0x7000bf896c` | parses a `"Color%d"` command and adds its index into the float at +`0xd0` | C |
+| `0x7000bf896c` | parses a "`Color%d`" command and adds its index into the float at +`0xd0` | C |
 | `0x7000bf8a70` | matches name case-insensitively with strcasecmp on +`0x4f8b8` object | C |
-| `0x7000bf8b80` | `"Team%d"` command: adds the parsed team index into the float at +`0xd4` and warns when the MLB colou... | C |
+| `0x7000bf8b80` | "`Team%d`" command: adds the parsed team index into the float at +`0xd4` and warns when the MLB col... | C |
 | `0x7000bf8c64` | reads the custom-team record at +`0xf8b8` and pushes its team_name_audio_id into the audio table | C |
 | `0x7000bf8cd4` | parses argument and checks value at most 4 | I |
 | `0x7000bf8d1c` | named color lookup on +`0x4f8b8` with strcasecmp then `f_700088fec0` | C |
@@ -623,30 +623,30 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000bf94ac` | returns whether `f_7001825c20` result is above 0 | I |
 | `0x7000bf94c8` | increments counter +`0x7c8` then tail-calls `f_7000df0950` | I |
 | `0x7000bf9510` | 16-byte thunk that tail-calls the `"NUM_CATEGORIES"` panel builder `f_7000bf9520` | C |
-| `0x7000bf9520` | fills the attributes colour panel (CATEGORY_TAB, ATTR_TIP, ATTR_VALUE, COLOR_MODE, `MLB_TEAM`) at +... | C |
+| `0x7000bf9520` | fills the attributes colour panel (`CATEGORY_TAB`, `ATTR_TIP`, `ATTR_VALUE`, `COLOR_MODE`,... | C |
 | `0x7000bf983c` | large update: clears +`0xa8`, calls color and dialog helpers | I |
-| `0x7000bf9980` | CustomTeamEdit slot 6 init: caches the "Custom Teams Audio" index at +`0x8b6`+`0xda` and loads the au... | C |
+| `0x7000bf9980` | CustomTeamEdit slot 6 init: caches the "`Custom Teams Audio`" index at +`0x8b6`+`0xda` and loads the... | C |
 | `0x7000bf9bc4` | resets the colour picker: zeroes the +`0xd0` colour float and the +`0xc8` flag, then re-inits the Hue... | C |
-| `0x7000bf9e40` | loads frontend//CustomTeamNames.tdt, atoi's its lines and sorts the name table with qsort | C |
-| `0x7000bfa2f0` | loads frontend//CustomTeamLocations.tdt, atoi's its lines and sorts the location table with qsort | C |
+| `0x7000bf9e40` | loads `frontend//CustomTeamNames.tdt`, atoi's its lines and sorts the name table with qsort | C |
+| `0x7000bfa2f0` | loads `frontend//CustomTeamLocations.tdt`, atoi's its lines and sorts the location table with qsort | C |
 | `0x7000bfa7a0` | virtual teardown: releases member +`0xb0` then zeroes object | I |
-| `0x7000bfa8e4` | CustomTeamEdit slot 8 render: df0e34 pass, formats the "%d / %d" counter and strcpy's the edited... | C |
+| `0x7000bfa8e4` | CustomTeamEdit slot 8 render: df0e34 pass, formats the "`%d / %d`" counter and strcpy's the edite... | C |
 | `0x7000bfade0` | strcasecmp lookup of named color, special case 6 | C |
 | `0x7000bfaf48` | calls `f_700185a150` with id +`0x9c` on +`0x4f8c8` object | I |
 | `0x7000bfb03c` | three-way strcmp comparison returning -1, 0 or 1 | C |
-| `0x7000bfb060` | regenerates the HueTexture/SatValTexture pair behind `"m_pTeamColorTex[%d]"` from the current team... | C |
+| `0x7000bfb060` | regenerates the `HueTexture`/`SatValTexture` pair behind "`m_pTeamColorTex[%d]`" from the current... | C |
 | `0x7000bfb2d0` | returns early if dword +`0xb0` equals argument, else updates colors | I |
 | `0x7000bfb430` | rebuilds +`0x4f8c0` textures: parses color then updates resources | I |
 | `0x7000bfb754` | byte-swaps color dword +`0x9c` and calls `f_70007ad3b4` | I |
 | `0x7000bfb8ac` | copies 3 color bytes from +`0x2d8` into local +`0x1d` | I |
-| `0x7000bfb960` | creates or refreshes one `"FavoriteColorSpriteUE_%d"` sprite for the colour index in `x1` | C |
+| `0x7000bfb960` | creates or refreshes one "`FavoriteColorSpriteUE_%d`" sprite for the colour index in `x1` | C |
 | `0x7000bfba48` | resets team-color object +`0x4f8b8` and re-registers callbacks | I |
 | `0x7000bfbe0c` | reads flag +`0x2b` of +`0x4f8b8`, calls `f_70004b4790` | I |
-| `0x7000bfbef0` | formats the `"FavoriteColorSpriteUE_%d"` name with the byte in `x1` and fetches that sprite | C |
-| `0x7000bfbfc0` | builds the `"MLBColor%d%d"` name from the league and colour indices and warns when the league is in... | C |
+| `0x7000bfbef0` | formats the "`FavoriteColorSpriteUE_%d`" name with the byte in `x1` and fetches that sprite | C |
+| `0x7000bfbfc0` | builds the "`MLBColor%d%d`" name from the league and colour indices and warns when the league is... | C |
 | `0x7000bfc17c` | sets uniform color and warns if target is not a uniform | C |
 | `0x7000bfd3ec` | deleting destructor: base teardown then frees object | C |
-| `0x7000bfd410` | returns the embedded CustomTeamEdit sub-object at `x0`+`0x7c4` | C |
+| `0x7000bfd410` | returns the embedded `CustomTeamEdit` sub-object at `x0`+`0x7c4` | C |
 | `0x7000bfd41c` | writes a `0x18`-byte descriptor built from the +`0x3f0` pointer into `x8` (slot 10) | I |
 | `0x7000bfd440` | deleting destructor (vtable `0x70021bc038` slot 1): tail-calls free(`x0`) | C |
 | `0x7000bfd444` | type-checked cast helper for vtable `0x70021bc038`: id compare at +`0x18`, then `f_700089b3c0` with siz... | I |
@@ -660,21 +660,21 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000bfd59c` | calls `f_7001824b74`(`0x4f`), returns whether result above 0 | I |
 | `0x7000bfd5bc` | calls `f_7001824b74`(`0x50`), returns whether result nonzero | I |
 | `0x7000bfd5dc` | pushes bytes +`0x2ae0`/+`0x2ae1` into settings `0x51`/`0x52` | I |
-| `0x7000bfd630` | leverage/H2H update: atoi's screen_state, leverage_index_value/inning and phm_enabled/inning and... | C |
+| `0x7000bfd630` | leverage/H2H update: atoi's `screen_state`, `leverage_index_value`/inning and `phm_enabled`/innin... | C |
 | `0x7000bfdcd0` | mirrors setting `0x50` and rebuilds label with %dst | C |
 | `0x7000bfdd28` | parses int, sets setting `0x50`/`0x52`, rebuilds %dst label | C |
 | `0x7000bfddb8` | parses int, updates setting, rebuilds %dst label | C |
 | `0x7000bfde48` | parses int, updates setting and formats %dst message | C |
 | `0x7000bfdf90` | 16-byte thunk that tail-calls the `"EXAMPLE_SITUATION_TEXT"` panel builder `f_7000bfdfa0` | C |
-| `0x7000bfdfa0` | fills the leverage panel (LEVERAGE_INX, LEVERAGE_INX_CAT, IS_LEVERAGE_SET, ENTRY_INNING_LI/PHM) a... | C |
+| `0x7000bfdfa0` | fills the leverage panel (`LEVERAGE_INX`, `LEVERAGE_INX_CAT`, `IS_LEVERAGE_SET`,... | C |
 | `0x7000bfe0f0` | constructor: calls `f_7000c7bd20` then clears +`0x29e0`/+`0x2ae0` | I |
 | `0x7000bfe138` | CustomGameEntry slot 6 setup: builds the OptionAnimatedSprite at +`0x2ae0` and forwards to the "%ds... | C |
 | `0x7000bfe218` | slot 7 forwarder (vtable `0x70021bc190`): tail-calls `f_7000c7c4e0` unchanged | I |
-| `0x7000bfe21c` | CustomGameEntry slot 8 render: df0e34 pass, then formats the entry's `"%.1f"` value and updates its... | C |
-| `0x7000bfe3a0` | formats the `"%dst"` ordinal label for the entry's number and copies it into the label buffer | C |
+| `0x7000bfe21c` | CustomGameEntry slot 8 render: df0e34 pass, then formats the entry's "`%.1f`" value and updates i... | C |
+| `0x7000bfe3a0` | formats the "`%dst`" ordinal label for the entry's number and copies it into the label buffer | C |
 | `0x7000bfe6c8` | ordinal helper: divides `x1` with the `0x6667` magic constant to pick a suffix and calls `f_7000000f10` | I |
 | `0x7000bfe74c` | deleting destructor: `f_7000c7be24` teardown then frees object | C |
-| `0x7000bfe770` | returns the embedded CustomGameEntry sub-object at `x0`+`0xe16` | C |
+| `0x7000bfe770` | returns the embedded `CustomGameEntry` sub-object at `x0`+`0xe16` | C |
 | `0x7000bfe77c` | writes a `0x18`-byte descriptor built from the +`0xfd8` pointer into `x8` (slot 10) | I |
 | `0x7000bfe7a0` | deleting destructor (vtable `0x70021bc1f8` slot 1): tail-calls free(`x0`) | C |
 | `0x7000bfe7a4` | type-checked cast helper for vtable `0x70021bc1f8`: id compare at +`0x18`, then `f_700089b3c0` with siz... | I |
@@ -685,14 +685,14 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000bfe8b4` | callable-invoke thunk over the +`0x10` base pointer and +`0x20` tag (vtable `0x70021bc238`) | I |
 | `0x7000bfe8d0` | rejects parsed player indices above `0xc7` and otherwise opens the PlayerCard view | C |
 | `0x7000bfe940` | 16-byte thunk that tail-calls the `"PLAYER_PROFILE"` panel builder `f_7000bfe950` | C |
-| `0x7000bfe950` | fills the player-profile panel (PLAYER, PLAYER_PROFILE, NUM_PLAYERS) at +`0xa88` | C |
+| `0x7000bfe950` | fills the player-profile panel (`PLAYER`, `PLAYER_PROFILE`, `NUM_PLAYERS`) at +`0xa88` | C |
 | `0x7000bfe9ec` | PPIEligiblePlayers slot 8 render: df0e34 pass, then rebuilds each eligible-player row via f_70018... | C |
 | `0x7000bfeb70` | constructor: memsets `0x640` bytes at +`0xa0`, clears +`0x98` | C |
 | `0x7000bfebb0` | virtual update: reinitializes `0x640`-byte block at +`0xa0` | C |
 | `0x7000bfed88` | compares handles then calls color helpers, base teardown | I |
 | `0x7000bfefe4` | PPIEligiblePlayers slot 7 forwarder: tail-calls `f_70007df4d0` unchanged | C |
 | `0x7000bfefe8` | deleting destructor: base teardown then frees object | C |
-| `0x7000bff00c` | returns the embedded PPIEligiblePlayers sub-object at `x0`+`0xe26` | C |
+| `0x7000bff00c` | returns the embedded `PPIEligiblePlayers` sub-object at `x0`+`0xe26` | C |
 | `0x7000bff018` | writes a `0x18`-byte descriptor built from the +`0xb58` pointer into `x8` (slot 10) | I |
 | `0x7000bff03c` | deleting-destructor stub for vtable `0x70021bc2e0` (slot 1 of 6): tail-calls free on `x0` | C |
 | `0x7000bff040` | vtable `0x70021bc2e0` slot 2: range-checks the +`0x18` field against `x3`, then tail-calls `f_700089b3c0`... | I |

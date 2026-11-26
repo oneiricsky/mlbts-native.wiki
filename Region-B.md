@@ -80,7 +80,7 @@ Notes on the table:
 | `0x7000ba02e4` | Vault face-scan reply reader | [I] | "CVaultView. Got uuid: [%s]", `"logo_bmp_url"` [C] | Reads the face-scan reply (uuid, `data.bin`, logo, face URL) |
 | `0x70009dcb40` | Name builder | [I] | `"%s_%s%d"` [C]; neighbour string "OnlineQueryView::OnEvent[%d] Event %d Controller" [C] | Builds a name from a base and a counter, used by the online query view |
 | `0x700091f1c0` | game_option view | [I] | `"game_option.view"` [C]; vtable `0x7002196d40` slot 2 of 12 [C] | A slot of a vtable with 12 slots |
-| `0x7000bdc7e0` | Player-card lookup | [I] | `"PLAYER_PROFILE"`, `"PLAYER_TEAM"` [C]; vtable `0x700215c000` slot 421 [C] | Looks up the PLAYER and PLAYER_PROFILE cards; one slot in a 1,025-entry vtable |
+| `0x7000bdc7e0` | Player-card lookup | [I] | `"PLAYER_PROFILE"`, `"PLAYER_TEAM"` [C]; vtable `0x700215c000` slot 421 [C] | Looks up the `PLAYER` and `PLAYER_PROFILE` cards; one slot in a 1,025-entry vtable |
 | `0x7000bd1a4c` | Road to the Show hub menu entry | [H] for the exact menu; [I] for the area | neighbour `"PERKS_LIST_ACTIVE_INDEX"` at `0x7000bd38a0` [C]; "PerksProgression" at `0x7000bd6a74` [C] | The brief's claim; nearby strings point to perks and attributes |
 | `0x7000bc0130` | Path join | [C] | `"%s\\%s"` [C] | Joins a folder and a file name |
 
@@ -112,7 +112,7 @@ The 25-vtable series with 36 methods each looks like a family of field-accessor 
 
 | Area | Note |
 |---|---|
-| Online and Diamond Dynasty classes | Out of scope for the offline port (CONTRIBUTING: online play and Diamond Dynasty are out of scope). This note only names them: CPartyManager, CHALLENGESYSTEM, CNetSessionManager, CNetPlayer, CPluginAuth, OnlineQueryView, CRosterCache, CContentDownloader, CNetPlayerAuthRegister, CVaultView, CLiveRosterEngine, the Raids challenge modules, and the mini-season and leaderboard code. |
+| Online and Diamond Dynasty classes | Out of scope for the offline port (`CONTRIBUTING`: online play and Diamond Dynasty are out of scope). This note only names them: CPartyManager, `CHALLENGESYSTEM`, CNetSessionManager, CNetPlayer, CPluginAuth, OnlineQueryView, CRosterCache, CContentDownloader, CNetPlayerAuthRegister, CVaultView, CLiveRosterEngine, the Raids challenge modules, and the mini-season and leaderboard code. |
 | `0x7000600000` "Flux" archive | The name is confirmed by strings, but its reading as a general serialization layer is [I]. |
 | Road to the Show upgrade menu | The brief's `0x7000bd1a4c` to `0x7000bd35e0` was only checked by its neighbour strings. Its commands were not read one by one. |
 | Vtables at `0x70008bfd60` to `0x70008c23a8` and at `0x7000914dfc` to `0x7000933ac8` | `0x70021893b8` and others, 18 to 25 methods each; and `0x7002196a90` and `0x7002196b40`. Not read by string. |

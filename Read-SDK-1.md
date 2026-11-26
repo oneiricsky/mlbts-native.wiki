@@ -26,7 +26,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c00350` | runs `std::logic_error`'s constructor and installs the vtable from [`x8`+`0x870`]+`0x10` into [`x19`] | C |
 | `0x7004c00380` | runs `std::logic_error`'s constructor and installs the vtable from [`x8`+`0x878`]+`0x10` into [`x19`] | C |
 | `0x7004c003b0` | runs `std::runtime_error`'s constructor and installs the vtable from [`x8`+`0x880`]+`0x10` into [`x19`] | C |
-| `0x7004c003e0` | throws through `f_7004c00230` after adding `0x486` to the message pointer, the `"basic_string"` literal | C |
+| `0x7004c003e0` | throws through `f_7004c00230` after adding `0x486` to the message pointer, the "`basic_string`" literal | C |
 | `0x7004c00400` | `_init`: runs `__nnmusl_init_dso` and `nn::ro::ProtectRelro` once, guarded by `LD32[x19+0x8]` | C |
 | `0x7004c00560` | `_fini`: passes `x0`+`0x2b8` to `f_7004c00650` to run the module's destructor list | C |
 | `0x7004c005c0` | reserves a 24-byte slot: divides the span at `x9` by 24, stores `x0`,`x1`,`x2` into it and returns 0 | I |
@@ -876,7 +876,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c4ea1c` | ExifBuilder: stores a value at +`0x2c0` with its 16-bit companion at +`0x2c8` and marks the builder d... | C |
 | `0x7004c4ea3c` | ExifBuilder: stores `x1` at +`0x2d0` of the EXIF buffer and sets the dirty word at +0x8 | C |
 | `0x7004c4ea50` | ExifBuilder: stores a value at +`0x2d8` with its 32-bit companion at +`0x2e4` and marks the builder d... | C |
-| `0x7004c4ea70` | ExifBuilder: serialises the TIFF/EXIF block with magic `0x4d4d` and writes "Nintendo co., ltd" as t... | C |
+| `0x7004c4ea70` | ExifBuilder: serialises the TIFF/EXIF block with magic `0x4d4d` and writes "`Nintendo co., ltd`" as... | C |
 | `0x7004c4ee70` | returns the 16-bit field at +`0x18`; 7-line body with a single load | I |
 | `0x7004c4ee78` | ExifBuilder: with a built block (state above 1) copies the 4-byte `x3` value to +`0x2ca` and appends... | C |
 | `0x7004c4ef54` | returns the constant `0xf0`, the ExifExtractor output size; 7 lines | C |
@@ -911,13 +911,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c50020` | 8-line tail-call thunk into png_free | C |
 | `0x7004c50030` | png_reset_crc: calls nnutilZlib_crc32 with (0,0,0) and stores the seed at +`0x2bc` | C |
 | `0x7004c50060` | png_calculate_crc: reads the flags at +`0x1a0` and +`0x28b` and folds the chunk bytes into crc32 only... | C |
-| `0x7004c500f0` | png_user_version_check: compares the build-time libpng version against the running `"1.6.37"` and w... | C |
+| `0x7004c500f0` | png_user_version_check: compares the build-time libpng version against the running "`1.6.37`" and... | C |
 | `0x7004c502f0` | png_create_png_struct: mallocs and memsets the `0x138`-byte struct, sets the mem and error hooks, s... | C |
 | `0x7004c50470` | png_create_info_struct: mallocs and zeroes the `0x168`-byte info struct, returning 0 on allocation... | C |
 | `0x7004c504d0` | png_destroy_info_struct: clears `x1`+0x0, frees its data with mask `0xffff` and frees the `0x168` block | C |
 | `0x7004c50540` | png_free_data: walks the info struct's chunk fields and frees the ones selected by the `x2` mask | C |
 | `0x7004c509b0` | png_info_init_3: frees the caller's undersized info block, then mallocs and memsets a fresh `0x168`... | C |
-| `0x7004c50a10` | png_data_freer: sets the freer mask at +`0x12c` for freer 1 or 2, else errors "Unknown freer parame... | C |
+| `0x7004c50a10` | png_data_freer: sets the freer mask at +`0x12c` for freer 1 or 2, else errors "... | C |
 | `0x7004c50a60` | png_get_io_ptr: returns the I/O pointer at +`0x178`, or 0 when `x0` is null | C |
 | `0x7004c50a70` | png_init_io: stores the I/O pointer `x1` at +`0x178` when `x0` is non-null | C |
 | `0x7004c50a80` | 8-line tail-call thunk into png_save_uint_32 | C |
@@ -933,13 +933,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c50e80` | resets the zlib stream at +`0x1b0` by tail-calling nnutilZlib_inflateReset | C |
 | `0x7004c50ea0` | png_access_version_number: returns the constant `0x298d` | C |
 | `0x7004c50eb0` | png_zstream_error: maps a zlib code through the table at base+`0xe0` into the message at +`0x1e0` | C |
-| `0x7004c50ef0` | png_colorspace_set_gamma: range-checks the gamma and reports out-of-range, duplicate or sRGB-mism... | C |
+| `0x7004c50ef0` | png_colorspace_set_gamma: range-checks the gamma and reports out-of-range, `duplicate` or sRGB-mi... | C |
 | `0x7004c51020` | png_colorspace_sync_info: copies colour-space words and valid bits into the info struct, freeing... | C |
 | `0x7004c510f0` | png_colorspace_sync: copies the words at +`0x540`/+`0x548`/+`0x550` into the info struct at +`0x64`/+`0x6c` | C |
-| `0x7004c511f0` | png_colorspace_set_chromaticities: checks the cHRM values through `f_7004c51370` and errors "invali... | C |
+| `0x7004c511f0` | png_colorspace_set_chromaticities: checks the cHRM values through `f_7004c51370` and errors "... | C |
 | `0x7004c51370` | colour-space checker shared by the chromaticities and end-points setters: validates the value pai... | I |
 | `0x7004c51c70` | png_colorspace_set_endpoints: validates the RGB end points with `f_7004c51370`/`f_7004c55050`, errori... | C |
-| `0x7004c52300` | png_colorspace_set_sRGB: installs sRGB, rejecting bad intents and duplicate sRGB information | C |
+| `0x7004c52300` | png_colorspace_set_sRGB: installs `sRGB`, rejecting bad intents and duplicate `sRGB` information | C |
 | `0x7004c52510` | colour-space chunk reporter: builds a profile-name plus message text with png_safecat and routes... | C |
 | `0x7004c527a0` | compares two 32-bit colour-space value triples within the tolerance `x2` and returns 1 when they agree | I |
 | `0x7004c528c0` | png_icc_check_length: rejects a profile below `0x83` bytes or above the application limit | C |
@@ -970,16 +970,16 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c55000` | png_image_error: copies the message into the +`0x24` buffer, sets the error bit and frees the image | C |
 | `0x7004c55050` | computes the chromaticity third component from x and y and the scale factors, storing the result... | I |
 | `0x7004c55360` | png_error: calls the error handler at +`0x150` through a dispatch, or the default printer `f_7004c553a0` | C |
-| `0x7004c553a0` | default png error printer: fprintf "libpng error: %s", a newline, then png_longjmp(1) | C |
+| `0x7004c553a0` | default png error printer: fprintf "`libpng error: %s`", a newline, then png_longjmp(1) | C |
 | `0x7004c55400` | png_safecat: appends `x3` to the buffer at `x0` under the limit `x2` and NUL-terminates | C |
 | `0x7004c55470` | png_format_number: writes the number backwards into `x1` using the hex digit table | C |
-| `0x7004c555c0` | png_warning: strips the internal prefix and prints "libpng warning: %s" with fprintf | C |
+| `0x7004c555c0` | png_warning: strips the internal prefix and prints "`libpng warning: %s`" with fprintf | C |
 | `0x7004c55750` | png_warning_parameter: copies the string `x2` into the 32-byte parameter slot `x1` of the warning table | C |
 | `0x7004c557b0` | png_warning_parameter_unsigned: formats an unsigned into a numbered parameter slot using the hex... | C |
 | `0x7004c55950` | png_warning_parameter_signed: formats a signed value, taking its absolute value and keeping the sign | C |
 | `0x7004c55b20` | png_formatted_warning: substitutes the parameter slots into the message and passes the result to... | C |
 | `0x7004c55ce0` | png_benign_error: routes the text to a warning, an error or a chunk error from the flags at +`0x19`... | C |
-| `0x7004c55db0` | png_chunk_warning: prefixes the text with the chunk name at +`0x288` and prints "libpng warning: %s" | C |
+| `0x7004c55db0` | png_chunk_warning: prefixes the text with the chunk name at +`0x288` and prints "`libpng warning: %s`" | C |
 | `0x7004c55e60` | png_chunk_error: prefixes the text with the chunk name at +`0x288` and calls png_error | C |
 | `0x7004c55ee0` | png_app_warning: flag bit 5 of +`0x1a2` downgrades to a warning, otherwise it raises png_error | C |
 | `0x7004c55f00` | png_app_error: flag bit 6 of +`0x1a2` downgrades to a warning, otherwise it raises png_error | C |
@@ -1040,7 +1040,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c57580` | libpng png_get_IHDR: copies the header fields out of the info struct and returns the result of pn... | C |
 | `0x7004c57620` | libpng png_get_oFFs: writes the x and y offsets and the unit byte from +`0xdc` through `x2`/`x3`/`x4` | C |
 | `0x7004c57670` | libpng png_get_pCAL: fills `x2`..`x7` and a stack slot with the pCAL purpose, units, params and counts | C |
-| `0x7004c576f0` | libpng png_get_sCAL_fixed: parses the stored sCAL width and height strings through atof and png_f... | C |
+| `0x7004c576f0` | libpng png_get_sCAL_fixed: parses the stored `sCAL width` and height strings through atof and png... | C |
 | `0x7004c57790` | libpng png_get_sCAL: returns the sCAL unit and the width and height parsed with atof as doubles | C |
 | `0x7004c57800` | libpng png_get_sCAL_s: returns the unit byte at +`0x14c` and the two scale strings stored at +`0x150` | C |
 | `0x7004c57840` | libpng png_get_pHYs: the plain variant, returning the pixel density values and unit byte when fla... | C |
@@ -1067,8 +1067,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c57cb0` | libpng png_malloc_base: returns NULL for a zero size, else uses the +`0x460` callback or tail-calls... | C |
 | `0x7004c57ce0` | libpng png_malloc_array: multiplies the count by the element size with an overflow check, then ta... | C |
 | `0x7004c57d40` | libpng png_realloc_array: validates the element count, allocates a new array, copies the old one... | C |
-| `0x7004c57e70` | libpng png_malloc_default: mallocs without the callback and reports "Out of Memory" through png_m... | C |
-| `0x7004c57eb0` | libpng png_malloc_warn: tries the +`0x460` callback then malloc, warning "Out of memory" instead of... | C |
+| `0x7004c57e70` | libpng png_malloc_default: mallocs without the callback and reports "`Out of Memory`" through png... | C |
+| `0x7004c57eb0` | libpng png_malloc_warn: tries the +`0x460` callback then malloc, warning "`Out of memory`" instead... | C |
 | `0x7004c57f10` | libpng free hook: returns at once for a NULL pointer, otherwise tail-calls the C library free | C |
 | `0x7004c57f30` | libpng png_set_mem_fn: stores the memory pointer and the malloc and free callbacks at +`0x458`, +0x... | C |
 | `0x7004c57f50` | libpng png_get_mem_ptr: returns the memory pointer at png_ptr +`0x458` | C |
@@ -1089,7 +1089,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c596c0` | simplified png_image reader: turns benign errors on, reads the info and copies the colour-type wo... | I |
 | `0x7004c597c0` | libpng png_image_begin_read_from_file: fopen()s the path, starts the simplified-api read and repo... | C |
 | `0x7004c598b0` | libpng png_image_begin_read_from_memory: validates the version, buffer and size, then starts the... | C |
-| `0x7004c59990` | simplified-api memory reader: memcpy()s from the caller's buffer and errors with "read beyond end... | C |
+| `0x7004c59990` | simplified-api memory reader: memcpy()s from the caller's buffer and errors with "... | C |
 | `0x7004c59a10` | libpng png_image_finish_read: validates the row stride and image size and reads the whole image i... | C |
 | `0x7004c59bf0` | simplified-api read core: validates the colour type and processing options, then converts the row... | C |
 | `0x7004c5b6c0` | simplified-api read setup: keeps the unknown chunks, sets interlace handling, starts the rows and... | C |
@@ -1097,16 +1097,16 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c5bee0` | converts one row to the requested output encoding, applying the gamma tables and erroring on an o... | C |
 | `0x7004c5c460` | loops `0x100` times building 16-bit table entries from `0x73` and `0x1bb5`, then converts through f_700... | I |
 | `0x7004c5c810` | sets two counters to 0 and the constant `0x33`, then hands the row to `f_7004c5bee0` for the conversion | I |
-| `0x7004c5c970` | converts one row with a gamma transform and errors with "unexpected encoding (internal error)" fo... | C |
-| `0x7004c5cac0` | interlaced row reader as a resumable switch body: calls png_read_row per pass and errors with "un... | C |
+| `0x7004c5c970` | converts one row with a gamma transform and errors with "`unexpected encoding (internal error)`"... | C |
+| `0x7004c5cac0` | interlaced row reader as a resumable switch body: calls png_read_row per pass and errors with "... | C |
 | `0x7004c5cf40` | interlaced row driver that keeps the caller's row pointers in its own frame and calls png_read_ro... | C |
 | `0x7004c5d270` | 8-bit output row driver: compares the requested transforms with the channels actually delivered a... | C |
-| `0x7004c5da20` | libpng png_read_data: dispatches through the read callback at +`0x170`, or errors "Call to NULL rea... | C |
-| `0x7004c5da40` | libpng png_default_read_data: fread()s the bytes from the FILE at +`0x178` and raises "Read Error"... | C |
+| `0x7004c5da20` | libpng png_read_data: dispatches through the read callback at +`0x170`, or errors "... | C |
+| `0x7004c5da40` | libpng png_default_read_data: fread()s the bytes from the FILE at +`0x178` and raises "`Read Error`... | C |
 | `0x7004c5da90` | libpng png_set_read_fn: stores the read callback (the default when `x2` is NULL) at +`0x170` and the... | C |
 | `0x7004c5daf0` | libpng png_set_crc_action: range-checks the critical and ancillary CRC actions and warns when a c... | C |
 | `0x7004c5dbd0` | libpng png_set_background_fixed: marks the transforms started with bit `0x4000` at +`0x1a0` and recor... | C |
-| `0x7004c5dc60` | libpng png_set_background: converts the gamma and samples with png_fixed and forwards to the fixe... | C |
+| `0x7004c5dc60` | libpng `png_set_background`: converts the gamma and samples with png_fixed and forwards to the fi... | C |
 | `0x7004c5dd40` | libpng png_set_scale_16: sets the 16-to-8 scaling bit `0x4000000` in the transform word at +`0x1a4` | C |
 | `0x7004c5dd70` | libpng png_set_strip_16: sets the strip-16-bits bit `0x400` in the transform word at +`0x1a4` | C |
 | `0x7004c5dda0` | libpng png_set_strip_alpha: sets the drop-alpha bit `0x40000` in the transform word at +`0x1a4` | C |
@@ -1133,9 +1133,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c632e0` | libpng png_get_uint_32: returns the 4-byte big-endian value at `x0`, byte-swapped | C |
 | `0x7004c632f0` | libpng png_get_int_32: assembles the big-endian 32-bit value from bytes +0x0..+0x3 and returns 0... | C |
 | `0x7004c63330` | libpng png_get_uint_16: returns the 2-byte big-endian value at `x0`, masked to 16 bits | C |
-| `0x7004c63340` | libpng png_read_sig: reads the 8-byte signature through the read callback and errors "Not a PNG f... | C |
+| `0x7004c63340` | libpng png_read_sig: reads the 8-byte signature through the read callback and errors "... | C |
 | `0x7004c63410` | libpng png_read_chunk_header: reads the length and type header, sets the io state and validates t... | C |
-| `0x7004c635e0` | libpng png_check_chunk_name: checks each of the four type bytes is an ASCII letter and raises a c... | C |
+| `0x7004c635e0` | libpng png_check_chunk_name: checks each of the four type bytes is an `ASCII` letter and raises a c... | C |
 | `0x7004c63670` | libpng png_check_chunk_length: compares the chunk length with the user limit at +`0x4a0` and errors... | C |
 | `0x7004c63740` | libpng png_crc_read: reads the chunk bytes through png_read_data and feeds them to the running CRC | C |
 | `0x7004c63790` | libpng png_crc_finish: skips the rest of the chunk in `0x400`-byte blocks and reports a CRC mismatc... | C |
@@ -1151,7 +1151,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c644d0` | libpng png_handle_iCCP: reads the profile keyword and compression method and inflates the embedde... | C |
 | `0x7004c649a0` | prepares a zlib inflate stream for a compressed chunk: window validation, inflateInit2_ and reset... | C |
 | `0x7004c64b10` | inflates one compressed-chunk buffer through zlib, syncing the CRC and reporting stream errors wi... | C |
-| `0x7004c64cd0` | grows the chunk buffer at +`0x4d0` to hold a whole chunk, clearing it and failing with "insufficien... | C |
+| `0x7004c64cd0` | grows the chunk buffer at +`0x4d0` to hold a whole chunk, clearing it and failing with "... | C |
 | `0x7004c64d90` | libpng png_handle_sPLT: parses a suggested-palette chunk, allocating the entry array and rejectin... | C |
 | `0x7004c650b0` | libpng png_handle_tRNS: validates the transparency chunk against the colour type and stores it wi... | C |
 | `0x7004c65370` | libpng png_handle_bKGD: validates the background values for the colour type and palette and store... | C |
@@ -1160,11 +1160,11 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c659e0` | libpng png_handle_pHYs: reads the pixel density values and unit and stores them with png_set_pHYs | C |
 | `0x7004c65b30` | libpng png_handle_oFFs: reads the x and y offsets and the unit and stores them with png_set_oFFs | C |
 | `0x7004c65d30` | libpng png_handle_pCAL: reads the calibration chunk, validating the equation type and parameter c... | C |
-| `0x7004c660c0` | libpng png_handle_sCAL: reads the scale unit and the width and height strings, rejecting a bad wi... | C |
+| `0x7004c660c0` | libpng png_handle_sCAL: reads the scale unit and the width and height strings, rejecting a... | C |
 | `0x7004c66370` | libpng png_handle_tIME: reads the modification time and stores it with png_set_tIME, rejecting a... | C |
 | `0x7004c664a0` | libpng png_handle_tEXt: reads an uncompressed text chunk into the chunk cache and stores it as a... | C |
-| `0x7004c666b0` | libpng png_handle_zTXt: parses a compressed text chunk, rejecting an unknown compression type or... | C |
-| `0x7004c66930` | inflates a compressed text chunk into a buffer, warning "extra compressed data" when the stream r... | C |
+| `0x7004c666b0` | libpng png_handle_zTXt: parses a compressed text chunk, rejecting an `unknown compression type` o... | C |
+| `0x7004c66930` | inflates a compressed text chunk into a buffer, warning "`extra compressed data`" when the stream... | C |
 | `0x7004c66b30` | libpng png_handle_iTXt: parses an international text chunk, checking the compression flag and met... | C |
 | `0x7004c66e80` | libpng png_handle_unknown: calls the user chunk callback at +`0x428`, else saves or skips the chunk... | C |
 | `0x7004c67020` | stores one unknown chunk: frees the old buffer at +`0x4b0`, allocates and reads the new one, warnin... | C |
@@ -1186,10 +1186,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c69020` | libpng png_set_cHRM_XYZ_fixed: stores the fixed XYZ endpoints at +`0x34` and syncs the colourspace... | C |
 | `0x7004c690a0` | libpng png_set_cHRM: converts the double chromaticities with png_fixed and applies them to the co... | C |
 | `0x7004c69220` | libpng png_set_cHRM_XYZ: converts the double XYZ endpoints with png_fixed and stores them through... | C |
-| `0x7004c693c0` | deprecated png_set_eXIf stub: emits "png_set_eXIf does not work; use png_set_eXIf_1" through png_... | C |
+| `0x7004c693c0` | deprecated png_set_eXIf stub: emits "`png_set_eXIf does not work; use png_set_eXIf_1`" through pn... | C |
 | `0x7004c693d0` | libpng png_set_eXIf_1: frees any old Exif block, allocates and copies the new one, warning when m... | C |
 | `0x7004c694a0` | libpng png_set_gAMA_fixed: hands the fixed gamma at +`0x34` to the colourspace code and syncs the info | C |
-| `0x7004c694f0` | libpng png_set_gAMA: converts the double gamma with png_fixed under the name `"png_set_gAMA"` and s... | C |
+| `0x7004c694f0` | libpng `png_set_gAMA`: converts the double gamma with png_fixed under the name "`png_set_gAMA`" a... | C |
 | `0x7004c69550` | libpng png_set_hIST: rejects a palette larger than `0x100`, frees the old histogram and stores the... | C |
 | `0x7004c69640` | libpng png_set_IHDR: copies the header fields into the info struct after png_check_IHDR has vette... | C |
 | `0x7004c69710` | libpng png_set_oFFs: stores the x and y offsets at +`0xd4` and the unit at +`0xdc`, setting flag `0x100` | C |
@@ -1203,7 +1203,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c69e80` | libpng png_set_sRGB: hands the rendering intent at +`0x34` to the colourspace code and syncs the info | C |
 | `0x7004c69ed0` | libpng png_set_sRGB_gAMA_and_cHRM: sets sRGB then also marks the gAMA and cHRM flags with `0x18` at... | C |
 | `0x7004c69f30` | libpng png_set_iCCP: validates the compression method, copies the profile name and data and insta... | C |
-| `0x7004c6a0a0` | libpng png_set_text: forwards to png_set_text_2 and raises png_error "Insufficient memory to stor... | C |
+| `0x7004c6a0a0` | libpng png_set_text: forwards to png_set_text_2 and raises png_error "... | C |
 | `0x7004c6a0e0` | libpng png_set_text_2: grows the text array with png_realloc_array and copies each keyword, text... | C |
 | `0x7004c6a420` | libpng png_set_tIME: validates the month and day fields, warns on an invalid time, then stores it... | C |
 | `0x7004c6a4a0` | libpng png_set_tRNS: frees the old transparency array, allocates and copies the new one, warning... | C |
@@ -1243,8 +1243,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c6bba0` | returns the user transform pointer stored at +`0x190` | C |
 | `0x7004c6bbb0` | returns the current row number from +`0x284` | C |
 | `0x7004c6bbd0` | returns the current interlace pass number held in the byte at +`0x2d5` | C |
-| `0x7004c6bbf0` | dispatches through the write callback at +`0x168`, or errors "Call to NULL write function" and fall... | C |
-| `0x7004c6bc10` | writes the buffer to the FILE at +`0x178` with fwrite and errors "Write Error" on a short write | C |
+| `0x7004c6bbf0` | dispatches through the write callback at +`0x168`, or errors "`Call to NULL write function`" and fa... | C |
+| `0x7004c6bc10` | writes the buffer to the FILE at +`0x178` with fwrite and errors "`Write Error`" on a short write | C |
 | `0x7004c6bc60` | calls the flush callback stored at +`0x300` when it is non-null | C |
 | `0x7004c6bc70` | flushes the FILE at +`0x178` with fflush | C |
 | `0x7004c6bc80` | installs the write callback, I/O pointer and default flush callback at +`0x168`, +`0x178` and +`0x170` | C |
@@ -1283,9 +1283,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c6d470` | png_image_write_to_stdio: validates the image version, writes to the FILE through the simple API... | C |
 | `0x7004c6d570` | low-level simple-API writer: checks stride and size, sets IHDR, gAMA and cHRM, then writes every row | C |
 | `0x7004c6df80` | png_image_write_to_file: opens the path with fopen, writes through the simple API, closes and rem... | C |
-| `0x7004c6e150` | memory write callback: copies the chunk into the caller's buffer and errors "png_image_write_to_m... | C |
+| `0x7004c6e150` | memory write callback: copies the chunk into the caller's buffer and errors "... | C |
 | `0x7004c6e1b0` | empty function, 8 lines: no calls or stores in the body, the three trap sites are all it holds | I |
-| `0x7004c6e1c0` | loops calling png_write_row over a memory image and errors "png_write_image: internal call error"... | C |
+| `0x7004c6e1c0` | loops calling png_write_row over a memory image and errors "... | C |
 | `0x7004c6e3d0` | clears the image buffer with memset and pushes each row through png_write_row | I |
 | `0x7004c6e770` | applies the enabled write transformations in order: strip channel, packswap, swap, BGR and invert | C |
 | `0x7004c6f000` | stores `x1` byte-swapped as a big-endian 32-bit value at `x0` | C |
@@ -1295,7 +1295,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c6f150` | writes the chunk payload and folds it into the running CRC | C |
 | `0x7004c6f1b0` | ends a chunk by writing the CRC at +`0x2bc` byte-swapped as four bytes | C |
 | `0x7004c6f1f0` | writes a whole PNG chunk from `x1` and `x2` by byte-swapping the length and tail-calling `0x7004c6f200` | C |
-| `0x7004c6f200` | writes length, type, data and CRC for one chunk and errors "length exceeds PNG maximum" | C |
+| `0x7004c6f200` | writes length, type, data and CRC for one chunk and errors "`length exceeds PNG maximum`" | C |
 | `0x7004c6f330` | frees every buffer in the linked list at `x1` and clears the head pointer | C |
 | `0x7004c6f370` | validates bit depth, colour, compression, filter and interlace types and writes the IHDR chunk | C |
 | `0x7004c6f640` | checks the palette size and colour type, then writes the PLTE chunk | C |
@@ -1306,7 +1306,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c70180` | writes the gAMA chunk with the fixed gamma value byte-swapped | C |
 | `0x7004c701c0` | writes the sRGB chunk after warning on a rendering intent of 4 or more | C |
 | `0x7004c70220` | writes an iCCP chunk: validates the keyword and profile, compresses the profile and emits the chunk | C |
-| `0x7004c70510` | deflates text or profile data into chunked compressed output and errors "compressed data too long" | C |
+| `0x7004c70510` | deflates text or profile data into chunked compressed output and errors "`compressed data too long`" | C |
 | `0x7004c70740` | writes a sPLT suggested-palette chunk after validating its keyword | C |
 | `0x7004c70ab0` | writes the sBIT chunk after warning about sample depths above the depth byte at +`0x2d9` | C |
 | `0x7004c70ba0` | writes the cHRM chunk with eight signed fixed-point values through png_save_int_32 | C |
@@ -1534,7 +1534,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c82080` | size helper: multiplies `x1` by `x2`, rounds it with clz bit tricks and stores the result word at +0x0 | I |
 | `0x7004c820e4` | empty stub: 7 generated lines, 12-byte span, 2 trap sites and no operations at all | I |
 | `0x7004c820f0` | `nn::util::GetCountryFromIso31661Alpha2:` validates two A-Z letters in `x1` and writes the table's co... | C |
-| `0x7004c821a0` | `nn::util::GetGzipDecompressedSize:` returns the 32-bit ISIZE word 4 bytes before the end of the bu... | C |
+| `0x7004c821a0` | `nn::util::GetGzipDecompressedSize:` returns the 32-bit `ISIZE` word 4 bytes before the end of the bu... | C |
 | `0x7004c821b0` | `nn::util::DecompressZlib:` sets window bits 0xf and tail-calls the shared decompress core | C |
 | `0x7004c821c0` | `nn::util` decompress core: inflateInit2_, inflate, inflateEnd, returning a one-bit success flag | C |
 | `0x7004c822c0` | `nn::util::DecompressGzip:` sets window bits `0x1f` and tail-calls the shared decompress core | C |
@@ -1967,7 +1967,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c90fd0` | tail-calls `nn::diag::detail` on the sub-object at `x0`+`0xf18` | C |
 | `0x7004c90ff0` | copies the register argument block (`x1` to `x7` and stack slots) and calls `nn::diag::detail` through... | C |
 | `0x7004c91080` | assert/abort reporter: saves the vector registers and calls `f_7004c910f0`, the abort path used by... | C |
-| `0x7004c910f0` | reports the "abort" message through `nn::diag::detail` and ends the process | C |
+| `0x7004c910f0` | reports the "`abort`" message through `nn::diag::detail` and ends the process | C |
 | `0x7004c91130` | copies two 16-byte pairs onto the stack and calls the abort reporter `f_7004c910f0` | C |
 | `0x7004c91154` | switches on the code in `x0` (0, 1, 2) and reports the unexpected default through `f_70052302c0` | I |
 | `0x7004c911d0` | reads `nn::os::GetSystemTick`, converts it to a time span and scales it into a 16-byte result at `x19` | C |
@@ -2089,7 +2089,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c93a40` | write(): 16-byte tail into `f_7004c95990`, which sends socket fds to the socket write and files to... | C |
 | `0x7004c93a50` | scandir(): opens the directory with opendir, walks it with readdir, grows the entry array with re... | C |
 | `0x7004c93c70` | resolves a path argument into an `nn::fs` path (`f_7004c91e60`, `0x311` bytes) and stores the success f... | I |
-| `0x7004c93ce0` | maps a device path to a standard fd: strncmp/strcmp against "stdin", "stdout", "stderr" and "null... | C |
+| `0x7004c93ce0` | maps a device path to a standard fd: strncmp/strcmp against "`stdin`", "`stdout`", "`stderr`" and... | C |
 | `0x7004c93da0` | resolves an open() path: handles the `"/"` root and the standard-device names, queries `nn::fs::GetE`... | C |
 | `0x7004c93f10` | opens a directory with `nn::fs::OpenDirectory` and its helpers and returns the DIR object; failure... | C |
 | `0x7004c94060` | reads one directory entry through `f_7004c92aa0` and returns the entry pointer, or the negative err... | I |
@@ -2130,7 +2130,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c963e0` | `_nnmusl_socket_IsNnmuslFileDescriptor`: returns 1 when the high half of `x0` equals the socket tag 0... | C |
 | `0x7004c963f0` | `_nnmusl_socket_TranslateNnmuslFileDescriptorOrPassThrough`: returns `x0` & `0xffff` for a `0x303`-tagged... | C |
 | `0x7004c96410` | `_nnmusl_socket_TranslateFileDescriptorFromNnmuslToNative`: sets errno `0x58` for a negative fd and s... | C |
-| `0x7004c96470` | `_nnmusl_socket_TranslateFileDescriptorFromNativeToNnmusl`: sets errno 0x9 (EBADF) for a negative o... | C |
+| `0x7004c96470` | `_nnmusl_socket_TranslateFileDescriptorFromNativeToNnmusl`: sets errno 0x9 (`EBADF`) for a negative o... | C |
 | `0x7004c964b0` | `_nnmusl_socket_poll_TranslateFileDescriptorFromNnmuslToNative`: strips a `0x303`-tagged fd to `x0` & 0... | C |
 | `0x7004c964f0` | `_nnmusl_socket_poll_TranslateFileDescriptorFromNativeToNnmusl`: rejects already-tagged fds with er... | C |
 | `0x7004c96530` | `_nnmusl_socket_AddNativeSocketFileDescriptorToNnmuslTable`: rejects a negative or tagged fd with e... | C |
@@ -2210,7 +2210,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c99b60` | copies a module's TLS init image into the current thread's block: memsets the block, then memcpy... | I |
 | `0x7004c99c90` | runs the thread's remaining TLS destructors (`f_7004c98370`) and then frees its TLS memory (f_7004c... | I |
 | `0x7004c99ce4` | finalizes a mutex object: one tail into `f_7005231e70` (`nn::os::FinalizeMutex`) | C |
-| `0x7004c99cf0` | `nn::crypto::GenerateCryptographicallyRandomBytes:` lazy-inits the "csrng" service (mutex at +`0x828`... | C |
+| `0x7004c99cf0` | `nn::crypto::GenerateCryptographicallyRandomBytes:` lazy-inits the "`csrng`" service (mutex at +0x8... | C |
 | `0x7004c99e50` | virtual dispatch thunk: loads the object from [`x0`] and jumps through vtable slot 1 ([vtable+0x8])... | I |
 | `0x7004c99e68` | forwards to `nn::sf::impl` with the object advanced by `0x18` | C |
 | `0x7004c99e70` | `nn::sf` client teardown: checks the impl at `x0`+`0x18`, then cancels through the hipc calls using the... | I |
@@ -2260,7 +2260,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c9b740` | `nn::diag::InitializeLogObserverHolder:` stores `x1` at +0x0, clears the byte at +`0x10` and stores `x2`... | C |
 | `0x7004c9b750` | `nn::diag::RegisterLogObserver:` write-locks the observer lock and walks the +`0x2b8` list calling f_... | C |
 | `0x7004c9b860` | clears the observer holder at +`0x290` (unregister, zero fields) and tail-calls RegisterLogObserver | C |
-| `0x7004c9b8a0` | default log observer: formats a timestamped line with "%s%d:%02d:%02d.%03d [%-5.63s] " via GetSys... | C |
+| `0x7004c9b8a0` | default log observer: formats a timestamped line with "`%s%d:%02d:%02d.%03d [%-5.63s]` " via GetS... | C |
 | `0x7004c9baf0` | `nn::diag::EnableDefaultLogObserver:` tests the flag byte at +`0x2a0` and tail-calls Register or Unre... | C |
 | `0x7004c9bb20` | write-locks the observer lock, clears the +`0x10` byte of every list node, releases and tail-calls... | I |
 | `0x7004c9bb70` | `nn::diag::GetProcessName:` fetches the name via `f_7005232de0` and memcpy's it into the caller's buffer | C |
@@ -2302,7 +2302,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c9c540` | forwards to `f_7005232f30` (`nn::diag::detail`) with the registers unchanged | C |
 | `0x7004c9c550` | forwards to `f_7005232f40` (`nn::diag::detail`) with the registers unchanged | C |
 | `0x7004c9c560` | calls `f_7004d7018c` with `x0`=0 and `x2`=4, then spins forever in the goto L_7004c9c580 loop | I |
-| `0x7004c9c590` | clears the 16-bit field at TPIDRRO+`0x100` and tail-calls `f_7004d7021c` when TPIDRRO+`0x102` is non-zero | I |
+| `0x7004c9c590` | clears the 16-bit field at `TPIDRRO`+`0x100` and tail-calls `f_7004d7021c` when `TPIDRRO`+`0x102` is non-zero | I |
 | `0x7004c9c5b0` | abort-observer entry: runs `f_7005232e10` and `f_7005232e80` when the byte at global +`0xe80` is set, t... | I |
 | `0x7004c9c630` | walks the SDK abort-observer chain under a read lock, calling each node through its vtable until... | I |
 | `0x7004c9c690` | when bit 0 of `x1` is set, calls `f_7005232f50` with `x2` = `x0`-1 and a zeroed 16-byte block | I |
@@ -2323,7 +2323,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c9cc50` | large routine over an `nn::ro` module handle: `nn::ro::detail` (`f_7005232fd0`) first, then `f_7005232f6`... | C |
 | `0x7004c9cea0` | resolves a range with `f_7005232f90` and memcpy's its contents into `x0`, returning 0 on a miss | I |
 | `0x7004c9cf10` | builds a symbol name: memcpy's the module name read from `x24`+`0x20` after `f_7005232f60`, `f_7005232f7`... | I |
-| `0x7004c9d090` | walks the ro data range bounded by nndetailRoGetRoDataStart and nndetailRoGetRoDataEnd through f_... | C |
+| `0x7004c9d090` | walks the ro data range bounded by `nndetailRoGetRoDataStart` and `nndetailRoGetRoDataEnd` throug... | C |
 | `0x7004c9d120` | resolves the module from the object at +`0x48` with `f_7005232ff0` and `f_7005232fc0` and returns its p... | I |
 | `0x7004c9d170` | iterates the module list opened by `f_7005232fb0`, taking pointers from `f_7005232fc0` | I |
 | `0x7004c9d238` | returns `x0 + 0x48`, an interior pointer into the object | I |
@@ -2457,17 +2457,17 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004ca3564` | ReadFile core: reads at the given offset and size, timing with `nn::os::GetSystemTick` and logging... | C |
 | `0x7004ca3b38` | returns the 32-bit state word at +`0x28` | I |
 | `0x7004ca3b40` | ReadFile trace helper: two `fs::detail` gates, then logs offset/size/read_size with an empty fetche... | C |
-| `0x7004ca3bfc` | second ReadFile trace helper copy, frame at `sp`+`0x30`, 31 elided ops ending with `LD32[x8]` | C |
-| `0x7004ca3cc4` | third copy of the ReadFile trace helper, frame at `sp`+`0x40`, 33 elided ops | C |
-| `0x7004ca3d94` | fourth ReadFile trace helper copy, frame at `sp`+`0x50`, 35 elided ops | C |
-| `0x7004ca3e6c` | fifth ReadFile trace helper copy, frame at `sp`+`0x60`, 37 elided ops | C |
-| `0x7004ca3f4c` | sixth ReadFile trace helper copy, frame at `sp`+`0x70`, 39 elided ops | C |
-| `0x7004ca4034` | seventh ReadFile trace helper copy, frame at `sp`+`0x80`, 41 elided ops | C |
-| `0x7004ca4124` | eighth copy of the ReadFile trace helper, frame `sp`+`0x90`/`0xa0`, 42 elided ops | C |
-| `0x7004ca4210` | ninth and largest ReadFile trace helper copy: frame `0xa0`..`0xc0`, `x23`/`x22`/`x21` saved, 46 elided ops | C |
+| `0x7004ca3bfc` | second `ReadFile` trace helper copy, frame at `sp`+`0x30`, 31 elided ops ending with `LD32[x8]` | C |
+| `0x7004ca3cc4` | third copy of the `ReadFile` trace helper, frame at `sp`+`0x40`, 33 elided ops | C |
+| `0x7004ca3d94` | fourth `ReadFile` trace helper copy, frame at `sp`+`0x50`, 35 elided ops | C |
+| `0x7004ca3e6c` | fifth `ReadFile` trace helper copy, frame at `sp`+`0x60`, 37 elided ops | C |
+| `0x7004ca3f4c` | sixth `ReadFile` trace helper copy, frame at `sp`+`0x70`, 39 elided ops | C |
+| `0x7004ca4034` | seventh `ReadFile` trace helper copy, frame at `sp`+`0x80`, 41 elided ops | C |
+| `0x7004ca4124` | eighth copy of the `ReadFile` trace helper, frame `sp`+`0x90`/`0xa0`, 42 elided ops | C |
+| `0x7004ca4210` | ninth and largest `ReadFile` trace helper copy: frame `0xa0`..`0xc0`, `x23`/`x22`/`x21` saved, 46 elided ops | C |
 | `0x7004ca430c` | argument check for the read path: `0x2f5e02` on null `x1`/`x3`, an `0x177a02` code when `x2` is negative, x... | I |
-| `0x7004ca4374` | asynchronous ReadFile path: tests the state word at +`0x24` then 124 ops of read, timing and offset... | C |
-| `0x7004ca45ec` | logs the async ReadFile offset, size and read_size; `x19` = [`x0`+0x8], timed by GetSystemTick | C |
+| `0x7004ca4374` | asynchronous `ReadFile` path: tests the state word at +`0x24` then 124 ops of read, timing and offs... | C |
+| `0x7004ca45ec` | logs the async `ReadFile` offset, size and read_size; `x19` = [`x0`+0x8], timed by GetSystemTick | C |
 | `0x7004ca46b4` | returns the state word at +`0x24` when set, else 72 ops that build it around [`x19`+`0x30`] | I |
 | `0x7004ca4824` | validates an open-mode word (low 9 bits == 2, bits 9.. inside a `0x10`-wide window) and stores it a... | I |
 | `0x7004ca4858` | returns the word at +`0x24`, or derives it from [`x19`+`0x10`] and caches it at +`0x20` | I |
@@ -2510,16 +2510,16 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004ca6440` | returns `0x35f202` for a null `x2`, else a locked strncmp lookup at `x0`+`0x10` | C |
 | `0x7004ca64f0` | validates a mount name character by character, then calls `nn::util::VerifyUtf8String` with length 0xe | C |
 | `0x7004ca6700` | returns 1 when the first byte at `x0` equals `0x40`, else 0 | I |
-| `0x7004ca6710` | host-path test: compares the text with "@Host" and converts the path through `f_7004ca67e0` | C |
+| `0x7004ca6710` | host-path test: compares the text with "`@Host`" and converts the path through `f_7004ca67e0` | C |
 | `0x7004ca67e0` | path normaliser: tests `nn::fs::IsWindowsDrive` and `nn::fs::IsUncPath`, then rewrites the path with... | C |
-| `0x7004ca6a10` | the same "@Host" branch as `0x7004ca6710`, with a diagnostic log on the failing path | C |
+| `0x7004ca6a10` | the same "`@Host`" branch as `0x7004ca6710`, with a diagnostic log on the failing path | C |
 | `0x7004ca6ac0` | checks a name's first byte against `0x40` through `f_70052338e0`, returning `0x2f6202` on failure | I |
 | `0x7004ca6b20` | maps the bit-0 result of `f_70052338e0` to `0x2f6202` or `0x2f5e02` | I |
 | `0x7004ca6b60` | resolves a path, lifts the read lock with `nn::os::ReleaseReadLock`, then calls `f_7005233970` | C |
 | `0x7004ca6bf0` | resolves a path then loops while the returned status equals `0x202`, returning 0 | I |
-| `0x7004ca6c40` | `nn::fs::Unmount:` validates the mount, logs "Unmount" with the mount name and times the call | C |
-| `0x7004ca6d90` | `nn::fs::IsMounted:` logs "IsMounted" with the name and a "true"/"false" answer | C |
-| `0x7004ca6ee0` | `nn::fs::IsPathMounted:` an "@Host" prefix goes through `f_7004ca67e0`, answer reduced to 0 or 1 | C |
+| `0x7004ca6c40` | `nn::fs::Unmount:` validates the mount, logs "`Unmount`" with the mount name and times the call | C |
+| `0x7004ca6d90` | `nn::fs::IsMounted:` logs "`IsMounted`" with the name and a "`true`"/"`false`" answer | C |
+| `0x7004ca6ee0` | `nn::fs::IsPathMounted:` an "`@Host`" prefix goes through `f_7004ca67e0`, answer reduced to 0 or 1 | C |
 | `0x7004ca6f70` | `nn::fs::ConvertToFsCommonPath:` converts the caller's path and builds the result object | C |
 | `0x7004ca7180` | `nn::fs::fsa` `0x148`-byte allocation wrapper: `f_70052332e0` then `f_70052338a0`/`f_70052339f0` | C |
 | `0x7004ca7260` | second `nn::fs::fsa` `0x148`-byte allocation wrapper, `x22` saved, initialising the stack result to 0 | C |
@@ -2585,8 +2585,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004ca9fb0` | forwards to `f_7004ca9fc0` with the name string pointer at `x1`+`0xd3b` | C |
 | `0x7004ca9fc0` | CommitImpl: performs the commit with the mount name in `x1` and logs the operation | C |
 | `0x7004caa140` | forwards to `f_7004ca9fc0` with the name string pointer at `x1`+`0x9c8` | C |
-| `0x7004caa150` | the large Commit implementation: 2048 generated lines, 736 elided ops, with "(nullptr)" and "Comm... | C |
-| `0x7004cabf60` | Commit with options: logs the mount name and the commit_option word; called from the big Commit | C |
+| `0x7004caa150` | the large `Commit` implementation: 2048 generated lines, 736 elided ops, with "`(nullptr)`" and "... | C |
+| `0x7004cabf60` | Commit with options: logs the mount name and the commit_option word; called from the big `Commit` | C |
 | `0x7004cac290` | helper for the big Commit: six virtual dispatches over the object at [`x0`], `0x2f5e02` on the null path | C |
 | `0x7004cac450` | opens the path with `f_7005233900` and hands the handle to `f_7005233820` | C |
 | `0x7004cac4b0` | `nn::fs::GetFileTimeStampRawForDebug:` resolves the path and returns the raw timestamp block | C |
@@ -2805,14 +2805,14 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004cb7b80` | `nn::fs::MountApplicationPackage:` converts the path with ConvertToFspPath, memsets the `0x301`-byte... | C |
 | `0x7004cb7d50` | `nn::fs::SetApplicationStorageSpeed:` forwards the speed in `x0` to the fs detail object and returns... | C |
 | `0x7004cb7e70` | `nn::fs::MountBcatSaveData:` builds a SaveDataAttribute and calls `nn::fs::fsa`'s `f_70052339e0` plus t... | C |
-| `0x7004cb8000` | `nn::fs::GetBisMountName:` maps the partition id through the @CalibFile/@Safe/@User/@System/@System... | C |
+| `0x7004cb8000` | `nn::fs::GetBisMountName:` maps the partition id through the `@CalibFile`/`@Safe`/`@User`/`@System`... | C |
 | `0x7004cb8080` | `nn::fs::MountBis` overload: tail-calls the shared MountBis body `f_7004cb8090` | C |
 | `0x7004cb8090` | MountBis body: memsets the mount-name buffer, then calls `nn::fs::fsa`'s `f_7005233a00` and the detai... | C |
 | `0x7004cb8240` | second `nn::fs::MountBis` overload: maps the id through the same five @-strings and tail-calls f_70... | C |
 | `0x7004cb82c0` | `nn::fs::detail` share behind MountBis: takes the detail object from `f_7005233b10` and converts the... | C |
 | `0x7004cb83f0` | `nn::fs::OpenBisPartition:` opens the partition via `f_7005233f60` and reports failure through `nn::fs`... | C |
 | `0x7004cb8470` | `nn::fs::InvalidateBisCache:` calls the fs detail object's virtual at +`0x60` and returns its status | C |
-| `0x7004cb8500` | formats the Bis partition name into `x3` with `nn::util::SNPrintf` from the @CalibFile/@Safe/@User/@S... | C |
+| `0x7004cb8500` | formats the Bis partition name into `x3` with `nn::util::SNPrintf` from the `@CalibFile`/`@Safe`/... | C |
 | `0x7004cb858c` | empty function, 5 lines: nothing but the return; it is `f_7004cb8500`'s tail target for the default... | I |
 | `0x7004cb8590` | tail-calls the `nn::fs::detail` deallocator `f_70052331f0` with size `0x10` | C |
 | `0x7004cb8598` | `nn::fs::IStorage` vtable slot 0: installs the vptr from `x8`+`0xf00` and runs the destructor's storage... | C |
@@ -2834,8 +2834,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004cb8a00` | `nn::fs::OpenBisWiper:` opens the BIS wiper file through the `nn::fs` detail helpers and reports fail... | C |
 | `0x7004cb8b10` | writes the vtable at +`0xc70` into `x0`+0x0, then dispatches the inner object's virtual method at vta... | I |
 | `0x7004cb8b34` | installs the vtable at +`0xc70`, destroys the inner object at +0x8, then frees `0x10` bytes through t... | I |
-| `0x7004cb8b78` | calls the virtual method at vtable+`0x20` and reports the result under the label "Startup" through... | C |
-| `0x7004cb8bfc` | calls the virtual method at vtable+`0x28` and reports the result under the label "Process" through... | C |
+| `0x7004cb8b78` | calls the virtual method at vtable+`0x20` and reports the result under the label "`Startup`" throug... | C |
+| `0x7004cb8bfc` | calls the virtual method at vtable+`0x28` and reports the result under the label "`Process`" throug... | C |
 | `0x7004cb8c80` | `nn::fs::MountBaseFileSystem:` mounts the base file system through the `nn::fs` detail proxy and repo... | C |
 | `0x7004cb8e30` | `nn::fs::FormatBaseFileSystem:` calls the proxy method at vtable+`0x1e0` to format the base file syst... | C |
 | `0x7004cb8ed0` | `nn::fs::MountCode:` converts the path with `nn::fs::ConvertToFspPath` and mounts the code file syste... | C |
@@ -2851,7 +2851,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004cb9910` | `nn::fs::GetContentStorageInfo:` queries the fs proxy through `f_7005233b10` and copies the storage i... | C |
 | `0x7004cb9ab8` | formats the content-storage mount name for the id at `x0`+0x8 into the caller's buffer with `nn::uti`... | I |
 | `0x7004cb9b00` | frees a `0x10`-byte object by tail-calling the `nn::fs` detail deallocator with `x1` = `0x10` (reached fr... | I |
-| `0x7004cb9b10` | `nn::fs::GetCustomStorageDirectoryName:` returns the "CustomStorage0" name for indices 0 and 1, oth... | C |
+| `0x7004cb9b10` | `nn::fs::GetCustomStorageDirectoryName:` returns the "`CustomStorage0`" name for indices 0 and 1, o... | C |
 | `0x7004cb9b30` | `nn::fs::MountCustomStorage:` mounts a custom storage directory, allocating the fs object with nn::... | C |
 | `0x7004cb9c90` | opens the data storage for the handle at `x29`+`0x18` via `f_7004cb9d40` and wraps it in an `nn::fs::Rom`... | I |
 | `0x7004cb9d40` | opens a data storage by data id, reporting failures through `nn::fs::detail` and `nn::diag`; the body... | C |
@@ -2873,7 +2873,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004cba9e0` | `nn::fs::QueryMountDevelopmentStorageCacheSize:` measures the cache size needed to mount the dev st... | C |
 | `0x7004cbabd0` | `nn::fs::MountDevelopmentStorage:` mounts the dev storage image, opening it with `f_7004cbb030` and t... | C |
 | `0x7004cbae30` | shared dev-storage mount tail: reads the handle at `x0`+0x0, allocates with `nn::mem::StandardAlloca`... | I |
-| `0x7004cbb030` | opens the RomFS image (the `"/rom0.fsimg"` worker): formats the path with `nn::util::SNPrintf`, opens... | C |
+| `0x7004cbb030` | opens the RomFS image (the "`/rom0.fsimg`" worker): formats the path with `nn::util::SNPrintf`, ope... | C |
 | `0x7004cbb2a8` | mounts the RomFS for a FileStorage: takes the mutex at +`0x98`, constructs the `nn::fs::RomFsFileSys`... | I |
 | `0x7004cbb484` | destroying destructor (vtable slot 0): releases the `std::__1::__shared_weak_count` at +0x0 and ope... | I |
 | `0x7004cbb4a8` | vtable slot 1 destructor helper: destroys the optional object at +`0x18` through its own vtable+0x8... | I |
@@ -2908,11 +2908,11 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004cbd020` | `std::__1::pair` node allocator: allocates a `0x30`-byte node (align `0x10`) from the allocator at +0x1... | C |
 | `0x7004cbd140` | red-black tree insert fixup: sets the red flag at +`0x18` and rewires parent/child pointers after r... | I |
 | `0x7004cbd2f0` | `std::__1::pair:` compares the key with memcmp, allocates a `0x58`-byte node and inserts it into the... | C |
-| `0x7004cbd4dc` | reports the `"basic_string"` failure: writes at +`0x486` with `f_7004c00230` and tail-calls the tree de... | C |
+| `0x7004cbd4dc` | reports the "`basic_string`" failure: writes at +`0x486` with `f_7004c00230` and tail-calls the tree... | C |
 | `0x7004cbd4f0` | recursively destroys a tree: frees the left and right children then dispatches the node's virtual... | I |
 | `0x7004cbd544` | recursive tree teardown that checks the flag byte at +`0x20` of each node before releasing it throu... | I |
 | `0x7004cbd5c0` | builds a `std::__1::basic_string` key from the path (strlen plus a `0x10`-byte header allocation) and... | I |
-| `0x7004cbd7e4` | second `"basic_string"` report site: writes at +`0x486` with `f_7004c00280` and tail-calls `f_7004cbd7f8` | C |
+| `0x7004cbd7e4` | second "`basic_string`" report site: writes at +`0x486` with `f_7004c00280` and tail-calls `f_7004cbd7f8` | C |
 | `0x7004cbd7f8` | `std::__1::basic_string` assignment: reads the size from the header at +0x0 and memmove's the chara... | C |
 | `0x7004cbd950` | `std::__1::__tree_iterator` lookup: walks the tree from `x19`+0x8 comparing key bytes with memcmp unt... | C |
 | `0x7004cbda60` | inserts a file entry: copies the name with strlen/memmove, builds the `std::__1::pair` and links it... | I |
@@ -2958,19 +2958,19 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004cc0ab0` | stores the error-info object: installs the vtable at +`0xf28` and moves `LD64[x1+0x0]` into `x8`+0x8, d... | I |
 | `0x7004cc0ae0` | error-info wrapper like `f_7004cc0ab0` but dispatching the inner virtual method at vtable+0x8 of th... | I |
 | `0x7004cc0b08` | calls `f_70052341e0` and then frees the `0x10`-byte object through the `nn::fs` detail deallocator | I |
-| `0x7004cc0b30` | implements "DoBindEvent": opens the event via vtable+`0x20`, attaches it with `nn::os::AttachReadabl`... | C |
+| `0x7004cc0b30` | implements "`DoBindEvent`": opens the event via vtable+`0x20`, attaches it with `nn::os::AttachReada`... | C |
 | `0x7004cc0bf4` | setter: stores `x1` into the pointer field at `x0`+0x0 (single store, 8-byte body) | I |
 | `0x7004cc0bfc` | argument validator: null checks on `x2`/`x4`/`x5` and the sign of `x3`, returning `0x5e02`.../`0x2f0000` or 0... | I |
 | `0x7004cc0c6c` | thunk dispatching the virtual method at +`0x10` of the object at `x0`+0x0 with `x2` | I |
 | `0x7004cc0c7c` | thunk: if the object at `x0`+0x0 exists, dispatches its virtual method at vtable+0x8 | I |
 | `0x7004cc0ca0` | calls the virtual method at the vtable of the object from `x0`+0x0 and returns the service pointer... | I |
 | `0x7004cc0d00` | thread-safe lazy getter for the "fsp-srv" client: `__cxa_guard_acquire` around `f_7004cc0da0`, return... | C |
-| `0x7004cc0da0` | creates the "fsp-srv" file-system proxy: sets up the `nn::sf::hipc` session, allocates the object a... | C |
+| `0x7004cc0da0` | creates the "`fsp-srv`" file-system proxy: sets up the `nn::sf::hipc` session, allocates the object... | C |
 | `0x7004cc1160` | thread-safe lazy getter for the "fsp-ldr" client, guarded by `__cxa_guard_acquire` around `f_7004cc1`... | C |
-| `0x7004cc1200` | creates the "fsp-ldr" loader proxy: initialises the `nn::sf::hipc` session and the `nn::os::SdkMutex`... | C |
+| `0x7004cc1200` | creates the "`fsp-ldr`" loader proxy: initialises the `nn::sf::hipc` session and the `nn::os::SdkMut`... | C |
 | `0x7004cc1638` | thunk dispatching the object at `x0`+0x0's virtual method at vtable+0x8 (the loader teardown helper) | I |
 | `0x7004cc1650` | thread-safe lazy getter for the "fsp-pr" client, guarded by `__cxa_guard_acquire` around `f_7004cc16`... | C |
-| `0x7004cc16f0` | creates the "fsp-pr" proxy: sets up the `nn::sf::hipc` session and the mutex at +`0x3ac` | C |
+| `0x7004cc16f0` | creates the "`fsp-pr`" proxy: sets up the `nn::sf::hipc` session and the mutex at +`0x3ac` | C |
 | `0x7004cc1b30` | thunk dispatching the object at `x0`+0x0's virtual method at vtable+0x8 (the pr teardown helper) | I |
 | `0x7004cc1b50` | predicate: returns 1 when the initialisation mode stored at +`0x3b0` equals 1, else 0 | I |
 | `0x7004cc1b70` | initialises the fs client once: takes the mutex at +`0x3a0`, runs `f_7004cd5b50` and reports failures... | I |
@@ -3487,7 +3487,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004cd3374` | `nn::fs` IPC wrapper (130 lines) with `x4` and out-parameter writes through `f_7004c9a0f0` | I |
 | `0x7004cd3550` | `nn::fs` IPC wrapper (96 lines) with `x4` as argument, 62 ops elided | I |
 | `0x7004cd36a8` | `nn::fs` IPC wrapper (94 lines) taking `x3`, two callers in the same caller block | I |
-| `0x7004cd37fc` | 141-line IPC wrapper whose body quotes the `std::__1` type-name "ModifierImplINS4_21DefaultProxyFil... | C |
+| `0x7004cd37fc` | 141-line IPC wrapper whose body quotes the `std::__1` type-name "... | C |
 | `0x7004cd3a00` | `nn::fs` IPC wrapper (90 lines) taking `x3`, three callers including `0x7004dcee54` | I |
 | `0x7004cd3b44` | `nn::fs` IPC wrapper (93 lines) taking `x3`, 60 ops elided | I |
 | `0x7004cd3c90` | `nn::fs` IPC wrapper (133 lines) with `x5` and the out-parameter helper `f_7004c9a0f0` | I |
@@ -3497,7 +3497,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004cd42f8` | `nn::fs` IPC wrapper (88 lines) taking `x2`, six callers including `0x7004dd3784` | I |
 | `0x7004cd4434` | `nn::fs` IPC wrapper (92 lines) taking `x3`, four callers including the thunk at `0x7004cd6290` | I |
 | `0x7004cd457c` | `nn::fs` IPC wrapper (103 lines) taking `x2`, with the double vtable fetch, 71 ops elided | I |
-| `0x7004cd46f0` | 131-line IPC wrapper quoting the `std::__1` type-name "21DefaultProxyFilterTagEEEvEE", three callers | C |
+| `0x7004cd46f0` | 131-line IPC wrapper quoting the `std::__1` type-name "`21DefaultProxyFilterTagEEEvEE`", three callers | C |
 | `0x7004cd48d0` | `nn::fs` IPC wrapper (89 lines) taking `x3`, three callers including `0x7004dcf1b8` | I |
 | `0x7004cd4a10` | `nn::fs` IPC wrapper (103 lines) taking `x2`, 71 ops elided, two callers | I |
 | `0x7004cd4b84` | `nn::fs` IPC wrapper (94 lines) taking `x3`, eight callers including `0x7004fb6c88` | I |
@@ -3510,7 +3510,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004cd50b0` | thunk: tails into `f_7004ccc820` with command 1 and `x1` passed through | I |
 | `0x7004cd50c0` | 8-byte adjustor: `x0 + 0x8`, no call | I |
 | `0x7004cd50c8` | 8-byte adjustor: `x0 - 0x18`, no call | I |
-| `0x7004cd50d0` | 131-line IPC wrapper quoting "21DefaultProxyFilterTagEEEvEE", two callers including `0x7004dcc7f0` | C |
+| `0x7004cd50d0` | 131-line IPC wrapper quoting "`21DefaultProxyFilterTagEEEvEE`", two callers including `0x7004dcc7f0` | C |
 | `0x7004cd52b0` | `nn::fs` IPC wrapper (91 lines) taking `x4`, 57 ops elided | I |
 | `0x7004cd53f8` | path getter (60 lines): inline flag byte at +`0x3a4` selects the buffer at +`0x6c` of the object at x... | I |
 | `0x7004cd54bc` | tail-calls `nn::sf::impl` (`f_7005232ba0`) on the sub-object at `x0`+`0x28` | C |

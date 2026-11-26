@@ -41,7 +41,7 @@ The port also wraps game functions/globals at known per-version addresses (`rtts
 |---|---|
 | Pipeline | the game records NVN command buffers and calls `nvnQueueSubmitCommands`; the front end builds an op stream; an async replay thread (`MLB_REPLAY_ASYNC`, default on) walks it (`vk_exec.c`, draws in `vk_exec_draw.c`); a recorder thread (`vk_rec.c`) makes the Vulkan calls |
 | Frame cost | a sum, not an overlap: after the submit the game polls an event word (`f_70005a1a90`) until the GPU signals, then runs its own code; a heavy frame is game code 5 to 7 ms + replay 7 to 10 ms + GPU tail about 2 ms (see Frame rate and GPU waits) |
-| Textures | live in guest memory (Tegra block-linear); `vk_texture.c` keeps a VkImage cache keyed by the full descriptor plus a per-address list; several images at one address is aliasing (on console an image is its memory) and causes most "image from another menu" bugs: `alias_copy`, `alias_overwritten`, `slot_resolve`; GPU-compressed textures (BC7 via an R32G32B32A32_UINT render) are caught by `cpu_rewrite_refresh` |
+| Textures | live in guest memory (Tegra block-linear); `vk_texture.c` keeps a VkImage cache keyed by the full descriptor plus a per-address list; several images at one address is aliasing (on console an image is its memory) and causes most "image from another menu" bugs: `alias_copy`, `alias_overwritten`, `slot_resolve`; GPU-compressed textures (BC7 via an `R32G32B32A32_UINT` render) are caught by `cpu_rewrite_refresh` |
 | Shaders | precompiled Maxwell binaries in the RomFS (456 `.FXBNVN` banks, about 4,505 unique graphics stages) go through the Ryujinx translator (`tools/xlate`) to SPIR-V; caches in `work/build/` |
 | Scene image | one HDR image 1440x810 (B10G11R11) stretched to 1080p in the game's last pass; `resolution.c` changes the table the game reads; DLAA and FSR work on that image |
 | PS5 images | a compute dispatch binds them at the Switch-size mip (`get_view`, `hd_shift`); a new PS5 category needs its compute consumers checked first |
@@ -61,7 +61,7 @@ The game does not count frames. Its timer (1.0.20 `main+0x58a9f0`) sleeps to a v
 
 ## Saves, input, audio, misc [C]
 
-Saves are the same files on every host (`CARR<n>/`, `PLYA<n>/`, `SETT<n>/`); `mlb.exe --import-save` copies from Ryujinx. RomFS is the extracted directory (`romfs.complete` marker required; 1.0.20: 37.9 GB, 86,235 files). Input is one merged full-key pad as Player 1; a second player is unsupported by design (issues 21, 26). Face buttons map by label in menus and by position in play, switched by the game's own `uiEngine: Entering screen: [...]` log lines. Audio: Sony Scream mixes in software to 5.1 PCM for `audout`; WASAPI output; a live audio device is needed (or `TOTK_AUDIO=paced`). Online play and Diamond Dynasty are out of scope; offline packages server is optional.
+Saves are the same files on every host (`CARR<n>/`, `PLYA<n>/`, `SETT<n>/`); `mlb.exe --import-save` copies from Ryujinx. RomFS is the extracted directory (`romfs.complete` marker required; 1.0.20: 37.9 GB, 86,235 files). Input is one merged full-key pad as Player 1; a second player is unsupported by design (issues 21, 26). Face buttons map by label in menus and by position in play, switched by the game's own `uiEngine: Entering screen: [...]` log lines. Audio: Sony Scream mixes in software to 5.1 PCM for `audout`; `WASAPI` output; a live audio device is needed (or `TOTK_AUDIO=paced`). Online play and Diamond Dynasty are out of scope; offline packages server is optional.
 
 ## Build and run
 

@@ -1926,7 +1926,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70018947f4` | builds string list from +`0x128`->+`0xb4` with strlen | C |
 | `0x7001894de8` | switch on state 1..10: stores +`0xac`, calls `f_7001894630` | I |
 | `0x7001894f04` | bit-array setter: clears three words, sets bit at +`0x37` | I |
-| `0x70018956b4` | builds 'CROSS\Movies\%s.%s' path from args, atoi first | C |
+| `0x70018956b4` | builds '`CROSS`\Movies\%s.%s' path from args, atoi first | C |
 | `0x7001895770` | checks `f_700088e520` on first arg then loads resource | I |
 | `0x7001895818` | atoi of arg, returns `0x2bc` when it is zero | C |
 | `0x7001895870` | sprintf then allocates strlen+`0x10` and memcpy's the text | C |
@@ -1962,9 +1962,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001899bd4` | releases +`0x48` object, clears record, tails `f_70005e6830` | I |
 | `0x7001899c3c` | on flag +0xe starts sound `0x11e` then `0x16` | I |
 | `0x7001899d20` | resets play state +0x8/+0xc and sets +`0x1c`=1 | I |
-| `0x7001899de8` | on channel mode 5 sets gain 1.0 and calls SCREAM audio | C |
+| `0x7001899de8` | on channel mode 5 sets gain 1.0 and calls `SCREAM` audio | C |
 | `0x7001899e90` | reads +`0x398`->+`0x17a0` and byte `x1`+3 into out+0x4 | I |
-| `0x7001899f20` | switches on channel mode 5/7, plays or stops SCREAM audio | C |
+| `0x7001899f20` | switches on channel mode 5/7, plays or stops `SCREAM` audio | C |
 | `0x700189a150` | indexes table at +`0x426` by (id-1) capped `0x2a`, 'LI Tier' | C |
 | `0x700189a1f0` | guards on byte +0xe of the +`0x48` object, tail-calls `f_70003d20a4` | I |
 | `0x700189a318` | constructor: writes `0x101` to +0x8 and +`0x28`, float compare at +`0x40` | I |
@@ -3539,7 +3539,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70019c644c` | creates two `0x100`-square `0x20`-format textures then `f_70019c64a8` | I |
 | `0x70019c64a8` | registers resource ids `0x267` and `0x264` with type 3 | I |
 | `0x70019c65cc` | loads the JT_SIZZLESTAGE movie via `f_70019c5818` | C |
-| `0x70019c6618` | loads the STADIUMS/COMMON/MOVIES path via `f_70019c5b30`, builds textures | C |
+| `0x70019c6618` | loads the `STADIUMS`/`COMMON`/`MOVIES` path via `f_70019c5b30`, builds textures | C |
 | `0x70019c68f0` | lazily allocates the `0x80`-byte object at +`0xec8` and builds textures | I |
 | `0x70019c6a34` | stores `x0` into the +`0x2f8` object and rebuilds its textures | I |
 | `0x70019c6b78` | fills the four ints at +0x4 to +`0x10` with 0,1,2,3 | I |

@@ -17,7 +17,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000600980` | calls `f_7000600540` then advances the iterator at frame-0x8 | I |
 | `0x7000600ac0` | zeroes the serializer scratch behind the +`0x530` pointer for slot 211 of the class vtable | I |
 | `0x7000600d10` | looks up a registered class name in the map at +`0x660` | I |
-| `0x7000600dc0` | guarded lazy init returning the `std::string` `"FluxHandle<>"` at class data +`0xc0` | C |
+| `0x7000600dc0` | guarded lazy init returning the `std::string` "`FluxHandle<>`" at class data +`0xc0` | C |
 | `0x7000600e50` | returns `x0 + 0x48` unchanged (const accessor for the member at +`0x48`) | I |
 | `0x7000600e5c` | returns `x0 + 0xa8`; 107 callers use this as the pointer getter for the member at +`0xa8` | I |
 | `0x7000600e64` | loads +0x8 from the object then tail `f_7000600e70` | I |
@@ -42,7 +42,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000601dc4` | resolves a broker entry then tail-calls `f_70006031ac` | I |
 | `0x7000601de8` | resolves a broker entry then tail-calls `f_7000603958` | I |
 | `0x7000601e20` | walks members at +`0x40` then tail-dispatches through [`x0`+`0x540`] | I |
-| `0x7000601f40` | serialises the "Null Handle" text at +`0x545` for the handle field reached through +`0x6b8` (slot 212) | C |
+| `0x7000601f40` | serialises the "`Null Handle`" text at +`0x545` for the handle field reached through +`0x6b8` (slot 212) | C |
 | `0x7000601fb0` | allocates a node with operator new, resolves class, tail-calls `f_7000602eac` | I |
 | `0x7000602130` | hot entry point (562 callers): runs `f_700060303c`, then tail-calls the handle-table dispatcher f_7... | I |
 | `0x7000602154` | allocates and constructs object via operator new plus `f_7000604d80` | I |
@@ -61,7 +61,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000602f90` | checks flag bit 10 then forwards to `f_7000602c10` | I |
 | `0x700060303c` | allocates and builds a registry node via `f_70006029c0`, tail-calls `f_7000603958` | I |
 | `0x70006031ac` | drives the FHEM handle-manager report: walks the handle block and writes the dump through fwrite | C |
-| `0x7000603400` | prints the handle-manager statistics: "FHEM:Total ACTIVE: %d", "FHEM:Available : %d", "FHEM:Reque... | C |
+| `0x7000603400` | prints the handle-manager statistics: "`FHEM:Total ACTIVE: %d`", "FHEM:Available : %d", "FHEM:Req... | C |
 | `0x7000603958` | null-checks both arguments then tail-dispatches a virtual method | I |
 | `0x7000603a90` | grows a vector: counts elements, operator new, copies, frees old | I |
 | `0x7000603bcc` | vector length-error wrapper for the +`0x4c0` container, then tail-calls `f_7000603be0` | C |
@@ -94,39 +94,39 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000606a30` | writes a JSON array using snprintf-formatted keys and `f_70005dd430` | C |
 | `0x7000606d10` | second JSON writer path calling `f_7000606a30` for the container | I |
 | `0x7000606e60` | matches a key against object +0x8 and checks flags at +0x4 | I |
-| `0x7000606ecc` | late init of the "FluxPool" at +`0x120`: builds it through `f_700055afd0`/`f_700055b900` while the poin... | C |
+| `0x7000606ecc` | late init of the "`FluxPool`" at +`0x120`: builds it through `f_700055afd0`/`f_700055b900` while the po... | C |
 | `0x7000606f80` | constructs a descriptor: stores `x1` at +0x0 and masked flags at +0x8 | I |
-| `0x7000607000` | guarded lazy init returning the `std::string` `"Method_Describe"` at class data +`0x140` | C |
-| `0x7000607090` | guarded lazy init returning the `std::string` `"Method_OnDestroyNode"` at class data +`0x180` | C |
-| `0x7000607120` | guarded lazy init returning the `std::string` `"Method_FluxNodeGroup"` at class data +`0x190` | C |
-| `0x70006071b0` | guarded lazy init returning the `std::string` `"Method_Update"` at class data +`0x1a0` | C |
-| `0x7000607240` | guarded lazy init returning the `std::string` `"Method_SetupShaders"` at class data +`0x1b0` | C |
-| `0x70006072d0` | guarded lazy init returning the `std::string` `"Method_Render"` at class data +`0x1c0` | C |
-| `0x7000607360` | guarded lazy init returning the `std::string` `"Method_RenderDeferred"` at class data +`0x1d0` | C |
-| `0x70006073f0` | guarded lazy init returning the `std::string` `"Method_PreRender"` at class data +`0x1e0` | C |
-| `0x7000607480` | guarded lazy init returning the `std::string` `"Method_RenderTool"` at class data +`0x1f0` | C |
-| `0x7000607510` | guarded lazy init returning the `std::string` `"Method_PostLoadNotify"` at class data +`0x210` | C |
-| `0x70006075a0` | guarded lazy init returning the `std::string` `"Method_NLjson"` at class data +`0x220` | C |
-| `0x7000607630` | guarded lazy init returning the `std::string` `"Method_Residency"` at class data +`0x240` | C |
-| `0x70006076c0` | guarded lazy init returning the `std::string` `"Method_Broadcaster"` at class data +`0x250` | C |
+| `0x7000607000` | guarded lazy init returning the `std::string` "`Method_Describe`" at class data +`0x140` | C |
+| `0x7000607090` | guarded lazy init returning the `std::string` "`Method_OnDestroyNode`" at class data +`0x180` | C |
+| `0x7000607120` | guarded lazy init returning the `std::string` "`Method_FluxNodeGroup`" at class data +`0x190` | C |
+| `0x70006071b0` | guarded lazy init returning the `std::string` "`Method_Update`" at class data +`0x1a0` | C |
+| `0x7000607240` | guarded lazy init returning the `std::string` "`Method_SetupShaders`" at class data +`0x1b0` | C |
+| `0x70006072d0` | guarded lazy init returning the `std::string` "`Method_Render`" at class data +`0x1c0` | C |
+| `0x7000607360` | guarded lazy init returning the `std::string` "`Method_RenderDeferred`" at class data +`0x1d0` | C |
+| `0x70006073f0` | guarded lazy init returning the `std::string` "`Method_PreRender`" at class data +`0x1e0` | C |
+| `0x7000607480` | guarded lazy init returning the `std::string` "`Method_RenderTool`" at class data +`0x1f0` | C |
+| `0x7000607510` | guarded lazy init returning the `std::string` "`Method_PostLoadNotify`" at class data +`0x210` | C |
+| `0x70006075a0` | guarded lazy init returning the `std::string` "`Method_NLjson`" at class data +`0x220` | C |
+| `0x7000607630` | guarded lazy init returning the `std::string` "`Method_Residency`" at class data +`0x240` | C |
+| `0x70006076c0` | guarded lazy init returning the `std::string` "`Method_Broadcaster`" at class data +`0x250` | C |
 | `0x7000607750` | stores `x1` at +0x0 and the negated flag derived from `x2` (1 & ~`x2`) at +0x8 | I |
 | `0x7000607764` | empty function, 5 lines: prologue and return only; called from `0x700060ab10` | I |
 | `0x7000607768` | null-checks the +0x0 pointer then tail-calls `f_70005f71c4` | I |
 | `0x7000607778` | formats a message with vsnprintf then calls `f_700055a490` for archive load | C |
 | `0x70006078e0` | thin forwarding wrapper: tail-calls the memory report `f_70006078e4` | I |
-| `0x70006078e4` | reports allocator/timing statistics through "MemoryUsed (%s): %d bytes (%d kb) (%d mb)" and FluxM... | C |
-| `0x7000607a80` | guarded lazy init returning the `std::string` `"Method_SceneAssociation"` at class data +`0x3c0` | C |
-| `0x7000607b10` | guarded lazy init returning the `std::string` "FluxNodeArchive" at class data +`0x3d0` | C |
-| `0x7000607ba0` | builds the node's "Members" list: opens the class broker via `f_700060efe0`, then adds members with... | C |
+| `0x70006078e4` | reports allocator/timing statistics through "`MemoryUsed (%s): %d bytes (%d kb) (%d mb)`" and Flu... | C |
+| `0x7000607a80` | guarded lazy init returning the `std::string` "`Method_SceneAssociation`" at class data +`0x3c0` | C |
+| `0x7000607b10` | guarded lazy init returning the `std::string` "`FluxNodeArchive`" at class data +`0x3d0` | C |
+| `0x7000607ba0` | builds the node's "`Members`" list: opens the class broker via `f_700060efe0`, then adds members wi... | C |
 | `0x7000607e10` | loads the node graph from the +`0x2f8` archive, freeing old entries | I |
 | `0x70006081f0` | passes a zero byte flag to `f_7000609190` | I |
 | `0x7000608214` | destructor-shaped: installs the vtable from class data +`0x7e8` and releases the +`0x130` member | I |
-| `0x70006082b0` | saves a scene to a `".json"` file: builds the path with strlen, serialises the node at +`0x2f8`/+`0x300` | C |
+| `0x70006082b0` | saves a scene to a "`.json`" file: builds the path with strlen, serialises the node at +`0x2f8`/+`0x300` | C |
 | `0x7000608a1c` | thin wrapper that tail-calls `f_700060b980` with `x1` = 0 | I |
 | `0x7000608a30` | loads a .json archive node and walks its group members | I |
 | `0x7000608b20` | builds the archive path with strlen and `f_700054b114` for loading | I |
 | `0x7000608e58` | calls FluxNodeArchive::Load on the archive held at +`0x2f8` | C |
-| `0x7000608fc4` | loads a node archive, naming the file in the "FluxNodeArchive::Load (%s)" log line | C |
+| `0x7000608fc4` | loads a node archive, naming the file in the "`FluxNodeArchive::Load (%s)`" log line | C |
 | `0x7000609190` | recursively loads node children through four loader calls off +`0x2f8` | I |
 | `0x7000609320` | frees the +`0x310` tree via `f_700060f360` and clears the field | I |
 | `0x70006094bc` | constructs a loader object and calls `f_70005f6bbc` | I |
@@ -136,26 +136,26 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000609b60` | forwards the +`0x308` handle to `f_70005fda20` | I |
 | `0x7000609b70` | creates a child via `f_70006099e4` and inserts it with `f_700060f1f0` | I |
 | `0x7000609e30` | loads the FluxNodeArchive and posts Method_SceneAssociation | C |
-| `0x700060a090` | iterates the "FluxNodeArchive" registry at +`0x3b8` under the +`0x3d8` guard, resetting the caller's... | C |
-| `0x700060a190` | scene-association pass that first ensures the `"Method_SceneAssociation"` label at +`0x3c0`, then rec... | C |
+| `0x700060a090` | iterates the "`FluxNodeArchive`" registry at +`0x3b8` under the +`0x3d8` guard, resetting the caller'... | C |
+| `0x700060a190` | scene-association pass that first ensures the "`Method_SceneAssociation`" label at +`0x3c0`, then r... | C |
 | `0x700060a3a0` | second archive load path posting Method_SceneAssociation after `f_70005f7220` | C |
-| `0x700060a5b4` | reads the "Filename", "ReadOnly" and "ClassRestrictions" properties for the node, then loads via... | C |
+| `0x700060a5b4` | reads the "`Filename`", "`ReadOnly`" and "`ClassRestrictions`" properties for the node, then load... | C |
 | `0x700060a7a8` | parses JSON text into an object, logging pool address and destruction | C |
 | `0x700060a978` | parses a JSON document into the node tree via `f_700060ab10` | C |
-| `0x700060ab10` | big node loader/factory: reads "Label"/"ClassRestrictions" and builds "ManagedNodes for %s" FluxN... | C |
+| `0x700060ab10` | big node loader/factory: reads "`Label`"/"`ClassRestrictions`" and builds "`ManagedNodes for %s`"... | C |
 | `0x700060b770` | applies loaded values and fires Method_PostLoadNotify | C |
 | `0x700060b980` | parses a .json file into an object using a strlen-sized buffer | I |
 | `0x700060bb64` | passes `x0 + 0x218` to `f_70005f5fe0` (member accessor wrapper) | I |
 | `0x700060bb6c` | runs Method_NLjson on the node then calls `f_7000600fbc` | C |
 | `0x700060bd30` | tears down the archive: frees nodes and FluxNodeArchive handles | C |
-| `0x700060bf20` | guards a recursive traversal, logging RECURSION DETECTED on repeats | C |
+| `0x700060bf20` | guards a recursive traversal, logging `RECURSION` `DETECTED` on repeats | C |
 | `0x700060bfd0` | reads the byte flag at +`0x12` then runs the archive load path | I |
 | `0x700060c2e4` | empty function, 5 lines: prologue and return only, no callers | I |
 | `0x700060c2e8` | retargets sub-objects at +`0xc0` and +`0x168`, tail-calls `f_700060c320` | I |
 | `0x700060c318` | passes `x0 + 0x210` to `f_700060c320` (setter wrapper for the +`0x210` member) | I |
 | `0x700060c320` | swaps and applies an environment changer via `f_7001a50ff0` | C |
-| `0x700060c460` | looks up a "FluxNodeArchive" by name: strcmp against the entries of the +`0x3d0` registry | C |
-| `0x700060c58c` | registers the "Scene" node type: builds its method tables via `f_700060c7e0`/`f_700060c9f0` and friends | C |
+| `0x700060c460` | looks up a "`FluxNodeArchive`" by name: strcmp against the entries of the +`0x3d0` registry | C |
+| `0x700060c58c` | registers the "`Scene`" node type: builds its method tables via `f_700060c7e0`/`f_700060c9f0` and fri... | C |
 | `0x700060c7e0` | clone of the broadcaster node in the Scene table: `0x30` bytes via operator new, name from `f_700060`... | C |
 | `0x700060c9f0` | clone of the FluxNodeGroup node in the Scene table: `0x50` bytes, compared via `f_700060de20` | C |
 | `0x700060cd00` | clone of the NLjson node in the Scene table: `0x30` bytes via operator new, name from `f_70006075a0` | C |
@@ -198,7 +198,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700060e1d8` | constructs a collection via `f_70005e9de0` and `f_700060e550` | I |
 | `0x700060e394` | second collection constructor via `f_70005e9de0` and `f_700060e550` | I |
 | `0x700060e550` | allocates aligned storage, reporting MemAlign failure, then `f_700060e6ac` | C |
-| `0x700060e6ac` | reports a vector length error: passes the +`0x4c0` `std::vector` member to the length_error helper, t... | C |
+| `0x700060e6ac` | reports a `vector` length error: passes the +`0x4c0` `std::vector` member to the length_error helper,... | C |
 | `0x700060e6c0` | destructor thunk dispatching +`0x228` then tail `f_700061cd50` | I |
 | `0x700060e704` | virtual thunk: reads the vtable pointer at +`0x20` and tail-dispatches through slot 2 (a Method_ImG... | C |
 | `0x700060e720` | tail-calls `f_700061ccc0`, the Dear ImGui routine, for slot 3 of the Method_ImGuiTree vtable (5 lin... | C |
@@ -216,13 +216,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700060ea5c` | tail-calls `f_7000607090`, the routine that uses `"Method_OnDestroyNode"`, for slot 3 of that vtable | C |
 | `0x700060ea60` | allocates a `0x30`-byte holder then runs a large copy loop | I |
 | `0x700060eb10` | getter: returns 1 when the FluxNodeArchive's +`0x100` member is non-null, else 0 | C |
-| `0x700060eb20` | lazy singleton accessor returning the static FluxNodeArchive at +`0x3d0` (guard byte at +`0x3d8`) | C |
-| `0x700060ebb0` | destroys a FluxNodeArchive: frees the +`0xa8` member via `f_700054a348`, then releases the +`0x3d0` sta... | C |
+| `0x700060eb20` | lazy singleton accessor returning the static `FluxNodeArchive` at +`0x3d0` (guard byte at +`0x3d8`) | C |
+| `0x700060ebb0` | destroys a `FluxNodeArchive`: frees the +`0xa8` member via `f_700054a348`, then releases the +`0x3d0` s... | C |
 | `0x700060eca4` | virtual dispatch slot: calls vtable +`0x30` on the object held at +`0x130` when non-null, else returns | I |
 | `0x700060ece0` | copies/assigns archive state into +`0x100`: builds a temporary with `f_700054a338`/`f_700054a348`, abor... | I |
 | `0x700060ee30` | slot 6 hook: if the argument and the +`0x100` member are both set, loads the archive then tails f_7... | I |
-| `0x700060eecc` | tests bit 11 of the +`0x5c`/+`0x5e` flag word, then builds the FluxNodeArchive entry via `f_7000600e5c`... | C |
-| `0x700060efe0` | registers the FluxNodeArchive class label and member tags via `f_7000600d10`/`f_7000601de8`, then pri... | C |
+| `0x700060eecc` | tests bit 11 of the +`0x5c`/+`0x5e` flag word, then builds the `FluxNodeArchive` entry via `f_7000600e`... | C |
+| `0x700060efe0` | registers the `FluxNodeArchive` class label and member tags via `f_7000600d10`/`f_7000601de8`, then p... | C |
 | `0x700060f198` | recursively frees a binary tree through +0x0 and +0x8 children | I |
 | `0x700060f1f0` | string-keyed lookup in the +0x8 tree using strcmp and operator new | C |
 | `0x700060f360` | recursively destroys a tree then calls `f_7001c1fef0` | I |
@@ -230,20 +230,20 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700060f5c0` | builds a node member by member from JSON values via `f_70005ff210` | I |
 | `0x700060f7e0` | copies a member list through `f_700060f940` and `f_700060fa30` | I |
 | `0x700060f940` | grows a vector: operator new, copies entries, then `f_70005eb5ec` | I |
-| `0x700060fa30` | nlohmann detail::iter_impl::operator== comparing two iterator positions, with operator++ tail-cal... | C |
+| `0x700060fa30` | nlohmann detail::iter_impl::operator== comparing two iterator positions, with `operator++` tail-c... | C |
 | `0x700060fbf0` | rebuilds a slot array, relinking entries through `f_700060fe60` | I |
 | `0x700060fe60` | inserts an entry into the table, growing it with operator new | I |
 | `0x700060ffe0` | constructs a node then copies two vectors via `f_7000610150` and `f_7000610260` | I |
 | `0x7000610150` | copies a vector of 8-byte elements with operator new and `f_7000610248` | I |
-| `0x7000610248` | vector length-error reporter: hands the +`0x4c0` vector member to `f_700000e650` and returns | C |
+| `0x7000610248` | vector length-error reporter: hands the +`0x4c0` `vector` member to `f_700000e650` and returns | C |
 | `0x7000610260` | grows a vector: counts elements, operator new, copies, frees old | I |
 | `0x70006103a0` | vtable slot 215: seeds a temporary from the +`0xcb0` field into the +`0x810` target, then tail-calls... | I |
-| `0x70006104f0` | lazy singleton accessor for the `"Method_Attribute"` table object at +`0x3f8` (guard byte at +`0x400`);... | C |
+| `0x70006104f0` | lazy singleton accessor for the "`Method_Attribute`" table object at +`0x3f8` (guard byte at +`0x400`... | C |
 | `0x7000610580` | initialises a small struct, clearing +0x1 and +0x4 and its +`0x10` vector | I |
 | `0x70006105f0` | empty function, 5 lines: prologue and return only | I |
 | `0x70006105f4` | builds the label table: allocates with operator new from the thread-local memory pool and fills i... | C |
 | `0x7000610930` | constructs a Lights collection through `f_70006105f4` and operator new | I |
-| `0x7000610b10` | fills the `"Method_Attribute"` table at +`0x400` under its static guard, building entries with f_7000... | C |
+| `0x7000610b10` | fills the "`Method_Attribute`" table at +`0x400` under its static guard, building entries with f_70... | C |
 | `0x7000610d20` | property walker over float, int32, bool, Vec2, Vec3 and Vec4 attributes | C |
 | `0x7000611330` | int32 attribute converter: resolves the int32 type via `f_7000549f20` and writes the text through t... | C |
 | `0x700061139c` | visits an int32 property, reading the class at +`0xd08` | C |
@@ -324,32 +324,32 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000619860` | attribute getter for a FluxLabel member via `f_7000549e00` | C |
 | `0x7000619af4` | unreachable trap stub, 7 lines: slot 3 of the FluxLabel attribute vtable, two `rt_udf` sites | I |
 | `0x7000619b00` | guarded one-time initialisation of the static table at +`0x410` | C |
-| `0x7000619b90` | lazy singleton accessor returning the Vec2 Flux type descriptor at +`0x418` (guard byte at +`0x420`) | C |
+| `0x7000619b90` | lazy singleton accessor returning the `Vec2` Flux type descriptor at +`0x418` (guard byte at +`0x420`) | C |
 | `0x7000619c20` | reads a member from JSON through `f_700061ba90` | I |
 | `0x7000619da0` | writes a member to JSON through `f_700061b870`, returns +`0x428` | I |
-| `0x7000619f20` | lazy singleton accessor returning the Vec3 Flux type descriptor at +`0x428` (guard byte at +`0x430`) | C |
+| `0x7000619f20` | lazy singleton accessor returning the `Vec3` Flux type descriptor at +`0x428` (guard byte at +`0x430`) | C |
 | `0x7000619fb0` | reads a member from JSON through `f_700061ba90` | I |
 | `0x700061a150` | writes a member to JSON through `f_700061b870`, returns +`0x438` | I |
-| `0x700061a2f0` | lazy singleton accessor returning the Vec4 Flux type descriptor at +`0x438` (guard byte at +`0x440`) | C |
+| `0x700061a2f0` | lazy singleton accessor returning the `Vec4` Flux type descriptor at +`0x438` (guard byte at +`0x440`) | C |
 | `0x700061a380` | reads a member from JSON through `f_700061ba90` | I |
 | `0x700061a540` | writes a member to JSON through `f_700061b870` | I |
 | `0x700061a700` | reads a member through `f_70005dd630` | I |
 | `0x700061a890` | writes a member through `f_70005dd430`, returns +`0x498` | I |
-| `0x700061aa20` | lazy singleton accessor returning the Mat33 Flux type descriptor at +`0x488` (guard byte at +`0x490`) | C |
-| `0x700061aab0` | lazy singleton accessor returning the Mat34 Flux type descriptor at +`0x498` (guard byte at +`0x4a0`) | C |
+| `0x700061aa20` | lazy singleton accessor returning the `Mat33` Flux type descriptor at +`0x488` (guard byte at +`0x490`) | C |
+| `0x700061aab0` | lazy singleton accessor returning the `Mat34` Flux type descriptor at +`0x498` (guard byte at +`0x4a0`) | C |
 | `0x700061ab40` | reads a member through `f_700061bda0` | I |
-| `0x700061ad00` | lazy singleton accessor returning the Mat44 Flux type descriptor at +`0x4a8` (guard byte at +`0x4b0`) | C |
+| `0x700061ad00` | lazy singleton accessor returning the `Mat44` Flux type descriptor at +`0x4a8` (guard byte at +`0x4b0`) | C |
 | `0x700061ad90` | reads a member through `f_700061c370` | I |
 | `0x700061af50` | writes a member through `f_700061c1b0`, returns +`0x4c8` | I |
-| `0x700061b110` | lazy singleton accessor returning the BSphere Flux type descriptor at +`0x4b8` (guard byte at +`0x4c0`) | C |
-| `0x700061b1a0` | lazy singleton accessor returning the YOBB Flux type descriptor at +`0x4c8` (guard byte at +`0x4d0`) | C |
+| `0x700061b110` | lazy singleton accessor returning the `BSphere` Flux type descriptor at +`0x4b8` (guard byte at +0x... | C |
+| `0x700061b1a0` | lazy singleton accessor returning the `YOBB` Flux type descriptor at +`0x4c8` (guard byte at +`0x4d0`) | C |
 | `0x700061b230` | reads a member using `f_700061c780` and `f_700061ba90` | I |
 | `0x700061b3d0` | writes a member using `f_700061c5c0` and `f_700061b870` | I |
 | `0x700061b570` | reads a member through `f_700061bf60` | I |
 | `0x700061b6f0` | reads a member through `f_700061bda0` with a formatted helper call | I |
 | `0x700061b870` | second nlohmann detail::iter_impl::operator-> copy: dispatches on m_type and asserts the iterator... | C |
 | `0x700061ba90` | numeric conversion using pow, then `f_700061bc54` | C |
-| `0x700061bc54` | nlohmann JSON number construction: zeroes the value then parses it with precision/float handling... | C |
+| `0x700061bc54` | nlohmann JSON number construction: zeroes the value then parses it with `precision`/float handlin... | C |
 | `0x700061bda0` | nlohmann iter_impl::operator-> used from DirectionalLight code: selects the object/array iterator... | C |
 | `0x700061bf60` | number formatter via `f_700061c0d0` and `f_700001331c` | I |
 | `0x700061c0d0` | nlohmann object/array build: zeroes the value, calls `f_7000619fb0`, then pushes via `f_700061c1b0` a... | C |
@@ -358,17 +358,17 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700061c4e0` | nlohmann JSON: builds the value at `x0` from `f_700061a380` then tails the object push `f_700061c5c0` | C |
 | `0x700061c5c0` | nlohmann iter_impl::operator-> instance used when walking "drawableStart" JSON: dispatch on m_typ... | C |
 | `0x700061c780` | reads a thread-local int32 through tpidr and `f_700061c8f0` | I |
-| `0x700061c8f0` | nlohmann JSON: builds the value from `f_700061b570` then tails `f_700061c9d0` after the assert_invari... | C |
+| `0x700061c8f0` | nlohmann JSON: builds the value from `f_700061b570` then tails `f_700061c9d0` after the... | C |
 | `0x700061c9d0` | returns the thread's stack-canary word: LD32 from the thread pointer + `0x34`, used by the `__assert`... | I |
 | `0x700061ca00` | builds a single-value attribute descriptor through Method_Attribute | C |
 | `0x700061cb60` | builds a two-value attribute descriptor through Method_Attribute | C |
-| `0x700061ccc0` | lazy singleton accessor for the `"Method_ImGui"` type descriptor at +`0x4e8` (guard byte at +`0x4f0`);... | C |
-| `0x700061cd50` | lazy singleton accessor for the `"Method_ImGuiTree"` type descriptor at +`0x4f8` (guard byte at +`0x50`... | C |
-| `0x700061cde0` | walks the +`0x1e0` list and reports each object as "DELETED %s" or live with its refcount via f_700... | C |
-| `0x700061d30c` | builds the `"Method_ImGuiTree"` type descriptor at +`0x500` under its static guard, filling entries v... | C |
-| `0x700061d514` | draws an ImGui editor row for a DELETED object | C |
-| `0x700061d6d8` | formats the inspector header "%s (%d members)###%s" from the object's name, member count at +`0x38`... | C |
-| `0x700061d950` | recursive node-graph walk with a visited set: prints the "RECURSION DETECTED" and "DELETED %s" di... | C |
+| `0x700061ccc0` | lazy singleton accessor for the "`Method_ImGui`" type descriptor at +`0x4e8` (guard byte at +`0x4f0`)... | C |
+| `0x700061cd50` | lazy singleton accessor for the "`Method_ImGuiTree`" type descriptor at +`0x4f8` (guard byte at +0x... | C |
+| `0x700061cde0` | walks the +`0x1e0` list and reports each object as "`DELETED %s`" or live with its refcount via f_7... | C |
+| `0x700061d30c` | builds the "`Method_ImGuiTree`" type descriptor at +`0x500` under its static guard, filling entries... | C |
+| `0x700061d514` | draws an ImGui editor row for a `DELETED` object | C |
+| `0x700061d6d8` | formats the inspector header "`%s (%d members)###%s`" from the object's name, member count at +0x... | C |
+| `0x700061d950` | recursive node-graph walk with a visited set: prints the "`RECURSION` `DETECTED`" and "... | C |
 | `0x700061dfbc` | zeroes a `0x18`-byte sub-object then tail-calls `f_70005f7220` | I |
 | `0x700061dfe8` | initialises a small object: vtable pointer at +0x0, zero byte at +0x8 | I |
 | `0x700061e000` | empty function, 5 lines: prologue and return only; 21 callers treat it as a no-op completion | I |
@@ -387,14 +387,14 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700061ea18` | slot 2 of vtable `0x7002184ff8`: allocates a `0x18`-byte holder for the +`0x20` name string and runs f_... | I |
 | `0x700061ea74` | empty 4-byte stub just before the UndoManager vtable; no callers, so nothing reaches it | I |
 | `0x700061ea78` | getter: returns 1 when the UndoManager's +`0x100` member is non-null, else 0 | C |
-| `0x700061ea88` | lazy singleton accessor returning the static UndoManager at +`0x650` (guard byte at +`0x658`) | C |
-| `0x700061eb18` | destroys UndoManager state: frees the +`0xa8` member via `f_700054a348` and releases the +`0x650` stati... | C |
+| `0x700061ea88` | lazy singleton accessor returning the static `UndoManager` at +`0x650` (guard byte at +`0x658`) | C |
+| `0x700061eb18` | destroys `UndoManager` state: frees the +`0xa8` member via `f_700054a348` and releases the +`0x650` sta... | C |
 | `0x700061ec0c` | virtual dispatch slot: calls vtable +`0x30` on the object at +`0x130` when non-null, else returns | I |
 | `0x700061ec40` | copy/assign of UndoManager contents: builds a temporary with `f_700054a338`/`f_700054a348` when +`0x10`... | I |
 | `0x700061ed90` | slot 6 hook: when the argument and the +`0x100` member are both set it applies the change, then tai... | I |
 | `0x700061ee2c` | destructor: installs vtable+`0x10` and frees the +0x8 buffer | I |
 | `0x700061eeb8` | constructor using the +`0xd08` pool with a scoped lock at +0x8 | I |
-| `0x700061efe0` | registers the UndoManager class label and member tags via `f_7000600d10`/`f_7000601de8`, printing the... | C |
+| `0x700061efe0` | registers the `UndoManager` class label and member tags via `f_7000600d10`/`f_7000601de8`, printing t... | C |
 | `0x700061f1a0` | grows and reorders a buffer using memmove plus operator new | C |
 | `0x700061f6c0` | inserts an element: memmove tail then operator new | C |
 | `0x700061f850` | shift-and-insert using memmove and operator new | C |
@@ -417,7 +417,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000621580` | builds a two-element tuple via `f_7000621350`, freeing intermediate results | I |
 | `0x7000621680` | builds a three-element tuple via `f_7000621440` then frees temporaries | I |
 | `0x7000621850` | converts a two-element tuple into a label pair via `f_700061693c` | I |
-| `0x7000621918` | script self-test: FindFirstObject then a SetAttr / GetAttr_s / GetAttr_h / GetAttr_f round-trip o... | C |
+| `0x7000621918` | script self-test: `FindFirstObject` then a `SetAttr` / `GetAttr_s` / `GetAttr_h` / `GetAttr_f` ro... | C |
 | `0x7000621a90` | finds the timer object with FindFirstObject and advances it | C |
 | `0x7000621d84` | forwards the +0x0 object to `f_7000627240` with a zero argument | I |
 | `0x7000621d94` | finds or inserts converter node, stores it at +`0x18` | I |
@@ -434,30 +434,30 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000623460` | second hash-map lookup, returns 0 when absent | I |
 | `0x70006235a0` | second map insert: operator new, `__next_prime`, `f_7000623940` | C |
 | `0x7000623940` | second bucket allocation with operator new and size guard | C |
-| `0x7000623ba0` | Lua traceback builder: emits "function '%s'" frames and the "stack traceback:" text after the sta... | C |
-| `0x7000623eb0` | Lua stack-growth check that raises "stack overflow (%s)" through the "%s:%d: " error formatter | C |
-| `0x7000623f10` | Lua argument checker: raises "bad argument #%d (%s)" / "calling '%s' on bad self (%s)" with the w... | C |
-| `0x7000624030` | Lua message formatter: prefixes the text with "%s:%d: " from the current source and line via f_70... | C |
-| `0x7000624130` | module registration: looks the module up in the `"_LOADED"` table (strncmp compare) and stores or r... | C |
-| `0x7000624230` | Lua error helper for the file library: builds the "%s:%d: " location and passes the message to f_... | C |
-| `0x70006242c0` | file-error reporter: pairs the file name with strerror(errno) as "%s: %s" | C |
+| `0x7000623ba0` | Lua traceback builder: emits "`function '%s'`" frames and the "`stack traceback:`" text after the... | C |
+| `0x7000623eb0` | Lua stack-growth check that raises "`stack overflow (%s)`" through the "%s:%d: " error formatter | C |
+| `0x7000623f10` | Lua argument checker: raises "`bad argument #%d (%s)`" / "`calling '%s' on bad self (%s)`" with t... | C |
+| `0x7000624030` | Lua message formatter: prefixes the text with "`%s:%d:` " from the current source and line via f_... | C |
+| `0x7000624130` | module registration: looks the module up in the "`_LOADED`" table (strncmp compare) and stores or... | C |
+| `0x7000624230` | Lua error helper for the file library: builds the "`%s:%d:` " location and passes the message to... | C |
+| `0x70006242c0` | file-error reporter: pairs the file name with strerror(errno) as "`%s: %s`" | C |
 | `0x7000624370` | errno-based failure path for a file operation: reads errno, formats the message and returns status 3 | C |
-| `0x7000624400` | returns a value's type name: looks up the `"__name"` metafield, else the built-in type string | C |
+| `0x7000624400` | returns a value's type name: looks up the "`__name`" metafield, else the built-in type string | C |
 | `0x70006244b0` | pushes a registry field, then tail-calls `f_7000628be0` | I |
 | `0x70006244f0` | tests userdata metatable with `f_7000627510`, `f_7000626ca0`, `f_7000626410` | I |
 | `0x7000624590` | checks userdata metatable, raises `f_7000624650` typeerror on mismatch | I |
-| `0x7000624650` | type name for the argument-error path: resolves light userdata and `"__name"`-tagged types, then ta... | C |
-| `0x7000624760` | Lua I/O option parser: matches the option characters and raises "invalid option '%s'" when none m... | C |
+| `0x7000624650` | type name for the argument-error path: resolves `light userdata` and "`__name`"-tagged types, the... | C |
+| `0x7000624760` | Lua I/O option parser: matches the option characters and raises "`invalid option '%s'`" when none... | C |
 | `0x7000624870` | resolves stack index, tests string, typeerror on failure | I |
 | `0x7000624940` | converts slot via `f_7000627240`, typeerror when null | I |
 | `0x70006249b0` | converts two slots then tails `f_7000623f10` offset `0x3c5` | I |
-| `0x7000624a10` | value-presence check: raises "value expected" when the stack slot at `x1` holds nothing, via f_7000... | C |
+| `0x7000624a10` | value-presence check: raises "`value expected`" when the stack slot at `x1` holds nothing, via f_70... | C |
 | `0x7000624a60` | reads slot, formats via `f_7000626fa0`, restores vector state | I |
 | `0x7000624ad0` | converts slot to number via `f_7000626820` and `f_7000626fa0` | I |
-| `0x7000624b60` | stack value to integer: raises "number has no integer representation" when the number is not inte... | C |
-| `0x7000624c10` | range-checked integer conversion of a stack argument, with the same "number has no integer repres... | C |
-| `0x7000624cd0` | grows the Lua string buffer: checks the request against the LUABOX block and raises "buffer too l... | C |
-| `0x7000624e00` | string buffer allocator: calls `f_7000629630`/`f_7000627510` and reports "not enough memory for buffe... | C |
+| `0x7000624b60` | stack value to integer: raises "`number has no integer representation`" when the number is not in... | C |
+| `0x7000624c10` | range-checked integer conversion of a stack argument, with the same "... | C |
+| `0x7000624cd0` | grows the Lua string buffer: checks the request against the `LUABOX` block and raises "... | C |
+| `0x7000624e00` | string buffer allocator: calls `f_7000629630`/`f_7000627510` and reports "... | C |
 | `0x7000624ec0` | bounds a copy with `f_7000624cd0` then memcpy | C |
 | `0x7000624f10` | strlen, bounds check, then memcpy into buffer | C |
 | `0x7000624f70` | reads +0x0/+`0x10`, pushes via `f_70006277d0`, `f_7000629630` | I |
@@ -465,7 +465,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000625020` | loads +`0x18`, looks up via `f_7000627240`, copies result | I |
 | `0x70006250e0` | initialises buffer: base +`0x20`, size `0x2000`, owner +`0x18` | I |
 | `0x7000625100` | same buffer init, then tails `f_7000624cd0` | I |
-| `0x7000625120` | file open/reopen for the Lua I/O library: parses the mode, calls fopen, reports "cannot %s %s: %s" | C |
+| `0x7000625120` | file `open`/`reopen` for the Lua I/O library: parses the mode, calls fopen, reports "... | C |
 | `0x70006253a0` | reads stream +0x8 with getc, resets loader fields | C |
 | `0x70006254c0` | reads count from +0, fread into buffer, checks feof | C |
 | `0x7000625540` | thin wrapper: spills two register arguments to the stack and calls `f_70006290e0` (Lua call set-up) | I |
@@ -473,16 +473,16 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000625590` | measures string with strlen then calls `f_70006290e0` | C |
 | `0x70006255e0` | tests metatable chain via `f_7000628360`, `f_7000627850`, `f_7000628000` | I |
 | `0x7000625680` | gets `__tostring` via `f_70006263b0`, `f_7000628360`, `f_7000627850` | I |
-| `0x7000625760` | gets an object's length and raises "object length is not an integer" when the length is not integral | C |
-| `0x70006257d0` | luaL_tolstring: runs the "__tostring" metamethod, checks its return type, formats booleans and "_... | C |
-| `0x7000625a00` | loads a Lua function body: rejects "too many upvalues" and guards with "stack overflow (%s)" whil... | C |
+| `0x7000625760` | gets an object's length and raises "`object length is not an integer`" when the length is not int... | C |
+| `0x70006257d0` | luaL_tolstring: runs the "`__tostring`" metamethod, checks its return type, formats booleans and... | C |
+| `0x7000625a00` | loads a Lua function body: rejects "`too many upvalues`" and guards with "`stack overflow (%s)`"... | C |
 | `0x7000625b10` | predicate on a stack slot: compares the type tag with 5 and returns 1 or 0 | I |
-| `0x7000625bb0` | module lookup in the `"_LOADED"` table used by the coroutine library setup | C |
+| `0x7000625bb0` | module lookup in the "`_LOADED`" table used by the coroutine library setup | C |
 | `0x7000625d20` | builds lookup name: strlen, strstr, memcpy, `f_70006277d0` | C |
 | `0x7000625ef0` | calls `f_7000635e60` then stores via `f_7000626380` | I |
 | `0x7000625f40` | branches on `x3`: allocator `f_70005b2da0` else tail `f_70005b2f20` | I |
-| `0x7000625f70` | default Lua panic handler: formats the message and fprintf/fflush-es it as "PANIC: unprotected er... | C |
-| `0x7000625fc0` | Lua state creation check: rejects "multiple Lua VMs detected" and "core and library have incompat... | C |
+| `0x7000625f70` | default Lua panic handler: formats the message and fprintf/fflush-es it as "... | C |
+| `0x7000625fc0` | Lua state creation check: rejects "`multiple Lua VMs detected`" and "... | C |
 | `0x7000626080` | checks key via `f_7000626820`, `f_7000627770`, `f_70006293d0` | I |
 | `0x70006261d0` | calls `f_7000629630` and `f_7000627510`, returns zero | I |
 | `0x7000626230` | reads ci/top/func fields and calls `f_7000629e60` | I |
@@ -557,28 +557,28 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000629630` | reads +`0x18` then +0x8, stores into `x1` | I |
 | `0x7000629650` | calls `f_700062be40` then pushes tagged `0x47` value | I |
 | `0x70006296b0` | stack slot accessor for Lua indexing: resolves `x1` against the +`0x20` base and returns the TValue | I |
-| `0x7000629800` | names an unnamed function: returns "(*no name)" when the closure has no debug name | C |
+| `0x7000629800` | names an unnamed function: returns "`(*no name)`" when the closure has no debug name | C |
 | `0x70006299f0` | index2value then reads upvalue entry `x2`*8 | I |
 | `0x7000629b80` | index2value then `f_700062c2c0` and `f_700062c210` | I |
-| `0x7000629d50` | throws a Lua error: fills the status byte at +0xc and longjmps, falling back to "error in error h... | C |
+| `0x7000629d50` | throws a Lua error: fills the status byte at +0xc and longjmps, falling back to "... | C |
 | `0x7000629e60` | protected execution: setjmp, swaps errorJmp at +`0x58` | C |
 | `0x7000629ee0` | grows stack, recurses, reads +`0xb8` and +`0x38` | I |
-| `0x700062a030` | stack space check: compares the +`0xb8` frame limit with `0xf0000` and raises "stack overflow" via f_... | C |
+| `0x700062a030` | stack space check: compares the +`0xb8` frame limit with `0xf0000` and raises "`stack overflow`" via... | C |
 | `0x700062a0c0` | calls `f_7000635a00`/5a70 then `f_7000629ee0`, tails `f_700062a370` | I |
-| `0x700062a190` | stack room check: compares the free slots (+`0x30` - +`0x10`) with `0x1f` and raises "stack overflow" | C |
-| `0x700062a240` | grows the Lua stack when the pending flags at +`0xa8`/+`0xcc` ask for it, raising "stack overflow" on... | C |
+| `0x700062a190` | stack room check: compares the free slots (+`0x30` - +`0x10`) with `0x1f` and raises "`stack overflow`" | C |
+| `0x700062a240` | grows the Lua stack when the pending flags at +`0xa8`/+`0xcc` ask for it, raising "`stack overflow`"... | C |
 | `0x700062a370` | 795-op frame routine, reads +`0xc8`/+`0x40`, tails `f_7000631130` | H |
-| `0x700062a5f0` | Lua call dispatch: enters a Lua or C function (debug name "call"), growing the stack and raising... | C |
-| `0x700062ab10` | C-call depth guard: increments the +`0xc6` counter and raises "C stack overflow" when it reaches `0xc8` | C |
-| `0x700062abb0` | call guard: bumps both the +`0xc4` and +`0xc6` depth counters and raises "C stack overflow" past the... | C |
-| `0x700062ac50` | coroutine resume: validates the coroutine state and continues the yielded frame, reporting "canno... | C |
+| `0x700062a5f0` | Lua `call` dispatch: enters a Lua or C function (debug name "`call`"), growing the stack and rais... | C |
+| `0x700062ab10` | C-call depth guard: increments the +`0xc6` counter and raises "`C stack overflow`" when it reaches... | C |
+| `0x700062abb0` | call guard: bumps both the +`0xc4` and +`0xc6` depth counters and raises "`C stack overflow`" past th... | C |
+| `0x700062ac50` | coroutine resume: validates the coroutine state and continues the yielded frame, reporting "... | C |
 | `0x700062af90` | resumes after a yield: rewinds the saved `pc` (`LD64[x0+0x10]` - slot*`0x10`) and re-enters the interpr... | I |
 | `0x700062b070` | checks frame +`0x40`, calls `f_700062a370`, stores +`0xc4` | I |
 | `0x700062b1c0` | predicate: returns 1 when the coroutine depth counter at +`0xc4` is zero | I |
-| `0x700062b1d0` | lua_yield: errors with "attempt to yield from outside a coroutine" or "attempt to yield across a... | C |
-| `0x700062b260` | protected-call recovery: saves and restores the +`0xb0`/+`0xcc`/+`0xc4` state and reports "error in err... | C |
+| `0x700062b1d0` | lua_yield: errors with "`attempt to yield from outside a coroutine`" or "... | C |
+| `0x700062b260` | protected-call recovery: saves and restores the +`0xb0`/+`0xcc`/+`0xc4` state and reports "... | C |
 | `0x700062b3f0` | reads +`0xc4`/+`0x38`/+`0xb0`, calls `f_700062b260`/`f_70006340d0` | I |
-| `0x700062b4e0` | chunk loader: validates the mode string and raises "attempt to load a %s chunk (mode is '%s')" | C |
+| `0x700062b4e0` | chunk loader: validates the mode string and raises "`attempt to load a %s chunk (mode is '%s')`" | C |
 | `0x700062b620` | compares string objects: lengths at +`0x10` then memcmp | C |
 | `0x700062b670` | string hash loop: rotate, xor, add over length | I |
 | `0x700062b6c0` | reads flag +0xa, fills +0xc index, sets +0xa | I |
@@ -590,9 +590,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700062bd20` | unlinks hash node and decrements +`0x38` count | I |
 | `0x700062bd70` | interns string: strcmp/strlen then `f_700062bb00` | C |
 | `0x700062be40` | allocates `x1`+`0x28` bytes via `f_700062c270`/c050 | C |
-| `0x700062bea0` | counts a fixed-size table and raises "too many %s (limit is %d)" when it grows past its limit | C |
+| `0x700062bea0` | counts a fixed-size table and raises "`too many %s (limit is %d)`" when it grows past its limit | C |
 | `0x700062bfb0` | calls the allocator function pointer at +`0x18` through `rt_dispatch` and errors via `f_7000629d50` whe... | I |
-| `0x700062c050` | reports "memory allocation error: block too big" through the Lua error formatter `f_7000634bf0` | C |
+| `0x700062c050` | reports "`memory allocation error: block too big`" through the Lua error formatter `f_7000634bf0` | C |
 | `0x700062c070` | reads flags +`0x55`/+`0x54`, tails `f_700062c0a0` | I |
 | `0x700062c0a0` | walks table at +0x8 using flags +0x9, stores +`0x20` | I |
 | `0x700062c1f0` | links object into free-list head at +`0x78` | I |
@@ -606,7 +606,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700062c670` | 536-op collector pass, calls `f_700062d220`/d940/dc30/dea0 | H |
 | `0x700062cd80` | frees a Lua collectable: runs the finaliser path `f_700062c670` then the collector `f_7000635980`, re... | C |
 | `0x700062cf00` | sweeps strings, sets +`0x56`, calls `f_700062c4a0`/c670 | I |
-| `0x700062d080` | runs the "__gc" metamethod of a collectable and reports failure as "error in `__gc` metamethod (%s)... | C |
+| `0x700062d080` | runs the "__gc" metamethod of a collectable and reports failure as "... | C |
 | `0x700062d210` | loads top-`0x20`, tails `f_700062abb0` (C stack overflow) | C |
 | `0x700062d220` | barrier pass: flags +0x9, strchr scan, recurses | C |
 | `0x700062d940` | reads +`0x1a0` pointer, tests tag&3, calls `f_700062c0a0` | I |
@@ -616,21 +616,21 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700062e050` | scans table +`0x55c` by index, `f_700062bd70`/c240 | I |
 | `0x700062e0c0` | resolves metamethod via `f_700062f530`, sets +0xa bit | I |
 | `0x700062e120` | dispatches on tag values 7 and 5 via `f_700062f530` | I |
-| `0x700062e190` | type name for an error message: reads the value tag at +0x8 (`0x47` or `0x45`) and returns the "`__nam`... | C |
+| `0x700062e190` | type name for an error message: reads the value tag at +0x8 (`0x47` or `0x45`) and returns the "... | C |
 | `0x700062e240` | metamethod call setup under `f_700062abb0`/ab10 guards | I |
 | `0x700062e310` | bitwise operation: tag&0xf dispatch, `f_700062f530`, `f_7000634ef0` | I |
-| `0x700062e4c0` | arithmetic operator dispatch: runs it via `f_700062e310`, raising "perform arithmetic on" or "perfo... | C |
+| `0x700062e4c0` | arithmetic operator dispatch: runs it via `f_700062e310`, raising "`perform arithmetic on`" or "... | C |
 | `0x700062e5c0` | calls `f_700062e310` with `x3`, returns result | I |
-| `0x700062e630` | table next: validates the key and continues the iteration, raising "invalid key to 'next'" for a... | C |
+| `0x700062e630` | table next: validates the key and continues the iteration, raising "`invalid key to 'next'`" for... | C |
 | `0x700062e820` | table set: allocates via `f_700062bfb0`, `f_700062ee40`/eaf0 | I |
 | `0x700062eaf0` | resizes hash array from +0xc count via `f_700062bfb0` | I |
-| `0x700062eba0` | table insert: resizes via `f_7000633400` and raises "table overflow" when the hash part cannot grow | C |
+| `0x700062eba0` | table insert: resizes via `f_7000633400` and raises "`table overflow`" when the hash part cannot grow | C |
 | `0x700062eca0` | array growth: compares `x2`-1 with +0xc, tails `f_700062eeb0` | I |
 | `0x700062ed70` | table store front-end: checks the key against the nil sentinel (+`0x760`) and tails the real store... | C |
 | `0x700062ede0` | computes mask 1<<(+0xb), tails `f_700062e820` | I |
 | `0x700062ee00` | creates `0x38`-byte table type 5, zeroes fields | I |
 | `0x700062ee40` | grows array part: reads +`0x20`/+0xb/+`0x18`, `f_700062bfb0` | I |
-| `0x700062eeb0` | raw table store: hashes the key and raises "table index is nil" / "table index is NaN" for invali... | C |
+| `0x700062eeb0` | raw table store: hashes the key and raises "`table index is nil`" / "`table index is NaN`" for in... | C |
 | `0x700062f320` | metamethod slot: tag&`0x3f`, index `x8`*`0x20`, uses frexp | C |
 | `0x700062f4c0` | index2value then returns array slot `x1`-1 | I |
 | `0x700062f530` | computes key mask from +0xb, clears bits in +0xc | I |
@@ -639,28 +639,28 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700062f8a0` | walks array part from +0xc/+`0x10` looking for value | I |
 | `0x700062fb30` | numeric conversion via `f_7000633800`, tag `0x13` path | C |
 | `0x700062fc10` | string/number conversion: tag 3 path, `f_7000633800` | C |
-| `0x700062fdc0` | gettable: walks the "__index" metamethod chain (limit `0x7d0`) and raises "'`__index`' chain too long... | C |
+| `0x700062fdc0` | gettable: walks the "__index" metamethod chain (limit `0x7d0`) and raises "... | C |
 | `0x700062ff10` | settable: walks the `"__newindex"` metamethod chain (limit `0x7d0`) and raises the chain-too-long err... | C |
 | `0x7000630130` | string less-than: strcoll/strlen, `f_700062e5c0` fallback | C |
 | `0x7000630480` | string less-equal: strcoll/strlen, `f_700062e5c0` fallback | C |
 | `0x7000630800` | value equality: compares the type tags (& `0x3f`) then the payloads, consulting `__eq` via `f_700062b620` | I |
-| `0x7000630ab0` | string concatenation buffer: memcpy's the pieces, formats numbers with `f_7000633b80`, raises "stri... | C |
+| `0x7000630ab0` | string concatenation buffer: memcpy's the pieces, formats numbers with `f_7000633b80`, raises "... | C |
 | `0x7000630db0` | length operator: switches on the value type (& `0x3f` cases 4 and `0x14`) and hands errors to f_70006... | C |
-| `0x7000630ec0` | integer divide: raises "attempt to divide by zero" and otherwise returns sdiv64(`x1`, `x2`) | C |
-| `0x7000630f10` | integer modulo: raises "attempt to perform 'n%%0'" when the divisor is zero, otherwise returns th... | C |
+| `0x7000630ec0` | integer divide: raises "`attempt to divide by zero`" and otherwise returns sdiv64(`x1`, `x2`) | C |
+| `0x7000630f10` | integer modulo: raises "`attempt to perform 'n%%0'`" when the divisor is zero, otherwise returns... | C |
 | `0x7000630f60` | shifts `x0` by `x1` with negative-direction handling | I |
 | `0x7000630f90` | concatenation: reads +`0x20`/+`0x28`, `f_7000630ab0` length guard | C |
-| `0x7000631130` | the Lua VM interpreter: executes bytecode, including the numeric-for errors "'for' initial value... | C |
+| `0x7000631130` | the Lua VM interpreter: executes bytecode, including the numeric-for errors "... | C |
 | `0x7000633360` | classifies byte value against 8 and `0x80` bounds | I |
 | `0x70006333e0` | rounds `x0` up to a multiple of 8 | I |
 | `0x7000633400` | indexes byte table at +`0x770` by `x0`-1 | I |
 | `0x7000633450` | arithmetic dispatch on tag 0xd using pow and fmod | C |
 | `0x7000633720` | integer arithmetic dispatcher: switches on opcode 0..0xd, delegating divide and modulo to f_70006... | I |
 | `0x70006337d0` | digit value: indexes the +`0x870` character-class table and returns c-`0x30`, or c-`0x57` for hex letters | I |
-| `0x7000633800` | number lexer: scans the literal with the `".xXnN"` digit set, calls strtod and fixes the locale dec... | C |
+| `0x7000633800` | number lexer: scans the literal with the "`.xXnN`" digit set, calls strtod and fixes the locale d... | C |
 | `0x7000633b00` | UTF-8 encoder: writes the multi-byte sequence for a code point into `x0` and returns the byte count... | I |
-| `0x7000633b80` | number-to-string: snprintf's the literal, trims it with strspn("-0123456789") and fixes the local... | C |
-| `0x7000633c60` | luaO_pushvfstring-style formatter: handles %s/%d and "(null)" and rejects an invalid option for l... | C |
+| `0x7000633b80` | number-to-string: snprintf's the literal, trims it with strspn("`-0123456789`") and fixes the loc... | C |
+| `0x7000633c60` | luaO_pushvfstring-style formatter: handles %s/%d and "`(null)`" and rejects an invalid option for... | C |
 | `0x70006340d0` | spills four args then calls `f_7000633c60` (Lua) | C |
 | `0x7000634140` | chunk source-name builder: prefixes the chunk's first line with the `"[string"` source marker for t... | C |
 | `0x70006342b0` | restores frame +`0x28` from flag +`0x42`, sets +`0xc8` | I |
@@ -668,20 +668,20 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000634300` | getter: returns the 32-bit field at `x0`+`0xc8` | I |
 | `0x7000634310` | getter: returns the 32-bit field at `x0`+`0xbc` | I |
 | `0x7000634320` | error raise: builds message, compares +`0x20` with self | I |
-| `0x7000634380` | debug name lookup: fills "(*temporary)" / "(*vararg)" for stack slots that carry no debug informa... | C |
-| `0x7000634550` | second slot-name variant (122 lines): returns "(*temporary)" or "(*vararg)" for unnamed stack slots | C |
-| `0x70006346f0` | function-name resolution for tracebacks: derives "main", "metamethod", "for iterator" or `"=[C]"` f... | C |
-| `0x7000634ba0` | type-error builder: composes "attempt to %s a %s value%s" with the value's `"__name"` and the detai... | C |
+| `0x7000634380` | debug name lookup: fills "`(*temporary)`" / "`(*vararg)`" for stack slots that carry no debug inf... | C |
+| `0x7000634550` | second slot-name variant (122 lines): returns "`(*temporary)`" or "`(*vararg)`" for unnamed stack... | C |
+| `0x70006346f0` | function-name resolution for tracebacks: derives "`main`", "`metamethod`", "`for iterator`" or "... | C |
+| `0x7000634ba0` | type-error builder: composes "`attempt to %s a %s value%s`" with the value's `"__name"` and the det... | C |
 | `0x7000634bf0` | variadic error raiser: spills `x2`..`x7` and d0..d7, formats the text with `f_70006340d0`, then calls f... | I |
-| `0x7000634d10` | describes where an erroring value lives (upvalue, constant, field, global) and builds the " (%s '... | C |
+| `0x7000634d10` | describes where an erroring value lives (`upvalue`, constant, field, global) and builds the "... | C |
 | `0x7000634e50` | concatenation type error: picks the non-string operand of the failed concat and reports it with t... | C |
 | `0x7000634e80` | converts tag 3 value and calls `f_7000634ba0` | C |
 | `0x7000634ef0` | reports that a number has no integer representation, naming the offending operand through f_70006... | C |
-| `0x7000634f60` | order-comparison error: compares both type names with strcmp and formats "attempt to compare two... | C |
+| `0x7000634f60` | order-comparison error: compares both type names with strcmp and formats "... | C |
 | `0x7000634fd0` | formats an error prefix: builds the chunk id through `f_7000634140` at length `0x3c`, then formats vi... | I |
 | `0x7000635040` | computes error site from +`0xb0` and call stack | I |
 | `0x70006350a0` | traceback builder: reads +`0xc0`/+`0xc8`, calls `f_700062a240` | I |
-| `0x7000635220` | names where a value comes from by decoding the bytecode: local, upvalue, constant, field, global,... | C |
+| `0x7000635220` | names where a value comes from by decoding the bytecode: `local`, `upvalue`, `constant`, `field`,... | C |
 | `0x70006355b0` | allocates upvalue object, type `0x26`, sets +0xa | I |
 | `0x70006355f0` | allocates stack object with memset, type 6 | C |
 | `0x7000635650` | returns early unless +0xa set, else frees via `f_700062bfb0` | I |
@@ -707,65 +707,65 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006366d0` | creates token object, stores pointer at +`0x10` | I |
 | `0x7000636780` | initialises a small parser record at `x1`: tag `0x121` at +`0x20`, 1/1 at +0x4/+0x8, `x4` at +0x0, zero a... | I |
 | `0x7000636800` | token/parser step, 1972 hidden ops, calls `f_7000636860` | H |
-| `0x7000636860` | the lexer's main dispatch (llex): scans one token - string, long bracket, comment, numeral, symbo... | C |
+| `0x7000636860` | the lexer's main dispatch (llex): scans one token - `string`, long bracket, `comment`, numeral, s... | C |
 | `0x7000638530` | calls `f_7000636860` with `x0`+`0x28`, stores +`0x20` | I |
-| `0x7000638560` | appends one byte to the lexer buffer, growing it, and errors "lexical element too long" at the limit | C |
-| `0x7000638600` | counts a newline in the lexer, consuming it, and errors "chunk has too many lines" at MAX_INT | C |
+| `0x7000638560` | appends one byte to the lexer buffer, growing it, and errors "`lexical element too long`" at the... | C |
+| `0x7000638600` | counts a newline in the lexer, consuming it, and errors "`chunk has too many lines`" at MAX_INT | C |
 | `0x70006386f0` | scans a lexer element into ls->buff with a buffer-size check and finishes through `f_70006388a0` | I |
 | `0x70006388a0` | returns 1 and advances the input when the current character equals `x1`, else 0 (check_next1) | I |
-| `0x7000638920` | reads a numeral into the lexer buffer and converts it, raising "malformed number" when the conver... | C |
-| `0x7000638cf0` | reads the digits of a hexadecimal escape, raising "hexadecimal digit expected" on a non-hex chara... | C |
+| `0x7000638920` | reads a numeral into the lexer buffer and converts it, raising "`malformed number`" when the conv... | C |
+| `0x7000638cf0` | reads the digits of a hexadecimal escape, raising "`hexadecimal digit expected`" on a non-hex cha... | C |
 | `0x7000638e90` | returns 1 and advances when the current char is in a two-character set (Ee or Pp), strchr inlined | I |
 | `0x7000638fa0` | refills the lexer input by calling the reader callback at `x19`+`0x10` and returns the next byte or EOZ | I |
 | `0x7000639000` | 16-byte field initialiser: writes `x0`/`x3` into +`0x18`, `x2` into +0x8 and zero into +0x0 of the object... | I |
 | `0x7000639010` | copies text block with memcpy | C |
 | `0x70006390c0` | loads a precompiled chunk: checks signature and header, then rebuilds the Proto; reports version... | C |
 | `0x70006393f0` | reads one function prototype from the dumped chunk: code, constants, upvalues and nested protos | C |
-| `0x7000639a30` | raises a chunk-load error: "%s: %s precompiled chunk" then throws with code 3 | C |
-| `0x7000639a70` | reads a length-prefixed string from the chunk, handling the `0xff` size form and reporting "truncated" | C |
+| `0x7000639a30` | raises a chunk-load error: "`%s: %s precompiled chunk`" then throws with code 3 | C |
+| `0x7000639a70` | reads a length-prefixed string from the chunk, handling the `0xff` size form and reporting "... | C |
 | `0x7000639b60` | parses function body: `f_70006355f0`, a190, ee00, 5820 | I |
-| `0x7000639d70` | checks an upvalue count against the limit ("upvalues") and copies the upvalue descriptors into th... | C |
+| `0x7000639d70` | checks an upvalue count against the limit ("`upvalues`") and copies the upvalue descriptors into... | C |
 | `0x7000639ea0` | parses statement list, 2105 hidden ops, `f_700063d5d0`/b320 | H |
-| `0x700063a000` | builds the "too many %s (limit is %d) in %s" message, naming "main function" or "function at line... | C |
-| `0x700063a080` | the parser's statement dispatcher: parses one statement and emits its code, creating the (for ind... | C |
-| `0x700063b180` | parses a break or goto statement, resolving its label and rejecting a jump into a local's scope | C |
-| `0x700063b320` | closes pending goto/break entries from the list at `x0`+`0x10`: scope check, jump patch, label-goto l... | C |
+| `0x700063a000` | builds the "`too many %s (limit is %d) in %s`" message, naming "`main function`" or "... | C |
+| `0x700063a080` | the parser's statement dispatcher: parses one statement and emits its code, creating the... | C |
+| `0x700063b180` | parses a `break` or goto statement, resolving its label and rejecting a jump into a local's scope | C |
+| `0x700063b320` | closes pending goto/`break` entries from the list at `x0`+`0x10`: scope check, jump patch, label-goto... | C |
 | `0x700063b660` | parses a primary expression: a parenthesised expr, a name, or '...' inside a vararg function | C |
 | `0x700063ba70` | checks the token that closes a construct and raises the expected-token error naming the opener's... | C |
-| `0x700063bd40` | reads a name (or '...') and creates the local, upvalue or global variable expression, counting "f... | C |
-| `0x700063c170` | parses a simple or sub-expression and reports "unexpected symbol" for a token that cannot start one | C |
+| `0x700063bd40` | reads a name (or '...') and creates the local, upvalue or global variable expression, counting "... | C |
+| `0x700063c170` | parses a simple or sub-expression and reports "`unexpected symbol`" for a token that cannot start... | C |
 | `0x700063c3c0` | parses expression: `f_7000636800`/daf0/e490/e4b0/d440 | I |
-| `0x700063c500` | declares the pending local variables: copies name and line entries into the proto and enforces th... | C |
+| `0x700063c500` | declares the pending `local variables`: copies name and line entries into the proto and enforces... | C |
 | `0x700063c660` | looks up instruction: +`0x34` index into +`0x50` table | I |
 | `0x700063c690` | parses expression statement: `f_700063e470`/6800/daf0/edc0 | I |
-| `0x700063c730` | parses a call's argument list; errors "function arguments expected" when the token cannot start a... | C |
+| `0x700063c730` | parses a call's argument list; errors "`function arguments expected`" when the token cannot start... | C |
 | `0x700063c930` | checks token `0x124` then `f_7000636800`/ca00/daf0/edc0 | I |
 | `0x700063ca00` | closes upvalue list via `f_7000639d70` (upvalues) | C |
 | `0x700063cb70` | parses call arguments: `f_700063b660`/6800/df50 | I |
-| `0x700063cbf0` | reports a goto whose label is not visible ("no visible label '%s' for <goto> at line %d") or sits... | C |
+| `0x700063cbf0` | reports a goto whose label is not visible ("`no visible label '%s' for <goto> at line %d`") or si... | C |
 | `0x700063cc50` | reports a goto that jumps into the scope of a local and clips the pending label entries | C |
 | `0x700063cd50` | resets token index +`0x10`, calls `f_7000636580`/cd60 | I |
 | `0x700063cd60` | raises the expected-token syntax error: formats the token text and then the expected-token message | I |
 | `0x700063cda0` | parses block, tracks labels via `f_700063a080`/b320 | I |
 | `0x700063d080` | parses assignment/expression: `f_700063dce0`/daa0/df50/d3a0 | I |
-| `0x700063d150` | parser entry for a nested statement or expression; reports "syntax error" and the "C levels" nest... | C |
+| `0x700063d150` | parser entry for a nested statement or expression; reports "`syntax error`" and the "`C levels`"... | C |
 | `0x700063d3a0` | builds instruction word (`x1`<<6)/`0x800000` and tail-calls emitter `f_700063d8e0` | I |
 | `0x700063d440` | packs four fields into one instruction word and tail-calls the code emitter | I |
-| `0x700063d450` | checks a nesting counter against its limit and raises "control structure too long" | C |
-| `0x700063d4f0` | records the patch target at +`0x28`, emits the instruction and errors "control structure too long"... | C |
+| `0x700063d450` | checks a nesting counter against its limit and raises "`control structure too long`" | C |
+| `0x700063d4f0` | records the patch target at +`0x28`, emits the instruction and errors "`control structure too long`... | C |
 | `0x700063d5c0` | packs three fields into an instruction word and tail-calls the code emitter | I |
 | `0x700063d5d0` | builds a vararg-style instruction (bits from ROR32(`x2`,9) and the constant `0x26`) and tail-calls th... | I |
 | `0x700063d5f0` | copies line number +`0x20` into +`0x24`, tail-calls `f_700063d880` | I |
-| `0x700063d600` | stores the current label target at +`0x24` and checks the nesting counters, erroring "control struc... | C |
+| `0x700063d600` | stores the current label target at +`0x24` and checks the nesting counters, erroring "... | C |
 | `0x700063d6a0` | sets a label's target (`x2`) at +`0x24` and patches it through `f_700063d760` | C |
-| `0x700063d760` | patches a jump list into the code buffer, masking instruction bits and erroring "control structur... | C |
+| `0x700063d760` | patches a jump list into the code buffer, masking instruction bits and erroring "... | C |
 | `0x700063d880` | packs jump instruction (`x2`<<6)+`0x40` and stores it at +`0x20` | I |
-| `0x700063d8e0` | appends one instruction to the proto's code array, growing it up to the "opcodes" limit | C |
+| `0x700063d8e0` | appends one instruction to the proto's code array, growing it up to the "`opcodes`" limit | C |
 | `0x700063d9e0` | checks constant index against `0x40000`, emits (`x1`<<6) operand | I |
-| `0x700063da60` | checks that `x1` more registers fit under the proto's maxstacksize, else "function or expression ne... | C |
+| `0x700063da60` | checks that `x1` more registers fit under the proto's maxstacksize, else "... | C |
 | `0x700063daa0` | register-limit check helper: compares freereg+`x1` with maxstacksize and reports the too-many-regis... | C |
 | `0x700063daf0` | sets tag bit `0x40` on an expression copy, calls `f_700063db30` | I |
-| `0x700063db30` | appends a constant to the proto's constant array, growing it up to the "constants" limit, and ret... | C |
+| `0x700063db30` | appends a constant to the proto's constant array, growing it up to the "`constants`" limit, and r... | C |
 | `0x700063dca0` | fills expression descriptor (kind 2, `0x13`) and calls `f_700063db30` | I |
 | `0x700063dce0` | emits a comparison or arithmetic instruction with the operand packed at bits 14 and up, plus the... | C |
 | `0x700063dda0` | maps token kind 0xe/0xd to 0xc and stores sub-opcode 7 | I |
@@ -800,51 +800,51 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 |---|---|---|
 | `0x7000640050` | iterates records while [`x2`+`0x18`] is set, calling `f_70006405b0` | I |
 | `0x70006405b0` | returns 1 when `LD8[x0+0x8]` equals 4, else 0 | I |
-| `0x70006406f0` | opens the standard libraries by registering the package, coroutine, table, string, math and utf8... | C |
-| `0x7000640870` | Lua's base library opener: creates the global table and registers the base functions plus `_VERSIO`... | C |
-| `0x7000640900` | implements assert(): returns all arguments when the first is true, otherwise raises "assertion fa... | C |
-| `0x7000640980` | implements collectgarbage(opt): parses the option (collect, count, ...) and reports the collector... | C |
+| `0x70006406f0` | opens the standard libraries by registering the `package`, `coroutine`, `table`, `string`, `math`... | C |
+| `0x7000640870` | Lua's base library opener: creates the global table and registers the base functions plus... | C |
+| `0x7000640900` | implements assert(): returns all arguments when the first is true, otherwise raises "... | C |
+| `0x7000640980` | implements collectgarbage(opt): parses the option (`collect`, count, ...) and reports the collect... | C |
 | `0x7000640a80` | checks arg 1 via `f_7000624870`, fileresult `f_7000625120`, returns count-1 | I |
 | `0x7000640b10` | checks integer arg 2 via `f_7000624c10`, returns 1 | I |
-| `0x7000640b90` | implements getmetatable(): returns the `__metatable` field of the value's metatable, or the metatab... | C |
+| `0x7000640b90` | implements getmetatable(): returns the `__metatable` field of the value's metatable, or the metat... | C |
 | `0x7000640c00` | checks arg 1, calls `f_70006279e0` and `f_70006277b0`, returns 3 | I |
 | `0x7000640c60` | arg checks then `f_7000624870` and the error helper `f_7000625120` | I |
 | `0x7000640d60` | implements load(): compiles a chunk from a string or reader function and pushes the resulting fun... | C |
 | `0x7000640ee0` | checks args 1-2 and returns 3 values via `f_7000626410` | I |
 | `0x7000640f50` | implements pairs(): honours a `__pairs` metamethod, else returns next, the table and nil | C |
 | `0x7000640ff0` | checks arg 1 then pushes through `f_7000627ac0` and `f_7000628f00` | I |
-| `0x7000641090` | implements print(): converts each argument with tostring, joins with tabs and writes the line wit... | C |
+| `0x7000641090` | implements print(): converts each argument with `tostring`, joins with tabs and writes the line w... | C |
 | `0x7000641230` | checks args 1 and 2, pushes via `f_7000627ac0`, returns 1 | I |
 | `0x7000641280` | implements rawget(): requires a table first argument and returns the raw value stored at the key | C |
 | `0x70006412e0` | `f_70006249b0`(1,5) with arg 2 check, then `f_7000628000` | I |
 | `0x7000641330` | `f_70006249b0`(1,5) then pushes via `f_70006288a0` | I |
 | `0x7000641390` | implements rawset(): converts key and value and stores them in the table, with an index-range check | C |
-| `0x7000641470` | implements setmetatable(): refuses a protected metatable with "cannot change a protected metatable" | C |
-| `0x7000641520` | implements tonumber(): converts a string in the requested base, reporting "base out of range" for... | C |
+| `0x7000641470` | implements setmetatable(): refuses a protected metatable with "... | C |
+| `0x7000641520` | implements tonumber(): converts a string in the requested base, reporting "`base out of range`" f... | C |
 | `0x7000641720` | converts arg 1 to a string with luaL_tolstring (`f_70006257d0`) | C |
-| `0x7000641760` | implements select(): validates the index or value list ("value expected") and returns the request... | C |
+| `0x7000641760` | implements select(): validates the index or value list ("`value expected`") and returns the reque... | C |
 | `0x70006417c0` | reads arg count then `f_70006249b0`(2,6), returns count-2 | I |
 | `0x7000641880` | returns `f_70006263f0`() minus 1 | I |
 | `0x70006418a0` | checks integer arg 2, pushes `x0`+1 via `f_70006277b0`, returns 0 | I |
 | `0x7000641900` | implements the load reader loop: requires the reader to return a string, guarding nested-function... | C |
 | `0x70006419e0` | branches on arg count vs 2, pushes via `f_7000627ac0`, returns 1 | I |
-| `0x7000641a40` | builds the package library: searchers table, LUA_PATH, `__gc` and the _5_3 entries | C |
+| `0x7000641a40` | builds the package library: `searchers` table, `LUA_PATH`, `__gc` and the `_5_3` entries | C |
 | `0x7000641d50` | gets object length via luaL_len (`f_7000625760`), compares with 1 | C |
-| `0x7000641dd0` | implements package.loadlib's front end: reads the module state (init or absent) and forwards to t... | C |
+| `0x7000641dd0` | implements package.loadlib's front end: reads the module state (`init` or `absent`) and forwards... | C |
 | `0x7000641e70` | wraps `f_7000642030` after a `f_7000624940` argument-range check | I |
 | `0x7000641f50` | returns the "dynamic libraries not enabled" error for any loadlib request, since the game ships n... | C |
 | `0x7000642030` | builds a package path string with strlen, strchr and `f_7000627240` | C |
 | `0x70006421f0` | implements the package `_PRELOAD` accessor: reads the preload table and pushes the named entry | C |
-| `0x7000642270` | implements the package.path accessor: validates "'package.%s' must be a string" and stores the path | C |
-| `0x70006423c0` | implements the package.cpath accessor: validates "'package.%s' must be a string" and loads the C... | C |
-| `0x7000642510` | implements package.loadlib's path splitting: scans for '.', validates the cpath string and report... | C |
-| `0x70006426d0` | builds the luaopen_%s symbol name for a module (hyphens replaced) and returns the searcher function | C |
-| `0x70006427a0` | implements require(): walks package.searchers, reports "module '%s' not found:%s" and caches the... | C |
+| `0x7000642270` | implements the package.`path` accessor: validates "`'package.%s' must be a string`" and stores th... | C |
+| `0x70006423c0` | implements the package.`cpath` accessor: validates "`'package.%s' must be a string`" and loads th... | C |
+| `0x7000642510` | implements package.loadlib's path splitting: scans for '.', validates the `cpath` string and repo... | C |
+| `0x70006426d0` | builds the `luaopen_%s` symbol name for a module (hyphens replaced) and returns the searcher func... | C |
+| `0x70006427a0` | implements require(): walks package.`searchers`, reports "`module '%s' not found:%s`" and caches... | C |
 | `0x7000642a10` | validates Lua 5.4 core via luaL_checkversion_(127.0, `0x88`) | C |
 | `0x7000642a70` | `f_70006249b0`(1,6) then `f_7000635af0`, returns 1 | I |
-| `0x7000642ad0` | implements coroutine.resume(): requires a thread ("thread expected") and forwards the arguments t... | C |
+| `0x7000642ad0` | implements coroutine.resume(): requires a thread ("`thread expected`") and forwards the arguments... | C |
 | `0x7000642b80` | converts via `f_7000627b10` then pushes with `f_7000627ac0` | I |
-| `0x7000642bb0` | implements coroutine.status(): maps the thread state to suspended, running, normal or dead | C |
+| `0x7000642bb0` | implements coroutine.status(): maps the thread state to `suspended`, `running`, `normal` or `dead` | C |
 | `0x7000642c90` | `f_70006249b0`(1,6), `f_7000635af0` and `f_70006279e0`, returns 1 | I |
 | `0x7000642d00` | coroutine.yield: tails lua_yield (`f_700062b1d0`) with arg count | C |
 | `0x7000642d30` | calls `f_700062b1c0` then pushes its result with `f_7000627ac0` | I |
@@ -854,33 +854,33 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000642f80` | implements table.concat(): joins the array part and reports a bad element by index and type | C |
 | `0x7000643130` | implements table.insert(): shifts elements up and checks the position and argument count | C |
 | `0x7000643240` | wrapper over `f_7000628720` and `f_7000628680` after `f_70006263f0` | I |
-| `0x70006432e0` | implements table.unpack(): returns elements i to j and errors "too many results to unpack" past t... | C |
+| `0x70006432e0` | implements table.unpack(): returns elements i to j and errors "`too many results to unpack`" past... | C |
 | `0x70006433f0` | implements table.remove(): removes the element at pos, shifting the tail down, with bounds checks | C |
 | `0x70006434e0` | implements table.move(): copies n elements with wrap-around and size checks on both ranges | C |
-| `0x7000643770` | implements table.sort's front end: validates the table ("array too big") and starts the quicksort | C |
-| `0x7000643820` | table-argument check for the table library: requires a table or honours `__index`, `__newindex` and _... | C |
-| `0x7000643940` | the sort loop: compares elements with the order function and errors "invalid order function for s... | C |
+| `0x7000643770` | implements table.sort's front end: validates the table ("`array too big`") and starts the quicksort | C |
+| `0x7000643820` | table-argument check for the table library: requires a table or honours `__index`, `__newindex` a... | C |
+| `0x7000643940` | the sort loop: compares elements with the order function and errors "... | C |
 | `0x7000643e60` | sort comparator helper: `f_7000627180` after `f_7000626820` type check | I |
-| `0x7000643f20` | registers the io library: creates the FILE* metatable and the stdin and stdout default file objects | C |
-| `0x7000644110` | implements io.close(): dispatches to the handle's close method and errors "attempt to use a close... | C |
-| `0x70006441b0` | implements io.flush(): flushes the default output file and reports "standard %s file is closed" | C |
+| `0x7000643f20` | registers the io library: creates the `FILE*` metatable and the `stdin` and `stdout` default file... | C |
+| `0x7000644110` | implements io.close(): dispatches to the handle's close method and errors "... | C |
+| `0x70006441b0` | implements io.flush(): flushes the default `output` file and reports "`standard %s file is closed`" | C |
 | `0x7000644230` | implements io.input(): returns the current input file held in the io state's `_IO_input` slot | C |
-| `0x7000644260` | implements io.open(): calls fopen and reports "cannot open file '%s' (%s)" with the errno text | C |
-| `0x7000644450` | validates an fopen mode string ("invalid mode") and opens the file for the io library | C |
+| `0x7000644260` | implements io.open(): calls fopen and reports "`cannot open file '%s' (%s)`" with the errno text | C |
+| `0x7000644450` | validates an fopen mode string ("`invalid mode`") and opens the file for the io library | C |
 | `0x7000644580` | implements io.output(): returns the current output file held in the io state's `_IO_output` slot | C |
-| `0x70006445b0` | implements io.popen(): always fails with "'popen' not supported" and returns nil plus a message | C |
-| `0x7000644650` | implements io.read(): reads from the default input file through the read engine | C |
-| `0x70006446e0` | checks that the value is an open file handle (+0x8 non-zero) and returns it, else reports "closed... | C |
-| `0x7000644770` | implements io.write(): writes the arguments to the default output file through the format and wri... | C |
+| `0x70006445b0` | implements io.popen(): always fails with "`'popen' not supported`" and returns nil plus a message | C |
+| `0x7000644650` | implements io.read(): reads from the default `input` file through the read engine | C |
+| `0x70006446e0` | checks that the value is an open `file` handle (+0x8 non-zero) and returns it, else reports "... | C |
+| `0x7000644770` | implements io.write(): writes the arguments to the default `output` file through the format and w... | C |
 | `0x7000644800` | method helper: fetches the file from the argument, fails on a closed one, then tail-dispatches th... | C |
-| `0x7000644870` | opens a file for the io library: parses name and mode, calls fopen and boxes the handle in a FILE... | C |
+| `0x7000644870` | opens a file for the io library: parses name and mode, calls fopen and boxes the handle in a... | C |
 | `0x70006449a0` | implements file:close(): fcloses the handle and returns the success flag plus a message | C |
-| `0x70006449f0` | implements io.lines(): iterates one file's lines, reporting "file is already closed" when the han... | C |
-| `0x7000644b90` | the read engine: walks the format string and collects the requested values, rejecting an "invalid... | C |
+| `0x70006449f0` | implements io.lines(): iterates one file's lines, reporting "`file is already closed`" when the h... | C |
+| `0x7000644b90` | the read engine: walks the format string and collects the requested values, rejecting an "... | C |
 | `0x70006450f0` | scans a decimal number with getc into a size-checked buffer | C |
 | `0x7000645230` | scans a hex numeral with isxdigit and getc | C |
 | `0x7000645330` | exit path helper: fetches the file argument and tail-calls the exit routine `f_7000624370` | C |
-| `0x7000645370` | the write engine: formats each value (`"%.14g"` for numbers) and fprintf's it to the file | C |
+| `0x7000645370` | the write engine: formats each value ("`%.14g`" for numbers) and fprintf's it to the file | C |
 | `0x70006454c0` | implements file:flush(): fflush's the handle and returns the closed-file error when it is null | C |
 | `0x7000645520` | implements the file read iteration: checks the handle and argument count, then reads the next chunk | C |
 | `0x70006455f0` | implements file:read(): validates the handle and forwards to the read engine with two arguments | C |
@@ -888,12 +888,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000645740` | implements file:setvbuf(): parses the mode option and the size, then calls setvbuf | C |
 | `0x70006457f0` | implements file:write(): checks the handle and tail-calls the write engine with two arguments | C |
 | `0x7000645860` | file read helper: validates the handle and reports when the file's +0x0 pointer is empty | C |
-| `0x70006458d0` | implements the file tostring metamethod: prints "file (%p)" or "file (closed)" from the handle | C |
-| `0x7000645940` | refuses to close a standard file: reports "cannot close standard file" and clears the handle | C |
-| `0x70006459a0` | opens the string library: builds its table and installs it behind `"__index"` so methods work on st... | C |
-| `0x7000645a70` | implements string.sub(): converts the range indices and slices, reporting "string slice too long" | C |
-| `0x7000645ba0` | implements string.rep(): repeats a string n times, reporting "value out of range" for a bad count | C |
-| `0x7000645c90` | implements string.dump(): serialises a Lua function, refusing a C function with "unable to dump g... | C |
+| `0x70006458d0` | implements the file tostring metamethod: prints "`file (%p)`" or "`file (closed)`" from the handle | C |
+| `0x7000645940` | refuses to close a standard file: reports "`cannot close standard file`" and clears the handle | C |
+| `0x70006459a0` | opens the string library: builds its table and installs it behind "`__index`" so methods work on... | C |
+| `0x7000645a70` | implements string.sub(): converts the range indices and slices, reporting "`string slice too long`" | C |
+| `0x7000645ba0` | implements string.rep(): repeats a string n times, reporting "`value out of range`" for a bad count | C |
+| `0x7000645c90` | implements string.dump(): serialises a Lua function, refusing a C function with "... | C |
 | `0x7000645d50` | one-line wrapper that calls the pattern preparation core `f_7000647e60` with 1 | I |
 | `0x7000645d60` | implements string.format(): scans the format string and applies flags, width and precision, rejec... | C |
 | `0x70006464a0` | checks args at frame +`0x18` then calls `f_7000629650` | I |
@@ -901,23 +901,23 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000646a60` | checks arg 1 at +`0x18` and pushes it with `f_70006277b0` | I |
 | `0x7000646aa0` | lowercases a string through tolower and `f_7000625010` | C |
 | `0x7000646b40` | one-line wrapper that calls the pattern preparation core `f_7000647e60` with 0 | I |
-| `0x7000646b50` | checks and builds the gsub result string, reporting "resulting string too large" past the limit | C |
+| `0x7000646b50` | checks and builds the gsub result string, reporting "`resulting string too large`" past the limit | C |
 | `0x7000646cb0` | copies arg 1 into the buffer at +`0x18` via `f_7000625100` | I |
 | `0x7000646d40` | checks two integers with `f_7000624b60` and `f_7000624c10`, pushes result | I |
 | `0x7000646e30` | uppercases a string through toupper and `f_7000625010` | C |
 | `0x7000646ed0` | implements string.pack(): encodes the format's items with size and alignment checks and overflow... | C |
-| `0x7000647870` | validates a pack or unpack format and accumulates the resulting size, rejecting a "variable-lengt... | C |
-| `0x7000647980` | implements string.unpack(): decodes items from the data string, reporting "data string too short" | C |
+| `0x7000647870` | validates a pack or unpack format and accumulates the resulting size, rejecting a "... | C |
+| `0x7000647980` | implements string.unpack(): decodes items from the data string, reporting "`data string too short`" | C |
 | `0x7000647e40` | calls `f_7000624ec0` and returns 0 | I |
 | `0x7000647e60` | prepares the pattern matcher for find, gmatch and match: records the special-character mask and e... | C |
 | `0x7000648180` | the pattern matcher core: matches classes, %b blocks and captures, reporting the malformed-patter... | C |
 | `0x7000648cc0` | classifies a pattern char with tolower, isalnum, ispunct, iscntrl | C |
-| `0x7000648dd0` | returns one capture's extent, reporting "unfinished capture" or an invalid capture index | C |
+| `0x7000648dd0` | returns one capture's extent, reporting "`unfinished capture`" or an invalid capture index | C |
 | `0x7000648ea0` | pushes a match capture as a Lua value (substring or position), reporting an invalid capture index | C |
 | `0x70006490a0` | parses one pack or unpack format option's size and alignment, rejecting an invalid option after 'X' | C |
 | `0x70006491a0` | reads the optional size suffix of a pack option and validates it against the option's limits | C |
 | `0x7000649650` | decodes one integer or float of the given width from the data, rejecting a value that does not fit | C |
-| `0x70006497e0` | registers the math library: creates its table and sets huge, maxinteger and mininteger | C |
+| `0x70006497e0` | registers the math library: creates its table and sets `huge`, `maxinteger` and `mininteger` | C |
 | `0x70006498d0` | checks arg 1 through `f_7000627090` and pushes with `f_70006277b0` | I |
 | `0x7000649950` | math.acos: acos(arg 1) pushed by `f_7000627790` | C |
 | `0x7000649990` | math.asin: asin(arg 1) pushed by `f_7000627790` | C |
@@ -928,11 +928,11 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000649b60` | math.exp: exp(arg 1) pushed by `f_7000627790` | C |
 | `0x7000649ba0` | integer fast path via `f_7000627090` at +`0x1c`, else pushes float | I |
 | `0x7000649c10` | integer fast path (`f_7000626a10`) then numeric push via `f_7000627790` | I |
-| `0x7000649cb0` | implements math.fmod(): computes the remainder and reports "zero" for a zero divisor | C |
+| `0x7000649cb0` | implements math.fmod(): computes the remainder and reports "`zero`" for a `zero` divisor | C |
 | `0x7000649db0` | math.fmod: checks two integers and pushes the remainder | I |
 | `0x7000649e00` | `math.log`: chooses log2, log or log10 from the base argument | C |
-| `0x7000649ec0` | implements math.min: folds the argument list keeping the smaller value, "value expected" when it... | C |
-| `0x7000649f70` | implements math.max: folds the argument list keeping the larger value, "value expected" when it i... | C |
+| `0x7000649ec0` | implements math.min: folds the argument list keeping the smaller value, "`value expected`" when i... | C |
+| `0x7000649f70` | implements math.max: folds the argument list keeping the larger value, "`value expected`" when it... | C |
 | `0x700064a020` | returns two numeric results after integer test (`f_7000626a10`) | I |
 | `0x700064a0e0` | math.rad: multiplies arg 1 by 0.017453292519943295 (pi/180) | C |
 | `0x700064a130` | implements math.random(): scales rand() into the requested interval, rejecting an empty or too la... | C |
@@ -940,7 +940,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700064a290` | math.sin: sin(arg 1) pushed by `f_7000627790` | C |
 | `0x700064a2d0` | math.sqrt: fp_op_d SQRT on arg 1 then push | C |
 | `0x700064a330` | math.tan: tan(arg 1) pushed by `f_7000627790` | C |
-| `0x700064a370` | implements math.tointeger(): returns the value as an integer when it has one, else nil | C |
+| `0x700064a370` | implements math.tointeger(): returns the value as an `integer` when it has one, else nil | C |
 | `0x700064a410` | math.cosh: cosh(arg 1) pushed by `f_7000627790` | C |
 | `0x700064a450` | math.sinh: sinh(arg 1) pushed by `f_7000627790` | C |
 | `0x700064a490` | math.tanh: tanh(arg 1) pushed by `f_7000627790` | C |
@@ -948,18 +948,18 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700064a530` | frexp: returns mantissa and exponent from frexp | C |
 | `0x700064a580` | ldexp: ldexp(arg1, checked integer arg2) | C |
 | `0x700064a5d0` | log10: computes log10(arg 1) and pushes it | C |
-| `0x700064a610` | registers the utf8 library: creates its table with six functions and sets the charpattern field | C |
+| `0x700064a610` | registers the utf8 library: creates its table with six functions and sets the `charpattern` field | C |
 | `0x700064a690` | implements utf8.offset(): walks continuation bytes to find a character boundary, rejecting a mid-... | C |
-| `0x700064a890` | implements utf8.codepoint(): decodes codepoints from the string, rejecting an invalid UTF-8 code | C |
-| `0x700064aa90` | implements utf8.char(): encodes each numeric code point into UTF-8 bytes, "value out of range" fo... | C |
+| `0x700064a890` | implements utf8.codepoint(): decodes codepoints from the string, rejecting an `invalid UTF-8 code` | C |
+| `0x700064aa90` | implements utf8.char(): encodes each numeric code point into UTF-8 bytes, "`value out of range`"... | C |
 | `0x700064abb0` | validates the start and end positions of a string slice for the utf8 library | C |
 | `0x700064ad90` | checks arg 1 then pushes zero via `f_70006279e0` | I |
-| `0x700064adf0` | implements the utf8.codes iterator: decodes the next code point and reports "invalid UTF-8 code" | C |
+| `0x700064adf0` | implements the utf8.codes iterator: decodes the next code point and reports "`invalid UTF-8 code`" | C |
 | `0x700064af80` | version-checked wrapper computing a double then pushing it | I |
-| `0x700064afe0` | the debug shell hook: prints `"lua_debug>"`, reads a line with fgets and runs it as "=(debug command)" | C |
+| `0x700064afe0` | the debug shell hook: prints "`lua_debug>`", reads a line with fgets and runs it as "... | C |
 | `0x700064b160` | checks tag 7 on arg 1 then calls `f_7000628470` | I |
-| `0x700064b1c0` | implements debug.sethook(): validates the thread and the hook mask or name ("external hook") and... | C |
-| `0x700064b360` | implements debug.getinfo(): fills source, short_src, linedefined and lastlinedefined for a functi... | C |
+| `0x700064b1c0` | implements debug.sethook(): validates the thread and the hook mask or name ("`external hook`") an... | C |
+| `0x700064b360` | implements debug.getinfo(): fills `source`, `short_src`, `linedefined` and `lastlinedefined` for... | C |
 | `0x700064b7a0` | implements debug.getlocal(): resolves the stack level and pushes the local's name and value | C |
 | `0x700064b950` | pushes one value via `f_7000626730` and returns 1 | I |
 | `0x700064b970` | checks arg 1 then truth-tests via `f_7000628360`, returns 1 | I |
@@ -967,24 +967,24 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700064ba30` | implements debug.getupvalue(): validates the upvalue index and pushes its name and value | C |
 | `0x700064bb60` | implements debug.setupvalue(): stores the new value into the upvalue, rejecting an invalid index | C |
 | `0x700064bbe0` | `f_70006249b0`(1,7) then `f_7000628d50`, returns 1 | I |
-| `0x700064bc30` | debug-library accessor: validates thread and arguments, looks a name up (`__mode`) and pushes one v... | C |
-| `0x700064be80` | debug-library function walking the call levels: rejects a level out of range and pushes one value | C |
+| `0x700064bc30` | debug-library accessor: validates thread and arguments, looks a name up (`__mode`) and pushes one... | C |
+| `0x700064be80` | debug-library function walking the call levels: rejects a `level out of range` and pushes one value | C |
 | `0x700064bfd0` | debug.setmetatable front end: accepts only nil or a table as the new metatable | C |
 | `0x700064c030` | checks 3 args then `f_7000629800` for the debug name | I |
 | `0x700064c0c0` | debug traceback: type check then `f_7000623ba0` 'stack traceback:' | C |
 | `0x700064c1a0` | pushes registry key `0xffff0000b9d8` via `f_70006281c0` | I |
-| `0x700064c250` | builds the camera-target controller from a JSON config: bCamTgt at +`0xc8`, AutoUpdate at +`0xcc`, Ra... | C |
+| `0x700064c250` | builds the camera-target controller from a JSON config: `bCamTgt` at +`0xc8`, `AutoUpdate` at +`0xcc`... | C |
 | `0x700064c410` | zeroes +0x0, constructs the +`0x20` sub-object via `f_700064ea60` | I |
 | `0x700064c470` | destroys the +`0x20` sub-object then releases the pointer at +`0x18` | I |
-| `0x700064c590` | returns the LookatTool singleton at `x0`+`0x7b0`, building it once behind `__cxa_guard_acquire` | C |
+| `0x700064c590` | returns the `LookatTool` singleton at `x0`+`0x7b0`, building it once behind `__cxa_guard_acquire` | C |
 | `0x700064c620` | rebinds the object's vptr from the table at `x8`+`0x740` and destroys the +`0x130` member | I |
 | `0x700064c6c0` | when flag +`0xcd` and pointer +0x8 set, calls `f_70005f6480` and LookAt | I |
-| `0x700064c760` | updates a LookAt controller: honours the enable byte at +`0xcc` and recomputes the target from +`0x438` | C |
-| `0x700064c9a0` | applies the node's pending action ("Execute (Apply Now)") and rebuilds its child list | C |
+| `0x700064c760` | updates a `LookAt` controller: honours the enable byte at +`0xcc` and recomputes the target from +0... | C |
+| `0x700064c9a0` | applies the node's pending action ("`Execute (Apply Now)`") and rebuilds its child list | C |
 | `0x700064d100` | compares two objects and swaps the pointer stored at +0x0 | I |
 | `0x700064d230` | looks up the object at +`0xf48` then calls `f_7000609b70` and `f_700064d100` | I |
 | `0x700064d314` | registers four Method_Broadcaster callbacks and builds object at +`0xe0` | C |
-| `0x700064d4f0` | allocates a `0x50`-byte Method_Broadcaster listener with operator new and registers it | C |
+| `0x700064d4f0` | allocates a `0x50`-byte `Method_Broadcaster` listener with operator new and registers it | C |
 | `0x700064d800` | allocates a `0x30`-byte Method_Update listener and hooks it to the broadcaster | C |
 | `0x700064da10` | allocates a `0x30`-byte Method_Attribute listener and hooks it to the broadcaster | C |
 | `0x700064dc20` | allocates a `0x30`-byte Method_PostLoadNotify listener and hooks it to the broadcaster | C |
@@ -1020,16 +1020,16 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700064e5f4` | one-line thunk into the Method_PostLoadNotify routine `f_7000607510` | C |
 | `0x700064e5f8` | vtable method allocating `0x30` bytes and copying from `x22`+0x8 | I |
 | `0x700064e6a8` | reports whether the LookatTool pointer at +`0x100` is set (returns 0 or 1) | I |
-| `0x700064e6b8` | lazily constructs and returns the LookatTool singleton at `x0`+`0x7b0` behind `__cxa_guard_acquire` | C |
-| `0x700064e748` | resets and destroys the LookatTool singleton, releasing its +`0xa8` member under the guard | C |
+| `0x700064e6b8` | lazily constructs and returns the `LookatTool` singleton at `x0`+`0x7b0` behind `__cxa_guard_acquire` | C |
+| `0x700064e748` | resets and destroys the `LookatTool` singleton, releasing its +`0xa8` member under the guard | C |
 | `0x700064e83c` | forwards to the virtual method of the object at +`0x130`, else returns immediately | I |
 | `0x700064e870` | copy-assigns the LookatTool state: builds a value from `x0`+`0x100` and releases the old buffers | C |
 | `0x700064e9c0` | move-assigns the LookatTool state from `x1` into `x0`+`0x100`, taking over the pointer | C |
-| `0x700064ea60` | registers the "LookatTool" class label with the Flux class broker behind a one-time guard, then f... | C |
+| `0x700064ea60` | registers the "`LookatTool`" class label with the Flux class broker behind a one-time guard, then... | C |
 | `0x700064ec20` | strcmp lookup that allocates and returns the object at +`0x7d0` | C |
 | `0x700064ed30` | vtable slot 217: zeroes the +`0x10`, +`0x20`, +`0x38` and +`0x90` fields of the object at +`0x780`, then di... | I |
-| `0x700064ee60` | returns the lazily constructed `"Method_Context"` object at this+`0x7c0` after a guard check | C |
-| `0x700064eef0` | returns the lazily constructed `"Method_Manipulator"` object at this+`0x7d0` after a guard check | C |
+| `0x700064ee60` | returns the lazily constructed "`Method_Context`" object at this+`0x7c0` after a guard check | C |
+| `0x700064eef0` | returns the lazily constructed "`Method_Manipulator`" object at this+`0x7d0` after a guard check | C |
 | `0x700064ef80` | guarded lazy singleton init that tails `f_700064f120` | I |
 | `0x700064f034` | guarded lazy init that tails `f_700064f134` | I |
 | `0x700064f120` | abort path for a bad_optional_access raised by libc++ built without exceptions; tails a noreturn... | C |
@@ -1062,9 +1062,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006519c0` | vtable slot 3: clears +`0x18` and +`0x15` - the same two stores as slot 4 | I |
 | `0x70006519cc` | frees the arrays at +0x0 and +0x8 and clears them | I |
 | `0x7000651b30` | vector reallocation: operator new, memset, bad_array_new_length guard | C |
-| `0x7000651cc8` | aborts through the libc++ "vector" length_error path using the message buffer at `x0`+`0x4c0` | C |
+| `0x7000651cc8` | aborts through the libc++ "`vector`" length_error path using the message buffer at `x0`+`0x4c0` | C |
 | `0x7000651ce0` | `std::vector` storage grower: allocates with operator new, copies the elements and frees the old bu... | I |
-| `0x7000651f2c` | aborts with the libc++ "vector" length_error text at `x0`+`0x4c0`, then tails `f_7000651f40` | C |
+| `0x7000651f2c` | aborts with the libc++ "`vector`" length_error text at `x0`+`0x4c0`, then tails `f_7000651f40` | C |
 | `0x7000651f40` | tests `f_7001825e00` and returns `0x3e8` or a byte flag | I |
 | `0x7000651f98` | tests a flag via `f_700185bc80`/`f_7001825e00`, returns `0x3e8` | I |
 | `0x7000651fe0` | computes the All-Star vote player ranking, looping over every player in the roster | C |
@@ -1085,19 +1085,19 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000652a00` | returns 1 when (`f_70017c254c`()-1)&`0xff` exceeds 2 | I |
 | `0x7000652a28` | returns 1 when (`f_70017c254c`()&`0xfe`) equals 2 | I |
 | `0x7000652a4c` | reads flag byte +`0x337` then runs the large rebuild path | I |
-| `0x7000652a90` | produces the amateur progression report: formats `"AmateurProgression_%d.txt"` and walks the player... | C |
+| `0x7000652a90` | produces the amateur progression report: formats "`AmateurProgression_%d.txt`" and walks the play... | C |
 | `0x7000652e28` | writes one player's block of the amateur progression dump, flagging two-way players | C |
-| `0x7000653310` | writes the per-player header and potential lines ("- %s - Age %d", "POT = %d") into the amateur dump | C |
+| `0x7000653310` | writes the per-player header and potential lines ("`- %s - Age %d`", "`POT = %d`") into the amate... | C |
 | `0x7000653be0` | second per-player section of the amateur dump, branching on the +`0xa2` byte flag | C |
 | `0x7000654314` | calls `f_70018c1870` then loads floats 1.6 and 0.4 | I |
-| `0x7000654360` | applies one attribute change to a player and logs "%s - %d -> %d"; tails the no-attribute error | C |
-| `0x70006547b0` | larger variant of the attribute applier: branches on the +`0xa2` byte and logs "%s - %d -> %d" | C |
+| `0x7000654360` | applies one attribute change to a player and logs "`%s - %d -> %d`"; tails the no-attribute error | C |
+| `0x70006547b0` | larger variant of the attribute applier: branches on the +`0xa2` byte and logs "`%s - %d -> %d`" | C |
 | `0x7000655210` | loops over entries through `f_70017c25ac` and `f_70017c25dc` accessors | I |
 | `0x70006552a8` | loops clearing entries with `f_70017c2568` and `f_70017c26c0` | I |
 | `0x7000655334` | validates a player position, calls `f_7000655210` and `f_7000655430` | C |
 | `0x7000655430` | walks the list hanging off +`0xda8` calling `f_70018263f8` | I |
 | `0x7000655670` | sets the attribute at +`0x200` with bounds `0x0a`..`0x63` | C |
-| `0x7000655730` | sets the attribute whose encoded id is "cFFKKA7Ac" on a player, returning early when `x0` is null | C |
+| `0x7000655730` | sets the attribute whose encoded id is "`cFFKKA7Ac`" on a player, returning early when `x0` is null | C |
 | `0x7000655870` | queries an attribute value using flag +`0xa2` and `f_70006b3cd0` | I |
 | `0x7000655990` | reads byte +`0x334` and dispatches to `f_7000655b5c` or `f_7000655ccc` | I |
 | `0x7000655af0` | indexes byte tables at +`0xf14` for `x0`<=7, else +`0x210` | I |
@@ -1208,7 +1208,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700065fb30` | range-checks `x0` at most `0x1d` then iterates via `f_7000deb60c` | I |
 | `0x700065feb0` | tries `f_7001819d80` lookups, then `f_700065fb30` and `f_700065f2e0` | I |
 | `0x700065ffe0` | scans a container via `f_7000deb60c` comparing strings with strcmp | C |
-| `0x70006600d0` | writes a `"Franchise_Options"` save row with the calendar_date key, numbers formatted by `std::to_st`... | C |
+| `0x70006600d0` | writes a "`Franchise_Options`" save row with the `calendar_date` key, numbers formatted by `std::t`... | C |
 | `0x7000660498` | table lookup for `x0` at most `0x99`, returns masked 16-bit | I |
 | `0x7000660548` | table lookup for `x0` at most `0x99`, returns the entry | I |
 | `0x7000660600` | copies a record via `f_70004b4840` and `f_70016aa518` | I |
@@ -1327,13 +1327,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000668ef0` | reads list at +`0xd0`, iterates with `f_70017cd0c4` | I |
 | `0x7000669074` | reads id at +`0x1d6` and resolves via `f_70018c1360` and `f_70018c16b0` | I |
 | `0x70006692b8` | stores `x2` at +`0x1cc` then resolves via `f_70006526ac` | I |
-| `0x70006693e0` | writes the "FranchiseDraftSummary" row with season_year, num_drafted and unsigned_picks | C |
+| `0x70006693e0` | writes the "`FranchiseDraftSummary`" row with `season_year`, `num_drafted` and `unsigned_picks` | C |
 | `0x7000669784` | reads id at +`0x1d6` and looks up via `f_700065272c` | I |
 | `0x700066983c` | reads id at +`0x1d6`, calls `f_700065272c` and `f_70017c254c` | I |
 | `0x7000669890` | reads id at +`0x1d6` then expands a long list via `f_70006526ac` | I |
-| `0x700066995c` | writes a franchise big-board row: franchise_id, calendar_date, big_board_type/priority and contra... | C |
-| `0x700066a5c0` | produces the draft-pick injury dump: formats `"DraftPickInjuries_%d.txt"` and walks the roster | C |
-| `0x700066abbc` | attribute applier for the draft-injury dump; logs "%s - %d -> %d" and errors through `f_700183c0c8` | C |
+| `0x700066995c` | writes a franchise big-board row: `franchise_id`, `calendar_date`, `big_board_type`/priority and... | C |
+| `0x700066a5c0` | produces the draft-pick injury dump: formats "`DraftPickInjuries_%d.txt`" and walks the roster | C |
+| `0x700066abbc` | attribute applier for the draft-injury dump; logs "`%s - %d -> %d`" and errors through `f_700183c0c8` | C |
 | `0x700066aef0` | attribute-applier variant that keeps `x1` in a stack slot and bails on a null `x0` | C |
 | `0x700066b164` | largest attribute applier: walks the table at +`0x1c4` and calls the ability setters `f_70006b3cd0` a... | C |
 | `0x700066bfac` | reads id at +`0x1d6` and returns `f_700065272c` lookup | I |
@@ -1369,24 +1369,24 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700066d1c4` | returns 16-bit field at +0x2 | I |
 | `0x700066d204` | looks up value with `f_7001823800` into stack slot | I |
 | `0x700066d24c` | builds a formatted ordinal string for its caller | H |
-| `0x700066d338` | writes a `"CGE_PromptResponse"` game-state row keyed by franchise_id and calendar_date | C |
-| `0x700066d994` | writes the `"CGE_GameInProgress"` row with the same franchise_id and calendar_date keys | C |
+| `0x700066d338` | writes a "`CGE_PromptResponse`" game-state row keyed by `franchise_id` and `calendar_date` | C |
+| `0x700066d994` | writes the "`CGE_GameInProgress`" row with the same `franchise_id` and `calendar_date` keys | C |
 | `0x700066e15c` | guarded two-step helper: if `f_7001823610` succeeds it passes the stack-held pointer to `f_7001823820` | I |
 | `0x700066e18c` | sets bit 0 in dword at +0x0 | I |
 | `0x700066e1c4` | copies looked-up dword into second object at +0x0 | I |
 | `0x700066e254` | parses text with `f_7001824b44` into buffer `x1`, returns bool | I |
 | `0x700066e340` | returns `f_7000651f40`(0) count minus one | I |
 | `0x700066e35c` | forwards `x1`..`x3` to `f_700066e400` after null check | I |
-| `0x700066e400` | builds and looks up a player record from the literal first/last names "Jeff" "Bagwell" (hard-code... | C |
+| `0x700066e400` | builds and looks up a player record from the literal first/last names "`Jeff`" "`Bagwell`" (hard-... | C |
 | `0x700066f1a0` | reads count at +0xc and rebuilds the array | I |
 | `0x700066f324` | resolves pointer at +`0x6c0` then calls `f_700066f390` | I |
 | `0x700066f390` | validates mode value, raising error 0xd when out of range | I |
-| `0x700066f770` | SCREAM audio: sets up modulation destinations and warns about ScreamPlatformInit.maxModulationDests | C |
+| `0x700066f770` | `SCREAM` audio: sets up modulation destinations and warns about ScreamPlatformInit.maxModulationDests | C |
 | `0x700066fd04` | calls `f_700066cc70` then checks 4-entry range | I |
 | `0x7000670008` | reads a byte via `f_700076d18c` and dispatches | I |
 | `0x70006700f0` | ensures pointer at +`0x350` is allocated, returns 1 | I |
 | `0x7000670200` | tests `f_700043b2d8` then updates object via `f_70006b3c70` | I |
-| `0x7000670490` | dispatches training-mode setup and prints "ERROR: Invalid training mode type: %d" for an unknown... | C |
+| `0x7000670490` | dispatches training-mode setup and prints "`ERROR: Invalid training mode type: %d`" for an unknow... | C |
 | `0x7000670a50` | zeroes `0x2d0` bytes then fills the record | I |
 | `0x7000670ea0` | zeroes `0x2d0` bytes then fills the record | I |
 | `0x700067119c` | resolves object at +`0xf38` and writes out-param `x2` | I |
@@ -1394,7 +1394,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000671270` | loops over list at +`0x730` calling `f_7000d25870` | I |
 | `0x70006713a0` | scans list at +`0x730` with `f_7000d25470` lookups | I |
 | `0x70006714b0` | compares name strings with strcmp while scanning entries | C |
-| `0x700067159c` | name test: strcmp of the two name fields at +`0x50` and +`0x60` against "Jackie" and "Robinson" | C |
+| `0x700067159c` | name test: strcmp of the two name fields at +`0x50` and +`0x60` against "`Jackie`" and "`Robinson`" | C |
 | `0x7000671620` | zeroes buffer then copies strings with `f_700184e4bc` | I |
 | `0x7000671c80` | maps byte range `0x1d`-`0x2a` to a small code | I |
 | `0x7000671d04` | compares dwords at +`0x10` of two objects | I |
@@ -1403,7 +1403,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000671ef8` | tests flags 0 and 2, then calls `f_7000671fb0` | I |
 | `0x7000671fb0` | builds a record via `f_7000671d20` and `f_7000672140` | I |
 | `0x70006720c0` | checks two objects, then resolves pointer via `f_7000672140` | I |
-| `0x7000672140` | bigger name-pair routine: matches "Jackie"/"Robinson" and then fills a record via memset and f_70... | C |
+| `0x7000672140` | bigger name-pair routine: matches "`Jackie`"/"`Robinson`" and then fills a record via memset and... | C |
 | `0x7000672ed0` | walks list via `f_700182e374` and `f_700182ddb0` | I |
 | `0x7000673210` | clears subobjects with `f_70006745d8` then `f_70017cee44` | I |
 | `0x7000673660` | clears subobjects via `f_7000674694` then rebuilds strings | I |
@@ -1434,9 +1434,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000677860` | checks bound `0x1d` then calls `f_700185ecc8` | I |
 | `0x70006778bc` | checks bound `0x1d` then calls `f_700185ecc8` | I |
 | `0x7000677920` | iterates `x1` array of `x2` dwords, returning `0x10` | I |
-| `0x7000677950` | writes a scout-assignment save row (scout_assignment_type, big_board_type, list_origin) | C |
-| `0x70006781b0` | writes the "BudgetRemaining" franchise row from the budget_remaining field | C |
-| `0x7000678708` | writes a "RemovedFromFABB" row keyed by franchise_id, calendar_date and player_id | C |
+| `0x7000677950` | writes a scout-assignment save row (`scout_assignment_type`, `big_board_type`, `list_origin`) | C |
+| `0x70006781b0` | writes the "`BudgetRemaining`" franchise row from the `budget_remaining` field | C |
+| `0x7000678708` | writes a "`RemovedFromFABB`" row keyed by `franchise_id`, `calendar_date` and `player_id` | C |
 | `0x7000678d3c` | returns the constant `0x10` (7 lines, 8 bytes) | I |
 | `0x7000678d44` | computes modulo via magic `0x2493` multiply | I |
 | `0x7000678d9c` | checks bound `0x1d` then calls `f_700185ed0c` | I |
@@ -1452,7 +1452,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700067a168` | reads uint16 at [object+`0x250`] then tail `f_700065272c` | I |
 | `0x700067a184` | reads uint16 at +`0x250` and calls `f_700181a81c` | I |
 | `0x700067a1a8` | thunk: tail-calls `f_700067a1b0`, the builder of the "attrib" table | C |
-| `0x700067a1b0` | builds the "attrib" table: allocates with operator new[], memsets it and frees on the guard path | C |
+| `0x700067a1b0` | builds the "`attrib`" table: allocates with operator new[], memsets it and frees on the guard path | C |
 | `0x700067b168` | tail-calls `f_700067c2e4` on child at +0x8 | I |
 | `0x700067b170` | tail-calls `f_700067c864` on child at +0x8 | I |
 | `0x700067b180` | copies keys with operator new, strncpy and memcpy | C |
@@ -1465,7 +1465,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700067c460` | scans tree comparing keys with memcmp from +0x8 | C |
 | `0x700067c864` | recursively frees both tree children then the node | C |
 | `0x700067c8c0` | looks up a key in the tree with memcmp | C |
-| `0x700067c9d0` | reads the attrib_boost, attrib_value and show_token fields into a stat record, freeing its temp s... | C |
+| `0x700067c9d0` | reads the `attrib_boost`, `attrib_value` and `show_token` fields into a stat record, freeing its... | C |
 | `0x700067d1a0` | checks byte at +0x9 then computes via `f_7000437c18` | I |
 | `0x700067d2b8` | compares floats at +0x8, returning -1, 0 or 1 | I |
 | `0x700067d310` | loops `0x1e` entries calling `f_70017cd2c8` | I |
@@ -1548,7 +1548,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000685780` | large formatting routine over entries, calls `f_70007404f8` | H |
 | `0x7000685a78` | fixup thunk with a byte mask: `x0` &= `0xff`, `x1` = 0x1, `x3` = `x2`, tail `f_7000685780` | I |
 | `0x7000685a8c` | thunk with three trap sites: masks `x0` to a byte and tails `f_7000685780` | I |
-| `0x7000685aa0` | loads and parses the personality table XML (`"frontend//personality_table.xml"`) for the career fro... | C |
+| `0x7000685aa0` | loads and parses the personality table XML ("`frontend//personality_table.xml`") for the career f... | C |
 | `0x700068903c` | dispatches through `f_700071047c` and builds strings with `f_700185bf60` | I |
 | `0x7000689310` | switch dispatch to four record handlers | I |
 | `0x70006893c4` | reads byte at +`0xa2` then computes via `f_700183acb4` | I |
@@ -1595,7 +1595,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700068f7d8` | processes two objects through `f_70006b682c` and `f_70006b7f54` | H |
 | `0x700068fa00` | recursively releases a list through children at +0x0 and +0x8 | I |
 | `0x700068fad0` | destroys a vector: (end-begin)/8 count then calls `f_700068fc40` | I |
-| `0x700068fc40` | aborts through the libc++ "vector" length_error path with the text buffer at `x0`+`0x4c0` | C |
+| `0x700068fc40` | aborts through the libc++ "`vector`" length_error path with the text buffer at `x0`+`0x4c0` | C |
 | `0x700068fc60` | erases vector elements, shifting `0x28`-byte records with memmove | I |
 | `0x700068fec0` | vtable slot 221: resets the `0x28`-byte-stride array at +`0x210`, from +0x0 up to +`0x4d58` | I |
 | `0x700068ff20` | loops over entries storing bytes and calling `f_70006900d4` | I |
@@ -1651,7 +1651,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700069aa74` | jump-table mapper for ids `0x1cb`..`0x1e8`: returns `x8` plus the element offset from the vector at +`0xc8` | I |
 | `0x700069abb4` | maps ids `0x1dc`..`0x1e5` to the int table at +`0x304`, default 3 | I |
 | `0x700069abd8` | returns bit 0 of the player at +`0x110` via `f_70006aba54` | I |
-| `0x700069ac00` | formats the "Style %d" label with snprintf, falling back to "Default" | C |
+| `0x700069ac00` | formats the "`Style %d`" label with snprintf, falling back to "`Default`" | C |
 | `0x700069ae90` | validates the +`0x110` player then calls `f_70018bace8` and `f_70018bad80` | I |
 | `0x700069af50` | validates the +`0x110` player then calls `f_70018bace8` and `f_70018badf0` | I |
 | `0x700069b004` | sets the byte flag at +`0x381` and forwards to a player setter | I |
@@ -1669,7 +1669,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700069b550` | resets the object: clears +`0x380` and registers sub-objects | I |
 | `0x700069b6b0` | iterates the children of the container at +`0x730` | I |
 | `0x700069b838` | rebuilds the container, setting +`0x380`=1 after `f_700069b550` | I |
-| `0x700069ba30` | loads the create-player animation definitions (CreatePlayerAnimDefns.xml) and builds the clip list | C |
+| `0x700069ba30` | loads the create-player animation definitions (`CreatePlayerAnimDefns.xml`) and builds the clip list | C |
 | `0x700069cbbc` | allocates from the UI Engine Mem Pool and copies two fields | C |
 | `0x700069cce0` | builds an INV_ANON inventory entry and registers it | C |
 | `0x700069cf34` | releases the member at +`0xe8` then calls `f_7000d25870` | I |
@@ -1709,7 +1709,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006a020c` | gets the child at +`0x18` then tests it via `f_7000dec550` | I |
 | `0x70006a0284` | vtable slot 2: returns 1 only when the handle at +`0x18` exists and its 16-bit id is non-zero | I |
 | `0x70006a03c4` | jump-table dispatch over ids `0x134`..`0x183` via byte table +`0x143` | I |
-| `0x70006a0480` | vtable slot 3: builds the player card text (2884 lines) with the `"[NONE]"` fallback | C |
+| `0x70006a0480` | vtable slot 3: builds the player card text (2884 lines) with the "`[NONE]`" fallback | C |
 | `0x70006a2960` | clears the byte at +`0x48` and branches on id 2 | I |
 | `0x70006a2a70` | sums a float column of `0x20`-byte records at +`0x790` into an int | I |
 | `0x70006a2b94` | forwards the +`0x110` player's first child to `f_70017c2fb8` | I |
@@ -1772,14 +1772,14 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006aadb0` | recursively frees a two-child tree, then the node | I |
 | `0x70006aadf0` | recursively frees nodes via `f_70008b8530` then free | I |
 | `0x70006aae40` | recursively releases children then continues at `f_70006aae94` | I |
-| `0x70006aae80` | aborts through the libc++ "vector" length_error path, then tails `f_70006aae94` | C |
-| `0x70006aae94` | the same "vector" length_error abort reached from three callers, tailing `f_70006aaea8` | C |
+| `0x70006aae80` | aborts through the libc++ "`vector`" length_error path, then tails `f_70006aae94` | C |
+| `0x70006aae94` | the same "`vector`" length_error abort reached from three callers, tailing `f_70006aaea8` | C |
 | `0x70006aaea8` | indexes `0x2c`-byte records by byte and uint16, reads +0x4 | I |
 | `0x70006aaeec` | indexes `0x2c`-byte records by byte and uint16, reads +0x0 | I |
 | `0x70006aaf30` | returns a uint16 from the table at +`0x5c0` | I |
 | `0x70006aaf54` | copies an entry name into the caller's string with strncpy | I |
 | `0x70006aafe0` | large per-index builder producing a record for the caller | H |
-| `0x70006ab0a0` | loads PersonalizedAnims.xml and parses its numeric ids with atoi into the animation table | C |
+| `0x70006ab0a0` | loads `PersonalizedAnims.xml` and parses its numeric ids with atoi into the animation table | C |
 | `0x70006ab8e0` | vtable slot 224: zeroes a `0x84`-byte-stride array at +`0x580` running up to +`0x80e8` | I |
 | `0x70006ab93c` | resolves the object pointer then builds a display string | I |
 | `0x70006ab9dc` | returns bit 6 of the byte at +`0x25` | I |
@@ -1814,7 +1814,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006abf30` | scans the list at +`0x6c0` for an entry matching +`0x24` | I |
 | `0x70006abfac` | validates a position then writes +`0x70` of the record at +`0x830` | I |
 | `0x70006ac1a4` | reads the table at +`0x870` and tails `f_7001844f94` | I |
-| `0x70006ac344` | validates the position argument and prints "ERROR! Invalid position for player in GeneratePlayer!" | C |
+| `0x70006ac344` | validates the position argument and prints "`ERROR! Invalid position for player in GeneratePlayer!`" | C |
 | `0x70006ac638` | walks the list at +`0x830`, selecting an entry that it then applies by tailing `f_7001844f94` | I |
 | `0x70006acd70` | player-gene builder; calls `f_70006affec` and `f_70006b05d0` | I |
 | `0x70006ad360` | player record builder branching on value 3 into `f_70006aec70` | I |
@@ -1862,7 +1862,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006b3f64` | zeroes buffer with memset then fills via `f_7001844d48` | C |
 | `0x70006b4200` | finds a player index by name, strcasecmp-ing over the roster | C |
 | `0x70006b42d0` | bulk attribute assignment loop via `f_700183c0c8` | I |
-| `0x70006b4a50` | selects a canned presentation line among the "Joanna", "Random" and "Recap" entries | C |
+| `0x70006b4a50` | selects a canned presentation line among the "`Joanna`", "`Random`" and "`Recap`" entries | C |
 | `0x70006b4ee4` | copies player data with memcpy after null checks | C |
 | `0x70006b532c` | increments byte counter at +`0xa8` after lookup | I |
 | `0x70006b53b4` | checks +`0xa7` against `0xab`, writes +`0x74`, tail `f_70006abe10` | I |
@@ -1883,7 +1883,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006b606c` | range-checks `x1` in `0x25`..`0x5c` and builds bit masks | I |
 | `0x70006b60b4` | copies stat fields calling `f_700185c420` and `f_700074554c` | I |
 | `0x70006b6330` | sums stat entries through `f_70006b60b4` into accumulator | I |
-| `0x70006b65e0` | encodes the `x2`/`x3` string through the `"Z.147:=@CFILORUX"` character set using `f_70006b5bb4` | C |
+| `0x70006b65e0` | encodes the `x2`/`x3` string through the "`Z.147:=@CFILORUX`" character set using `f_70006b5bb4` | C |
 | `0x70006b681c` | tests whether `x0` lies in 2..6 | I |
 | `0x70006b682c` | memset buffer then fills via `f_70006b6900` and `f_70006b6c10` | C |
 | `0x70006b6900` | collects entries, memcpy copies then qsort sorts | C |
@@ -2389,14 +2389,14 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006c9230` | allocates type `0x13` then tail-calls `f_7000445e20` | I |
 | `0x70006c9310` | grows vector at +0x8 using operator new and `f_70006c9fe4` | I |
 | `0x70006c9420` | rebuilds vector at +0x8 with `f_70006c9518` team-league objects | C |
-| `0x70006c9518` | writes the "RTTSTeamLeague" row with league_id and calendar_date | C |
+| `0x70006c9518` | writes the "`RTTSTeamLeague`" row with `league_id` and `calendar_date` | C |
 | `0x70006c9904` | vtable slot 52: resolves the element at +`0x18` through `f_70018790e8` and classifies its first byte | I |
 | `0x70006c9980` | vtable slot 47: takes the slot output at +`0x18`, checks `f_70006cda04`, then switches on the +`0x10` c... | I |
 | `0x70006c9b58` | vtable slot 48: sets bit 2 of the byte at `x1`+0x9 | I |
 | `0x70006c9b68` | compares key at +`0x6c8` then parses value with atoi | C |
 | `0x70006c9c68` | vtable slot 50: for +`0x10` codes `0x1c`..`0x26` it calls `f_70006ea800`/`f_70006ea80c` via `f_70006ba7d8` | I |
 | `0x70006c9d20` | vtable slot 51: takes the slot output at +`0x18`, evaluates it with `f_70006c6380` and passes it to f... | I |
-| `0x70006c9d7c` | vtable slot 14: builds the "Camera Playlist %d : View %d" / "Camera View %d" debug labels | C |
+| `0x70006c9d7c` | vtable slot 14: builds the "`Camera Playlist %d : View %d`" / "`Camera View %d`" debug labels | C |
 | `0x70006c9e48` | empty function, 5 lines: prologue and return only; vtable slot 7 override | I |
 | `0x70006c9e4c` | empty override for vtable slot 18: no operations in the body | I |
 | `0x70006c9e50` | empty override for vtable slot 19 (5 lines, 4 bytes) | I |
@@ -2412,7 +2412,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006c9e94` | empty override for vtable slot 37 | I |
 | `0x70006c9e98` | vtable slot 39: returns the constant 1 | I |
 | `0x70006c9ea0` | copies vector range with memcpy and memmove, tails `f_70018a38a0` | I |
-| `0x70006c9fe4` | aborts through the libc++ "vector" length_error path with the text at `x0`+`0x4c0` | C |
+| `0x70006c9fe4` | aborts through the libc++ "`vector`" length_error path with the text at `x0`+`0x4c0` | C |
 | `0x70006ca000` | vtable slot 225: initialises the minigame block at +`0x6c8` (0.15 and 2.0 doubles) and calls f_7001... | C |
 | `0x70006ca190` | large handler reading +`0x258` calling `f_70006ba7d8` and `f_70006c6380` | I |
 | `0x70006ca9d8` | looks up map at +`0x760` and copies result to caller buffer | I |
@@ -2453,7 +2453,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006cc000` | vtable slot 115: formats the record id at `x1`+0x4 through the "cras" formatter and calls `f_7001a3f180` | C |
 | `0x70006cc07c` | vtable slot 116: the same id formatting and "cras" line, but calling `f_7001a3f7c4` | C |
 | `0x70006cc0f8` | vtable slot 61: debug-prints the streaming/loaded presentation id, author line and sub-pres/canne... | C |
-| `0x70006cc700` | vtable slot 4: returns the class-name string "PresEngineBase" held at this+`0xb79` | C |
+| `0x70006cc700` | vtable slot 4: returns the class-name string "`PresEngineBase`" held at this+`0xb79` | C |
 | `0x70006cc70c` | vtable slot 6 setter: stores `x1` into the +`0x78` field | I |
 | `0x70006cc714` | vtable slot 7 setter: stores `x1` into the +`0x88` field | I |
 | `0x70006cc71c` | stores `x1` into the +`0x90` pointer field of the PresEngineBase object at `x0` (slot 8 setter) | I |
@@ -2570,7 +2570,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006cc9f8` | empty override at slot 2 of the 9-slot PresEngineBase secondary vtable: no ops | I |
 | `0x70006cc9fc` | empty override at slot 3 of the secondary vtable: bare return | I |
 | `0x70006cca00` | empty override at slot 4 of the secondary vtable: nothing done | I |
-| `0x70006cca04` | returns this+`0xb79`, the object's embedded "PresEngineBase" name string | C |
+| `0x70006cca04` | returns this+`0xb79`, the object's embedded "`PresEngineBase`" name string | C |
 | `0x70006cca10` | returns integer 1 at slot 7 of the secondary vtable | I |
 | `0x70006cca18` | returns the constant `0x258` (600) at slot 8 of the secondary vtable | I |
 | `0x70006cca20` | stores this at +`0xb0` and pointer pair from +`0xa30` | I |
@@ -2624,7 +2624,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006cd81c` | returns 1 when the word at +`0x60` equals 3, else 0 | I |
 | `0x70006cd82c` | empty override for slot 11 of the SceneBase vtable: no operations | I |
 | `0x70006cd830` | empty override for slot 21 of the SceneBase vtable: prologue and return only | I |
-| `0x70006cd834` | returns this+`0xe7b`, the object's embedded "SceneBase" class-name string | C |
+| `0x70006cd834` | returns this+`0xe7b`, the object's embedded "`SceneBase`" class-name string | C |
 | `0x70006cd840` | returns the constant `0x258` (600) at slot 27 of the SceneBase vtable | I |
 | `0x70006cd848` | returns integer 1 at slot 29 of the SceneBase vtable | I |
 | `0x70006cd850` | empty override for slot 30 of the SceneBase vtable: nothing done | I |
@@ -2653,10 +2653,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006cd8d8` | destructor adjustor: subtracts 8 from this, then tail-calls `f_70017a0744` | I |
 | `0x70006cd8e0` | adjusts this by -8, calls `f_70017a0744`, frees | I |
 | `0x70006cd908` | returns integer 1 at slot 3 of the 5-slot SceneBase secondary vtable | I |
-| `0x70006cd910` | returns this+`0xe7b`, the embedded "SceneBase" class-name string | C |
+| `0x70006cd910` | returns this+`0xe7b`, the embedded "`SceneBase`" class-name string | C |
 | `0x70006cd91c` | destructor adjustor: subtracts `0x10` from this, then tail-calls `f_70017a0744` | I |
 | `0x70006cd924` | adjusts this by -`0x10`, calls `f_70017a0744`, frees | I |
-| `0x70006cd94c` | returns this+`0xe7b`, the embedded "SceneBase" class-name string | C |
+| `0x70006cd94c` | returns this+`0xe7b`, the embedded "`SceneBase`" class-name string | C |
 | `0x70006cd958` | returns the constant `0x258` (600) at slot 8 of the 9-slot secondary vtable | I |
 | `0x70006cd960` | destructor adjustor: subtracts `0x108` from this, then tail-calls `f_70017a0744` | I |
 | `0x70006cd968` | adjusts this by -`0x108`, calls `f_70017a0744`, frees | I |
@@ -2667,14 +2667,14 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006cd9fc` | empty override for slot 17 of the 18-slot child vtable: 8-byte body, no ops | I |
 | `0x70006cda04` | returns pointer from +`0xad0` with success flag | I |
 | `0x70006cda2c` | initializes score and reward record at +`0xad8` | C |
-| `0x70006cdaa0` | loads frontend//rtts//MiniGames.xml and logs "score: %s, reward: %s" while filling the RTTS minig... | C |
+| `0x70006cdaa0` | loads `frontend//rtts//MiniGames.xml` and logs "`score: %s, reward: %s`" while filling the `RTTS`... | C |
 | `0x70006ce300` | releases object at +`0xad0` via `f_700143b5e8` then frees | I |
 | `0x70006ce3bc` | calls `f_70006ce300` then frees this | I |
 | `0x70006ce3e0` | allocates object and initializes it with `f_70006cfdc8` | I |
 | `0x70006ce770` | gets object via `f_70006c67e0` then calls `f_7001878f48` | I |
 | `0x70006ce7ac` | maps id via `f_70006caff4` then looks up `f_70006cfbf8` | I |
 | `0x70006ce7f0` | handles Complete Alt path, reads flag +`0x1c`, calls `f_70006cfb54` | C |
-| `0x70006ce88c` | RTTS minigame completion: clears +`0x1c` and writes minigame_id/difficulty/was_skipped, logging "Co... | C |
+| `0x70006ce88c` | RTTS minigame completion: clears +`0x1c` and writes `minigame_id`/`difficulty`/`was_skipped`, loggi... | C |
 | `0x70006cf0fc` | range-checks type byte then requests `0x39` via `f_70004365f8` | I |
 | `0x70006cf198` | dispatches on the byte at +`0x18` (1 through 14) into the matching UI or scene action | I |
 | `0x70006cf3c4` | returns whether (id-1) is below 14 | I |
@@ -2706,13 +2706,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006d0260` | virtual slot 17 override: calls `f_70014440f4` then further helpers, 57 ops elided | I |
 | `0x70006d03a0` | empty virtual stub, 5 lines: prologue and return only | I |
 | `0x70006d03a4` | deleting destructor tail: tail-calls the free/operator delete routine on `x0` | I |
-| `0x70006d03a8` | enters the DOWN_IDLE state: resets via `f_70006cfeac`, clears +`0x44` and allocates new arrays | C |
+| `0x70006d03a8` | enters the `DOWN_IDLE` state: resets via `f_70006cfeac`, clears +`0x44` and allocates new arrays | C |
 | `0x70006d084c` | replay-complete RTTS message: checks the `x3`+`0x38`/+`0x10` pointers then tails `f_70006d0cd8` | C |
 | `0x70006d09a4` | virtual slot 5: reads state via `f_70006cfee8`, then sends UpdateState on the +`0x98` sub-object | I |
 | `0x70006d0a14` | virtual slot 4 update: guards +0x8, calls `f_70006cff20` then 168 elided ops | I |
 | `0x70006d0cd8` | copies a string with strncpy and calls `f_70005e6b40` | C |
 | `0x70006d0d60` | sets parameter id `0x3f` on both channels (+0x0 and +`0x18`) of the +`0x28` sub-object | I |
-| `0x70006d0dec` | pushes the +`0x44` value into the +`0x38` sub-object and starts an RTTSMG_10_SEC duration | I |
+| `0x70006d0dec` | pushes the +`0x44` value into the +`0x38` sub-object and starts an `RTTSMG_10_SEC` duration | I |
 | `0x70006d0e30` | sibling of `0x70006d0d60`: sets parameter id `0x48` on both channels of the +`0x28` sub-object | I |
 | `0x70006d0ebc` | same +`0x44`-to-+`0x38` push as `0x70006d0dec`, on the sibling vtable | I |
 | `0x70006d0f00` | state update: allocates, calls `f_70006cfffc` then `f_70006d1370` | I |
@@ -2721,26 +2721,26 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006d148c` | virtual thunk: tail-calls `f_70006d1370` with the same arguments | I |
 | `0x70006d1490` | virtual slot 5: reads state via `f_70006cfee8` then UpdateState on the +`0x38` sub-object | I |
 | `0x70006d14c4` | virtual slot 4 update: guards +0x8/+`0x38`, calls `f_70006d15ac` and ends in `f_7000ab9794` | I |
-| `0x70006d15ac` | inner update helper: guards +0x8/+`0x38`/+`0x10`, pushes the RTTSMG durations, tails `f_7000ab9794` | I |
+| `0x70006d15ac` | inner update helper: guards +0x8/+`0x38`/+`0x10`, pushes the `RTTSMG` durations, tails `f_7000ab9794` | I |
 | `0x70006d1710` | IDLE-state virtual handler: indirect call through vtable +`0xd8`, stores the result at +`0x28` | C |
-| `0x70006d1790` | ACTION-state virtual handler: indirect call through vtable +`0x58`, then `f_7001442f9c` and `f_700144b034` | C |
-| `0x70006d18d4` | RESULT-state virtual handler: takes a boolean in `x1` and dispatches through vtable +`0x60` | C |
+| `0x70006d1790` | `ACTION`-state virtual handler: indirect call through vtable +`0x58`, then `f_7001442f9c` and `f_700144b034` | C |
+| `0x70006d18d4` | `RESULT`-state virtual handler: takes a boolean in `x1` and dispatches through vtable +`0x60` | C |
 | `0x70006d1a20` | virtual slot 10 constant: returns `0x1e` | I |
 | `0x70006d1a28` | seeds choice with rand then virtual-dispatches via +`0x20` | I |
 | `0x70006d1a70` | virtual slot 10 constant of the sibling vtable: returns `0x39` | I |
 | `0x70006d1a78` | returns `0x3c` or `0x3d` picked by the low bit of `x1` | I |
-| `0x70006d1a90` | state entry for the IDLE/RESULT/TRANS machine: clears state, allocates arrays, tails `f_7000ab9960` | I |
+| `0x70006d1a90` | state entry for the IDLE/`RESULT`/`TRANS` machine: clears state, allocates arrays, tails `f_7000ab9960` | I |
 | `0x70006d1e6c` | IDLE-state virtual handler: +`0xd8` dispatch then a musttail call through the object's +`0x20` method | C |
 | `0x70006d1f7c` | reads type +`0x18` and flag +`0x48` then tails `f_7000ab9794` | I |
 | `0x70006d2044` | virtual thunk: loads vtable entry +`0x48` and tail-dispatches through it | I |
 | `0x70006d2050` | virtual slot 5: state read via `f_70006cfee8` then UpdateState on the +`0x38` sub-object | I |
-| `0x70006d2084` | virtual slot 4 update for the IDLE/RESULT/TRANS class: `f_70006cff20` then 187 elided ops | I |
+| `0x70006d2084` | virtual slot 4 update for the IDLE/`RESULT`/`TRANS` class: `f_70006cff20` then 187 elided ops | I |
 | `0x70006d23c4` | sets parameter id `0x26` on both channels of the +`0x28` sub-object | I |
-| `0x70006d2440` | RESULT-state virtual handler: vtable +`0xd8` dispatch plus `f_7001442f9c` parameter writes | C |
-| `0x70006d25e8` | slot 10 handler of the RESULT/TRANS class: +`0xd8` dispatch then a musttail vtable +`0x20` call | C |
+| `0x70006d2440` | `RESULT`-state virtual handler: vtable +`0xd8` dispatch plus `f_7001442f9c` parameter writes | C |
+| `0x70006d25e8` | slot 10 handler of the `RESULT`/`TRANS` class: +`0xd8` dispatch then a musttail vtable +`0x20` call | C |
 | `0x70006d27b8` | sets parameter id `0x94` on both channels of the +`0x28` sub-object | I |
-| `0x70006d2828` | TRANS-state virtual handler: +`0xd8` dispatch then musttail call through vtable +`0x20` | C |
-| `0x70006d2984` | slot 10 handler of the TRANS/RESULT class: +`0xd8` dispatch, keeps `x1`, then a vtable +`0x20` tail | C |
+| `0x70006d2828` | `TRANS`-state virtual handler: +`0xd8` dispatch then musttail call through vtable +`0x20` | C |
+| `0x70006d2984` | slot 10 handler of the `TRANS`/`RESULT` class: +`0xd8` dispatch, keeps `x1`, then a vtable +`0x20` tail | C |
 | `0x70006d2a78` | short state entry: resets, converts a float via `f_70006cf544`, stores +`0x40` and the +`0x49` flag | I |
 | `0x70006d2b04` | virtual thunk: tail-calls `f_70006cfee4` unchanged | I |
 | `0x70006d2b08` | virtual slot 5: state read via `f_70006cfee8` then UpdateState on the +`0x38` sub-object | I |
@@ -2783,7 +2783,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006d4d3c` | `0x28`-stride table walker that returns `0x64` in one branch and forwards to `f_7000ab9dfc` | I |
 | `0x70006d4ef8` | state entry for the pitch/foul-ball machine: reset, Reset Balls call, then `f_7000ab9a30` | I |
 | `0x70006d4fd0` | reads counter pair at +`0x68` and updates index from arg bit | I |
-| `0x70006d5050` | pitch-selection step: switches between the RTTSMG_P_FB/CURVE/CHANGE modes and copies names with s... | C |
+| `0x70006d5050` | pitch-selection step: switches between the `RTTSMG_P_FB`/`CURVE`/`CHANGE` modes and copies names... | C |
 | `0x70006d53fc` | slot 11: pushes +`0x44` through `f_7000ab9960`, then `f_7000ab9a30` and Reset Balls with 2.0 | I |
 | `0x70006d54b0` | slot 9: reads the +`0x64` mode, copies two strings with strncpy and tails `f_70006d4fd0` | I |
 | `0x70006d5640` | slot 10 update guarded by +`0x38`: 150 elided ops, `f_7000ab9d4c` and `f_7000ab9ccc` text work | I |
@@ -3076,24 +3076,24 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006f02e4` | reads 32-bit stack argument at `sp`+`0x50` and calls two helpers | I |
 | `0x70006f03b4` | loads code `0x13` and forwards six arguments to six helpers | I |
 | `0x70006f04c8` | returns when `x1` is null, else checks state and memsets buffers | I |
-| `0x70006f0648` | builds a two-part label in the "%s (%s)" shape (memset buffer plus formatters) and posts it | C |
+| `0x70006f0648` | builds a two-part label in the "`%s (%s)`" shape (memset buffer plus formatters) and posts it | C |
 | `0x70006f10d0` | tests byte at +`0x810` then calls `f_70006f1360` when set | I |
 | `0x70006f1360` | zeros a stack byte, saves `x8`, calls five string helpers | I |
 | `0x70006f1540` | queries mode 6 via `f_70006e04b0` and branches on the result | I |
 | `0x70006f15e4` | dispatch routine: posts id `0x14`, then walks entries through `f_700076c360` and `f_70006e04b0` | I |
 | `0x70006f19c8` | compares the mode-`0x13` byte against 4 then memcpys into a buffer | I |
-| `0x70006f1a20` | memsets a stack buffer and calls the EMPTY-string helpers | I |
+| `0x70006f1a20` | memsets a stack buffer and calls the `EMPTY`-string helpers | I |
 | `0x70006f1ba4` | returns early on null `x1`, else compares mode byte with 4 | I |
 | `0x70006f1c6c` | memsets then snprintfs into a buffer using args `x1`,`x2` | I |
 | `0x70006f1e48` | tests byte at +`0xc5` after the state check, then logs | I |
 | `0x70006f1f54` | looks up field `0xd06` in the table at +`0x6c0` | I |
 | `0x70006f2144` | memsets a stack buffer and formats with the ,00%d string | I |
-| `0x70006f22dc` | state check then fills a buffer through the EMPTY-string helper | I |
+| `0x70006f22dc` | state check then fills a buffer through the `EMPTY`-string helper | I |
 | `0x70006f2410` | memsets a stack buffer, looks up `0xd06`, formats ,00%d | I |
-| `0x70006f25e4` | state check then fills an EMPTY-string buffer via memset | I |
+| `0x70006f25e4` | state check then fills an `EMPTY`-string buffer via memset | I |
 | `0x70006f270c` | state check then reads table field `0xd06` at +`0x6c0` | I |
-| `0x70006f2908` | state check then fills an EMPTY-string buffer via memset | I |
-| `0x70006f2a30` | fills two EMPTY-string buffers after the state check | I |
+| `0x70006f2908` | state check then fills an `EMPTY`-string buffer via memset | I |
+| `0x70006f2a30` | fills two `EMPTY`-string buffers after the state check | I |
 | `0x70006f2b6c` | memsets and snprintfs a stack buffer after the state check | I |
 | `0x70006f2d04` | memsets and formats two arguments with the ,00%d string | I |
 | `0x70006f2e84` | memsets and formats two arguments with the ,00%d string | I |
@@ -3101,12 +3101,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006f3154` | state check, `0xd06` lookup and memset in one pass | I |
 | `0x70006f32c8` | increments the counter at +`0x5c8` when the state check passes | I |
 | `0x70006f3450` | long body: state check, `0xd06` lookup, mode 6 query | I |
-| `0x70006f3644` | formats a contract/money figure with snprintf in the `"%d.%dM"` pattern | C |
+| `0x70006f3644` | formats a contract/money figure with snprintf in the "`%d.%dM`" pattern | C |
 | `0x70006f37ec` | selects mode index 4 then calls `f_70008a7d30` over 442 ops | I |
-| `0x70006f38d4` | formats the three-part "%s %s^n^^n^%s" line into a padded buffer | C |
-| `0x70006f3c0c` | builds the `"%d/%d"` progress counter and pushes it to the UI layer | C |
+| `0x70006f38d4` | formats the three-part "`%s %s^n^^n^%s`" line into a padded buffer | C |
+| `0x70006f3c0c` | builds the "`%d/%d`" progress counter and pushes it to the UI layer | C |
 | `0x70006f3ff8` | allocates `0x30` bytes via `f_70008b84b0` and clears its first field | I |
-| `0x70006f4054` | second `"%d/%d"` counter builder: masks the posted id with `0xfc` and reads through `f_70007695f8` | C |
+| `0x70006f4054` | second "`%d/%d`" counter builder: masks the posted id with `0xfc` and reads through `f_70007695f8` | C |
 | `0x70006f4484` | `0xd06` field lookup at +`0x6c0` plus memset over 260 ops | I |
 | `0x70006f493c` | state check then calls `f_7000889164` and the string helpers | I |
 | `0x70006f4a58` | calls `f_70018c16b0` and scales by the `0x8889` magic constant | I |
@@ -3114,33 +3114,33 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006f4c74` | schedules RTTS amateur celebration `0x2e` when the state check passes | C |
 | `0x70006f4cac` | schedules RTTS amateur celebration `0x2f` when the state check passes | C |
 | `0x70006f4ce4` | returns on null `x1`, else snprintfs a formatted string into a buffer | I |
-| `0x70006f4fd4` | large EMPTY-string body ending in snprintf with width `0x1f` | I |
+| `0x70006f4fd4` | large `EMPTY`-string body ending in snprintf with width `0x1f` | I |
 | `0x70006f51c0` | contracts-table formatter: builds the padded single-name cell then the two-name label with snprintf | C |
-| `0x70006f5520` | 688-op EMPTY-string builder guarded by the state check | I |
-| `0x70006f5730` | concatenates padded name cells with strcat into the contracts string, using the EMPTY sentinel | C |
+| `0x70006f5520` | 688-op `EMPTY`-string builder guarded by the state check | I |
+| `0x70006f5730` | concatenates padded name cells with strcat into the contracts string, using the `EMPTY` sentinel | C |
 | `0x70006f5c10` | two-name label builder with a `0x18` stack slot guard that hands off to `f_70008a78ac` | C |
 | `0x70006f6118` | two-name label builder for the `x2` != 0 case, writing through `f_70008a78ac` and `f_700070d47c` | C |
 | `0x70006f62a0` | reads halfword at +`0x152` and snprintfs with width 5 | I |
 | `0x70006f6464` | two-name label builder taking three args; builds the text only when `x3` != 0 | C |
 | `0x70006f65e4` | another two-name label builder with the `x3` != 0 guard and a `f_7000c9e854` formatting tail | C |
-| `0x70006f675c` | formats a money figure as `"%.2fM"` with snprintf after reading the record via `f_70008a78ac` | C |
+| `0x70006f675c` | formats a money figure as "`%.2fM`" with snprintf after reading the record via `f_70008a78ac` | C |
 | `0x70006f69f8` | two-name label builder with the `x2` != 0 guard and `f_7000480d58`/`f_700047f664` value reads | C |
 | `0x70006f6b90` | shared two-name label builder used by two call sites, guarded by `x2` != 0 | C |
-| `0x70006f6d30` | two-name label builder that posts id `0x13` and appends the EMPTY sentinel | C |
-| `0x70006f6e58` | 160-line two-name label builder with the EMPTY sentinel and `f_70004bb3b0` value formatting | C |
+| `0x70006f6d30` | two-name label builder that posts id `0x13` and appends the `EMPTY` sentinel | C |
+| `0x70006f6e58` | 160-line two-name label builder with the `EMPTY` sentinel and `f_70004bb3b0` value formatting | C |
 | `0x70006f70a8` | twin of `0x70006f6e58` (same single caller and callees) for the other field variant | C |
 | `0x70006f72f8` | loads code `0x13`, memsets and snprintfs a formatted entry | I |
 | `0x70006f7520` | passes a `0x100`-byte stack buffer to `f_700183b3c0` when `x1` non-null | I |
 | `0x70006f774c` | returns on null `x1`, else reads its first pointer and memsets | I |
 | `0x70006f7a08` | zeroes a large stack buffer then calls `f_700183b3c0` on `x1` | I |
-| `0x70006f7bf8` | formats two strings with the %s. %s template and EMPTY fallback | I |
+| `0x70006f7bf8` | formats two strings with the %s. %s template and `EMPTY` fallback | I |
 | `0x70006f7e20` | builds a 0x7-tagged entry with snprintf and memset | I |
 | `0x70006f7fbc` | passes field +`0x760` as an out pointer into the snprintf path | I |
-| `0x70006f8164` | builds a 0x8-tagged entry using the EMPTY string and snprintf | I |
+| `0x70006f8164` | builds a 0x8-tagged entry using the `EMPTY` string and snprintf | I |
 | `0x70006f82d4` | builds a 0xa-tagged entry with snprintf into a stack buffer | I |
-| `0x70006f850c` | builds a 0xb-tagged entry with the EMPTY string fallback | I |
+| `0x70006f850c` | builds a 0xb-tagged entry with the `EMPTY` string fallback | I |
 | `0x70006f86d8` | dispatches entry type 0xc and calls `f_7000000f10` | I |
-| `0x70006f89c8` | builds a 0xd-tagged entry with the EMPTY string fallback | I |
+| `0x70006f89c8` | builds a 0xd-tagged entry with the `EMPTY` string fallback | I |
 | `0x70006f8b90` | entry type 0xe: zeroes fields, calls `f_7000000f10` | I |
 | `0x70006f8d8c` | entry type 0xf with 754 omitted ops, the largest of the family | I |
 | `0x70006f8f34` | two-name label builder that copies with strncpy and formats the value via `f_70004bb3b0` | C |
@@ -3154,14 +3154,14 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006fa4d8` | two-caller label builder zeroing a `0x200`-byte buffer then formatting via `f_70004ba010` | C |
 | `0x70006fa71c` | memsets `0x200` bytes after the state check, then 907 ops | I |
 | `0x70006fa860` | 868-line column-label builder mixing record reads (`f_7001825c20`/`f_7001825660`) with strcat | C |
-| `0x70006fb50c` | formats a minor-league money value with snprintf in the `"%d.%dM"` shape | C |
+| `0x70006fb50c` | formats a minor-league money value with snprintf in the "`%d.%dM`" shape | C |
 | `0x70006fb7cc` | stores `x1` at +`0xc1` and size `0x24`, long body | I |
 | `0x70006fb8bc` | label builder guarded by `f_70008a78ac` then `f_70018199e4`, writing snprintf output | C |
 | `0x70006fba10` | short label builder reading the +`0xc8` field after the two guards | C |
 | `0x70006fbad8` | the same +`0xc8` label builder, reached from caller `0x70007b2e98` | C |
 | `0x70006fbba0` | the same +`0xc8` label builder, reached from caller `0x70007b3634` | C |
 | `0x70006fbc68` | label builder that tests `f_700076c320` and zeroes a `0x200`-byte buffer | C |
-| `0x70006fbe24` | label builder writing into the `x29`-`0xf8` stack buffer with the EMPTY sentinel | C |
+| `0x70006fbe24` | label builder writing into the `x29`-`0xf8` stack buffer with the `EMPTY` sentinel | C |
 | `0x70006fbfa4` | state-guarded helper ending in string and log calls | I |
 | `0x70006fc09c` | schedules ManuallySimmedAmateurDraft when the state check passes | C |
 | `0x70006fc204` | zeroes three stack slots then snprintfs a formatted string | I |
@@ -3181,7 +3181,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006fdbd8` | schedules the last-chance-opportunity presentation, body identical to `0x70006fdb78`; not ASTC code | C |
 | `0x70006fdc38` | tag `0x18` entry builder with memset and snprintf | I |
 | `0x70006fde80` | stores `x1` at +`0x60` and tag `0x1d` on the stack | I |
-| `0x70006fe0a0` | stores `x1` at +`0x60`, checks its first field, builds EMPTY text | I |
+| `0x70006fe0a0` | stores `x1` at +`0x60`, checks its first field, builds `EMPTY` text | I |
 | `0x70006fe2a0` | 283-line label builder calling `f_7000725020`/`f_7001825c20` around a `0x2e8` stack block | C |
 | `0x70006fe6b4` | shows the presentation: `f_7000725020`/`f_7000725070` then `f_70008a0b00` | C |
 | `0x70006fe780` | virtual dispatch: stores +`0x68` when flag +`0xc0` set, then calls vtable slot | I |
@@ -3439,8 +3439,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700071c830` | returns 1 when count +`0x420`+0x8 is zero and byte +0xc>=3 | I |
 | `0x700071c850` | converts the `f_7000718060` row value to a fixed-point int | I |
 | `0x700071c900` | converts a row then tail-calls `f_700071d040` | I |
-| `0x700071ccc8` | writes the amateur-draft save keys (calendar_date, user_draft_picks) for a manual sim | C |
-| `0x700071d02c` | `std::vector` bounds check for the +`0x4c0` vector: throws the length_error path then `f_700071d040` | C |
+| `0x700071ccc8` | writes the amateur-draft save keys (`calendar_date`, `user_draft_picks`) for a manual sim | C |
+| `0x700071d02c` | `std::vector` bounds check for the +`0x4c0` `vector`: throws the length_error path then `f_700071d040` | C |
 | `0x700071d040` | builds a `0x28`-entry list via `f_7001838ed4` | I |
 | `0x700071d340` | appends records via `f_700071d730` and `f_7001838f08` | I |
 | `0x700071d730` | adds or removes at manager+`0x760` then calls `f_700073f854` | I |
@@ -3500,24 +3500,24 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000724988` | unreachable trap stub, 6 lines, 1 `rt_udf` site | I |
 | `0x7000724990` | allocates a stats view with operator new then calls `f_7000724878` | C |
 | `0x7000724b90` | bounds-checks `x0`<=`0x21` then indexes the `0x1f8` table | I |
-| `0x7000724bb4` | builds the messages/Inbox UI path and loads it through the AssetBinder helpers | C |
+| `0x7000724bb4` | builds the `messages`/`Inbox` UI path and loads it through the AssetBinder helpers | C |
 | `0x7000724df0` | id `0x2dc` check, then memset and snprintf text build | I |
 | `0x7000724f34` | id `0x2dc` lookup into [`x1`+`0x9a8`], frees and unlocks mutex | I |
 | `0x7000725020` | reads [`x8`+`0x998`] pointer, copies to out, returns found flag | I |
 | `0x7000725048` | reads [`x8`+`0x998`] pointer, copies to out, returns found flag | I |
 | `0x7000725070` | tail memcpy of `0xbe0` bytes from the [+`0x9a0`] buffer | C |
-| `0x7000725090` | range-checks the id (`x1`-`0x19` <= 9) and fills the Y057 row through `f_70007d02e8` | C |
+| `0x7000725090` | range-checks the id (`x1`-`0x19` <= 9) and fills the `Y057` row through `f_70007d02e8` | C |
 | `0x70007252c4` | formats a date through `f_70004d274c` with %.2d pattern | C |
 | `0x7000725380` | resets +`0x3c` then calls string helpers `f_700185c0f0`/`f_700180f368` | I |
 | `0x7000725630` | stores type at +0x0 then runs a long init loop | I |
-| `0x7000725810` | 3744-line contract formatter: parses years and option periods and concatenates the salary text | C |
+| `0x7000725810` | 3744-line contract formatter: parses `years` and option periods and concatenates the salary text | C |
 | `0x7000728c94` | gets the id 0xc label and appends it with strcat | C |
 | `0x7000728ce0` | iterates entries appending their text into a buffer with strcat | C |
-| `0x7000728e90` | appends the 'EMPTY' placeholder text via strcat | C |
+| `0x7000728e90` | appends the '`EMPTY`' placeholder text via strcat | C |
 | `0x7000728ecc` | appends a sub-object string or empty fallback via strcat | C |
 | `0x7000728fa0` | gets the id 0xe label and appends it with strcat | C |
-| `0x7000728fe4` | appends the 'EMPTY' placeholder text via strcat | C |
-| `0x700072901c` | appends the 'EMPTY' placeholder text via strcat | C |
+| `0x7000728fe4` | appends the '`EMPTY`' placeholder text via strcat | C |
+| `0x700072901c` | appends the '`EMPTY`' placeholder text via strcat | C |
 | `0x7000729054` | gets the id `0x10` label and appends it with strcat | C |
 | `0x70007290a0` | builds the two-name plus tied-for reference line | C |
 | `0x7000729554` | fetches manager id `0x13` and forwards the call | I |

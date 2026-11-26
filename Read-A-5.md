@@ -31,13 +31,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700058bd30` | allocates size `x2` from the memory pool via `f_70005b2d00` | I |
 | `0x700058c080` | releases a pool block using the field at +`0x50` via `f_70005b2da0` | I |
 | `0x700058c2d0` | lazily creates a `0x20`-byte member when +`0xd10` is null | I |
-| `0x700058c368` | builds a texture file name with the EXT_TEX macro through snprintf and allocates it from the memo... | C |
+| `0x700058c368` | builds a texture file name with the `EXT_TEX` macro through snprintf and allocates it from the me... | C |
 | `0x700058c608` | name-keyed asset lookup at +`0xd18` under a thread mutex | I |
 | `0x700058c768` | second name-keyed lookup at +`0xd18`, skipping when flag bit 3 set | I |
 | `0x700058c8c0` | lookup variant reading flag byte +`0x69` and key list at +`0xd18` | I |
 | `0x700058ca60` | container teardown: frees the buffer [`x19`+`0x30`, +`0x38`), resets +`0x38` and clears the ownership fla... | I |
-| `0x700058cb58` | resolves a texture path with sprintf plus the EXT_TEX macro, allocates the aligned buffer, checks... | C |
-| `0x700058cdd4` | one-time (`__cxa_guard`) setup of the texture-path helper: sprintf's the EXT_TEX name and caches it | C |
+| `0x700058cb58` | resolves a texture path with sprintf plus the `EXT_TEX` macro, allocates the aligned buffer, chec... | C |
+| `0x700058cdd4` | one-time (`__cxa_guard`) setup of the texture-path helper: sprintf's the `EXT_TEX` name and caches it | C |
 | `0x700058cec0` | copies up to `0xff` characters into a stack buffer, then `f_70013e72e0` | I |
 | `0x700058cf60` | creates an asset record: operator new then `f_70005bf000` construction | I |
 | `0x700058d0f0` | `std::vector` reserve/grow: compares the requested count with (end-start)/8 and allocates through o... | I |
@@ -56,7 +56,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700058d784` | name-keyed asset lookup with memcmp, defaulting to the string at +`0xbd5` | I |
 | `0x700058d900` | 4-byte trampoline into `f_70012b34a4`; called from `0x70000075e0` | I |
 | `0x700058d904` | trampoline into `f_70005ce76c`, the shared helper behind the stadium-load and texture-loader paths | I |
-| `0x700058d908` | builds a `std::string` from `x1` but substitutes the NONAME literal when `x1` is null | C |
+| `0x700058d908` | builds a `std::string` from `x1` but substitutes the `NONAME` literal when `x1` is null | C |
 | `0x700058d920` | case-insensitive search of the asset list by name | I |
 | `0x700058dcc0` | case-insensitive lookup comparing the key at +0x8 | I |
 | `0x700058dfe0` | copies a name into a stack buffer then calls `f_70013e72e0` | I |
@@ -80,7 +80,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700058e8e4` | trampoline into `f_70005d0d30`; called from the stadium field-logo renderer | I |
 | `0x700058e8e8` | branches on the mode at +`0xc70`, building or freeing an entry | I |
 | `0x700058ea80` | TemplateSetCache lookup and insert under mutex, allocating entries | I |
-| `0x700058edb0` | lazily creates the TemplateSetCache hash map, sizing it with `std::__next_prime` and caching it at... | C |
+| `0x700058edb0` | lazily creates the `TemplateSetCache` hash map, sizing it with `std::__next_prime` and caching it a... | C |
 | `0x700058f064` | inserts a set entry into the cache at +`0xd78` under mutex | I |
 | `0x700058f314` | cache lookup with rehash and insert at +`0xd78` under mutex | I |
 | `0x700058f7a4` | empty function, 5 lines: prologue and return only (2 callers) | I |
@@ -90,7 +90,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700058fc40` | hash-combines key words: switches on length `0x20`, `0x10` or 9 | I |
 | `0x7000590090` | grows the hash table with `__next_prime` and reinserts nodes | I |
 | `0x7000590500` | bit-counts two hash words, then frees three allocations | I |
-| `0x7000590654` | `std::vector` length_error path at this+`0x4c0` (vector tag), no tail call; 28-byte body with 2 traps | C |
+| `0x7000590654` | `std::vector` length_error path at this+`0x4c0` (`vector` tag), no tail call; 28-byte body with 2 traps | C |
 | `0x7000590670` | `std::vector` growth: new capacity = size/8 + 1, allocates with operator new, aborts on overflow vi... | C |
 | `0x7000590790` | `std::thread` launch helper: allocates the `0x10`-byte state, starts the thread and memsets the bookk... | C |
 | `0x700059093c` | deleting destructor: tail-calls free on the object at `x0` (vtable `0x7002183f88` slot 1) | C |
@@ -102,12 +102,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000590954` | unreachable trap stub, 2 `rt_udf` sites, 12-byte body in vtable `0x7002183fd8` slot 2 | I |
 | `0x7000590960` | thread teardown: clears the tls pointer and frees the thread struct | I |
 | `0x70005909c0` | condition-variable wait loop under the mutex, raising `std::__throw_system_error` for an unlocked u... | C |
-| `0x7000590c54` | `std::string` length_error path: advances to this+`0x73b` and calls `__throw_length_error` with the bas... | C |
+| `0x7000590c54` | `std::string` length_error path: advances to this+`0x73b` and calls `__throw_length_error` with the... | C |
 | `0x7000590c70` | vtable slot 192: seeds a `0x18`-byte record from [+`0xcb0`]+`0x10` into [+`0xd18`] and clears the +`0x50`/+... | I |
-| `0x7000590ce0` | SCREAM audio voice setup (712 lines): reads the fade-in offset and synth parameters, then dispatc... | C |
-| `0x7000591760` | twin of `0x7000590ce0`: identical 712-line SCREAM voice setup, but tail-calls `f_70005b1220` instead | C |
+| `0x7000590ce0` | `SCREAM` audio voice setup (712 lines): reads the fade-in offset and synth parameters, then dispatc... | C |
+| `0x7000591760` | twin of `0x7000590ce0`: identical 712-line `SCREAM` voice setup, but tail-calls `f_70005b1220` instead | C |
 | `0x70005921e0` | registers this+`0x350` in the thread-local slot `0x11c0` | I |
-| `0x7000592220` | SCREAM audio: fills the descriptor at +`0x20`..+`0x38` and registers it through `f_700055df00` using th... | C |
+| `0x7000592220` | `SCREAM` audio: fills the descriptor at +`0x20`..+`0x38` and registers it through `f_700055df00` using th... | C |
 | `0x7000592434` | clears state by tail-calling `f_70005b05e0` with `x0` through `x3` all zero | I |
 | `0x7000592448` | computes a float: 16-bit field +0xa scaled by the byte +0x8 | I |
 | `0x70005924a8` | extracts a masked bitfield from `LD32[x1+index]` and adds +0x4 | I |
@@ -116,7 +116,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005925e0` | returns constant `0x2f` | I |
 | `0x70005925f0` | returns constant `0x21` | I |
 | `0x7000592600` | vtable slot 193 teardown: destroys the sub-objects at +`0x350`, releases [+`0xfd0`] and tails to f_70... | I |
-| `0x7000592650` | creates the Display Engine object: `0x90`-byte allocation registered through `f_7000574620`, handle c... | C |
+| `0x7000592650` | creates the `Display Engine` object: `0x90`-byte allocation registered through `f_7000574620`, handle... | C |
 | `0x7000592b30` | virtual thunk: dispatches method +`0x38` of the object at [+`0xbf8`], doing nothing when it is null | I |
 | `0x7000592b50` | selects a job (`x0` or +`0xde0`), stores it at +`0x780` and +`0xda8` | I |
 | `0x7000592b90` | ends a frame: waits on the kick then frees the job lists | I |
@@ -211,7 +211,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700059e114` | frees a node payload pointer, storing it first at `x8`+0x8 | I |
 | `0x700059e12c` | tail-calls `f_7000573e20` with the object offset by +`0xe0` (a sub-object destructor) | I |
 | `0x700059e140` | handles kick completion and clears the fields at +`0x14` and +`0x1c` | C |
-| `0x700059e780` | vtable slot 195: resets the draw record at +`0xdb8` and recycles the KickCompletion/flipDisplayed s... | C |
+| `0x700059e780` | vtable slot 195: resets the draw record at +`0xdb8` and recycles the `KickCompletion`/... | C |
 | `0x700059e9d0` | returns this+`0x738` | I |
 | `0x700059e9e0` | returns this+`0x760` | I |
 | `0x700059e9f0` | loads a render job by name into +`0x380` after flushing | I |
@@ -288,7 +288,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005a4120` | sets up the display buffers: stores width/height at [+`0xcd0`]+`0x28` and creates the colour/depth di... | C |
 | `0x70005a4654` | rebuilds the post-resolve target and resubmits the frame | C |
 | `0x70005a4730` | submits the frame: reads count at +`0x2308` and dispatches per target | I |
-| `0x70005a4ba8` | creates the render targets MainRenderTarget, DepthTarget and the PostResolveTarget pair, storing... | C |
+| `0x70005a4ba8` | creates the render targets `MainRenderTarget`, `DepthTarget` and the `PostResolveTarget` pair, st... | C |
 | `0x70005a5370` | returns table entry 0 or 1 from +`0xde8` based on `x1` | I |
 | `0x70005a5388` | returns entry min(`x1`,4) of the table at +`0xdf0` | I |
 | `0x70005a53a8` | initialises a `0x22c8`-byte frame-display object and its targets | I |
@@ -337,7 +337,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005a8eb4` | vtable slot 10: frees the command buffer at [`x0`+0x8] through `f_70005a76c0` and returns 0 | C |
 | `0x70005a8ed0` | empty function, 5 lines: prologue and return only (vtable `0x70021841e0` slot 11) | I |
 | `0x70005a8ed4` | empty function, 5 lines: prologue and return only (4 callers) | I |
-| `0x70005a8ed8` | creates the FastClearCompute and SingleThreadClearCompute programs via `f_70005a6c40` and caches bo... | C |
+| `0x70005a8ed8` | creates the `FastClearCompute` and `SingleThreadClearCompute` programs via `f_70005a6c40` and cache... | C |
 | `0x70005a8f30` | empty stub, no operations in the body | H |
 | `0x70005a8f40` | destructor releases children then frees, uses +`0x107000` region | C |
 | `0x70005a8fb8` | empty function, 5 lines: prologue and return only (vtable `0x70021841e0` slot 2) | I |
@@ -358,7 +358,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005a93e4` | virtual call on +0x8 sub-object via +`0xcb0`, argument 8 | I |
 | `0x70005a941c` | dispatch-dimension variant: virtual call with argument 8 | I |
 | `0x70005a9454` | virtual call with argument 8, stores result at +`0x50` | I |
-| `0x70005a948c` | loads the clear and copy compute programs (Clear, Clear_FP32, DummyPrograms, CopyDwordsCompute) a... | C |
+| `0x70005a948c` | loads the clear and copy compute programs (`Clear`, `Clear_FP32`, `DummyPrograms`,... | C |
 | `0x70005a9654` | converts two colour components with powf and packs them | C |
 | `0x70005a9810` | empty function, 5 lines: prologue and return only (1 caller `0x70011f9430`) | I |
 | `0x70005a9814` | empty function, 5 lines: prologue and return only (1 caller `0x70011f95f0`) | I |
@@ -419,8 +419,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005b0710` | forwarder: tail-calls `f_70005b0720` with the arguments unchanged | I |
 | `0x70005b0720` | GPU-state emission path building a command batch | C |
 | `0x70005b0ca0` | second GPU-state command variant, keeps argument at `sp`+`0x40` | I |
-| `0x70005b1220` | SCREAM voice dispatch: saves `x6`, calls `f_70005d8be0` then tail-calls `f_70005b0720` with `x5` = the sa... | C |
-| `0x70005b1280` | SCREAM voice dispatch twin: same body but tail-calls `f_70005b0ca0` instead of `f_70005b0720` | C |
+| `0x70005b1220` | `SCREAM` voice dispatch: saves `x6`, calls `f_70005d8be0` then tail-calls `f_70005b0720` with `x5` = the sa... | C |
+| `0x70005b1280` | `SCREAM` voice dispatch twin: same body but tail-calls `f_70005b0ca0` instead of `f_70005b0720` | C |
 | `0x70005b12e0` | attaches an object at +`0x380` to s_pEngineGraphicsContext | C |
 | `0x70005b1390` | iterates the command list at +`0x120`, submits `f_70005b1730` | I |
 | `0x70005b15f0` | submits a command with count `x22`*`x1` through `f_70005b1730` | I |
@@ -429,11 +429,11 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005b19e0` | nninitStartup: queries memory info, sets the heap size and allocates the memory blocks before the... | C |
 | `0x70005b1b90` | forwards to the `nn::mem::StandardAllocator` routine at `f_7001c20e90` with this+0 as `x0` | C |
 | `0x70005b1bb0` | null-guarded forwarder to the `nn::mem::StandardAllocator` routine at `f_7001c20ea0` | C |
-| `0x70005b1bd0` | starts up the memory pools: TEX GPU, LRU GPU, ShaderBank, Scratch and the persistent onion/shader... | C |
+| `0x70005b1bd0` | starts up the memory pools: `TEX GPU`, `LRU GPU`, `ShaderBank`, `Scratch` and the persistent onio... | C |
 | `0x70005b1fa0` | allocates `0x1000` bytes through the allocator at +`0xd00` | I |
-| `0x70005b1fb0` | lazily allocates the `0x1000`-byte "Persistent Onion" block with memalign and stores it in the pool... | C |
-| `0x70005b20d0` | copies the pointer at +`0x178` into the +`0xd18` record and allocates the "Persistent Shader Memory"... | C |
-| `0x70005b2290` | releases the "Global" pool object held at +`0xdc8` and re-reads the g_currentMemoryPool thread local | C |
+| `0x70005b1fb0` | lazily allocates the `0x1000`-byte "`Persistent Onion`" block with memalign and stores it in the po... | C |
+| `0x70005b20d0` | copies the pointer at +`0x178` into the +`0xd18` record and allocates the "`Persistent Shader Memory`... | C |
+| `0x70005b2290` | releases the "`Global`" pool object held at +`0xdc8` and re-reads the g_currentMemoryPool thread local | C |
 | `0x70005b2360` | graphics-pool allocation of the size in `x1` that reports failure through the MemAlign message; 3 i... | C |
 | `0x70005b2550` | graphics-pool allocation entry taking size `x1` plus `x2`/`x3`, short-circuited by the pointer at +`0xd1`... | C |
 | `0x70005b2600` | frees graphics-pool memory sized from the field at +`0xa28` | I |
@@ -441,7 +441,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005b2810` | aligned allocation from the allocator at +`0xd38` | C |
 | `0x70005b2840` | free through the allocator at +`0xd38` | I |
 | `0x70005b2860` | allocates aligned memory and registers it with `f_700055aff0` | I |
-| `0x70005b29c0` | writes the `"alloc_failed_report.txt"` dump for a failed allocation (strlen, `__cxa_guard`, file close) | C |
+| `0x70005b29c0` | writes the "`alloc_failed_report.txt`" dump for a failed allocation (strlen, `__cxa_guard`, file cl... | C |
 | `0x70005b2bd0` | allocation wrapper reporting failure to `alloc_failed_report.txt` | C |
 | `0x70005b2d00` | frees or allocates through the allocator at +`0xd08` | I |
 | `0x70005b2da0` | free path through `nn::mem::StandardAllocator` at +`0xd08` | C |
@@ -462,7 +462,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005b3180` | loads a shader-program description and allocates its storage | I |
 | `0x70005b35d0` | searches the program array at +`0xc8` by strcmp | C |
 | `0x70005b36d0` | frees a buffer from the +`0xd00` pool when +`0x10` set | I |
-| `0x70005b3770` | resolves shader attribute and builtin names (gl_PrimitiveID, gl_VertexIndex, gl_GlobalInvocationI... | C |
+| `0x70005b3770` | resolves shader attribute and builtin names (`gl_PrimitiveID`, `gl_VertexIndex`,... | C |
 | `0x70005b6360` | builds a shader variant, comparing counts at +0x8 | I |
 | `0x70005b64e8` | releases shader buffers via `f_70005b27b0` and `f_70005b2da0` | I |
 | `0x70005b6720` | returns element count minus one of vector at +`0xc8` | I |
@@ -472,16 +472,16 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005b7b8c` | inserts an input-layout element, shifting the vector with memmove | C |
 | `0x70005b7e00` | destroys input-layout vector storage, deleting its array | C |
 | `0x70005b7f70` | null-guarded tail call to free: returns immediately when `x0` is null | I |
-| `0x70005b7f7c` | vector length_error throw helper for the vector at `x0`+`0x4c0`, chaining on to `f_70005b7f90` | C |
-| `0x70005b7f90` | second link of the vector length_error chain: throws for the vector at `x0`+`0x4c0` then tails f_7000... | C |
-| `0x70005b7fa4` | third link of the vector length_error chain, reached from the shader parser, tailing `f_70005b7fb8` | C |
-| `0x70005b7fb8` | final link of the vector length_error chain: throws and returns, no chained tail call | C |
+| `0x70005b7f7c` | vector length_error throw helper for the `vector` at `x0`+`0x4c0`, chaining on to `f_70005b7f90` | C |
+| `0x70005b7f90` | second link of the `vector` length_error chain: throws for the `vector` at `x0`+`0x4c0` then tails f_... | C |
+| `0x70005b7fa4` | third link of the `vector` length_error chain, reached from the shader parser, tailing `f_70005b7fb8` | C |
+| `0x70005b7fb8` | final link of the `vector` length_error chain: throws and returns, no chained tail call | C |
 | `0x70005b7fd0` | 3840-byte helper called only from the shader-input parser: walks the layout and frees nodes via f... | I |
 | `0x70005b8ed0` | erases one element, freeing its storage | I |
 | `0x70005b9200` | destructor walking a container and freeing its nodes | I |
 | `0x70005b95a0` | assigns a range, reallocating and moving elements | I |
 | `0x70005b98a0` | releases vector storage and reports via `f_700000e650` | I |
-| `0x70005b9af8` | single-caller vector length_error throw at +`0x4c0` with no chained continuation, terminal throw | C |
+| `0x70005b9af8` | single-caller `vector` length_error throw at +`0x4c0` with no chained continuation, terminal throw | C |
 | `0x70005b9b10` | grows a hash table, allocating buckets via `__next_prime` | C |
 | `0x70005b9e70` | allocates 8-aligned bucket array and constructs nodes | C |
 | `0x70005ba0d0` | 3184-byte lookup that compares entry names with strcmp and selects by a float comparison at the tail | I |
@@ -491,7 +491,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005bb2b0` | compares keys then reports mismatch via `f_700000e650` | C |
 | `0x70005bb3dc` | vector length_error throw at +`0x4c0` reached from the input-layout builder, chaining to `f_70005bb3f0` | C |
 | `0x70005bb3f0` | reserves capacity for 64-byte elements in a vector | I |
-| `0x70005bb530` | terminal vector length_error throw at +`0x4c0` with three callers, 32-byte body and three traps | C |
+| `0x70005bb530` | terminal `vector` length_error throw at +`0x4c0` with three callers, 32-byte body and three traps | C |
 | `0x70005bb550` | rebuilds the shader resource list, moving entries with memmove | C |
 | `0x70005bb7a0` | 3888-byte walker over `0x18`-stride records: tests 16-bit flags at +0x6 and calls the `f_70005bc880`... | I |
 | `0x70005bc6d0` | walks a tree node calling `f_70005bccd0` | I |
@@ -515,7 +515,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005be9a0` | allocates and fills a bucket array of pointers | I |
 | `0x70005bec40` | key comparison via memcmp then tail into `f_70005c1610` | C |
 | `0x70005bee70` | vtable slot 200: initialises the +`0xbc8` sub-object with a vtable pointer and zeroes +0x8 through... | I |
-| `0x70005beec0` | guarded lazy initialisation of the "Texture" class object, returning the instance at +`0xd60` | C |
+| `0x70005beec0` | guarded lazy initialisation of the "`Texture`" class object, returning the instance at +`0xd60` | C |
 | `0x70005bef50` | destructor-shaped method: installs the vtable, releases +`0x130` unless it is the inline +`0x110`, ta... | I |
 | `0x70005beff0` | 8-line pass-through thunk that tails into `f_70005c1f60`, which is itself an empty 5-line body | I |
 | `0x70005bf000` | constructs a Flux class-broker handle from +`0x1f8` | C |
@@ -556,7 +556,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005c0788` | returns the pointer held at +`0x90` of the object in `x0` | I |
 | `0x70005c0790` | stores `x1` into the +`0x90` field of the object | I |
 | `0x70005c0798` | broadcasts a method call via Method_Broadcaster at +`0x220` | C |
-| `0x70005c0810` | creates a `0x50`-byte `"Method_Broadcaster"` node with operator new and registers it via `f_7000607000` | C |
+| `0x70005c0810` | creates a `0x50`-byte "`Method_Broadcaster`" node with operator new and registers it via `f_7000607000` | C |
 | `0x70005c0b18` | destructor: installs the vtable from +`0x230` and releases the +`0x40` member unless it is the inline... | I |
 | `0x70005c0b94` | deleting destructor variant of the broadcaster node: same vtable/+`0x40` teardown, then tail to free | I |
 | `0x70005c0c1c` | invokes the callback at +`0x40` through its vtable slot +`0x30`, raising bad_function_call when it is... | C |
@@ -574,11 +574,11 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005c15b4` | vtable slot 3: writes the vtable-derived pointer from +`0x3e8` into the record at `x1` | I |
 | `0x70005c15c8` | empty vtable slot 4 body, 5 lines, no operations | I |
 | `0x70005c15cc` | vtable slot 5 deleting thunk: tail into free | C |
-| `0x70005c15d0` | vtable slot 6: formats the "%s %d x %d" description, clamping the +`0x54`/+`0x56` dimensions to at le... | C |
+| `0x70005c15d0` | vtable slot 6: formats the "`%s %d x %d`" description, clamping the +`0x54`/+`0x56` dimensions to at... | C |
 | `0x70005c1610` | destroys a broadcaster node, releasing its key and storage | I |
 | `0x70005c1760` | returns 1 when the pointer at +`0x100` is set, 0 when it is null | I |
-| `0x70005c1770` | vtable slot 1: guarded lazy init returning the "Texture" instance at +`0xd60` | C |
-| `0x70005c1800` | vtable slot 2: takes the lazy "Texture" instance and refreshes the +`0xa8` handle through `f_700054a348` | C |
+| `0x70005c1770` | vtable slot 1: guarded lazy init returning the "`Texture`" instance at +`0xd60` | C |
+| `0x70005c1800` | vtable slot 2: takes the lazy "`Texture`" instance and refreshes the +`0xa8` handle through f_70005... | C |
 | `0x70005c18f4` | vtable slot 3: forwards to the callback at +`0x130` through its vtable slot +`0x30`; no-op when null | I |
 | `0x70005c1930` | vtable slot 4: copies the shared handle at +`0xa8` into the out slot and bumps its +`0x58` refcount | I |
 | `0x70005c1970` | vtable slot 5: rebuilds the object at +`0x100`, releasing with `f_700054a338` and allocating with f_7... | I |
@@ -589,7 +589,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005c1b70` | vtable slot 3: copies the +`0xa8` shared handle out and increments its +`0x58` refcount | I |
 | `0x70005c1ba4` | unreachable stub: 7 lines, 12-byte body, two trap sites, no operations | I |
 | `0x70005c1bb0` | frees a node chain beginning at +`0x10` | I |
-| `0x70005c1c70` | registers the class label produced by DEFINE_CLASSLABEL for "Texture" and prints it with puts | C |
+| `0x70005c1c70` | registers the class label produced by `DEFINE_CLASSLABEL` for "`Texture`" and prints it with puts | C |
 | `0x70005c1e30` | vtable slot 201: clears the +`0x240` sub-object fields at +`0x10`, +`0x20`, +`0x38` and +`0x90`, then tails... | I |
 | `0x70005c1f60` | empty function, 5 lines: prologue and return only | I |
 | `0x70005c1f64` | copy-constructs a texture record when bit 0 of +`0x1b8` set | I |
@@ -628,7 +628,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005c6fb0` | vtable slot 2: decrements the shared refcount at +`0x18` (+`0x58` counter), clears +`0x18`, then f_7000... | I |
 | `0x70005c700c` | 4-byte thunk with no callers: tail into free | C |
 | `0x70005c7010` | vector growth helper: divides the byte span with the `0xaaaaaaaaaaaaaaab` magic and reallocates thr... | I |
-| `0x70005c7194` | terminal vector length_error throw at +`0x4c0`, 12 lines with two trap sites | C |
+| `0x70005c7194` | terminal `vector` length_error throw at +`0x4c0`, 12 lines with two trap sites | C |
 | `0x70005c71b0` | grows a hash map: allocates buckets and rehashes | C |
 | `0x70005c7550` | allocates 8-aligned bucket storage for the map | C |
 | `0x70005c77b0` | second map-growth path allocating buckets | C |
@@ -646,7 +646,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005c9e60` | compares a key with range bounds and copies the element | I |
 | `0x70005c9f60` | grows a container of 16-byte elements: takes the count with `ROR64`(`x8`, 4) and allocates with opera... | I |
 | `0x70005ca0c4` | vector length_error throw at +`0x4c0` chaining into `f_70005ca0d8`, reached from two sites | C |
-| `0x70005ca0d8` | terminal vector length_error throw, 11 lines, 24-byte body with one trap site | C |
+| `0x70005ca0d8` | terminal `vector` length_error throw, 11 lines, 24-byte body with one trap site | C |
 | `0x70005ca0f0` | 4400-byte dispatch loop with 16 indirect calls, driving `f_70005cb220` and `f_70005cb690` per element | I |
 | `0x70005cb220` | moves a hash container's nodes into a new table | I |
 | `0x70005cb690` | splices a node between lists after comparing +`0x10` keys | I |
@@ -671,7 +671,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005cca90` | allocates a vector of futures and fills it | I |
 | `0x70005ccb70` | grows a pointer vector when the requested count exceeds (end-begin)/8, reallocating with operator... | I |
 | `0x70005ccc4c` | vector length_error throw at +`0x4c0` chaining into `f_70005ccc60`, three callers | C |
-| `0x70005ccc60` | terminal vector length_error throw, 13 lines, 32-byte body with three traps | C |
+| `0x70005ccc60` | terminal `vector` length_error throw, 13 lines, 32-byte body with three traps | C |
 | `0x70005ccc80` | destroys the `std::promise` at +`0x20` and releases the shared controls listed at +`0x10` | C |
 | `0x70005cccf0` | deleting variant: destroys the promise at +`0x20` and the +`0x10` shared list, then frees the object | C |
 | `0x70005ccd60` | locks a mutex and destroys the sub-objects at +0x8 and +`0x18` | I |
@@ -700,13 +700,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005cefc0` | allocates and memsets vector storage from the pool | C |
 | `0x70005cf150` | compares string keys with memcmp against the table | I |
 | `0x70005cf380` | loads a stadium texture, building the path from /Stadiums/ | C |
-| `0x70005cf960` | loads stadium textures by building `"/Stadiums/"` paths and calling `f_700058c368` with the .$(EXT_TE... | C |
+| `0x70005cf960` | loads stadium textures by building "`/Stadiums/`" paths and calling `f_700058c368` with the .$(EXT_... | C |
 | `0x70005d0860` | builds a name string and looks up its entry | I |
 | `0x70005d0a2c` | constructs a `std::string` from the given string view | C |
 | `0x70005d0a50` | upper-cases a string in place with toupper | C |
 | `0x70005d0b48` | allocates a `0x70`-byte asset named with .$(EXT_TEX) | C |
 | `0x70005d0d30` | allocates and loads a named asset, then `f_70005bf000` | I |
-| `0x70005d14d0` | composes a texture-set name with sprintf `"%s%s"` and activates it through TextureSet::s_pActiveTex... | C |
+| `0x70005d14d0` | composes a texture-set name with sprintf "`%s%s`" and activates it through TextureSet::s_pActiveT... | C |
 | `0x70005d16c0` | allocates and memsets an array from the memory pool | C |
 | `0x70005d1844` | vector length_error throw at +`0x4c0` chaining into `f_70005d1858`, single caller | C |
 | `0x70005d1858` | reserves `0x10` bytes and forwards to `f_70005d1930` | I |
@@ -718,12 +718,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005d2100` | rehashes the pool map to the next prime bucket count | I |
 | `0x70005d24a0` | allocates an 8-byte-aligned node array from pool +`0xf38` | I |
 | `0x70005d2740` | empty vtable slot 0 body, 5 lines, no operations | I |
-| `0x70005d2744` | creates the "ScratchTexturePool" resources: YonDepthTexture, the texture hash cache, the black op... | C |
-| `0x70005d2884` | builds the "Tex Hash Cache" LRU pools ("LRU SMALL GPU", "LRU CPU", "TEX CPU") through `f_700055b900` | C |
+| `0x70005d2744` | creates the "`ScratchTexturePool`" resources: `YonDepthTexture`, the texture hash cache, the blac... | C |
+| `0x70005d2884` | builds the "`Tex Hash Cache`" LRU pools ("`LRU SMALL GPU`", "`LRU CPU`", "`TEX CPU`") through f_7... | C |
 | `0x70005d2a54` | returns the thread-local scratch string buffer at TLS+`0x125c` | I |
-| `0x70005d2aa0` | creates the built-in solid-colour textures (BlackTexture, DarkTexture, Gray50, RedTexture) at 0x4... | C |
+| `0x70005d2aa0` | creates the built-in solid-colour textures (`BlackTexture`, `DarkTexture`, `Gray50`, `RedTexture`... | C |
 | `0x70005d3de8` | creates the main render frame buffer, depth buffer and display depth buffer and registers them in... | C |
-| `0x70005d4028` | names the per-thread scratch pools, formatting "TextureScratchPool_WorkerThread #%d" then copying... | C |
+| `0x70005d4028` | names the per-thread scratch pools, formatting "`TextureScratchPool_WorkerThread #%d`" then copyi... | C |
 | `0x70005d4408` | indexes the `0x118`-stride table at +`0x398` | I |
 | `0x70005d4440` | returns the +`0x398` table entry via `f_70012b33fc` | I |
 | `0x70005d4464` | resolves an entry by the index at +`0x98` | I |
@@ -798,7 +798,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005d7cb0` | loads the input layout at +`0x30` and runs `f_70005d8fa0` | I |
 | `0x70005d7ddc` | 4-byte thunk with no callers, tailing into `f_70005d8fa0` | I |
 | `0x70005d7de0` | frees the buffer at +`0x10` back to pool +`0xd00` | I |
-| `0x70005d7e60` | builds a vertex input layout from the kFloat_32/kFloat_16/kFP_* format names, taking it from "Inp... | C |
+| `0x70005d7e60` | builds a vertex input layout from the `kFloat_32`/`kFloat_16`/kFP_* format names, taking it from... | C |
 | `0x70005d8900` | clears the element array at +`0xf90` via `f_70005d8e80` | I |
 | `0x70005d895c` | initialises a `0x38`-byte descriptor from +`0xcb0` | I |
 | `0x70005d89a0` | allocates an array with operator new[] and memsets it | I |
@@ -807,9 +807,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005d8e80` | destroys the input-layout arrays with operator delete[] | I |
 | `0x70005d8f88` | returns element `x0` of the array at +`0xf90` | I |
 | `0x70005d8fa0` | matches input-layout attribute names with strcmp and rebuilds array | I |
-| `0x70005d91a0` | parses a "BufferDesc" node: allocates a copy of its name (default `"<unnamed>"`) with strcpy | C |
-| `0x70005d9340` | parses a ProgressiveMesh node: reads the procedural/instancing/blendshapes booleans and builds it... | C |
-| `0x70005d967c` | constructs an "InputLayout" object from its BufferDesc children via operator new and `f_70005d91a0` | C |
+| `0x70005d91a0` | parses a "`BufferDesc`" node: allocates a copy of its `name` (default "`<unnamed>`") with strcpy | C |
+| `0x70005d9340` | parses a ProgressiveMesh node: reads the `procedural`/`instancing`/`blendshapes` booleans and bui... | C |
+| `0x70005d967c` | constructs an "`InputLayout`" object from its `BufferDesc` children via operator new and `f_70005d`... | C |
 | `0x70005d97f0` | appends an element to the vector at +`0xf90` | I |
 | `0x70005d9ab0` | registers an input layout, deduplicating through the pool | C |
 | `0x70005d9c90` | reads a 16-bit offset at +0xa of the last element | I |
@@ -820,10 +820,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005da040` | scans backwards for the first element with bit 4 set | I |
 | `0x70005da070` | normalises an attribute name with toupper and memmove | I |
 | `0x70005da3e0` | parses a layout attribute and reallocates its name string | I |
-| `0x70005da810` | runs a deferred resource build when the flag byte at +0x8 is set, using `"<empty>"` as the default... | C |
+| `0x70005da810` | runs a deferred resource build when the flag byte at +0x8 is set, using "`<empty>`" as the defaul... | C |
 | `0x70005dac10` | clears a descriptor keeping the top 3 bits of +0x9 | I |
 | `0x70005dac30` | frees input-layout storage from pools +`0x3d0` and +`0xd08` | I |
-| `0x70005dad20` | parses a "ComponentDesc" node (semantic, format, name) and registers the component | C |
+| `0x70005dad20` | parses a "`ComponentDesc`" node (`semantic`, `format`, `name`) and registers the component | C |
 | `0x70005dafd8` | resets a component descriptor and stores the count at +`0x34` | I |
 | `0x70005db01c` | frees the arrays then tail-calls `f_70005db100` | I |
 | `0x70005db0f0` | 8-line thunk to `f_70005db100`, two callers | I |
@@ -839,26 +839,26 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005dce00` | allocates and copies the table's nodes | I |
 | `0x70005dd060` | vector length_error throw at +`0x4c0`, 13 lines, 32-byte body with three traps | C |
 | `0x70005dd080` | grows the component pool hash table to the next prime | I |
-| `0x70005dd430` | nlohmann JSON iterator operator->: asserts the object/array iterator is not at end() before deref... | C |
+| `0x70005dd430` | nlohmann JSON iterator `operator->`: asserts the object/array iterator is not at end() before der... | C |
 | `0x70005dd630` | serialises a component into nlohmann JSON | C |
-| `0x70005dd7b0` | second copy of the nlohmann iterator operator-> assert path with the same object and array end()... | C |
+| `0x70005dd7b0` | second copy of the nlohmann iterator `operator->` assert path with the same object and array end(... | C |
 | `0x70005dd980` | writes a component object into nlohmann JSON | C |
 | `0x70005ddb00` | compares a component key with memcmp | I |
 | `0x70005ddd30` | grows a vector of 16-byte components | I |
 | `0x70005dde6c` | vector length_error throw at +`0x4c0` chaining into `f_70005dde80`, nine callers | C |
 | `0x70005dde80` | clears the component list at +`0xf90` and rebuilds it | I |
-| `0x70005ddf40` | guarded lazy init returning the `"Engine::ePrecompiledBlending"` object at +`0x430` | C |
+| `0x70005ddf40` | guarded lazy init returning the "`Engine::ePrecompiledBlending`" object at +`0x430` | C |
 | `0x70005ddfd0` | initialises render-state objects including blend mode kMODULATE_ALPHA_SATURATE | C |
-| `0x70005de1f0` | vtable slot 205: fills the blend-mode record at +`0xdc8` from the kMODULATE/kDECAL/kADDITIVE name t... | C |
+| `0x70005de1f0` | vtable slot 205: fills the blend-mode record at +`0xdc8` from the `kMODULATE`/`kDECAL`/`kADDITIVE`... | C |
 | `0x70005de750` | returns the sub-object at +`0x408` | I |
 | `0x70005de760` | builds a state tree, allocating nodes with operator new | I |
 | `0x70005de8c0` | allocates a render-state node linked at +`0x18` | I |
 | `0x70005deac0` | allocates a render-state node linked at +`0x20` | I |
 | `0x70005decbc` | recursively frees a binary tree of nodes | I |
-| `0x70005ded00` | guarded lazy init returning the `"EventMan::SetInterfaceType"` object at +`0x648` | C |
+| `0x70005ded00` | guarded lazy init returning the "`EventMan::SetInterfaceType`" object at +`0x648` | C |
 | `0x70005ded90` | destroys the array at +`0x400` followed by +`0x1760` | I |
 | `0x70005dedd0` | vtable slot 206: releases the `0x1768`-byte handle array at +`0x400` in 8-byte steps with `f_700054a338` | I |
-| `0x70005dee24` | registers the game's event name table (ABSChallengeStart, AISceneFinish, AmbushHitting, ...) once... | C |
+| `0x70005dee24` | registers the game's event name table (`ABSChallengeStart`, `AISceneFinish`, `AmbushHitting`, ...... | C |
 | `0x70005e6710` | resets a `0x13ec0`-byte state block and marks it active | I |
 | `0x70005e6820` | indexes a table at +`0xec8` and writes two 16-bit values | I |
 | `0x70005e6830` | lookup and update of the per-index 32-bit table at +`0x428`, gated by the flag byte at +`0x408` | I |
@@ -882,7 +882,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005e7840` | posts event `0x272` after preparing parameters with `f_70005e8834` | I |
 | `0x70005e794c` | posts an event with a vector-register argument block | I |
 | `0x70005e7a34` | posts event `0x1b2` reading state at +`0x818` | I |
-| `0x70005e7a9c` | debug knuckle-seed print: logs "*(*(*(*(*(*( KNUCLE SEED %d" and drives the seed path via f_70005... | C |
+| `0x70005e7a9c` | debug knuckle-seed print: logs "`*(*(*(*(*(*( KNUCLE SEED %d`" and drives the seed path via f_700... | C |
 | `0x70005e7bf0` | posts event `0x221` with a copied payload | I |
 | `0x70005e7d5c` | posts event `0x223` carrying `x1` as its parameter | I |
 | `0x70005e7de8` | posts an event with a 12-register argument block | I |
@@ -919,11 +919,11 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005e931c` | creates a node from the free list at +`0x4c8` | I |
 | `0x70005e9490` | inserts a string-keyed entry, copying the key bytes | I |
 | `0x70005e95d0` | registers a Flux entry class under a global label | C |
-| `0x70005e9a30` | creates the "FluxEntryClassBroker" singleton with operator new and registers the entry class thro... | C |
+| `0x70005e9a30` | creates the "`FluxEntryClassBroker`" singleton with operator new and registers the entry class th... | C |
 | `0x70005e9c30` | walks the linked list at +`0x18` applying each callback | I |
 | `0x70005e9de0` | searches a range for a matching 64-bit value | I |
 | `0x70005e9e20` | searches the range at +`0x60` for a matching value | I |
-| `0x70005e9e6c` | guarded lazy init of the "FluxEntryClassBroker" instance, returning the object at +`0x6e8` | C |
+| `0x70005e9e6c` | guarded lazy init of the "`FluxEntryClassBroker`" instance, returning the object at +`0x6e8` | C |
 | `0x70005e9f1c` | stores the wrapper vtable pointer at +`0x688`, calls `f_700054b114` | I |
 | `0x70005e9f30` | deleting destructor: constructs the wrapper then frees it | I |
 | `0x70005e9f54` | sets the byte flag at +0x8 after copying the wrapper | I |
@@ -961,9 +961,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005ece4c` | loads the list head at +`0x560` then runs a long build loop | I |
 | `0x70005ecfbc` | destructor-shaped method: installs the vtable from +`0x570`, releases +`0x130` unless it is the inlin... | I |
 | `0x70005ed054` | same destructor shape as `0x70005ecfbc` but installing the vtable from +`0x580`, tail `f_70005c1610` | I |
-| `0x70005ed0f0` | guarded lazy init returning the "FluxDependency" object at +`0xbe8` | C |
+| `0x70005ed0f0` | guarded lazy init returning the "`FluxDependency`" object at +`0xbe8` | C |
 | `0x70005ed180` | destructor-shaped method installing the vtable from +`0x590`, releasing +`0x130` unless inline, tail... | I |
-| `0x70005ed220` | builds the debug/editor UI panels (ColorTab, Visibility, EditableArchives, PropInstance_All) and... | C |
+| `0x70005ed220` | builds the debug/editor UI panels (`ColorTab`, `Visibility`, `EditableArchives`,... | C |
 | `0x70005edef4` | one-time init of member +`0x5f8` under mutex and guard | C |
 | `0x70005ee0e0` | clears a slot, then calls `f_70005ecb6c` and `f_70005ece4c` | I |
 | `0x70005ee340` | computes 16-byte element count from +0x0/+`0x10` and resizes | I |
@@ -975,8 +975,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005eea48` | stores a result at +`0x7b0` then clears the byte at +`0x7c0` | I |
 | `0x70005eea90` | 8-line thunk to `f_7000551970`, five callers | I |
 | `0x70005eeaa0` | resolves dependencies from member +`0x5c0` into tagged nodes | I |
-| `0x70005eed00` | compares two "FluxDependency" handles by pointer and re-registers when they differ or are non-null | C |
-| `0x70005eee90` | resolves the "FluxDependency" registry at +`0x5c0` and applies each dependency via `f_70005ec9ec` and... | C |
+| `0x70005eed00` | compares two "`FluxDependency`" handles by pointer and re-registers when they differ or are non-null | C |
+| `0x70005eee90` | resolves the "`FluxDependency`" registry at +`0x5c0` and applies each dependency via `f_70005ec9ec` a... | C |
 | `0x70005ef300` | walks the entries behind +`0xd00`, calling `f_70005f2260` per key | I |
 | `0x70005ef530` | saves float registers then builds a node via `f_70005f2370` | I |
 | `0x70005ef740` | reads the list at +`0xd00`, allocates and links a new node | I |
@@ -1007,8 +1007,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005f1810` | vtable slot 6: checks `x1` against the +`0x100` member and tail-calls the empty stub `f_70005f18ac` | I |
 | `0x70005f18ac` | empty function, 5 lines: prologue and return only; tail target of `f_70005f1810` | I |
 | `0x70005f18b0` | boolean getter on the FluxDependency object: 1 when the field at +`0x100` is non-zero | C |
-| `0x70005f18c0` | guarded lazy init that returns the `std::string` "FluxDependency" at class data +`0xbe8` | C |
-| `0x70005f1950` | releases the +`0xa8` member of the FluxDependency name holder and closes the guarded init block | C |
+| `0x70005f18c0` | guarded lazy init that returns the `std::string` "`FluxDependency`" at class data +`0xbe8` | C |
+| `0x70005f1950` | releases the +`0xa8` member of the `FluxDependency` name holder and closes the guarded init block | C |
 | `0x70005f1a44` | mirror of slot 3 in the FluxDependency vtable: forwards `x1` to the virtual at +`0x30` of the +`0x130`... | I |
 | `0x70005f1a80` | slot 5 of the FluxDependency vtable: invokes the callable at +`0x100`, trapping when there is none | I |
 | `0x70005f1bd0` | slot 6 of the same vtable: checks `x1` and +`0x100`, then tail-calls the empty stub `f_70005f1c6c` | I |
@@ -1074,13 +1074,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005f4340` | forwards the conversion to `f_700000e2f0` and returns 1 | I |
 | `0x70005f4360` | forwards the conversion to `f_700054a348` and returns 1 | I |
 | `0x70005f4380` | reports deleted-object misuse then constructs the object at frame-0x8 | C |
-| `0x70005f43e0` | Flux float attribute conversion: converts the float at `x2` and appends it with the `"%.5f"` format,... | C |
-| `0x70005f4420` | convert-attribute slot 209: maps the hint enum "NoHint"/"Translation"/"DirectionUp"/"DirectionFac... | C |
-| `0x70005f4620` | guarded lazy init returning the `std::string` `"Method_RecurseGroup"` at class data +`0xde0` | C |
+| `0x70005f43e0` | Flux float attribute conversion: converts the float at `x2` and appends it with the "`%.5f`" format... | C |
+| `0x70005f4420` | convert-attribute slot 209: maps the hint enum "`NoHint`"/"`Translation`"/"`DirectionUp`"/"... | C |
+| `0x70005f4620` | guarded lazy init returning the `std::string` "`Method_RecurseGroup`" at class data +`0xde0` | C |
 | `0x70005f46b0` | builds a NodeList from JSON data via `f_70005f4800` | I |
-| `0x70005f4800` | walks the "NodeList" at +0x0 and serialises each node, borrowing temporaries from the memory/grap... | C |
+| `0x70005f4800` | walks the "`NodeList`" at +0x0 and serialises each node, borrowing temporaries from the memory/gr... | C |
 | `0x70005f4d70` | builds a NodeList then returns the pointer offset +`0xdf0` | I |
-| `0x70005f4ec0` | guarded lazy init returning the `std::string` "FluxGroup" at class data +`0xdf0` (plain call, 22 call... | C |
+| `0x70005f4ec0` | guarded lazy init returning the `std::string` "`FluxGroup`" at class data +`0xdf0` (plain call, 22 ca... | C |
 | `0x70005f4f50` | constructs a class-broker node, zeroing +`0x88` then tail `f_70005fb570` | I |
 | `0x70005f4fc0` | reads node flags at +`0x5c`/+`0x5e` and resolves the node | I |
 | `0x70005f50e0` | walks the node list from +0x0, freeing entries via `f_70005f5390` | I |
@@ -1101,14 +1101,14 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005f6518` | compares field +`0x28` against the global at +`0x7b0`, returns bool | I |
 | `0x70005f6534` | keeps the larger of +`0x20` and `x1` contents, returns change flag | I |
 | `0x70005f6560` | stores the key at +`0x20` and inserts the node into the map | I |
-| `0x70005f6644` | tests bit 11 of the 24-bit flags at +`0x5c` of the "FluxGroup" at +0x0, then runs the guarded type-... | C |
+| `0x70005f6644` | tests bit 11 of the 24-bit flags at +`0x5c` of the "`FluxGroup`" at +0x0, then runs the guarded typ... | C |
 | `0x70005f6760` | checks flag +`0xa0` then walks the node list at +`0x30` | I |
 | `0x70005f68a8` | rebuilds the list at +`0xd08` using `f_70005fc370` | I |
 | `0x70005f6a50` | rebuilds the list at +`0xd08` via `f_70006056d0` | I |
 | `0x70005f6bbc` | calls `f_70005f6190` then `f_70005f6c10`, storing the result at +`0x18` | I |
 | `0x70005f6c10` | compares nodes and re-sorts the entries via `f_70005f7ce0` | I |
 | `0x70005f6d30` | iterates the map at +0x8 calling `f_70005fb050` per entry | I |
-| `0x70005f6fbc` | recursive group pass that first initialises the `"Method_RecurseGroup"` label at +`0xde0`, then walks... | C |
+| `0x70005f6fbc` | recursive group pass that first initialises the "`Method_RecurseGroup`" label at +`0xde0`, then wal... | C |
 | `0x70005f71c4` | checks the node id against +`0x3b0`, tail `f_7000605ac0` | I |
 | `0x70005f7220` | registers a node keyed by the +`0x3b0` global via `f_70005f6560` | I |
 | `0x70005f72d8` | tests the node via `f_70005f5650` then stores a new entry at +`0x18` | I |
@@ -1123,10 +1123,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005f7f00` | walks nodes calling `f_70005f8430` and `f_70005fc720` per entry | I |
 | `0x70005f8410` | comparator subtracting the sort keys at node+`0x18` | I |
 | `0x70005f8430` | resolves a node through the global at +`0x40` with guarded init | I |
-| `0x70005f86f0` | dispatches the FluxNodeGroup vtable at +`0x7a0` to build the group's node tree, calling `f_70005f895`... | C |
+| `0x70005f86f0` | dispatches the `FluxNodeGroup` vtable at +`0x7a0` to build the group's node tree, calling `f_70005f8`... | C |
 | `0x70005f8950` | clones a node: operator new of `0x50` bytes, children copied via `f_70005f9df0`, name from "Method_De... | C |
-| `0x70005f8c60` | clones a `0x30`-byte node and forwards the `"Method_Broadcaster"` name via `f_70006076c0` | C |
-| `0x70005f8e70` | clone that first initialises the `"Method_RecurseGroup"` label at +`0xde0`, then copies the node with... | C |
+| `0x70005f8c60` | clones a `0x30`-byte node and forwards the "`Method_Broadcaster`" name via `f_70006076c0` | C |
+| `0x70005f8e70` | clone that first initialises the "`Method_RecurseGroup`" label at +`0xde0`, then copies the node wi... | C |
 | `0x70005f90d0` | clone of the FluxNodeGroup node: `0x50` bytes via operator new, children copied via `f_70005fa558` | C |
 | `0x70005f93e0` | clone of the NLjson node: `0x50` bytes via operator new, children copied via `f_70005fa9e4` | C |
 | `0x70005f96f0` | clone of the ImGui-tree node: `0x30` bytes via operator new, named through the Dear ImGui helper f_... | C |
@@ -1151,14 +1151,14 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005f9f70` | stores the class data pointer at +`0x820` into *`x1` (type-info setter) | I |
 | `0x70005f9f80` | empty function, 5 lines: prologue and return only (slot 4 of vtable `0x7002184820`) | I |
 | `0x70005f9f84` | frees the object at `x0` (tail to free); slot 5 of vtable `0x7002184820` | C |
-| `0x70005f9f88` | formats the member count (masked `0x3ffff`) through the "%d members." text based at +`0x96e` | C |
+| `0x70005f9f88` | formats the member count (masked `0x3ffff`) through the "`%d members.`" text based at +`0x96e` | C |
 | `0x70005f9fa4` | releases the member at +`0x10` then tail `f_70006076c0` | I |
 | `0x70005f9fe8` | virtual thunk: rebases this by the offset at +`0x20` and tail-dispatches the target slot | I |
 | `0x70005fa004` | tail-calls the `"Method_Broadcaster"` name accessor `f_70006076c0` (vtable slot 3) | C |
 | `0x70005fa008` | allocates a `0x30`-byte object and initialises it | I |
 | `0x70005fa0b8` | releases the member at +`0x10`, returns pointer offset +`0xde0` | I |
 | `0x70005fa0fc` | adjustor thunk for the FluxNodeGroup vtable: +`0x20` rebase of this, then tail dispatch | I |
-| `0x70005fa118` | returns the lazily built `std::string` `"Method_RecurseGroup"` at class data +`0xde0` | C |
+| `0x70005fa118` | returns the lazily built `std::string` "`Method_RecurseGroup`" at class data +`0xde0` | C |
 | `0x70005fa1a8` | allocates a `0x30`-byte object then tail `f_7000607120` | I |
 | `0x70005fa258` | destructor of the FluxNodeGroup interface: installs the vtable from +`0x6f8` and releases the +`0x40`... | C |
 | `0x70005fa2d4` | deleting destructor for the same interface: +`0x6f8` vtable install, +`0x40` release, then free | C |
@@ -1191,8 +1191,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005fabdc` | tail-calls the Dear ImGui helper `f_700061cd50` (slot 3 of the ImGui node vtable) | C |
 | `0x70005fabe0` | allocates a `0x30`-byte object and fills its fields | I |
 | `0x70005fac90` | boolean getter on the FluxGroup object: 1 when the field at +`0x100` is non-zero | C |
-| `0x70005faca0` | slot 1 of the FluxGroup vtable: returns the `std::string` "FluxGroup" lazily built at class data +0... | C |
-| `0x70005fad30` | releases the +`0xa8` string member of the FluxGroup name holder and closes the guard block | C |
+| `0x70005faca0` | slot 1 of the `FluxGroup` vtable: returns the `std::string` "`FluxGroup`" lazily built at class dat... | C |
+| `0x70005fad30` | releases the +`0xa8` string member of the `FluxGroup` name holder and closes the guard block | C |
 | `0x70005fae24` | forwards `x1` to the virtual at +`0x30` of the FluxGroup helper object at +`0x130` | I |
 | `0x70005fae60` | slot 5 of the FluxGroup vtable: invokes the callable at +`0x100` and traps when it is empty | I |
 | `0x70005fafb0` | slot 6 of the FluxGroup vtable: checks `x1` and +`0x100`, then traps when the callable is empty | I |
@@ -1202,14 +1202,14 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005fb264` | empty 12-byte function with no operations | H |
 | `0x70005fb270` | walks the node chain at +0x0 and frees it | I |
 | `0x70005fb3f0` | reads the list at +`0xd00` then runs a line-tagged check `0x122` | I |
-| `0x70005fb570` | class-broker accessor for "FluxGroup": registers the label once under the +`0xdf8` guard | C |
-| `0x70005fb730` | nlohmann JSON iterator operator->: switches on the value type and asserts the object/array iterator | C |
+| `0x70005fb570` | class-broker accessor for "`FluxGroup`": registers the label once under the +`0xdf8` guard | C |
+| `0x70005fb730` | nlohmann JSON iterator `operator->`: switches on the value type and asserts the object/array iter... | C |
 | `0x70005fb8f0` | serialises the NodeList to JSON through `f_70005fba60` | I |
-| `0x70005fba60` | nlohmann JSON value: default-initialises the type byte and pointer, then runs assert_invariant | C |
+| `0x70005fba60` | nlohmann JSON value: default-initialises the type byte and pointer, then runs `assert_invariant` | C |
 | `0x70005fbb40` | recursively frees the node children at +0x0 and +0x8 | I |
-| `0x70005fbb90` | nlohmann JSON const_iterator operator->: same type switch, building the proxy via `f_70005fbd60` | C |
+| `0x70005fbb90` | nlohmann JSON const_iterator `operator->`: same type switch, building the proxy via `f_70005fbd60` | C |
 | `0x70005fbd60` | parses a JSON node into the list, freeing old nodes | I |
-| `0x70005fbe80` | nlohmann JSON iterator operator==: compares the two m_object pointers and asserts they are non-null | C |
+| `0x70005fbe80` | nlohmann JSON iterator `operator==`: compares the two m_object pointers and asserts they are non-... | C |
 | `0x70005fc020` | allocates a node and inserts it via `f_70005fc120` | I |
 | `0x70005fc120` | orders and inserts the node by its key at +0x8 | I |
 | `0x70005fc354` | vector length-error helper for the +`0x4c0` container, called from `0x70005f6190` | C |
@@ -1218,7 +1218,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005fc720` | rebuilds a vector using a /3 element count, tail `f_70005c1610` | I |
 | `0x70005fc904` | vector length-error helper for the +`0x4c0` container, called from `0x70005fc720` | C |
 | `0x70005fc920` | zeroes the serializer scratch behind the +`0x710` pointer (+`0x10`, +`0x20`, +`0x38`, +`0x90`) for slot 210 | I |
-| `0x70005fca50` | guarded lazy init returning the `std::string` "FluxFileGuid" at class data +`0x80` | C |
+| `0x70005fca50` | guarded lazy init returning the `std::string` "`FluxFileGuid`" at class data +`0x80` | C |
 | `0x70005fcae0` | destructor-shaped: installs the vtable from +`0x518`, releases the +`0x130` member unless it is the +... | I |
 | `0x70005fcb78` | same shape with vtable source +`0x528`: releases the +`0x130` member and tail-calls `f_70005c1610` | I |
 | `0x70005fcc10` | clears the member list then initialises it via `f_70005ff2f0` | I |
@@ -1232,23 +1232,23 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005fdf10` | loads a class from JSON, allocating members and nodes | I |
 | `0x70005fe59c` | empty function, 5 lines: prologue and return only; called from `0x70005fdf10` | I |
 | `0x70005fe5a0` | boolean getter on the FluxFileGuid object: 1 when the field at +`0x100` is non-zero | C |
-| `0x70005fe5b0` | slot 1 of the FluxFileGuid vtable: returns the lazily built `std::string` "FluxFileGuid" at +`0x80` | C |
-| `0x70005fe640` | slot 2 of the FluxFileGuid vtable: releases the +`0xa8` string member and closes the guard | C |
+| `0x70005fe5b0` | slot 1 of the `FluxFileGuid` vtable: returns the lazily built `std::string` "`FluxFileGuid`" at +`0x80` | C |
+| `0x70005fe640` | slot 2 of the `FluxFileGuid` vtable: releases the +`0xa8` string member and closes the guard | C |
 | `0x70005fe734` | slot 3 of the FluxFileGuid vtable: forwards `x1` to the virtual at +`0x30` of the +`0x130` helper | I |
 | `0x70005fe770` | slot 5 of the FluxFileGuid vtable: invokes the callable at +`0x100`, trapping when empty | I |
 | `0x70005fe8c0` | slot 6 of the FluxFileGuid vtable: checks `x1` and +`0x100`, then tail-calls the empty stub `f_70005fe95c` | I |
 | `0x70005fe95c` | empty function, 5 lines: prologue and return only; tail target of `f_70005fe8c0` | I |
 | `0x70005fe960` | boolean getter on the FluxFileGuidManager object: 1 when the field at +`0x100` is non-zero | C |
-| `0x70005fe970` | guarded lazy init returning the `std::string` "FluxFileGuidManager" at class data +`0x90` | C |
-| `0x70005fea00` | slot 2 of the FluxFileGuidManager vtable: releases the +`0xa8` string member and closes the guard | C |
+| `0x70005fe970` | guarded lazy init returning the `std::string` "`FluxFileGuidManager`" at class data +`0x90` | C |
+| `0x70005fea00` | slot 2 of the `FluxFileGuidManager` vtable: releases the +`0xa8` string member and closes the guard | C |
 | `0x70005feaf4` | slot 3 of the FluxFileGuidManager vtable: forwards `x1` to the virtual at +`0x30` of the +`0x130` helper | I |
 | `0x70005feb30` | slot 5 of the FluxFileGuidManager vtable: invokes the callable at +`0x100`, trapping when empty | I |
 | `0x70005fec80` | slot 6 of the FluxFileGuidManager vtable: checks `x1` and +`0x100`, then traps when the callable is e... | I |
-| `0x70005fed20` | class-broker accessor for "FluxFileGuid": registers the label once under the +`0x88` guard | C |
-| `0x70005feee0` | nlohmann JSON iterator operator->, second copy (15 callers), building the proxy via `f_7000569aa0` | C |
+| `0x70005fed20` | class-broker accessor for "`FluxFileGuid`": registers the label once under the +`0x88` guard | C |
+| `0x70005feee0` | nlohmann JSON iterator `operator->`, second copy (15 callers), building the proxy via `f_7000569aa0` | C |
 | `0x70005ff0a0` | serialises class metadata to JSON via `f_70005ff210` | I |
-| `0x70005ff210` | nlohmann JSON value default-init plus assert_invariant, then tail-calls `f_70005ff2f0` | C |
-| `0x70005ff2f0` | class-broker accessor for "FluxFileGuidManager": registers the label once under the +`0x98` guard | C |
+| `0x70005ff210` | nlohmann JSON value default-init plus `assert_invariant`, then tail-calls `f_70005ff2f0` | C |
+| `0x70005ff2f0` | class-broker accessor for "`FluxFileGuidManager`": registers the label once under the +`0x98` guard | C |
 | `0x70005ff4a8` | recursively frees tree nodes at +0x0 and +0x8 | I |
 | `0x70005ff4f0` | vector length-error helper for the +`0x4c0` container; four callers, trap=3 | C |
 | `0x70005ff510` | looks up a key node and allocates it with operator new | I |

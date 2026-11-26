@@ -404,7 +404,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70015ed450` | sorts with qsort only when the +`0x10` marker is clear | C |
 | `0x70015ed4a0` | returns the count at +`0x10`, else 1 | I |
 | `0x70015ed4c0` | calls `f_7001593b00` and `f_7001593260` with code `0x2c081000` | I |
-| `0x70015ed510` | sets errno to `0x16` (EINVAL) and returns NULL | C |
+| `0x70015ed510` | sets errno to `0x16` (`EINVAL`) and returns NULL | C |
 | `0x70015ed530` | sets errno to `0x16` then returns 0 | C |
 | `0x70015ed5b0` | read-locks the rwlock, returns 1 on success | C |
 | `0x70015ed5d0` | write-locks the rwlock, returns 1 on success | C |
@@ -562,7 +562,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700160a4e0` | parses dotted-quad text after strchr(':') using `f_700160a800` | C |
 | `0x700160a670` | parses an address then allocates and copies the text | C |
 | `0x700160a9e0` | compares two byte ranges with a loop and memcmp | C |
-| `0x700160aaa0` | ASCII case-folding compare loop over two buffers | I |
+| `0x700160aaa0` | `ASCII` case-folding compare loop over two buffers | I |
 | `0x700160b000` | buffer compare via LD8 loop and memcmp with case-folding flags | C |
 | `0x700160b240` | parses a dotted quad when the type at +`0x10` is `0x10` | I |
 | `0x700160b360` | calls `f_7001593b00`(`0x220a4000`); on zero calls `f_7001593260`, returns 1 | I |
@@ -858,7 +858,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70016555e0` | initialises small struct with zeros and float constants at +`0x14` | I |
 | `0x7001655634` | converts five floats at +0..+`0x2c` to doubles, calls `f_7000574c40` | I |
 | `0x700165569c` | compares float +`0x30` with `0xba5e` constant, reads +0xc | I |
-| `0x70016556bc` | one-time static init of RTTS_AHD data under `__cxa_guard` | C |
+| `0x70016556bc` | one-time static init of `RTTS_AHD` data under `__cxa_guard` | C |
 | `0x7001655c38` | fills struct +0x0..+`0x48` with zeros and constants, stores +`0x27c` | I |
 | `0x7001655ed4` | reads +`0x10`/+`0x28`, calls `f_7001678654`, writes 16 bytes at +`0x80` | I |
 | `0x7001655ff4` | copies `0x40` bytes to +`0x30` then tail memmove to +`0x70` | I |
@@ -1383,8 +1383,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70016b0868` | clears bit `x1` of the mask at +`0x37c` for layer `x3` | I |
 | `0x70016b08a8` | stores bit 0 of `x1` into the layer mask at +`0x37c` | I |
 | `0x70016b08d0` | large layer-state update branching on `x2` against 3 | I |
-| `0x70016b1098` | copies the UNIFORMS/EXTRA/ALLRISE path into a name buffer | C |
-| `0x70016b1244` | copies the UNIFORMS/EXTRA/GONEYARD path into a name buffer | C |
+| `0x70016b1098` | copies the `UNIFORMS`/`EXTRA`/`ALLRISE` path into a name buffer | C |
+| `0x70016b1244` | copies the `UNIFORMS`/`EXTRA`/`GONEYARD` path into a name buffer | C |
 | `0x70016b13bc` | rebuilds the three uniform layers at +`0x1f0`, +`0x5d0`, +`0x9b0` | I |
 | `0x70016b1b78` | chooses texture compression flags from the format at +`0x1c4` | C |
 | `0x70016b1bc8` | ensures the GPU job at +`0xd90` was kicked, waiting if needed | C |
@@ -1861,7 +1861,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001716200` | constructs three `0x40`-step sub-objects and sets a scale float | I |
 | `0x70017162e4` | virtual update: dispatches vtable+`0x10`, initialises GPU state, frees | I |
 | `0x700171660c` | allocates a `0x10`-byte two-pointer node | I |
-| `0x7001716680` | reads the +`0x8d0` audio slot and calls the SCREAM audio mixer | C |
+| `0x7001716680` | reads the +`0x8d0` audio slot and calls the `SCREAM` audio mixer | C |
 | `0x7001716890` | second audio path reading +`0x8d0` with mixer calls | I |
 | `0x7001716af0` | indexes the table at +`0x690` by field +`0x100` and calls `f_700129f1e4` | I |
 | `0x7001716c10` | destructor: tests three flags, frees +`0x6f8`, tail `f_7001716d20` | I |
@@ -2061,7 +2061,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70017428dc` | allocates and fills the MLBPlayerManager object on first use | C |
 | `0x7001742a50` | walks entries counted at +`0x410` and clears them | I |
 | `0x7001745bd0` | allocates aligned memory and appends an entry to a vector | C |
-| `0x7001746090` | loads extraPlayers.csv and adds the extra players | C |
+| `0x7001746090` | loads `extraPlayers.csv` and adds the extra players | C |
 | `0x7001746494` | forwards the pool pointer at +`0x320` with flag 1 | I |
 | `0x7001746a90` | builds a player from the ColorPalette colour table | C |
 | `0x7001747480` | times a frame against a tick budget, returns early | I |
@@ -2528,7 +2528,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700178f3d0` | resets slot flags at +`0x4d`/+`0x50`/+`0x70` and refills via `f_7001792a60` | I |
 | `0x700178f640` | calls `f_7001781a18` on the +`0xc0` object then `f_700178e388` | I |
 | `0x700178f6d0` | resets +`0x20` and rebuilds the `0x210`-stride table | I |
-| `0x700178fb30` | checks the UNSKIPPABLE flag and returns a 0-5 skip state | C |
+| `0x700178fb30` | checks the `UNSKIPPABLE` flag and returns a 0-5 skip state | C |
 | `0x700178ff00` | copies byte +0x2 of each +`0x18` record into +`0x34` | I |
 | `0x7001790a60` | compares +`0xf8`+1 with the +`0x18` record count and fills a struct | I |
 | `0x7001790c68` | branches on record type 0xc then dispatches vtable+`0x548` | I |

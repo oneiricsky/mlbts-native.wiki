@@ -25,7 +25,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004cd629c` | thunk: passes `x2` = 2 to `f_7004cc4c68` on the object at `x0`+0x8 | I |
 | `0x7004cd62a8` | 8-byte adjustor: `x0 + 0x8`, no call | I |
 | `0x7004cd62b0` | 8-byte adjustor: `x0 - 0x18`, no call | I |
-| `0x7004cd62b8` | largest body in the batch (177 lines, 648 B, 6 indirect calls), quoting the `std::__1` type-name "e... | C |
+| `0x7004cd62b8` | largest body in the batch (177 lines, 648 B, 6 indirect calls), quoting the `std::__1` type-name "... | C |
 | `0x7004cd6540` | tail-calls `nn::sf::impl` (`f_7005232ba0`) on the sub-object at `x0`+`0x28` | C |
 | `0x7004cd6548` | `nn::sf::impl` service check, then `f_7004cc4130` on `x19`+0x8 and the +`0x510` adjustment | C |
 | `0x7004cd65bc` | 8-byte adjustor: `x0 + 0x20`, no call | I |
@@ -34,7 +34,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004cd6614` | thunk: passes `x2` = 2 to `f_7004cc4c68` on the object at `x0`+0x8 | I |
 | `0x7004cd6620` | 8-byte adjustor: `x0 + 0x8`, no call | I |
 | `0x7004cd6628` | 8-byte adjustor: `x0 - 0x18`, no call | I |
-| `0x7004cd6630` | 141-line IPC wrapper that parks `x3` and `x6` at `sp`+`0x10` and quotes the `std::__1` type-name "erTagEEEEE" | C |
+| `0x7004cd6630` | 141-line IPC wrapper that parks `x3` and `x6` at `sp`+`0x10` and quotes the `std::__1` type-name "... | C |
 | `0x7004cd6838` | initialises the fs request state at `x19`+`0x820`: handle from +`0x490`, word at +`0x18` zeroed, condvar... | I |
 | `0x7004cd6960` | locks the mutex and re-sends the fs request with `x1` = 0 through `f_7004cd5b50` after pointing `x20` a... | I |
 | `0x7004cd69a4` | thunk: tails into the condvar wait `f_7004cd5d00` with the mutex at `x0`+`0x10` | I |
@@ -155,11 +155,11 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004cebda0` | `nn::fs::CloseCacheStorageList:` frees the list bytes between +0x8 and +`0x18` and republishes the st... | C |
 | `0x7004cebe40` | `nn::fs::UpdateSaveDataMacForDebug:` dispatches virtual method +`0x158` with the target pointer from `x0` | C |
 | `0x7004cebee0` | `nn::fs::ListApplicationAccessibleSaveDataOwnerId:` rejects null `x0`/`x1`/`x5`, then lists owner ids thr... | C |
-| `0x7004cec030` | `nn::fs::GetSaveDataRestoreFlag:` reads the restore flag for a named savedata and logs it as true o... | C |
+| `0x7004cec030` | `nn::fs::GetSaveDataRestoreFlag:` reads the restore flag for a named savedata and logs it as `true`... | C |
 | `0x7004cec3e0` | `nn::fs::GetDeviceSaveDataSize:` builds a SaveDataAttribute and queries the device save size | C |
-| `0x7004cec6d0` | `nn::fs::detail` helper: memsets a `0x200`-byte request and issues the WriteSaveDataFileSystemExtraDa... | C |
+| `0x7004cec6d0` | `nn::fs::detail` helper: memsets a `0x200`-byte request and issues the... | C |
 | `0x7004cec810` | long cache-storage-list open dispatch: retries through `nn::fs::detail`, sleeps with SleepThread an... | I |
-| `0x7004cecbc4` | adds `0x1fa` to `x0` and calls `f_7004c00230`, the out-of-line helper the "vector" string belongs to | I |
+| `0x7004cecbc4` | adds `0x1fa` to `x0` and calls `f_7004c00230`, the out-of-line helper the "`vector`" string belongs to | I |
 | `0x7004cecbe0` | reads a save-data thumbnail file through `f_7004ced1c0` and verifies its bytes with the ReadAndChec... | C |
 | `0x7004cecde0` | ReadAndCheckHash: hashes the read bytes with `nn::crypto::GenerateSha256Hash` and compares them via... | C |
 | `0x7004cecf20` | 16-byte thunk that tail-calls `nn::fs::detail` `f_7005234700` with its arguments unchanged | I |
@@ -222,17 +222,17 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004cf1410` | formats a name into the caller's buffer with `nn::util::SNPrintf`, size `0x20` and the format at +`0xd64` | I |
 | `0x7004cf1444` | IdString::ToString for a 3-value enum: bounds-checks `x1` and loads the literal pointer from the ta... | C |
 | `0x7004cf149c` | IdString::ToString for a 4-value enum reading the 8-byte literal pointers at +`0xae0` | C |
-| `0x7004cf14f4` | IdString::ToString mapping the storage type 0 to "SdCard" and 1 to "Nand" | C |
+| `0x7004cf14f4` | IdString::ToString mapping the storage type 0 to "`SdCard`" and 1 to "`Nand`" | C |
 | `0x7004cf1564` | IdString::ToString for a 5-value enum using 32-bit offsets from the table at +`0x8dc` | C |
 | `0x7004cf15c0` | IdString::ToString for a 4-value enum using 32-bit offsets from the table at +`0x8f0` | C |
-| `0x7004cf161c` | IdString::ToString mapping ids 0-4 to "System", "User", "SafeMode", "SdSystem" and "Temporary" | C |
+| `0x7004cf161c` | IdString::ToString mapping ids 0-4 to "`System`", "`User`", "`SafeMode`", "`SdSystem`" and "... | C |
 | `0x7004cf1720` | IdString::ToString for a 5-value enum using 32-bit offsets from the table at +`0x900` | C |
 | `0x7004cf177c` | IdString::ToString for a 39-value enum: bounds test, a `0x401` bit mask shifted by `x1`, then an offs... | C |
-| `0x7004cf17ec` | IdString::ToString mapping entry type 0 to "File" and 1 to "Directory" | C |
-| `0x7004cf185c` | IdString::ToString for the host mount option flag, rendering "MountHostOptionFlag_PseudoCaseSensi... | C |
-| `0x7004cf18b0` | IdString::ToString mapping journal mode 0 to "NoJournal" and 1 to "Normal" | C |
+| `0x7004cf17ec` | IdString::ToString mapping entry type 0 to "`File`" and 1 to "`Directory`" | C |
+| `0x7004cf185c` | IdString::ToString for the host mount option flag, rendering "... | C |
+| `0x7004cf18b0` | IdString::ToString mapping journal mode 0 to "`NoJournal`" and 1 to "`Normal`" | C |
 | `0x7004cf1930` | access-log header: checks the log mode and the byte at +`0x990`, takes the SDK mutex and calls f_70... | I |
-| `0x7004cf1b60` | writes the FS_ACCESS sdk_version/spec banner with SNPrintf, then the log tail `f_7004cf1c50` | C |
+| `0x7004cf1b60` | writes the `FS_ACCESS` sdk_version/spec banner with SNPrintf, then the log tail `f_7004cf1c50` | C |
 | `0x7004cf1c50` | 9-line thunk that loads 3 into `x0` and tail-calls the `nn::fs::detail` gate `f_7005234020` | I |
 | `0x7004cf1c60` | builds the vararg frame for one FS access-log line and forwards it to `f_7004cf1d60` | I |
 | `0x7004cf1d60` | formats one FS access-log record with start/end times and result code, then writes it out | C |
@@ -276,93 +276,93 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004cf3270` | bit-test helper: 1 when the low 9 bits of `x0` are at most `0x20` and the shifted bit of `x9` is set | I |
 | `0x7004cf3290` | 9-line thunk: masks `x0` to 32 bits, zeroes `x2` and `x3`, and tail-calls the HOST PC error reporter f_... | I |
 | `0x7004cf32a0` | large FS error reporter: decodes a result code and prints it through the per-cause message helpers | C |
-| `0x7004cf3fc0` | formats a log line with VSNPrintf and logs "Error: Log output failed to allocate memory." when th... | C |
+| `0x7004cf3fc0` | formats a log line with VSNPrintf and logs "`Error: Log output failed to allocate memory.`" when... | C |
 | `0x7004cf4100` | guarded setter under the mutex at +`0x9e8`, storing only when +`0x9f0` and the byte at +`0x9e4` are clear | I |
 | `0x7004cf4160` | publishes the pending byte at +`0x9e4` under its mutex and then invokes the stored callback | I |
 | `0x7004cf41e0` | accessor under the +`0x9e4` mutex returning the 64-bit value at +0xc of the FS error record | I |
-| `0x7004cf4270` | message helper for an SD-card access failure: prints the generic format with "failed to access th... | C |
-| `0x7004cf42b8` | message helper for a Game Card access failure: "failed to access the Game Card" | C |
-| `0x7004cf4300` | message helper for an unimplemented operation: "failed because the operation is not implemented" | C |
-| `0x7004cf4348` | message helper for an existing target: "failed because the target already exists" | C |
-| `0x7004cf4390` | message helper for an out-of-range operation: "failed because the operating range was out of scope" | C |
-| `0x7004cf43d8` | message helper for an allocation failure: "failed to allocate memory" | C |
-| `0x7004cf4420` | message helper for internal storage: "failed to access the System Memory (the Internal Storage)" | C |
-| `0x7004cf4468` | message helper for a bad HOST PC state: "failed because the HOST PC was unexpected status" | C |
-| `0x7004cf44b0` | message helper for corrupted content: "failed because the ROM or the AddOnContent was corrupted" | C |
+| `0x7004cf4270` | message helper for an SD-card access failure: prints the generic format with "... | C |
+| `0x7004cf42b8` | message helper for a Game Card access failure: "`failed to access the Game Card`" | C |
+| `0x7004cf4300` | message helper for an unimplemented operation: "`failed because the operation is not implemented`" | C |
+| `0x7004cf4348` | message helper for an existing target: "`failed because the target already exists`" | C |
+| `0x7004cf4390` | message helper for an out-of-range operation: "... | C |
+| `0x7004cf43d8` | message helper for an allocation failure: "`failed to allocate memory`" | C |
+| `0x7004cf4420` | message helper for internal storage: "`failed to access the System Memory (the Internal Storage)`" | C |
+| `0x7004cf4468` | message helper for a bad HOST PC state: "`failed because the HOST PC was unexpected status`" | C |
+| `0x7004cf44b0` | message helper for corrupted content: "`failed because the ROM or the AddOnContent was corrupted`" | C |
 | `0x7004cf44f8` | second copy of the unexpected-HOST-PC-status helper, same string and same +`0x1f7` offset | C |
 | `0x7004cf4540` | message helper with only the generic format, using offset +`0x24d` for an unlabelled cause | C |
-| `0x7004cf4588` | message helper for NCA corruption: "failed because the NCA was corrupted" | C |
-| `0x7004cf45d0` | message helper for a corrupted file system: "failed because the file system was corrupted" | C |
+| `0x7004cf4588` | message helper for NCA corruption: "`failed because the NCA was corrupted`" | C |
+| `0x7004cf45d0` | message helper for a corrupted file system: "`failed because the file system was corrupted`" | C |
 | `0x7004cf4618` | third copy of the unexpected-HOST-PC-status helper, same string and +`0x1f7` offset | C |
-| `0x7004cf4660` | message helper for a bad Game Card logo: "failed because the logo data of the Game Card was corru... | C |
-| `0x7004cf46a8` | message helper for corrupt data: "failed because the data was corrupted" | C |
-| `0x7004cf46f0` | message helper for an unexpected error: "failed because an unexpected error occurred" | C |
-| `0x7004cf4738` | message helper for an over-long path: "failed because the path was too long" | C |
-| `0x7004cf4780` | message helper for a bad path character: "failed because of invalid character in the path" | C |
-| `0x7004cf47c8` | message helper for a malformed path: "failed because the path was invalid format" | C |
-| `0x7004cf4810` | message helper for a missing directory: "failed because the directory was unobtainable" | C |
-| `0x7004cf4858` | message helper for a path that will not normalize: "failed because the path could not be normalized" | C |
-| `0x7004cf48a0` | message helper for an invalid path: "failed because the path was invalid" | C |
-| `0x7004cf48e8` | message helper for an invalid operation on a path: "failed because the operation was invalid on t... | C |
-| `0x7004cf4930` | message helper for a bad offset: "failed because the offset was invalid" | C |
-| `0x7004cf4978` | message helper for a bad size: "failed because the size was invalid" | C |
-| `0x7004cf49c0` | message helper for a null argument: "failed because of Null pointer argument" | C |
-| `0x7004cf4a08` | message helper for a misaligned buffer: "failed because of invalid alignment" | C |
-| `0x7004cf4a50` | message helper for a bad mount name: "failed because the mount name was invalid" | C |
+| `0x7004cf4660` | message helper for a bad Game Card logo: "... | C |
+| `0x7004cf46a8` | message helper for corrupt data: "`failed because the data was corrupted`" | C |
+| `0x7004cf46f0` | message helper for an unexpected error: "`failed because an unexpected error occurred`" | C |
+| `0x7004cf4738` | message helper for an over-long path: "`failed because the path was too long`" | C |
+| `0x7004cf4780` | message helper for a bad path character: "`failed because of invalid character in the path`" | C |
+| `0x7004cf47c8` | message helper for a malformed path: "`failed because the path was invalid format`" | C |
+| `0x7004cf4810` | message helper for a missing directory: "`failed because the directory was unobtainable`" | C |
+| `0x7004cf4858` | message helper for a path that will not normalize: "... | C |
+| `0x7004cf48a0` | message helper for an invalid path: "`failed because the path was invalid`" | C |
+| `0x7004cf48e8` | message helper for an invalid operation on a path: "... | C |
+| `0x7004cf4930` | message helper for a bad offset: "`failed because the offset was invalid`" | C |
+| `0x7004cf4978` | message helper for a bad size: "`failed because the size was invalid`" | C |
+| `0x7004cf49c0` | message helper for a null argument: "`failed because of Null pointer argument`" | C |
+| `0x7004cf4a08` | message helper for a misaligned buffer: "`failed because of invalid alignment`" | C |
+| `0x7004cf4a50` | message helper for a bad mount name: "`failed because the mount name was invalid`" | C |
 | `0x7004cf4a98` | message helper with only the generic format, using offset +`0xfa` for an unlabelled cause | C |
 | `0x7004cf4ae0` | last helper of the cause table: generic format only, offset +`0x145` | C |
-| `0x7004cf4b28` | `nn::fs::detail` error reporter for the reason "failed because the handle was invalid" | C |
-| `0x7004cf4b70` | `nn::fs::detail` error reporter for the reason "failed because the CacheStorage size was too large" | C |
-| `0x7004cf4bb8` | `nn::fs::detail` error reporter for the reason "failed because the CacheStorage index was too large" | C |
-| `0x7004cf4c00` | `nn::fs::detail` error reporter for the reason "failed because the number of mount names was invalid" | C |
-| `0x7004cf4c48` | `nn::fs::detail` error reporter for the reason "failed because the file open mode was invalid" | C |
-| `0x7004cf4c90` | `nn::fs::detail` error reporter for the reason "failed because the file size was too large" | C |
-| `0x7004cf4cd8` | `nn::fs::detail` error reporter for the reason "failed because the directory open mode was invalid" | C |
-| `0x7004cf4d20` | `nn::fs::detail` error reporter for the reason "failed because the commit option was invalid" | C |
-| `0x7004cf4d68` | `nn::fs::detail` error reporter for the reason "failed because of invalid enum value" | C |
-| `0x7004cf4db0` | `nn::fs::detail` error reporter for the reason "failed because the logo data of the Game Card was t... | C |
-| `0x7004cf4df8` | `nn::fs::detail` error reporter whose only literal is "Error: nn::fs::%s() %s."; unnamed reason at... | C |
-| `0x7004cf4e40` | `nn::fs::detail` error reporter for the reason "failed because of invalid argument" | C |
-| `0x7004cf4e88` | `nn::fs::detail` error reporter with no reason literal shown, only "Error: nn::fs::%s() %s." | C |
-| `0x7004cf4ed0` | `nn::fs::detail` error reporter for the reason "failed because the read operation was unpermitted" | C |
-| `0x7004cf4f18` | `nn::fs::detail` error reporter for the reason "failed because the write operation was unpermitted" | C |
-| `0x7004cf4f60` | `nn::fs::detail` error reporter for the reason "failed because the operation was illegal for the op... | C |
-| `0x7004cf4fa8` | `nn::fs::detail` error reporter for the reason "failed because the operation is unsupported" | C |
-| `0x7004cf4ff0` | `nn::fs::detail` error reporter for the reason "failed because of permission denied" | C |
-| `0x7004cf5038` | `nn::fs::detail` error reporter for the reason "failed because the file was not flushed" | C |
-| `0x7004cf5080` | `nn::fs::detail` error reporter for the reason "failed because not all files were closed" | C |
-| `0x7004cf50c8` | `nn::fs::detail` error reporter for the reason "failed because not all directories were closed" | C |
-| `0x7004cf5110` | `nn::fs::detail` error reporter for the reason "failed because there was a file opened with write m... | C |
-| `0x7004cf5158` | `nn::fs::detail` error reporter for the reason "failed because an allocator was already registered" | C |
-| `0x7004cf51a0` | `nn::fs::detail` error reporter with only "Error: nn::fs::%s() %s." in its strings; reason at `x2`+`0x33f` | C |
-| `0x7004cf51e8` | `nn::fs::detail` error reporter for the reason "failed because the logo data of the Game Card was i... | C |
-| `0x7004cf5230` | `nn::fs::detail` error reporter with only the format string "Error: nn::fs::%s() %s." | C |
-| `0x7004cf5278` | `nn::fs::detail` error reporter for the reason "failed because Global File Data Cache was already e... | C |
-| `0x7004cf52c0` | `nn::fs::detail` error reporter carrying no reason literal, only "Error: nn::fs::%s() %s." | C |
+| `0x7004cf4b28` | `nn::fs::detail` error reporter for the reason "`failed because the handle was invalid`" | C |
+| `0x7004cf4b70` | `nn::fs::detail` error reporter for the reason "`failed because the CacheStorage size was too large`" | C |
+| `0x7004cf4bb8` | `nn::fs::detail` error reporter for the reason "`failed because the CacheStorage index was too large`" | C |
+| `0x7004cf4c00` | `nn::fs::detail` error reporter for the reason "... | C |
+| `0x7004cf4c48` | `nn::fs::detail` error reporter for the reason "`failed because the file open mode was invalid`" | C |
+| `0x7004cf4c90` | `nn::fs::detail` error reporter for the reason "`failed because the file size was too large`" | C |
+| `0x7004cf4cd8` | `nn::fs::detail` error reporter for the reason "`failed because the directory open mode was invalid`" | C |
+| `0x7004cf4d20` | `nn::fs::detail` error reporter for the reason "`failed because the commit option was invalid`" | C |
+| `0x7004cf4d68` | `nn::fs::detail` error reporter for the reason "`failed because of invalid enum value`" | C |
+| `0x7004cf4db0` | `nn::fs::detail` error reporter for the reason "... | C |
+| `0x7004cf4df8` | `nn::fs::detail` error reporter whose only literal is "`Error: nn::fs::%s() %s.`"; unnamed reason a... | C |
+| `0x7004cf4e40` | `nn::fs::detail` error reporter for the reason "`failed because of invalid argument`" | C |
+| `0x7004cf4e88` | `nn::fs::detail` error reporter with no reason literal shown, only "`Error: nn::fs::%s() %s.`" | C |
+| `0x7004cf4ed0` | `nn::fs::detail` error reporter for the reason "`failed because the read operation was unpermitted`" | C |
+| `0x7004cf4f18` | `nn::fs::detail` error reporter for the reason "`failed because the write operation was unpermitted`" | C |
+| `0x7004cf4f60` | `nn::fs::detail` error reporter for the reason "... | C |
+| `0x7004cf4fa8` | `nn::fs::detail` error reporter for the reason "`failed because the operation is unsupported`" | C |
+| `0x7004cf4ff0` | `nn::fs::detail` error reporter for the reason "`failed because of permission denied`" | C |
+| `0x7004cf5038` | `nn::fs::detail` error reporter for the reason "`failed because the file was not flushed`" | C |
+| `0x7004cf5080` | `nn::fs::detail` error reporter for the reason "`failed because not all files were closed`" | C |
+| `0x7004cf50c8` | `nn::fs::detail` error reporter for the reason "`failed because not all directories were closed`" | C |
+| `0x7004cf5110` | `nn::fs::detail` error reporter for the reason "... | C |
+| `0x7004cf5158` | `nn::fs::detail` error reporter for the reason "`failed because an allocator was already registered`" | C |
+| `0x7004cf51a0` | `nn::fs::detail` error reporter with only "`Error: nn::fs::%s() %s.`" in its strings; reason at `x2`+... | C |
+| `0x7004cf51e8` | `nn::fs::detail` error reporter for the reason "... | C |
+| `0x7004cf5230` | `nn::fs::detail` error reporter with only the format string "`Error: nn::fs::%s() %s.`" | C |
+| `0x7004cf5278` | `nn::fs::detail` error reporter for the reason "... | C |
+| `0x7004cf52c0` | `nn::fs::detail` error reporter carrying no reason literal, only "`Error: nn::fs::%s() %s.`" | C |
 | `0x7004cf5308` | `nn::fs::detail` error reporter with only the format literal in its strings line | C |
-| `0x7004cf5350` | `nn::fs::detail` error reporter for the reason "failed because the user did not exist" | C |
-| `0x7004cf5398` | `nn::fs::detail` error reporter whose reason text is not listed, only "Error: nn::fs::%s() %s." | C |
+| `0x7004cf5350` | `nn::fs::detail` error reporter for the reason "`failed because the user did not exist`" | C |
+| `0x7004cf5398` | `nn::fs::detail` error reporter whose reason text is not listed, only "`Error: nn::fs::%s() %s.`" | C |
 | `0x7004cf53e0` | `nn::fs::detail` error reporter with the format string only in its strings line | C |
 | `0x7004cf5428` | `nn::fs::detail` error reporter with no named reason, only the format literal | C |
 | `0x7004cf5470` | `nn::fs::detail` error reporter carrying only the format literal, reason at `x2`+`0xb4` | C |
 | `0x7004cf54b8` | `nn::fs::detail` error reporter with only the format literal, reason at `x2`+`0xc13` | C |
 | `0x7004cf5500` | `nn::fs::detail` error reporter with only the format literal, reason at `x2`+`0xe88` | C |
 | `0x7004cf5548` | `nn::fs::detail` error reporter with only the format literal, reason at `x2`+`0xc66` | C |
-| `0x7004cf5590` | `nn::fs::detail` error reporter for the reason "failed because of precondition violation" | C |
-| `0x7004cf55d8` | `nn::fs::detail` error reporter for the reason "did not find the file" | C |
-| `0x7004cf5620` | `nn::fs::detail` error reporter for the reason "did not find the directory" | C |
-| `0x7004cf5668` | `nn::fs::detail` error reporter for the reason "did not find the program index" | C |
-| `0x7004cf56b0` | `nn::fs::detail` error reporter for the reason "did not find the target" | C |
+| `0x7004cf5590` | `nn::fs::detail` error reporter for the reason "`failed because of precondition violation`" | C |
+| `0x7004cf55d8` | `nn::fs::detail` error reporter for the reason "`did not find the file`" | C |
+| `0x7004cf5620` | `nn::fs::detail` error reporter for the reason "`did not find the directory`" | C |
+| `0x7004cf5668` | `nn::fs::detail` error reporter for the reason "`did not find the program index`" | C |
+| `0x7004cf56b0` | `nn::fs::detail` error reporter for the reason "`did not find the target`" | C |
 | `0x7004cf56f8` | `nn::fs::detail` error reporter with only the format literal, reason at `x2`+`0xec7` | C |
 | `0x7004cf5740` | `nn::fs::detail` error reporter with only the format literal, reason at `x2`+`0xddb` | C |
 | `0x7004cf5788` | `nn::fs::detail` error reporter with only the format literal, reason at `x2`+`0x279` | C |
-| `0x7004cf57d0` | `nn::fs::detail` error reporter for the reason "failed because the operation was out of resource" | C |
+| `0x7004cf57d0` | `nn::fs::detail` error reporter for the reason "`failed because the operation was out of resource`" | C |
 | `0x7004cf5818` | `nn::fs::detail` error reporter with only the format literal, reason at `x2`+`0xf0d` | C |
-| `0x7004cf5860` | `nn::fs::detail` error reporter for the reason "failed because the mount name was not mounted" | C |
+| `0x7004cf5860` | `nn::fs::detail` error reporter for the reason "`failed because the mount name was not mounted`" | C |
 | `0x7004cf58a8` | `nn::fs::detail` error reporter with only the format literal, reason at `x2`+`0x89` | C |
 | `0x7004cf58f0` | `nn::fs::detail` error reporter with only the format literal, reason at `x2`+`0xbca` | C |
-| `0x7004cf5938` | `nn::fs::detail` error reporter for the reason "failed because of bad state" | C |
-| `0x7004cf5980` | `nn::fs::detail` error reporter for the reason "failed because the RamDisk was corrupted" | C |
+| `0x7004cf5938` | `nn::fs::detail` error reporter for the reason "`failed because of bad state`" | C |
+| `0x7004cf5980` | `nn::fs::detail` error reporter for the reason "`failed because the RamDisk was corrupted`" | C |
 | `0x7004cf59c8` | `nn::fs::detail` helper: stores the vtable word from +`0xf68` at +0x0 and the argument pair at +`0x10` | C |
 | `0x7004cf59e0` | empty function, 5 lines and a 4-byte span: prologue and return only | I |
 | `0x7004cf59e4` | calls `f_7005234840`, then tail-calls `nn::fs::detail` with size `0x20` | C |
@@ -509,7 +509,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004cfb65c` | variadic path formatter: spills `x2`..`x7` and the vector registers, then calls `nn::util::VSNPrintf` | C |
 | `0x7004cfb7b0` | null-checked strlen plus `f_7005234a00` path setter with 27 further operations | C |
 | `0x7004cfb860` | second null-checked strlen plus `f_7005234a00` path setter, 18 further operations | C |
-| `0x7004cfb8f0` | parses a `":///"` path: strlen, `f_7005234a00`, then strstr on the scheme separator | C |
+| `0x7004cfb8f0` | parses a "`:///`" path: strlen, `f_7005234a00`, then strstr on the scheme separator | C |
 | `0x7004cfba40` | large path rewrite: `nn::fs::IsWindowsPath` check, strlen, buffer edits, ending with flag 1 and cod... | C |
 | `0x7004cfbd44` | loads the object pointer at `x1`+0x0 and tail-calls the `nn::fs::Path` forwarder `f_7005234a60` | C |
 | `0x7004cfbd50` | assigns an `nn::fs::Path:` null and empty checks on `x1`, strlen, then `nn::fs::detail` helpers and f_7... | C |
@@ -568,12 +568,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004cff5b0` | `nn::fs::OpenSaveDataMover:` opens a save-data mover through `nn::fs::detail`, reporting failures und... | C |
 | `0x7004cff6d4` | `nn::fs::SizeCalculatorForSaveDataMover:` adds `x9` to [`x1`+`0x30`], masks the low bits, adds the runnin... | C |
 | `0x7004cff6f4` | `nn::fs::SizeCalculatorForSaveDataMover` getter: returns the total at `x0`+0x0 plus a `0x100000` allowance | C |
-| `0x7004cff700` | queries free space through `nn::fs::detail`, logging failures under the tag "GetFreeSpaceSize" and... | C |
+| `0x7004cff700` | queries free space through `nn::fs::detail`, logging failures under the tag "`GetFreeSpaceSize`" an... | C |
 | `0x7004cff7b4` | destructor thunk: stores the table at `x8`+`0xe70` into `x0`+0x0 and dispatches slot +0x8 of the object... | I |
 | `0x7004cff7d8` | deleting destructor: installs the table at `x8`+`0xe70`, dispatches the virtual at +0x8, then tail-ca... | C |
-| `0x7004cff81c` | forwards to virtual slot +`0x20` of the object at `x0`+0x8 and reports the status under the tag "Regi... | C |
-| `0x7004cff8a0` | calls virtual slot +`0x28` (tag "Process") on the object at `x0`+0x8 and wraps the result with the nn... | C |
-| `0x7004cff924` | calls virtual slot +`0x30` (tag "Cancel") on the object at `x0`+0x8 and logs failures through `nn::fs:`... | C |
+| `0x7004cff81c` | forwards to virtual slot +`0x20` of the object at `x0`+0x8 and reports the status under the tag "... | C |
+| `0x7004cff8a0` | calls virtual slot +`0x28` (tag "`Process`") on the object at `x0`+0x8 and wraps the result with the... | C |
+| `0x7004cff924` | calls virtual slot +`0x30` (tag "`Cancel`") on the object at `x0`+0x8 and logs failures through `nn::f`... | C |
 | `0x7004cff9a8` | `nn::fs::SaveDataTransferManager` constructor: clears +0x0 and obtains the interface via vtable slo... | C |
 | `0x7004cffa38` | `nn::fs::SaveDataTransferManager::GetChallenge:` passes `x1`/`x2` to virtual slot +`0x20` and logs the re... | C |
 | `0x7004cffac4` | `nn::fs::SaveDataTransferManager::SetToken:` passes `x1`/`x2` to virtual slot +`0x28` and logs the status | C |
@@ -590,7 +590,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 
 | Address | Role | Tag |
 |---|---|---|
-| `0x7004d00044` | queries free space for the size calculator via `nn::fs::detail` with the tag "GetFreeSpaceSize" and... | C |
+| `0x7004d00044` | queries free space for the size calculator via `nn::fs::detail` with the tag "`GetFreeSpaceSize`" a... | C |
 | `0x7004d000f8` | `nn::fs::SaveDataExporter` move-constructor: steals the interface from `x1` (clearing `x1`+0x0), dispat... | C |
 | `0x7004d0016c` | returns this+0x8, the address of the interface sub-object inside the exporter | I |
 | `0x7004d00174` | `nn::fs::SaveDataExporter::PullInitialData:` passes `x1`/`x2` to virtual slot +`0x38` and reports the status | C |
@@ -602,58 +602,58 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d00418` | `nn::fs::SaveDataImporter::Push:` stores `x1`/`x2` in the argument block and calls virtual slot +`0x30` | C |
 | `0x7004d004a4` | `nn::fs::SaveDataImporter::GetRestSize:` queries virtual slot +`0x28` then builds a repair transfer m... | C |
 | `0x7004d00510` | `nn::fs::SaveDataTransferManagerForRepair` constructor: clears +0x0 and creates the interface throu... | C |
-| `0x7004d005a0` | repair manager OpenSaveDataExporter: calls virtual slot +`0x20` with a description at `x29`+`0x18`, the... | C |
-| `0x7004d006d4` | repair manager OpenSaveDataImporter: passes a `0x2000`-byte block and context, then chains `f_7004d0`... | C |
+| `0x7004d005a0` | repair manager `OpenSaveDataExporter`: calls virtual slot +`0x20` with a description at `x29`+`0x18`, t... | C |
+| `0x7004d006d4` | repair manager `OpenSaveDataImporter`: passes a `0x2000`-byte block and context, then chains f_7004... | C |
 | `0x7004d00814` | allocates a `0x1fd0`-byte object, memsets `0x1fc8` bytes and copies the save attribute under the tag... | C |
 | `0x7004d00984` | vtable-slot-0 destructor thunk of the class at `0x700573fef0`: stores `x8`+`0xf90`+`0x10` and dispatches... | I |
 | `0x7004d009ac` | deleting destructor for the same object: installs `x8`+`0xf90`+`0x10`, dispatches virtual +0x8, then ca... | C |
-| `0x7004d009f4` | vtable slot 2: SetDivisionCount forwards `x0`/`x1` to virtual slot +`0x20` of the object at `x0`+0x8 and... | C |
-| `0x7004d00a78` | vtable slot 3: OpenSaveDataDiffChunkIterator calls virtual +`0x30` with a context at `x29`+`0x18`, then... | C |
-| `0x7004d00bac` | vtable slot 4: OpenSaveDataChunkExporter passes an id masked to 16 bits and the context, then cha... | C |
-| `0x7004d00ce4` | vtable slot 5: GetKeySeed zeroes two stack buffers, passes a `0x20` size and the count at `x29`+`0x1c`,... | C |
-| `0x7004d00db8` | vtable slot 6: GetInitialDataMac zeroes a stack buffer and calls virtual slot +`0x50` to fetch the MAC | C |
-| `0x7004d00e5c` | vtable slot 7: GetInitialDataMacKeyGeneration zeroes the 32-bit out at `x29`+`0x1c` and calls virtual... | C |
-| `0x7004d00ef4` | vtable slot 8: FinalizeExport forwards to virtual slot +`0x58` and logs the status through `nn::fs::`... | C |
-| `0x7004d00f78` | vtable slot 9: CancelExport forwards to virtual slot +`0x40` and logs the status | C |
-| `0x7004d00ffc` | vtable slot 10: SuspendExport passes `x1` plus an `0x4000` size word to virtual slot +`0x48` | C |
-| `0x7004d0108c` | vtable slot 11: GetImportInitialDataAad zeroes two 16-byte stack blocks and calls virtual slot +`0x70` | C |
-| `0x7004d0113c` | vtable slot 12: SetExportInitialDataAad forwards `x1` to virtual slot +`0x78` and logs the status | C |
-| `0x7004d011c0` | vtable slot 13: GetSaveDataCommitId memsets `0x200` bytes then queries the commit id through the vi... | C |
-| `0x7004d01270` | vtable slot 14: GetSaveDataTimeStamp memsets `0x200` bytes then fills the timestamp through the vir... | C |
-| `0x7004d01320` | vtable slot 15: GetReportInfo forwards to virtual slot +`0x80` and logs the result | C |
+| `0x7004d009f4` | vtable slot 2: `SetDivisionCount` forwards `x0`/`x1` to virtual slot +`0x20` of the object at `x0`+0x8 an... | C |
+| `0x7004d00a78` | vtable slot 3: `OpenSaveDataDiffChunkIterator` calls virtual +`0x30` with a context at `x29`+`0x18`, th... | C |
+| `0x7004d00bac` | vtable slot 4: `OpenSaveDataChunkExporter` passes an id masked to 16 bits and the context, then c... | C |
+| `0x7004d00ce4` | vtable slot 5: `GetKeySeed` zeroes two stack buffers, passes a `0x20` size and the count at `x29`+0x1... | C |
+| `0x7004d00db8` | vtable slot 6: `GetInitialDataMac` zeroes a stack buffer and calls virtual slot +`0x50` to fetch th... | C |
+| `0x7004d00e5c` | vtable slot 7: `GetInitialDataMacKeyGeneration` zeroes the 32-bit out at `x29`+`0x1c` and calls virtu... | C |
+| `0x7004d00ef4` | vtable slot 8: `FinalizeExport` forwards to virtual slot +`0x58` and logs the status through `nn::fs`... | C |
+| `0x7004d00f78` | vtable slot 9: `CancelExport` forwards to virtual slot +`0x40` and logs the status | C |
+| `0x7004d00ffc` | vtable slot 10: `SuspendExport` passes `x1` plus an `0x4000` size word to virtual slot +`0x48` | C |
+| `0x7004d0108c` | vtable slot 11: `GetImportInitialDataAad` zeroes two 16-byte stack blocks and calls virtual slot... | C |
+| `0x7004d0113c` | vtable slot 12: `SetExportInitialDataAad` forwards `x1` to virtual slot +`0x78` and logs the status | C |
+| `0x7004d011c0` | vtable slot 13: `GetSaveDataCommitId` memsets `0x200` bytes then queries the commit id through the... | C |
+| `0x7004d01270` | vtable slot 14: `GetSaveDataTimeStamp` memsets `0x200` bytes then fills the timestamp through the v... | C |
+| `0x7004d01320` | vtable slot 15: `GetReportInfo` forwards to virtual slot +`0x80` and logs the result | C |
 | `0x7004d013a4` | destructor thunk for vtable `0x700573ffc8`: stores `x8`+`0xfa0`+`0x10` in `x0`+0x0 and dispatches the virtu... | I |
 | `0x7004d013cc` | deleting destructor of the iterator class: installs `x8`+`0xfa0`+`0x10`, dispatches, then tail-calls nn... | C |
-| `0x7004d01414` | iterator vtable slot 2: GetId zeroes the 32-bit out at `x29`-0x4 and asks virtual slot +`0x30` for th... | C |
-| `0x7004d01480` | iterator vtable slot 3: Next advances via virtual slot +`0x20` and tail-calls the IsEnd wrapper f_7... | C |
-| `0x7004d014e0` | iterator vtable slot 4: IsEnd zeroes the bool at `x29`-0x4, calls virtual slot +`0x28`, then chains f... | C |
+| `0x7004d01414` | iterator vtable slot 2: `GetId` zeroes the 32-bit out at `x29`-0x4 and asks virtual slot +`0x30` for... | C |
+| `0x7004d01480` | iterator vtable slot 3: `Next` advances via virtual slot +`0x20` and tail-calls the IsEnd wrapper f... | C |
+| `0x7004d014e0` | iterator vtable slot 4: `IsEnd` zeroes the bool at `x29`-0x4, calls virtual slot +`0x28`, then chains... | C |
 | `0x7004d0154c` | destructor thunk for vtable `0x7005740048`: stores `x8`+`0xfa8`+`0x10` and jumps through the object's vir... | I |
 | `0x7004d01574` | deleting destructor for the reader class at vtable `0x7005740048`: installs `x8`+`0xfa8`+`0x10` and calls... | C |
-| `0x7004d015bc` | reader vtable slot 2: Pull clears the size out-parameter at `x29`+`0x18` and passes `x2`/`x3` to virtual... | C |
-| `0x7004d01668` | reader vtable slot 3: GetRestRawDataSize calls virtual slot +`0x28` for the size and tail-calls f_7... | C |
+| `0x7004d015bc` | reader vtable slot 2: `Pull` clears the size out-parameter at `x29`+`0x18` and passes `x2`/`x3` to virtua... | C |
+| `0x7004d01668` | reader vtable slot 3: `GetRestRawDataSize` calls virtual slot +`0x28` for the size and tail-calls f... | C |
 | `0x7004d016d4` | destructor thunk for vtable `0x70057400c0`: stores `x8`+`0xf98`+`0x10` in `x0`+0x0 and dispatches the virtu... | I |
 | `0x7004d016fc` | deleting destructor of the chunk-reader class: installs `x8`+`0xf98`+`0x10`, then calls `nn::fs::detail`... | C |
-| `0x7004d01744` | chunk-reader slot 2: OpenSaveDataDiffChunkIterator calls virtual +`0x28` with a context, then chain... | C |
-| `0x7004d01878` | chunk-reader slot 3: InitializeImport forwards to virtual slot +`0x30` and logs the status via nn::... | C |
-| `0x7004d018fc` | chunk-reader slot 4: FinalizeImport calls virtual slot +`0x38` and reports the result | C |
-| `0x7004d01980` | chunk-reader slot 5: FinalizeImportWithoutSwap forwards to virtual slot +`0x58`, logging the status | C |
-| `0x7004d01a04` | chunk-reader slot 6: CancelImport calls virtual slot +`0x40` and logs the status | C |
-| `0x7004d01a88` | chunk-reader slot 7: GetImportContext passes `x1` with a `0x4000` size word to virtual slot +`0x48` | C |
-| `0x7004d01b18` | chunk-reader slot 8: SuspendImport forwards to virtual slot +`0x50` and logs the status | C |
-| `0x7004d01b9c` | chunk-reader slot 9: OpenSaveDataChunkImporter masks the id to 16 bits and chains `f_7004d01cd4` | C |
-| `0x7004d01cd4` | chunk-reader slot 10: GetImportInitialDataAad zeroes two 16-byte blocks and calls virtual slot +`0x68` | C |
-| `0x7004d01d84` | chunk-reader slot 11: GetSaveDataCommitId memsets `0x200` bytes at `x20` then queries the commit id | C |
-| `0x7004d01e34` | chunk-reader slot 12: GetSaveDataTimeStamp memsets `0x200` bytes then fills the timestamp structure | C |
-| `0x7004d01ee4` | chunk-reader slot 13: GetReportInfo forwards to virtual slot +`0x70` and logs via `nn::fs::detail` | C |
+| `0x7004d01744` | chunk-reader slot 2: `OpenSaveDataDiffChunkIterator` calls virtual +`0x28` with a context, then cha... | C |
+| `0x7004d01878` | chunk-reader slot 3: `InitializeImport` forwards to virtual slot +`0x30` and logs the status via nn... | C |
+| `0x7004d018fc` | chunk-reader slot 4: `FinalizeImport` calls virtual slot +`0x38` and reports the result | C |
+| `0x7004d01980` | chunk-reader slot 5: `FinalizeImportWithoutSwap` forwards to virtual slot +`0x58`, logging the status | C |
+| `0x7004d01a04` | chunk-reader slot 6: `CancelImport` calls virtual slot +`0x40` and logs the status | C |
+| `0x7004d01a88` | chunk-reader slot 7: `GetImportContext` passes `x1` with a `0x4000` size word to virtual slot +`0x48` | C |
+| `0x7004d01b18` | chunk-reader slot 8: `SuspendImport` forwards to virtual slot +`0x50` and logs the status | C |
+| `0x7004d01b9c` | chunk-reader slot 9: `OpenSaveDataChunkImporter` masks the id to 16 bits and chains `f_7004d01cd4` | C |
+| `0x7004d01cd4` | chunk-reader slot 10: `GetImportInitialDataAad` zeroes two 16-byte blocks and calls virtual slot... | C |
+| `0x7004d01d84` | chunk-reader slot 11: `GetSaveDataCommitId` memsets `0x200` bytes at `x20` then queries the commit id | C |
+| `0x7004d01e34` | chunk-reader slot 12: `GetSaveDataTimeStamp` memsets `0x200` bytes then fills the timestamp structure | C |
+| `0x7004d01ee4` | chunk-reader slot 13: `GetReportInfo` forwards to virtual slot +`0x70` and logs via `nn::fs::detail` | C |
 | `0x7004d01f68` | destructor thunk for vtable `0x7005740188`: stores `x8`+`0xfb0`+`0x10` and dispatches the virtual at +0x8 | I |
 | `0x7004d01f90` | deleting destructor at vtable `0x7005740188`: installs `x8`+`0xfb0`+`0x10` then calls `nn::fs::detail` with... | C |
-| `0x7004d01fd8` | writer vtable slot 2: Push passes `x1`/`x2` to virtual slot +`0x20` of the object at `x0`+0x8 | C |
+| `0x7004d01fd8` | writer vtable slot 2: `Push` passes `x1`/`x2` to virtual slot +`0x20` of the object at `x0`+0x8 | C |
 | `0x7004d02064` | `nn::fs::SaveDataTransferManagerForSaveDataRepair` constructor: clears +0x0 and fetches the interfa... | C |
-| `0x7004d020f4` | save-data-repair manager GetChallenge: passes `x1` plus a `0x10` size word to virtual slot +`0x20` | C |
-| `0x7004d02184` | save-data-repair manager SetKeyPackage: passes `x1` plus an `0x280` size word to virtual slot +`0x28` | C |
-| `0x7004d02214` | save-data-repair manager OpenSaveDataExporterAndGetEncryptedKey: passes an `0x100`-byte key buffer,... | C |
-| `0x7004d02398` | save-data-repair manager PrepareOpenSaveDataImporter: zeroes four 16-byte stack blocks, memcpys t... | C |
-| `0x7004d0248c` | repair-manager OpenSaveDataImporter overload: passes an `0x2000`-byte description, then chains f_70... | C |
-| `0x7004d025d4` | second repair-manager OpenSaveDataImporter overload with the same `0x2000`-byte description, tail-c... | C |
+| `0x7004d020f4` | save-data-repair manager `GetChallenge`: passes `x1` plus a `0x10` size word to virtual slot +`0x20` | C |
+| `0x7004d02184` | save-data-repair manager `SetKeyPackage`: passes `x1` plus an `0x280` size word to virtual slot +`0x28` | C |
+| `0x7004d02214` | save-data-repair manager `OpenSaveDataExporterAndGetEncryptedKey`: passes an `0x100`-byte key buffe... | C |
+| `0x7004d02398` | save-data-repair manager `PrepareOpenSaveDataImporter`: zeroes four 16-byte stack blocks, memcpys... | C |
+| `0x7004d0248c` | repair-manager `OpenSaveDataImporter` overload: passes an `0x2000`-byte description, then chains f_... | C |
+| `0x7004d025d4` | second repair-manager `OpenSaveDataImporter` overload with the same `0x2000`-byte description, tail... | C |
 | `0x7004d02714` | OpenDeviceSaveDataImporter: adds `0xc68` to `x4` to pick the device-save description and passes an 0x... | C |
 | `0x7004d02868` | OpenDeviceSaveDataImporter variant: takes the description from `x3` (`x4` = `x3`) with the same `0x2000`... | C |
 | `0x7004d029b4` | OpenSaveDataExporterWithKey: passes an `0x10`-byte key block to the virtual and chains `f_7004d02af4` | C |
@@ -661,21 +661,21 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d02c44` | OpenSaveDataExporterWithKey overload with an `0x20`-byte key block, chaining `f_7004d02d84` | C |
 | `0x7004d02d84` | OpenSaveDataImporterWithKey overload: `0x20`-byte key plus an `0x2000` description, then the Version2... | C |
 | `0x7004d02ed4` | `nn::fs::SaveDataTransferManagerVersion2` constructor: clears +0x0 and creates the interface throug... | C |
-| `0x7004d02f64` | Version2 manager SetMode: forwards to virtual slot +`0x28` and logs the status via `nn::fs::detail` | C |
-| `0x7004d02fe8` | Version2 manager SetAttribute: forwards `x1` to virtual slot +`0x30` and logs failures | C |
-| `0x7004d0306c` | Version2 manager GetChallenge: passes `x1` plus a `0x10` size word to virtual slot +`0x20` | C |
-| `0x7004d030fc` | Version2 manager SetKeySeedPackage: passes `x1` plus an `0x200` size word to virtual slot +`0x38` | C |
-| `0x7004d0318c` | Version2 manager OpenSaveDataFullExporter: calls virtual slot +`0x40` with a description at `x29`+0x1... | C |
-| `0x7004d032c0` | Version2 manager OpenSaveDataDiffExporter: passes an `0x2000`-byte diff description and chains f_70... | C |
-| `0x7004d03400` | Version2 manager OpenSaveDataExporterByContext: passes an `0x4000`-byte context block and chains f_... | C |
-| `0x7004d03540` | Version2 manager OpenSaveDataImporterImpl: memsets `0x200` bytes and tail-calls `f_7004d036bc` with `x6` | C |
+| `0x7004d02f64` | Version2 manager `SetMode`: forwards to virtual slot +`0x28` and logs the status via `nn::fs::detail` | C |
+| `0x7004d02fe8` | Version2 manager `SetAttribute`: forwards `x1` to virtual slot +`0x30` and logs failures | C |
+| `0x7004d0306c` | Version2 manager `GetChallenge`: passes `x1` plus a `0x10` size word to virtual slot +`0x20` | C |
+| `0x7004d030fc` | Version2 manager `SetKeySeedPackage`: passes `x1` plus an `0x200` size word to virtual slot +`0x38` | C |
+| `0x7004d0318c` | Version2 manager `OpenSaveDataFullExporter`: calls virtual slot +`0x40` with a description at `x29`+0... | C |
+| `0x7004d032c0` | Version2 manager `OpenSaveDataDiffExporter`: passes an `0x2000`-byte diff description and chains f_... | C |
+| `0x7004d03400` | Version2 manager `OpenSaveDataExporterByContext`: passes an `0x4000`-byte context block and chains... | C |
+| `0x7004d03540` | Version2 manager `OpenSaveDataImporterImpl`: memsets `0x200` bytes and tail-calls `f_7004d036bc` with `x6` | C |
 | `0x7004d036bc` | argument shuffler for the Version2 importer: moves `x3` to `x6`, adds `0xc78` to `x4`, zeroes `x3`/`x5`, tail... | C |
-| `0x7004d036d4` | Version2 manager OpenSaveDataImporterByContext: passes an `0x4000`-byte context to the virtual and... | C |
+| `0x7004d036d4` | Version2 manager `OpenSaveDataImporterByContext`: passes an `0x4000`-byte context to the virtual an... | C |
 | `0x7004d03814` | builds an `nn::fs::SaveDataAttribute` of type 1 from the context at `x1`, then chains `f_7004d0389c` | C |
 | `0x7004d0389c` | same attribute builder with type 3: zeroes `x3`-`x7`, calls `nn::fs::SaveDataAttribute`, then chains f_... | C |
-| `0x7004d03924` | Version2 manager CancelSuspendingImport: forwards to virtual slot +`0x68` and logs the status | C |
-| `0x7004d039a8` | second CancelSuspendingImport entry: dispatches virtual slot +`0x70` instead of +`0x68` | C |
-| `0x7004d03a2c` | Version2 manager SwapSecondary: reads the optional 8-byte value at `x2`+0x8 (null when the byte at... | C |
+| `0x7004d03924` | Version2 manager `CancelSuspendingImport`: forwards to virtual slot +`0x68` and logs the status | C |
+| `0x7004d039a8` | second `CancelSuspendingImport` entry: dispatches virtual slot +`0x70` instead of +`0x68` | C |
+| `0x7004d03a2c` | Version2 manager `SwapSecondary`: reads the optional 8-byte value at `x2`+0x8 (null when the byte a... | C |
 | `0x7004d03ad0` | `nn::fs::detail` factory helper: creates an object with `f_7005233b10`, calls a virtual, and builds e... | C |
 | `0x7004d03bc0` | `nn::fs::OpenSaveDataTransferProhibiterForCloudBackUp:` calls `f_7005234bf0` and reports failure thro... | C |
 | `0x7004d03c40` | cloud-backup prohibiter overload: rejects a count below 1, then builds the owner-id list through... | C |
@@ -687,7 +687,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d041e0` | `nn::fs::EnableGlobalFileDataCache:` checks availability, times with `nn::os::GetSystemTick`, applies... | C |
 | `0x7004d042c0` | `nn::fs::DisableGlobalFileDataCache:` disables the cache through `f_7004d04630`, timing both sides wi... | C |
 | `0x7004d04360` | `nn::fs::EnableDefaultGlobalFileDataCache:` calls `f_7004d04700` with flag `x2` = 1, then logs through... | C |
-| `0x7004d043d0` | formats the default cache size with `nn::util::SNPrintf` into the FS_ACCESS line, under the cache r... | C |
+| `0x7004d043d0` | formats the default cache size with `nn::util::SNPrintf` into the `FS_ACCESS` line, under the cache... | C |
 | `0x7004d04490` | `nn::fs::IsDefaultGlobalFileDataCacheEnabled:` lazily inits the lock, reads the flag under `nn::os::`... | C |
 | `0x7004d04540` | `nn::fs::EnableGlobalFileDataCache` overload with explicit size: saves `x2`/`x3`, checks availability,... | C |
 | `0x7004d0461c` | tail-calls `nn::os::FinalizeReaderWriterLock` on the lock at `x0`+0x8 | C |
@@ -820,7 +820,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d0b650` | one-time initialiser of the target-environment-variable session through `f_7004d0b8e0`, which opens... | C |
 | `0x7004d0b730` | `nn::htc::GetTargetEnvironmentVariable:` resolves the session via `f_7004d0b650` and copies the varia... | C |
 | `0x7004d0b860` | `nn::htc::WaitUntilTargetEnvironmentVariableAvailable:` polls `f_7004d0b650`'s session with a 64-bit... | C |
-| `0x7004d0b8e0` | opens the `"htc:tenv"` service session through `nn::sf::hipc` and allocates its client from the exp heap | C |
+| `0x7004d0b8e0` | opens the "`htc:tenv`" service session through `nn::sf::hipc` and allocates its client from the exp... | C |
 | `0x7004d0bcec` | null-checked virtual thunk dispatching vtable slot +0x8 of the pointer at +0x0 (caller `0x7004d0b8e0`) | I |
 | `0x7004d0bd04` | tail-calls `nn::sf::impl` on the sub-object at +`0x28` | C |
 | `0x7004d0bd0c` | if the `nn::sf` object at +`0x28` is live, frees the client via `f_7004cc4130` and returns the block to... | C |
@@ -838,7 +838,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d0c16c` | wrapper: forwards `x0`+0x8 with `x2`=2 to `f_7004cc64a8` | I |
 | `0x7004d0c178` | adjustor thunk: returns the object pointer plus 0x8 | I |
 | `0x7004d0c180` | adjustor thunk: returns the this pointer minus `0x18` | I |
-| `0x7004d0c188` | IPC request on the `"EESP_E6ObjectE"` service through the `nn::sf::hipc`/cmif helpers (109 elided ops) | C |
+| `0x7004d0c188` | IPC request on the "`EESP_E6ObjectE`" service through the `nn::sf::hipc`/cmif helpers (109 elided ops) | C |
 | `0x7004d0c3a4` | `nn::sf::hipc`/cmif IPC request wrapper taking a command id in `x3`, with two indirect calls | C |
 | `0x7004d0c520` | vtable `0x700573b000` slot 8: creates the `0x1000`-byte exp heap at +`0xab0`+`0x30` and initialises its m... | C |
 | `0x7004d0c560` | `nn::htc::ServiceHolder:` opens the session through `nn::sf::hipc` and allocates its client from the... | C |
@@ -898,15 +898,15 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d0ca58` | wrapper: forwards `x0`+0x8 with command id `0x18` to `f_7004d0d880` | I |
 | `0x7004d0ca64` | adjustor thunk: returns the object pointer plus 0x8 | I |
 | `0x7004d0ca6c` | adjustor thunk: returns the this pointer minus 0x8 | I |
-| `0x7004d0ca74` | IPC request on `"EESP_E6ObjectE"` with the extra argument in `x6`, message block at +`0xbec` | C |
-| `0x7004d0cc14` | IPC request on `"EESP_E6ObjectE"` using the message block at +`0xc24` (two callers) | C |
+| `0x7004d0ca74` | IPC request on "`EESP_E6ObjectE`" with the extra argument in `x6`, message block at +`0xbec` | C |
+| `0x7004d0cc14` | IPC request on "`EESP_E6ObjectE`" using the message block at +`0xc24` (two callers) | C |
 | `0x7004d0cd9c` | shared `nn::sf::hipc` request packing command word `0x800000006`, closing the handle on the error pat... | C |
 | `0x7004d0ceb8` | shared `nn::sf::hipc` request packing command word `0x900000006` (50 callers) | C |
-| `0x7004d0cfac` | IPC request on `"EESP_E6ObjectE"` using the message block at +`0xc08` with the argument in `x4` | C |
+| `0x7004d0cfac` | IPC request on "`EESP_E6ObjectE`" using the message block at +`0xc08` with the argument in `x4` | C |
 | `0x7004d0d12c` | shared `nn::sf::hipc` request packing command word `0x800000006` (53 callers) | C |
-| `0x7004d0d228` | IPC request on `"EESP_E6ObjectE"` using the block at +`0xc24` with the extra argument from `x5` | C |
+| `0x7004d0d228` | IPC request on "`EESP_E6ObjectE`" using the block at +`0xc24` with the extra argument from `x5` | C |
 | `0x7004d0d3e8` | shared `nn::sf::hipc` request packing command word `0x900000006` for the command in `x3` (6 callers) | C |
-| `0x7004d0d4ec` | IPC request on `"EESP_E6ObjectE"` using the block at +`0xc24`, shared by commands 0xf to `0x11` (24 cal... | C |
+| `0x7004d0d4ec` | IPC request on "`EESP_E6ObjectE`" using the block at +`0xc24`, shared by commands 0xf to `0x11` (24 c... | C |
 | `0x7004d0d664` | shared `nn::sf::hipc` request packing command word `0x800000006` (20 callers) | C |
 | `0x7004d0d760` | `nn::sf::hipc` request with two extra arguments, `x4` and `x5`, and the command in `x5` (2 callers) | C |
 | `0x7004d0d880` | shared `nn::sf::hipc` request packing command word `0x800000006` with the argument in `x3` (5 callers) | C |
@@ -1125,7 +1125,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d16ac0` | nnmem_nlib_fd_pwritev: gathers an iovec array into one buffer and writes it at an offset with nnm... | C |
 | `0x7004d16ca0` | nnmem_nlib_basename: strrchr for '/' (`0x2f`) and returns the part after the last slash, or `x0` when... | C |
 | `0x7004d16cd0` | nnmem_nlib_dirname: finds the last '/' with strrchr and returns the prefix length of the director... | C |
-| `0x7004d16d60` | nnmem_nlib_mkostemps: replaces the "XXXXXX" template tail with generated characters and opens the... | C |
+| `0x7004d16d60` | nnmem_nlib_mkostemps: replaces the "`XXXXXX`" template tail with generated characters and opens t... | C |
 | `0x7004d16f90` | nnmem_nlib_mq_open: allocates a queue object, initialises its mutex and condvar and seeds it from... | C |
 | `0x7004d17680` | nnmem_nlib_mq_getattr: fills a `0x1010`-byte attribute block after resolving the queue reference at... | C |
 | `0x7004d177e0` | shared helper behind every mq_* entry point: resolves the queue handle in `x0` to its state word an... | I |
@@ -1175,7 +1175,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d205c0` | wakes every waiter on the condvar at +`0x8f8`: notifies the thread pool, locks the mutex at +`0x8e8`... | I |
 | `0x7004d20620` | vtable slot 1 thunk that tail-calls at_quick_exit | C |
 | `0x7004d20630` | nnmem_nlib_timer_create: allocates and zeroes a timer object and links it under the pool mutex | C |
-| `0x7004d208d0` | timer thread body: names itself `"nlib_timer"` via pthread_setname and runs the expiry loop, freein... | C |
+| `0x7004d208d0` | timer thread body: names itself "`nlib_timer`" via pthread_setname and runs the expiry loop, free... | C |
 | `0x7004d20d24` | frees the timer node: reads the pointer at `x0`, zeroes the slot and releases the inner block with... | I |
 | `0x7004d20d60` | nnmem_nlib_timer_settime: stores the new expiry from `x1`, re-arms the timer list and signals the c... | C |
 | `0x7004d20fc0` | re-links timer node `x1` into the array at `x0`, caching its slot index in +`0x28` | I |
@@ -1209,7 +1209,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d22cf0` | printf precision parser: consumes the '.' (`0x2e`) and advances the format cursor at `x9` past it | I |
 | `0x7004d22d90` | printf length-modifier decoder: maps 'h'/'l' and neighbours (`x8`-`0x68`, range 0x9) to codes `0x68` or... | I |
 | `0x7004d22e70` | format-output character writer: advances the output cursor at `x0` one byte per emitted character a... | I |
-| `0x7004d22fc0` | printf %s conversion: substitutes "(null)" for a NULL pointer and copies the argument string with... | C |
+| `0x7004d22fc0` | printf %s conversion: substitutes "`(null)`" for a NULL pointer and copies the argument string wi... | C |
 | `0x7004d231c0` | wide-conversion copy: measures the argument with wcslen and copies its code units into the output... | I |
 | `0x7004d23410` | floating-point formatter for the printf engine: clamps the precision to `0x12` and writes sign and... | I |
 | `0x7004d238c0` | wide flag scanner: reads 32-bit spec characters from `x8`, ORs them into the result and steps by 4 | I |
@@ -1217,7 +1217,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d239e0` | wide precision parser: consumes the '.' (`0x2e`) and advances the 32-bit format cursor by 4 | I |
 | `0x7004d23a80` | wide length-modifier decoder: maps spec characters to codes `0x68`/`0x6c` using the table at `x13`+`0xca` | I |
 | `0x7004d23b60` | wide character writer: advances the output cursor at `x0` by 4 bytes per emitted character | I |
-| `0x7004d23cb0` | wide %s conversion: substitutes "(null)" for a NULL pointer and copies the argument's characters | C |
+| `0x7004d23cb0` | wide %s conversion: substitutes "`(null)`" for a NULL pointer and copies the argument's characters | C |
 | `0x7004d23f00` | wide string copy conversion: measures the argument with wcslen and memcpy's it to the output | I |
 | `0x7004d24100` | wide floating-point formatter: same `0x12` precision clamp as `f_7004d23410` but stepping 4 bytes per... | I |
 | `0x7004d245b0` | vtable slot 2 thunk that tail-calls at_quick_exit | C |
@@ -1351,8 +1351,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d2a300` | nnmem_nlib_taskgroup_then: allocates a `0x28`-byte continuation node and queues it on the pool so i... | C |
 | `0x7004d2a460` | nnmem_nlib_threadpool_submit_sync: queues a job with a local semaphore and blocks until the worke... | C |
 | `0x7004d2a5ac` | creates the thread-local pool key stored at +`0x92c` and clears this thread's value for it | I |
-| `0x7004d2a5f0` | spawns a pool worker: mallocs a `0x30`-byte record, names the thread with `"tp%u"` and calls nnmem_nl... | C |
-| `0x7004d2a790` | worker main loop: names the thread `"nlib_tp_worker"`, binds the pool to the thread-local key and s... | C |
+| `0x7004d2a5f0` | spawns a pool worker: mallocs a `0x30`-byte record, names the thread with "`tp%u`" and calls nnmem_... | C |
+| `0x7004d2a790` | worker main loop: names the thread "`nlib_tp_worker`", binds the pool to the thread-local key and... | C |
 | `0x7004d2aae8` | destroys a worker record: pthread_cond_destroy at +`0x18`, pthread_mutex_destroy at +`0x10`, then fre... | I |
 | `0x7004d2ab18` | task trampoline: calls the function pointer at `x0`+0x8, then leaves the task group and frees the node | I |
 | `0x7004d2ab48` | task trampoline: calls the function pointer at `x0`+0x0, then posts the semaphore at +`0x10` | I |
@@ -1815,7 +1815,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d3e510` | runs `f_7005236a90` on the +`0x2e0` sub-object, then the lock helpers around `f_70052361d0`/`f_7005236240` | I |
 | `0x7004d3e58c` | tries `f_7005236aa0` with the pointer at +`0x50` and, when it returns true, sets the flag byte at +`0x41` | I |
 | `0x7004d3e5d0` | ends a wait: calls `f_7005236ab0` with (+`0x50`, +`0x48`, +`0x58`), clears +`0x41` and copies +`0x48` into +`0x50` | I |
-| `0x7004d3e608` | thread setup: zeroes a `0x1c0` block, names the thread from `"Thread_0x"`/"MainThread" and calls f_70... | C |
+| `0x7004d3e608` | thread setup: zeroes a `0x1c0` block, names the thread from "`Thread_0x`"/"`MainThread`" and calls... | C |
 | `0x7004d3e820` | dispatch stub: makes `x0` the current thread at tpidrro+`0x1f8`, locks +`0x1a8` and branches on the sta... | I |
 | `0x7004d3e8fc` | 8-byte thunk that tail-calls `f_70052367d0` (`nn::os::detail`) with the arguments unchanged | I |
 | `0x7004d3e904` | takes the lock at +`0x1a8`, calls `f_7005236ad0`, sets the state byte at +`0x40` to 3 and unlocks | I |
@@ -1908,7 +1908,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d40350` | `nn::os::GetTlsValue:` returns slot `x0` from the thread's TLS array at +`0x80` | C |
 | `0x7004d40370` | `nn::os::SetTlsValue:` stores `x1` into slot `x0` of the thread's TLS array at +`0x80` | C |
 | `0x7004d40390` | `nn::os::GetUsedTlsSlotCount:` returns the used-slot count kept at +`0x2e0` | C |
-| `0x7004d403a0` | `nn::os::RegisterSystemWorkerHandler:` one-time `__cxa_guard` setup linking the "SdkSystemThread" hol... | C |
+| `0x7004d403a0` | `nn::os::RegisterSystemWorkerHandler:` one-time `__cxa_guard` setup linking the "`SdkSystemThread`" h... | C |
 | `0x7004d4054c` | finalizes the event at +`0x228`; helper reached from `nn::os::RegisterSystemWorkerHandler` | C |
 | `0x7004d40560` | system worker loop: `nn::os::WaitAny` on the holder set, then unlink/relink the holders, clear the... | C |
 | `0x7004d40610` | `nn::os::SetMemoryHeapSize:` forwards to `f_7005236ce0` on the heap record at +`0x3f8` | C |
@@ -2204,7 +2204,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d49580` | pthread_setname_np: measures the name with strnlen and applies it with `nn::os::SetThreadName`, def... | C |
 | `0x7004d49640` | pthread_once: returns 0 once the control word reads 2, otherwise runs the routine once under an n... | C |
 | `0x7004d496cc` | pthread_once epilogue: loads the completion pointer at `x0`, stores it at `x8`+0x8 and tail-calls ope... | I |
-| `0x7004d496f0` | creates and starts the `nn::os` thread for a pthread record and names it "PthreadWorker" | C |
+| `0x7004d496f0` | creates and starts the `nn::os` thread for a pthread record and names it "`PthreadWorker`" | C |
 | `0x7004d49820` | thread-exit cleanup: under the per-thread mutex walks the objects queued at +`0xe18`, freeing them... | I |
 | `0x7004d49960` | locks the registry mutex at +`0xe04` and joins or destroys every queued thread record at +`0xe18` via... | I |
 | `0x7004d499cc` | destroys the container at `x0`+`0x1fa` and then tail-calls `f_7004d499e0` to reinitialise it | C |
@@ -2213,7 +2213,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d49aa0` | thread-exit path: walks the TLS destructor list, frees the records, calls `f_7004d49820` and clears... | I |
 | `0x7004d49cd8` | allocates the pthread TLS slot with `nn::os::SdkAllocateTlsSlot`, stores it in the guard word and r... | I |
 | `0x7004d49d10` | waits for the thread, copies its exit value to *`x20`, marks the record dead at +`0x310`, destroys th... | I |
-| `0x7004d49d60` | builds the default thread name from the `"Pthread_0x"` prefix and the thread id, then calls `nn::os:`... | C |
+| `0x7004d49d60` | builds the default thread name from the "`Pthread_0x`" prefix and the thread id, then calls `nn::o`... | C |
 | `0x7004d49ef0` | `nn::result::detail:` puts the result code on the stack, calls `f_7004d49f10` and then the `nn::diag` e... | C |
 | `0x7004d49f10` | loads the 32-bit result code at `x0`+0x0 and hands it to the `nn::diag::detail` reporter | I |
 | `0x7004d49f30` | `nn::result::detail:` truncates the result to 32 bits, calls `f_70052370c0`, then tail-calls nnResult... | C |
@@ -2224,7 +2224,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d49f80` | nnResultSuccess: returns the constant success value 0 | C |
 | `0x7004d49f90` | `nn::ro::InitializeForRuntime:` one-time guard, initialises the reader-writer lock at +`0x10` and cal... | C |
 | `0x7004d49ff0` | `nn::ro::InitializeWithPortName:` builds the ro runtime — reader-writer lock, exp heap, mutex and t... | C |
-| `0x7004d4a1a0` | forwards to `nn::ro::InitializeWithPortName` with the `"ldr:ro"` port name at `x0`+`0xe2a` | C |
+| `0x7004d4a1a0` | forwards to `nn::ro::InitializeWithPortName` with the "`ldr:ro`" port name at `x0`+`0xe2a` | C |
 | `0x7004d4a1b0` | `nn::ro::Finalize:` takes the write lock and module mutex, tears down the module registry via f_700... | C |
 | `0x7004d4a350` | `nn::ro::GetBufferSize:` checks the header magic at `x1`+`0x10` (`0x524e` with `0x304f0000`) and copies the... | C |
 | `0x7004d4a380` | `nn::ro::RegisterModuleInfo:` stashes the caller's module base at +`0xde8` on the stack and calls the... | C |
@@ -2267,8 +2267,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d4c038` | 6-line stub in an 8-byte span that tail-calls operator delete as the deleting destructor | C |
 | `0x7004d4c040` | zero-fills a module-header block on the stack, fills it through `f_7004d7000c` and returns a null p... | C |
 | `0x7004d4c170` | vtable slot 11 forwarder: tail-calls `f_7004c005c0` with the container at `x1`+0x8 and the allocator... | I |
-| `0x7004d4c190` | `nn::ro::ProtectRelro:` re-protects the RELRO range described from `x3`+`0x20`, calling `f_7004d6ffec`/f_... | C |
-| `0x7004d4c2c0` | `nn::ro::detail` RELRO descriptor builder: zeroes a stack record, fills it via `f_7004d7000c` and rep... | C |
+| `0x7004d4c190` | `nn::ro::ProtectRelro:` re-protects the `RELRO` range described from `x3`+`0x20`, calling `f_7004d6ffec`/f_... | C |
+| `0x7004d4c2c0` | `nn::ro::detail` `RELRO` descriptor builder: zeroes a stack record, fills it via `f_7004d7000c` and rep... | C |
 | `0x7004d4c530` | `nn::ro::detail` symbol fixup: bounds the table at +`0x88` (`x8` against `x9`>>4) and resolves each entry... | C |
 | `0x7004d4c6c0` | `nn::ro::detail` table walk over `0x30`-byte entries, indexing with the `0xaaab` multiply from the coun... | C |
 | `0x7004d4c780` | `nn::ro::detail:` the same `0x30`-byte table walk over +`0x80` and +`0x98` that also reads the module bas... | C |
@@ -2504,7 +2504,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d54110` | `nn::sm::RegisterService:` validates the 1-byte name in `x1` and issues the registration request | C |
 | `0x7004d54290` | `nn::sm::UnregisterService:` checks the name length in `x1` and issues the unregister request | C |
 | `0x7004d543e8` | sets the thread error word to 0xf, then forwards the two 32-bit arguments to `f_7004d7014c` and f_7... | I |
-| `0x7004d54420` | `nn::sm::InitializeForManager:` initializes `nn::sm` and opens `"sm:m"` through `nn::sm::GetServiceHandl`... | C |
+| `0x7004d54420` | `nn::sm::InitializeForManager:` initializes `nn::sm` and opens "`sm:m`" through `nn::sm::GetServiceHan`... | C |
 | `0x7004d544f0` | `nn::sm::FinalizeForManager:` 9 lines that delegate straight to the `nn::diag` check `f_700522f3d0` | C |
 | `0x7004d54500` | `nn::sm::RegisterProcess:` fills the thread request block (`0x200000200010` and the handle at +`0x20`)... | C |
 | `0x7004d545b0` | `nn::sm::UnregisterProcess:` fills the request block with opcode `0x200000011` and issues the unregis... | C |
@@ -2770,7 +2770,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d59390` | returns `0x41b` when the byte at +`0x20` reports the service already up, else 0, under the mutex at +... | I |
 | `0x7004d59400` | fills a stack descriptor (0xa, `0x8000` and `0xa500` fields) and passes it to `0x7005237b40` | I |
 | `0x7004d59460` | brings up bsd:a: creates the lmem exp heap under both socket mutexes, calls `0x7004d595b0` and dest... | I |
-| `0x7004d595b0` | opens the bsd service: creates the transfer memory and native handles for "bsd:a", "bsd:s" and "b... | C |
+| `0x7004d595b0` | opens the bsd service: creates the transfer memory and native handles for "`bsd:a`", "`bsd:s`" an... | C |
 | `0x7004d59980` | opens bsd:a under the socket locks, reading the service index at +`0xa8` and calling the opener 0x7... | I |
 | `0x7004d59ad0` | sets up a bsd session from the name/handle in `x1` and `x2` under the +`0x608` mutex, ending in the ope... | I |
 | `0x7004d59cd0` | shuts the socket subsystem down: with both mutexes held it stops the worker via `0x7004d59df0` and... | I |
@@ -2894,7 +2894,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d61ac0` | parses a dotted IPv4 string: strtoull per octet with isspace, then `nn::socket::InetHtonl`, reporti... | C |
 | `0x7004d61d10` | second copy of the IPv4 parser at `0x7004d61ac0` with the same strtoull/isspace/InetHtonl/SetLastEr... | C |
 | `0x7004d61f60` | calls the `"bsd:s"` session getter `0x7004d61f90` and copies the handle it leaves at `x29`+`0x18` into [`x19`] | C |
-| `0x7004d61f90` | opens the `"bsd:s"` session through the `nn::sf::hipc` calls and allocates the session object from th... | C |
+| `0x7004d61f90` | opens the "`bsd:s`" session through the `nn::sf::hipc` calls and allocates the session object from... | C |
 | `0x7004d62160` | session setup: opens `"bsd:s"` with `0x7004d61f90`, calls `0x7005234210` (`nn::sf::hipc`) and takes the n... | C |
 | `0x7004d62320` | releases a session holder: clears the vtable at [`x0`], dispatches the virtual close at vtable+8, t... | I |
 | `0x7004d62380` | clears the pointer at [`x0`] and musttail-dispatches the virtual method at vtable+8 on the object i... | I |
@@ -2950,27 +2950,27 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d62d94` | `nn::sf` IPC sender used by four callers: loads `x0`+0x4, forwards `x22` = `x6` and runs the `nn::sf::hipc`... | C |
 | `0x7004d62eb8` | `nn::sf` request handler: tests the flag byte at `x0`+0x1, calls `nn::sf::hipc` and `f_7004c9a0f0` and ca... | C |
 | `0x7004d630b4` | largest handler of its group (177 lines, saves start at `sp`+`0x100`): flag test at `x0`+0x1, then nn::... | C |
-| `0x7004d63340` | `nn::sf` handler of 146 lines: bit test on the byte at `x0`+0x1, then hipc/cmif calls and the "TagEEE... | C |
+| `0x7004d63340` | `nn::sf` handler of 146 lines: bit test on the byte at `x0`+0x1, then hipc/cmif calls and the "... | C |
 | `0x7004d63550` | `nn::sf` handler of 153 lines (saves from `sp`+`0x90`): flag test at `x0`+0x1 and hipc/cmif calls around... | C |
 | `0x7004d6377c` | `nn::sf` handler of 143 lines that keeps a seventh argument in `x23` and runs the hipc request path f... | C |
-| `0x7004d63980` | `nn::sf` handler of 150 lines: flag test at `x0`+0x1, then the hipc/`f_7004c9a0f0` sequence and the "Ta... | C |
-| `0x7004d63ba0` | `nn::sf` handler of 142 lines holding a seventh argument in `x23`, then hipc/cmif and the "TagEEEvEES... | C |
+| `0x7004d63980` | `nn::sf` handler of 150 lines: flag test at `x0`+0x1, then the hipc/`f_7004c9a0f0` sequence and the "... | C |
+| `0x7004d63ba0` | `nn::sf` handler of 142 lines holding a seventh argument in `x23`, then hipc/cmif and the "... | C |
 | `0x7004d63da0` | `nn::sf` handler of 146 lines (saves from `sp`+`0x80`): flag test at `x0`+0x1 and the hipc request path n... | C |
-| `0x7004d63fb0` | `nn::sf` handler with four callers (145 lines): `x23` = `x7`, then hipc calls and the "TagEEEvEESM_E6Ob... | C |
-| `0x7004d641bc` | `nn::sf` handler with four callers (141 lines) that forwards `x22` = `x6` into the hipc path for "TagEE... | C |
-| `0x7004d643b8` | `nn::sf` handler of 147 lines: flag test at `x0`+0x1, an hipc/cmif request and the "TagEEEvEESM_E6Obj... | C |
+| `0x7004d63fb0` | `nn::sf` handler with four callers (145 lines): `x23` = `x7`, then hipc calls and the "... | C |
+| `0x7004d641bc` | `nn::sf` handler with four callers (141 lines) that forwards `x22` = `x6` into the hipc path for "... | C |
+| `0x7004d643b8` | `nn::sf` handler of 147 lines: flag test at `x0`+0x1, an hipc/cmif request and the "... | C |
 | `0x7004d645cc` | `nn::sf` IPC sender with six callers (81 lines): reads `x0`+0x4, forwards `x22` = `x5` and calls the hipc... | C |
 | `0x7004d646e8` | `nn::sf` handler of 181 lines with the deepest prologue (saves start at `sp`+`0x150`), running the hipc... | C |
-| `0x7004d64984` | `nn::sf` handler of 143 lines: flag test at `x0`+0x1, hipc/`f_7004c9a0f0` calls and the "TagEEEvEESM_E6... | C |
+| `0x7004d64984` | `nn::sf` handler of 143 lines: flag test at `x0`+0x1, hipc/`f_7004c9a0f0` calls and the "... | C |
 | `0x7004d64b88` | `nn::sf` IPC sender with seven callers (80 lines): reads the command word at `x0`+0x4, forwards `x22` =... | C |
-| `0x7004d64ca0` | `nn::sf` handler of 142 lines: `x22` = `x6`, flag test at `x0`+0x1 and the hipc request path for "TagEEEv... | C |
+| `0x7004d64ca0` | `nn::sf` handler of 142 lines: `x22` = `x6`, flag test at `x0`+0x1 and the hipc request path for "... | C |
 | `0x7004d64ea0` | `nn::sf` IPC sender (82 lines): loads `x0`+0x4, keeps `x5` in `x22` and calls the hipc/cmif helpers for t... | C |
-| `0x7004d64fc0` | `nn::sf` handler of 153 lines (saves from `sp`+`0x80`): flag test at `x0`+0x1, then hipc/cmif and the "Ta... | C |
+| `0x7004d64fc0` | `nn::sf` handler of 153 lines (saves from `sp`+`0x80`): flag test at `x0`+0x1, then hipc/cmif and the "... | C |
 | `0x7004d651ec` | `nn::sf` handler of 125 lines that adds `0x3f0` to the table base in `x8` before the hipc/cmif request... | C |
 | `0x7004d653b4` | `nn::sf` handler of 120 lines that adds `0x40c` to the table base in `x8` and issues the hipc/cmif requ... | C |
-| `0x7004d65568` | `nn::sf` handler of 146 lines keeping `x23` = `x7`, flag test at `x0`+0x1 and the hipc path named "TagEEE... | C |
+| `0x7004d65568` | `nn::sf` handler of 146 lines keeping `x23` = `x7`, flag test at `x0`+0x1 and the hipc path named "... | C |
 | `0x7004d65778` | `nn::sf` IPC sender (88 lines): reads `x0`+0x4, keeps `x5` in `x21` and runs the hipc/cmif call sequence | C |
-| `0x7004d658b0` | `nn::sf` handler of 147 lines with `x23` = `x7`: flag test at `x0`+0x1, then hipc calls and the "TagEEEvE... | C |
+| `0x7004d658b0` | `nn::sf` handler of 147 lines with `x23` = `x7`: flag test at `x0`+0x1, then hipc calls and the "... | C |
 | `0x7004d65ac4` | `nn::sf` handler of 147 lines (saves from `sp`+`0x80`): flag test at `x0`+0x1 and the hipc request path f... | C |
 | `0x7004d65cd8` | `nn::sf` IPC sender with four callers (80 lines): `x21` = `x4`, command word at `x0`+0x4, `x9` = `0x4653` and... | C |
 | `0x7004d65df0` | `nn::sf` IPC sender (84 lines): loads `x0`+0x4, keeps `x6` in `x22` and runs the hipc/cmif request | C |
@@ -3029,7 +3029,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d6707c` | `nn::sf` handler (153 lines) reached from the 7 stub: `x2`/`x7` pair at `sp`+0x8, then the hipc request f... | C |
 | `0x7004d672b0` | `nn::sf` handler reached from the 8 stub (142 lines): keeps `x7` in `x26` before the hipc request named... | C |
 | `0x7004d674b8` | `nn::sf` handler (148 lines) reached from the 9 stub: `x2`/`x6` pair stacked and frame arguments at `x29`... | C |
-| `0x7004d676d8` | `nn::sf` handler reached from the 0xa stub (141 lines): `x26` = `x7` over the hipc request named "TagEE... | C |
+| `0x7004d676d8` | `nn::sf` handler reached from the 0xa stub (141 lines): `x26` = `x7` over the hipc request named "... | C |
 | `0x7004d678dc` | `nn::sf` handler (144 lines) reached from the 0xb stub: `x2`/`x6` pair stacked, frame arguments at `x29`+... | C |
 | `0x7004d67aec` | `nn::sf` handler behind the 0xc, 0xf and `0x10` stubs (144 lines): `x26` = `x7`, then the hipc request na... | C |
 | `0x7004d67cfc` | `nn::sf` handler behind the 0xd, 0xe and `0x18` stubs (140 lines): `x25` = `x6`, then the hipc path for "... | C |
@@ -3037,7 +3037,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d68114` | `nn::sf` IPC sender with five callers (99 lines): object at `x0`+0x8, word at `x0`+`0x10`, `x5` kept in `x22`... | C |
 | `0x7004d68278` | `nn::sf` handler of 180 lines with the largest frame (saves start at `sp`+`0x160`), reading `x29`+`0xa0` be... | C |
 | `0x7004d68518` | `nn::sf` handler (142 lines) reached only from the `0x15` stub: `x1`/`x2` pair stacked before the request... | C |
-| `0x7004d68720` | `nn::sf` handler of 141 lines reached from the `0x19` stub: `x25` = `x6` through the hipc path named "Tag... | C |
+| `0x7004d68720` | `nn::sf` handler of 141 lines reached from the `0x19` stub: `x25` = `x6` through the hipc path named "... | C |
 | `0x7004d68924` | `nn::sf` IPC sender (100 lines): object at `x0`+0x8, `x5` kept in `x22`, then the hipc/cmif call sequence | C |
 | `0x7004d68a8c` | `nn::sf` handler (149 lines) reached from the `0x1c` stub: `x4`/`x7` pair at `sp`+`0x10` and `x29`+`0x60` read be... | C |
 | `0x7004d68cb0` | `nn::sf` handler (147 lines) reached from the `0x1d` stub: `x1`/`x2` pair stacked, then the hipc/cmif pat... | C |
@@ -3141,8 +3141,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d6d3e0` | second string getter, identical body to `f_7004d6d300`: out slot `x29`+`0x18`, `f_7004d6d0b0`, strlen and... | I |
 | `0x7004d6d480` | releases the object at `x0` through `f_7004d6d4ac`, then tail-calls the `nn::socket::detail` free f_700... | C |
 | `0x7004d6d4ac` | frees the member at +0x8 (`f_70052380a0` then `f_7005237f00`), clears it, and walks a second member i... | I |
-| `0x7004d6d520` | sets up the "sfdnsres" resolver service: hipc calls under a mutex plus an exp-heap allocation | C |
-| `0x7004d6d600` | same service setup for the `"dns:priv"` name: hipc calls under a mutex plus an exp-heap allocation | C |
+| `0x7004d6d520` | sets up the "`sfdnsres`" resolver service: hipc calls under a mutex plus an exp-heap allocation | C |
+| `0x7004d6d600` | same service setup for the "`dns:priv`" name: hipc calls under a mutex plus an exp-heap allocation | C |
 | `0x7004d6d6dc` | forwards to `nn::sf::impl` on the sub-object at `x0`+`0x18` (tail call) | C |
 | `0x7004d6d6e4` | tests `nn::sf::impl` on the object at +`0x18`, then dispatches the hipc request built from fields +0x... | I |
 | `0x7004d6d7b4` | returns `x0`+`0x10`: a pointer-bump accessor with no memory access | I |
@@ -3199,9 +3199,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d6fb30` | clears the event at +`0xb18` via `nn::os::ClearEvent` and stores `x9` into the counter at +`0xb14` with a... | C |
 | `0x7004d6fb70` | clears bit 31 of the atomic counter at +`0xb14` with an AND of `0x7fffffff` in a load/store-exclusive... | I |
 | `0x7004d6fba0` | seeds the resolver RNG: reads `nn::os::GetSystemTick`, mixes constants `0x8965`/`0x6c07` and memsets 0x... | C |
-| `0x7004d6fc90` | maps the operation state at `x0`[0] (0..`0x26`) through the table at +`0x4dc` to a name, default "Opera... | C |
+| `0x7004d6fc90` | maps the operation state at `x0`[0] (0..`0x26`) through the table at +`0x4dc` to a name, default "... | C |
 | `0x7004d6fcc0` | switch over ResolverOptionKey values (`0x2710`, `0x2711` ... `0x4e1f`) returning the matching name string | C |
-| `0x7004d6fdf0` | maps ResolverOptionType (`0x64`..`0x69`) through the table at +`0x578` to a name, default "ResolverOpti... | C |
+| `0x7004d6fdf0` | maps ResolverOptionType (`0x64`..`0x69`) through the table at +`0x578` to a name, default "... | C |
 | `0x7004d6fe20` | __1::uniform_int_distribution: draws a value between `x0` and `x8` from the state at `x2` using the 0x9... | C |
 | `0x7004d6ffd4` | raw `svc #1` trampoline used by `nn::os::detail`; returns `x1` through the out pointer read from the stack | I |
 | `0x7004d6ffec` | bare `svc #2` trampoline: one `rt_svc` site and a return, nothing written | I |

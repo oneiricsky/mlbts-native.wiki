@@ -66,15 +66,15 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| PLAYER | 2 | 1x2 | 0 |
+| `PLAYER` | 2 | 1x2 | 0 |
 | POS_INDEX | 1 | 1x1 | 2 |
 | TEAM | 1 | 1x1 | 3 |
-| STAT_TOTAL | 4 | 1x4 | 4 |
-| STAT_VAL | 4 | 7x28 | 8 |
-| FIRST_NAME | 1 | 16x16 | 36 |
-| LAST_NAME | 1 | 16x16 | 52 |
-| HISTORICAL_REC | 1 | 1x1 | 68 |
-| HITTING_BASED | 1 | 1x1 | 69 |
+| `STAT_TOTAL` | 4 | 1x4 | 4 |
+| `STAT_VAL` | 4 | 7x28 | 8 |
+| `FIRST_NAME` | 1 | 16x16 | 36 |
+| `LAST_NAME` | 1 | 16x16 | 52 |
+| `HISTORICAL_REC` | 1 | 1x1 | 68 |
+| `HITTING_BASED` | 1 | 1x1 | 69 |
 
 </details>
 <details>
@@ -82,22 +82,22 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| PACKED_32 | 4 | 1x4 | 0 |
-| SCORES | 8 | 1x8 | 4 |
-| RUNNERS | 3 | 1x3 | 12 |
-| RUNNERPITCHER | 3 | 1x3 | 15 |
-| RUNNEREARNED | 3 | 1x3 | 18 |
-| STARTINGPITCHER | 2 | 1x2 | 21 |
-| CURRENTPITCHER | 2 | 1x2 | 23 |
-| LASTPITCHER | 2 | 1x2 | 25 |
-| WINNINGPITCHER | 1 | 1x1 | 27 |
-| LOSINGPITCHER | 1 | 1x1 | 28 |
-| SAVINGPITCHER | 1 | 1x1 | 29 |
-| SAVEQUALIFY | 1 | 1x1 | 30 |
+| `PACKED_32` | 4 | 1x4 | 0 |
+| `SCORES` | 8 | 1x8 | 4 |
+| `RUNNERS` | 3 | 1x3 | 12 |
+| `RUNNERPITCHER` | 3 | 1x3 | 15 |
+| `RUNNEREARNED` | 3 | 1x3 | 18 |
+| `STARTINGPITCHER` | 2 | 1x2 | 21 |
+| `CURRENTPITCHER` | 2 | 1x2 | 23 |
+| `LASTPITCHER` | 2 | 1x2 | 25 |
+| `WINNINGPITCHER` | 1 | 1x1 | 27 |
+| `LOSINGPITCHER` | 1 | 1x1 | 28 |
+| `SAVINGPITCHER` | 1 | 1x1 | 29 |
+| `SAVEQUALIFY` | 1 | 1x1 | 30 |
 | PTR_BALL_CNT | 2 | 1x2 | 31 |
 | PTR_STRK_CNT | 2 | 1x2 | 33 |
-| BULLPEN_PTR_INX | 4 | 1x4 | 35 |
-| BULLPEN_PTR_WRM | 4 | 1x4 | 39 |
+| `BULLPEN_PTR_INX` | 4 | 1x4 | 35 |
+| `BULLPEN_PTR_WRM` | 4 | 1x4 | 39 |
 
 </details>
 <details>
@@ -105,51 +105,51 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| PLAYMODE | 1 | 1x1 | 0 |
-| HOMETEAM | 1 | 1x1 | 1 |
-| AWAYTEAM | 1 | 1x1 | 2 |
-| INNINGSPLAYED | 1 | 1x1 | 3 |
-| INNINGS | 1 | 1x1 | 4 |
-| TEMPERATURE | 1 | 1x1 | 5 |
-| CLOUD_COVER | 1 | 1x1 | 6 |
-| DHOPTION | 1 | 1x1 | 7 |
-| DHFLAG | 1 | 1x1 | 8 |
-| STADIUM | 1 | 1x1 | 9 |
-| CRIT_SITUATION | 1 | 1x1 | 10 |
-| NUMPLAYERS | 1 | 1x1 | 11 |
+| `PLAYMODE` | 1 | 1x1 | 0 |
+| `HOMETEAM` | 1 | 1x1 | 1 |
+| `AWAYTEAM` | 1 | 1x1 | 2 |
+| `INNINGSPLAYED` | 1 | 1x1 | 3 |
+| `INNINGS` | 1 | 1x1 | 4 |
+| `TEMPERATURE` | 1 | 1x1 | 5 |
+| `CLOUD_COVER` | 1 | 1x1 | 6 |
+| `DHOPTION` | 1 | 1x1 | 7 |
+| `DHFLAG` | 1 | 1x1 | 8 |
+| `STADIUM` | 1 | 1x1 | 9 |
+| `CRIT_SITUATION` | 1 | 1x1 | 10 |
+| `NUMPLAYERS` | 1 | 1x1 | 11 |
 | CC_SUBSTITUTIONS | 1 | 1x1 | 12 |
-| FEMALE_ROSTERS | 1 | 1x1 | 13 |
-| FRAN_MODE | 1 | 1x1 | 14 |
+| `FEMALE_ROSTERS` | 1 | 1x1 | 13 |
+| `FRAN_MODE` | 1 | 1x1 | 14 |
 | JOYPAD0 | 1 | 1x1 | 15 |
 | JOYPAD1 | 1 | 1x1 | 16 |
 | JOYPAD2 | 1 | 1x1 | 17 |
 | JOYPAD3 | 1 | 1x1 | 18 |
-| GAMEMODE | 1 | 1x1 | 19 |
-| MODESTATE | 1 | 1x1 | 20 |
-| MANAGERMODE | 1 | 1x1 | 21 |
-| TRAININGMODE | 1 | 1x1 | 22 |
-| TRAININGPLAYER | 1 | 1x1 | 23 |
-| TRAININGDATA | 1 | 1x1 | 24 |
-| TRAININGPITCHES | 1 | 1x1 | 25 |
-| CURRENTTEAM | 1 | 1x1 | 26 |
-| VIEWEDORG | 1 | 1x1 | 27 |
-| CURLEAGUETYPE | 1 | 1x1 | 28 |
-| SEASONTYPE | 1 | 1x1 | 29 |
-| CPUTRADING | 1 | 1x1 | 30 |
-| INSTANT_TRADES | 1 | 1x1 | 31 |
-| PLAYOFFROUND | 1 | 1x1 | 32 |
+| `GAMEMODE` | 1 | 1x1 | 19 |
+| `MODESTATE` | 1 | 1x1 | 20 |
+| `MANAGERMODE` | 1 | 1x1 | 21 |
+| `TRAININGMODE` | 1 | 1x1 | 22 |
+| `TRAININGPLAYER` | 1 | 1x1 | 23 |
+| `TRAININGDATA` | 1 | 1x1 | 24 |
+| `TRAININGPITCHES` | 1 | 1x1 | 25 |
+| `CURRENTTEAM` | 1 | 1x1 | 26 |
+| `VIEWEDORG` | 1 | 1x1 | 27 |
+| `CURLEAGUETYPE` | 1 | 1x1 | 28 |
+| `SEASONTYPE` | 1 | 1x1 | 29 |
+| `CPUTRADING` | 1 | 1x1 | 30 |
+| `INSTANT_TRADES` | 1 | 1x1 | 31 |
+| `PLAYOFFROUND` | 1 | 1x1 | 32 |
 | PA_ANNOUNCER | 1 | 1x1 | 33 |
-| FANTASY_DRAFT | 1 | 1x1 | 34 |
-| FORCE_TRADES | 1 | 1x1 | 35 |
-| IGNORE_BUDGETS | 1 | 1x1 | 36 |
-| STADIUM_SELECT | 1 | 1x1 | 37 |
+| `FANTASY_DRAFT` | 1 | 1x1 | 34 |
+| `FORCE_TRADES` | 1 | 1x1 | 35 |
+| `IGNORE_BUDGETS` | 1 | 1x1 | 36 |
+| `STADIUM_SELECT` | 1 | 1x1 | 37 |
 | CPU_ROSTER_CTRL | 1 | 1x1 | 38 |
-| OFFSEAS_NEW_YEAR | 1 | 1x1 | 39 |
-| COMM_CREW | 1 | 1x1 | 40 |
-| REUSE_41 | 1 | 1x1 | 41 |
-| REUSE_42 | 1 | 1x1 | 42 |
-| REUSE_43 | 1 | 1x1 | 43 |
-| REUSE_44 | 1 | 1x1 | 44 |
+| `OFFSEAS_NEW_YEAR` | 1 | 1x1 | 39 |
+| `COMM_CREW` | 1 | 1x1 | 40 |
+| `REUSE_41` | 1 | 1x1 | 41 |
+| `REUSE_42` | 1 | 1x1 | 42 |
+| `REUSE_43` | 1 | 1x1 | 43 |
+| `REUSE_44` | 1 | 1x1 | 44 |
 | CO_OP_BAT_HOME | 1 | 1x1 | 45 |
 | CO_OP_PIT_HOME | 1 | 1x1 | 46 |
 | CO_OP_CAT_HOME | 1 | 1x1 | 47 |
@@ -162,49 +162,49 @@ Fields are listed per class below. Type is the element width, Dims the element c
 | CO_OP_OUT_AWAY | 1 | 1x1 | 54 |
 | TM_CAPTAIN_AWAY | 1 | 1x1 | 55 |
 | TM_CAPTAIN_HOME | 1 | 1x1 | 56 |
-| PLAYOFFS_DS_LEN | 1 | 1x1 | 57 |
-| PLAYOFFS_CS_LEN | 1 | 1x1 | 58 |
-| PLAYOFFS_WS_LEN | 1 | 1x1 | 59 |
+| `PLAYOFFS_DS_LEN` | 1 | 1x1 | 57 |
+| `PLAYOFFS_CS_LEN` | 1 | 1x1 | 58 |
+| `PLAYOFFS_WS_LEN` | 1 | 1x1 | 59 |
 | GEN_PITCH_COUNT | 1 | 1x1 | 60 |
 | HRD_TIME | 1 | 1x1 | 61 |
 | HRD_TIMEOUT | 1 | 1x1 | 62 |
-| PRES_THEME | 1 | 1x1 | 63 |
+| `PRES_THEME` | 1 | 1x1 | 63 |
 | GM_CONTRACTS | 1 | 1x1 | 64 |
-| REUSE_65 | 1 | 1x1 | 65 |
-| ALLOW_NA_FA | 1 | 1x1 | 66 |
-| TIME_OF_YEAR | 1 | 1x1 | 67 |
-| TIME_OF_DAY | 1 | 1x1 | 68 |
-| RETRACTABLE_ROOF | 1 | 1x1 | 69 |
-| HUMIDITY | 1 | 1x1 | 70 |
-| EIGHT_BIT | 1 | 1x1 | 71 |
-| RETRO_MODE | 1 | 1x1 | 72 |
+| `REUSE_65` | 1 | 1x1 | 65 |
+| `ALLOW_NA_FA` | 1 | 1x1 | 66 |
+| `TIME_OF_YEAR` | 1 | 1x1 | 67 |
+| `TIME_OF_DAY` | 1 | 1x1 | 68 |
+| `RETRACTABLE_ROOF` | 1 | 1x1 | 69 |
+| `HUMIDITY` | 1 | 1x1 | 70 |
+| `EIGHT_BIT` | 1 | 1x1 | 71 |
+| `RETRO_MODE` | 1 | 1x1 | 72 |
 | FOG | 1 | 1x1 | 73 |
-| SOCKS_HOME_TEAM | 1 | 1x1 | 74 |
-| SOCKS_AWAY_TEAM | 1 | 1x1 | 75 |
-| REUSE_76 | 1 | 1x1 | 76 |
-| PLAY_STYLE | 1 | 1x1 | 77 |
+| `SOCKS_HOME_TEAM` | 1 | 1x1 | 74 |
+| `SOCKS_AWAY_TEAM` | 1 | 1x1 | 75 |
+| `REUSE_76` | 1 | 1x1 | 76 |
+| `PLAY_STYLE` | 1 | 1x1 | 77 |
 | EX_INNING_RUNNER | 1 | 1x1 | 78 |
-| LEVERAGE_INDEX | 1 | 1x1 | 79 |
-| PLAYER_MOMENTS | 1 | 1x1 | 80 |
+| `LEVERAGE_INDEX` | 1 | 1x1 | 79 |
+| `PLAYER_MOMENTS` | 1 | 1x1 | 80 |
 | MIN_INNING | 1 | 1x1 | 81 |
 | MIN_PHM_INNING | 1 | 1x1 | 82 |
-| PRES_SUBTHEME | 1 | 1x1 | 83 |
-| START_YEAR | 2 | 1x2 | 84 |
-| SEASONYEAR | 2 | 1x2 | 86 |
-| SEASONDATE | 2 | 1x2 | 88 |
-| OFFSEASONDATE | 2 | 1x2 | 90 |
-| CAREER_FLAGS | 4 | 1x4 | 92 |
-| MINIGM_CTRL_INFO | 1 | 10x10 | 96 |
-| MINIGM_LEAG_INFO | 1 | 10x10 | 106 |
-| USER_TEAM_FLAGS | 4 | 1x4 | 116 |
-| PROF_ASSOCIATION | 1 | 30x30 | 120 |
+| `PRES_SUBTHEME` | 1 | 1x1 | 83 |
+| `START_YEAR` | 2 | 1x2 | 84 |
+| `SEASONYEAR` | 2 | 1x2 | 86 |
+| `SEASONDATE` | 2 | 1x2 | 88 |
+| `OFFSEASONDATE` | 2 | 1x2 | 90 |
+| `CAREER_FLAGS` | 4 | 1x4 | 92 |
+| `MINIGM_CTRL_INFO` | 1 | 10x10 | 96 |
+| `MINIGM_LEAG_INFO` | 1 | 10x10 | 106 |
+| `USER_TEAM_FLAGS` | 4 | 1x4 | 116 |
+| `PROF_ASSOCIATION` | 1 | 30x30 | 120 |
 | SF_SPLASH_COUNT | 2 | 1x2 | 150 |
-| BUCCO_BLAST_CNT | 2 | 1x2 | 152 |
+| `BUCCO_BLAST_CNT` | 2 | 1x2 | 152 |
 | MIL_STRIKE_COUNT | 2 | 1x2 | 154 |
 | HR_DERBY_WINNER | 2 | 1x2 | 156 |
-| START_TIME | 2 | 1x2 | 158 |
-| UUID_STR | 1 | 40x40 | 160 |
-| RTTS_ANYWHERE_PL | 4 | 9x36 | 200 |
+| `START_TIME` | 2 | 1x2 | 158 |
+| `UUID_STR` | 1 | 40x40 | 160 |
+| `RTTS_ANYWHERE_PL` | 4 | 9x36 | 200 |
 
 </details>
 <details>
@@ -214,23 +214,23 @@ Fields are listed per class below. Type is the element width, Dims the element c
 |---|---|---|---|
 | HITS | 1 | 1x1 | 0 |
 | RUNS | 1 | 1x1 | 1 |
-| ERRORS | 1 | 1x1 | 2 |
-| WALKS | 1 | 1x1 | 3 |
-| STRIKEOUTS | 1 | 1x1 | 4 |
-| HOMERUNS | 1 | 1x1 | 5 |
-| LEFT_ON_BASE | 1 | 1x1 | 6 |
-| MOUND_VISITS | 1 | 1x1 | 7 |
-| BALKS | 1 | 1x1 | 8 |
-| PICKOFFS | 1 | 1x1 | 9 |
-| PICKOFFS_D | 1 | 1x1 | 10 |
-| LEADOFFS_1ST | 1 | 1x1 | 11 |
-| LEADOFFS_2ND | 1 | 1x1 | 12 |
-| STEAL_1ST | 1 | 1x1 | 13 |
-| STEAL_2ND | 1 | 1x1 | 14 |
-| HITANDRUNS | 1 | 1x1 | 15 |
-| PITCHOUTS | 1 | 1x1 | 16 |
-| BUNTATTEMPTS | 1 | 1x1 | 17 |
-| PITCHESTHROWN | 1 | 1x1 | 18 |
+| `ERRORS` | 1 | 1x1 | 2 |
+| `WALKS` | 1 | 1x1 | 3 |
+| `STRIKEOUTS` | 1 | 1x1 | 4 |
+| `HOMERUNS` | 1 | 1x1 | 5 |
+| `LEFT_ON_BASE` | 1 | 1x1 | 6 |
+| `MOUND_VISITS` | 1 | 1x1 | 7 |
+| `BALKS` | 1 | 1x1 | 8 |
+| `PICKOFFS` | 1 | 1x1 | 9 |
+| `PICKOFFS_D` | 1 | 1x1 | 10 |
+| `LEADOFFS_1ST` | 1 | 1x1 | 11 |
+| `LEADOFFS_2ND` | 1 | 1x1 | 12 |
+| `STEAL_1ST` | 1 | 1x1 | 13 |
+| `STEAL_2ND` | 1 | 1x1 | 14 |
+| `HITANDRUNS` | 1 | 1x1 | 15 |
+| `PITCHOUTS` | 1 | 1x1 | 16 |
+| `BUNTATTEMPTS` | 1 | 1x1 | 17 |
+| `PITCHESTHROWN` | 1 | 1x1 | 18 |
 
 </details>
 <details>
@@ -238,13 +238,13 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| FIRST_NAME | 1 | 16x16 | 0 |
-| LAST_NAME | 1 | 16x16 | 16 |
-| STAT_VAL | 4 | 1x4 | 32 |
-| PLAYER_NUM | 2 | 1x2 | 36 |
-| POSITION | 1 | 1x1 | 38 |
+| `FIRST_NAME` | 1 | 16x16 | 0 |
+| `LAST_NAME` | 1 | 16x16 | 16 |
+| `STAT_VAL` | 4 | 1x4 | 32 |
+| `PLAYER_NUM` | 2 | 1x2 | 36 |
+| `POSITION` | 1 | 1x1 | 38 |
 | TEAM | 1 | 1x1 | 39 |
-| PLACE | 1 | 1x1 | 40 |
+| `PLACE` | 1 | 1x1 | 40 |
 | TIED | 1 | 1x1 | 41 |
 
 </details>
@@ -253,12 +253,12 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| RECORD_YEAR | 2 | 1x2 | 0 |
-| RECORD_AMOUNT | 2 | 1x2 | 2 |
-| RECORD_ORG | 1 | 1x1 | 4 |
-| PLAYER_NUM | 2 | 1x2 | 5 |
-| FIRST_NAME | 1 | 16x16 | 7 |
-| LAST_NAME | 1 | 16x16 | 23 |
+| `RECORD_YEAR` | 2 | 1x2 | 0 |
+| `RECORD_AMOUNT` | 2 | 1x2 | 2 |
+| `RECORD_ORG` | 1 | 1x1 | 4 |
+| `PLAYER_NUM` | 2 | 1x2 | 5 |
+| `FIRST_NAME` | 1 | 16x16 | 7 |
+| `LAST_NAME` | 1 | 16x16 | 23 |
 
 </details>
 <details>
@@ -266,7 +266,7 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| PLAYER_NUM | 2 | 1x2 | 0 |
+| `PLAYER_NUM` | 2 | 1x2 | 0 |
 
 </details>
 <details>
@@ -274,21 +274,21 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| PACKED_U32 | 4 | 3x12 | 0 |
+| `PACKED_U32` | 4 | 3x12 | 0 |
 | BAT | 2 | 1x2 | 12 |
-| ACCESSORY_COLORS | 1 | 60x60 | 14 |
+| `ACCESSORY_COLORS` | 1 | 60x60 | 14 |
 | BAT_GRIP | 1 | 1x1 | 74 |
-| BATTING_GLOVES | 1 | 1x1 | 75 |
-| CATCHER_MASK | 1 | 1x1 | 76 |
-| CATCHER_SHN_GRD | 1 | 1x1 | 77 |
-| CHEST_PROTECTOR | 1 | 1x1 | 78 |
-| COMP_SLEEVES | 1 | 1x1 | 79 |
-| ELBOW_GUARD | 1 | 1x1 | 80 |
-| GLASSES | 1 | 1x1 | 81 |
-| GLOVE | 1 | 1x1 | 82 |
-| SHOES | 1 | 1x1 | 83 |
-| SHIN_GUARD | 1 | 1x1 | 84 |
-| WRIST_BRACES | 1 | 1x1 | 85 |
+| `BATTING_GLOVES` | 1 | 1x1 | 75 |
+| `CATCHER_MASK` | 1 | 1x1 | 76 |
+| `CATCHER_SHN_GRD` | 1 | 1x1 | 77 |
+| `CHEST_PROTECTOR` | 1 | 1x1 | 78 |
+| `COMP_SLEEVES` | 1 | 1x1 | 79 |
+| `ELBOW_GUARD` | 1 | 1x1 | 80 |
+| `GLASSES` | 1 | 1x1 | 81 |
+| `GLOVE` | 1 | 1x1 | 82 |
+| `SHOES` | 1 | 1x1 | 83 |
+| `SHIN_GUARD` | 1 | 1x1 | 84 |
+| `WRIST_BRACES` | 1 | 1x1 | 85 |
 
 </details>
 <details>
@@ -296,40 +296,40 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| PACKED_U32 | 4 | 3x12 | 0 |
-| FACE_HAIR_STYLE | 1 | 4x4 | 12 |
-| SKIN_U | 1 | 1x1 | 16 |
-| SKIN_V | 1 | 1x1 | 17 |
-| WEIGHT_ADJUST | 1 | 1x1 | 18 |
-| HEAD_SCALE | 1 | 1x1 | 19 |
-| NECK_SCALE | 1 | 1x1 | 20 |
-| SHOULDERS_SCALE | 1 | 1x1 | 21 |
-| SLEEVES_SCALE | 1 | 1x1 | 22 |
-| SPINE_SCALE | 1 | 1x1 | 23 |
-| COLLARBONE_SCALE | 1 | 1x1 | 24 |
-| HIPS_SCALE | 1 | 1x1 | 25 |
-| THIGHS_SCALE | 1 | 1x1 | 26 |
-| GLUTES_SCALE | 1 | 1x1 | 27 |
-| ARMS_SCALE | 1 | 1x1 | 28 |
-| BROW_COLOR_U | 1 | 1x1 | 29 |
-| BROW_COLOR_V | 1 | 1x1 | 30 |
-| FACIAL_H_COLOR_U | 1 | 1x1 | 31 |
-| FACIAL_H_COLOR_V | 1 | 1x1 | 32 |
-| HAIR_COLOR_U | 1 | 1x1 | 33 |
-| HAIR_COLOR_V | 1 | 1x1 | 34 |
-| COLOR_CONTRAST | 1 | 1x1 | 35 |
-| HAIR_ROUGHNESS | 1 | 1x1 | 36 |
-| HEAD_SHAPE | 1 | 1x1 | 37 |
-| HAIR_STYLE | 1 | 1x1 | 38 |
-| PIMPLES | 1 | 1x1 | 39 |
-| MOLES | 1 | 1x1 | 40 |
+| `PACKED_U32` | 4 | 3x12 | 0 |
+| `FACE_HAIR_STYLE` | 1 | 4x4 | 12 |
+| `SKIN_U` | 1 | 1x1 | 16 |
+| `SKIN_V` | 1 | 1x1 | 17 |
+| `WEIGHT_ADJUST` | 1 | 1x1 | 18 |
+| `HEAD_SCALE` | 1 | 1x1 | 19 |
+| `NECK_SCALE` | 1 | 1x1 | 20 |
+| `SHOULDERS_SCALE` | 1 | 1x1 | 21 |
+| `SLEEVES_SCALE` | 1 | 1x1 | 22 |
+| `SPINE_SCALE` | 1 | 1x1 | 23 |
+| `COLLARBONE_SCALE` | 1 | 1x1 | 24 |
+| `HIPS_SCALE` | 1 | 1x1 | 25 |
+| `THIGHS_SCALE` | 1 | 1x1 | 26 |
+| `GLUTES_SCALE` | 1 | 1x1 | 27 |
+| `ARMS_SCALE` | 1 | 1x1 | 28 |
+| `BROW_COLOR_U` | 1 | 1x1 | 29 |
+| `BROW_COLOR_V` | 1 | 1x1 | 30 |
+| `FACIAL_H_COLOR_U` | 1 | 1x1 | 31 |
+| `FACIAL_H_COLOR_V` | 1 | 1x1 | 32 |
+| `HAIR_COLOR_U` | 1 | 1x1 | 33 |
+| `HAIR_COLOR_V` | 1 | 1x1 | 34 |
+| `COLOR_CONTRAST` | 1 | 1x1 | 35 |
+| `HAIR_ROUGHNESS` | 1 | 1x1 | 36 |
+| `HEAD_SHAPE` | 1 | 1x1 | 37 |
+| `HAIR_STYLE` | 1 | 1x1 | 38 |
+| `PIMPLES` | 1 | 1x1 | 39 |
+| `MOLES` | 1 | 1x1 | 40 |
 | HC_STRAND_U | 1 | 1x1 | 41 |
 | HC_STRAND_V | 1 | 1x1 | 42 |
 | HC_STRAND_TYPE | 1 | 1x1 | 43 |
 | HC_STRAND_SLIDER | 1 | 1x1 | 44 |
 | HC_STRAND_ALPHA | 1 | 1x1 | 45 |
-| APPEAR_VALUES | 1 | 194x194 | 46 |
-| CURR_SKIN_EFF | 1 | 1x1 | 240 |
+| `APPEAR_VALUES` | 1 | 194x194 | 46 |
+| `CURR_SKIN_EFF` | 1 | 1x1 | 240 |
 
 </details>
 <details>
@@ -341,69 +341,69 @@ Fields are listed per class below. Type is the element width, Dims the element c
 | BAT_PRC_L_FIELD | 1 | 1x1 | 1 |
 | BAT_PRC_R_FIELD | 1 | 1x1 | 2 |
 | RANK | 1 | 1x1 | 3 |
-| CONTACT_LEFT | 1 | 1x1 | 4 |
-| CONTACT_RIGHT | 1 | 1x1 | 5 |
-| POWER_LEFT | 1 | 1x1 | 6 |
-| POWER_RIGHT | 1 | 1x1 | 7 |
-| BATTING_CLUTCH | 1 | 1x1 | 8 |
-| BUNTING_ABILITY | 1 | 1x1 | 9 |
+| `CONTACT_LEFT` | 1 | 1x1 | 4 |
+| `CONTACT_RIGHT` | 1 | 1x1 | 5 |
+| `POWER_LEFT` | 1 | 1x1 | 6 |
+| `POWER_RIGHT` | 1 | 1x1 | 7 |
+| `BATTING_CLUTCH` | 1 | 1x1 | 8 |
+| `BUNTING_ABILITY` | 1 | 1x1 | 9 |
 | DRG_BUNTING_ABLT | 1 | 1x1 | 10 |
-| PLATE_VISION | 1 | 1x1 | 11 |
-| PLATE_DISCIPLINE | 1 | 1x1 | 12 |
-| POTENTIAL | 1 | 1x1 | 13 |
-| DURABILITY | 1 | 1x1 | 14 |
-| SPEED | 1 | 1x1 | 15 |
-| BASE_STEALING | 1 | 1x1 | 16 |
-| BASERUNNING_AGG | 1 | 1x1 | 17 |
+| `PLATE_VISION` | 1 | 1x1 | 11 |
+| `PLATE_DISCIPLINE` | 1 | 1x1 | 12 |
+| `POTENTIAL` | 1 | 1x1 | 13 |
+| `DURABILITY` | 1 | 1x1 | 14 |
+| `SPEED` | 1 | 1x1 | 15 |
+| `BASE_STEALING` | 1 | 1x1 | 16 |
+| `BASERUNNING_AGG` | 1 | 1x1 | 17 |
 | ARM_STRENGTH | 1 | 1x1 | 18 |
 | ARM_ACCURACY | 1 | 1x1 | 19 |
-| FIELDING_ABILITY | 1 | 1x1 | 20 |
-| REACTION_TIME | 1 | 1x1 | 21 |
-| REACTION_RIGHT | 1 | 1x1 | 22 |
-| REACTION_FORWARD | 1 | 1x1 | 23 |
-| REACTION_BACK | 1 | 1x1 | 24 |
-| BLOCKING | 1 | 1x1 | 25 |
+| `FIELDING_ABILITY` | 1 | 1x1 | 20 |
+| `REACTION_TIME` | 1 | 1x1 | 21 |
+| `REACTION_RIGHT` | 1 | 1x1 | 22 |
+| `REACTION_FORWARD` | 1 | 1x1 | 23 |
+| `REACTION_BACK` | 1 | 1x1 | 24 |
+| `BLOCKING` | 1 | 1x1 | 25 |
 | POP_TIME | 1 | 1x1 | 26 |
 | WAR_MOD_RANK | 1 | 1x1 | 27 |
 | HIT_ZONES | 4 | 3x12 | 28 |
-| STAMINA | 1 | 1x1 | 40 |
-| PITCHING_CLUTCH | 1 | 1x1 | 41 |
-| HITS_PER_BF | 1 | 1x1 | 42 |
-| HITS_PER_BF_RGHT | 1 | 1x1 | 43 |
+| `STAMINA` | 1 | 1x1 | 40 |
+| `PITCHING_CLUTCH` | 1 | 1x1 | 41 |
+| `HITS_PER_BF` | 1 | 1x1 | 42 |
+| `HITS_PER_BF_RGHT` | 1 | 1x1 | 43 |
 | HR_PER_BF | 1 | 1x1 | 44 |
 | K_PER_BF_LEFT | 1 | 1x1 | 45 |
 | K_PER_BF_RIGHT | 1 | 1x1 | 46 |
 | BB_PER_BF | 1 | 1x1 | 47 |
-| CCONTROL_0 | 1 | 1x1 | 48 |
-| CCONTROL_1 | 1 | 1x1 | 49 |
-| CCONTROL_2 | 1 | 1x1 | 50 |
-| CCONTROL_3 | 1 | 1x1 | 51 |
-| CCONTROL_4 | 1 | 1x1 | 52 |
-| CCONTROL_5 | 1 | 1x1 | 53 |
-| VELOCITY_0 | 1 | 1x1 | 54 |
-| VELOCITY_1 | 1 | 1x1 | 55 |
-| VELOCITY_2 | 1 | 1x1 | 56 |
-| VELOCITY_3 | 1 | 1x1 | 57 |
-| VELOCITY_4 | 1 | 1x1 | 58 |
-| VELOCITY_5 | 1 | 1x1 | 59 |
-| PITCH_MOVEMENT_0 | 1 | 1x1 | 60 |
-| PITCH_MOVEMENT_1 | 1 | 1x1 | 61 |
-| PITCH_MOVEMENT_2 | 1 | 1x1 | 62 |
-| PITCH_MOVEMENT_3 | 1 | 1x1 | 63 |
-| PITCH_MOVEMENT_4 | 1 | 1x1 | 64 |
-| PITCH_MOVEMENT_5 | 1 | 1x1 | 65 |
-| PITCH_USAGE_0 | 1 | 1x1 | 66 |
-| PITCH_USAGE_1 | 1 | 1x1 | 67 |
-| PITCH_USAGE_2 | 1 | 1x1 | 68 |
-| PITCH_USAGE_3 | 1 | 1x1 | 69 |
-| PITCH_USAGE_4 | 1 | 1x1 | 70 |
-| PITCH_USAGE_5 | 1 | 1x1 | 71 |
-| PITCH_TYPE_0 | 1 | 1x1 | 72 |
-| PITCH_TYPE_1 | 1 | 1x1 | 73 |
-| PITCH_TYPE_2 | 1 | 1x1 | 74 |
-| PITCH_TYPE_3 | 1 | 1x1 | 75 |
-| PITCH_TYPE_4 | 1 | 1x1 | 76 |
-| PITCH_TYPE_5 | 1 | 1x1 | 77 |
+| `CCONTROL_0` | 1 | 1x1 | 48 |
+| `CCONTROL_1` | 1 | 1x1 | 49 |
+| `CCONTROL_2` | 1 | 1x1 | 50 |
+| `CCONTROL_3` | 1 | 1x1 | 51 |
+| `CCONTROL_4` | 1 | 1x1 | 52 |
+| `CCONTROL_5` | 1 | 1x1 | 53 |
+| `VELOCITY_0` | 1 | 1x1 | 54 |
+| `VELOCITY_1` | 1 | 1x1 | 55 |
+| `VELOCITY_2` | 1 | 1x1 | 56 |
+| `VELOCITY_3` | 1 | 1x1 | 57 |
+| `VELOCITY_4` | 1 | 1x1 | 58 |
+| `VELOCITY_5` | 1 | 1x1 | 59 |
+| `PITCH_MOVEMENT_0` | 1 | 1x1 | 60 |
+| `PITCH_MOVEMENT_1` | 1 | 1x1 | 61 |
+| `PITCH_MOVEMENT_2` | 1 | 1x1 | 62 |
+| `PITCH_MOVEMENT_3` | 1 | 1x1 | 63 |
+| `PITCH_MOVEMENT_4` | 1 | 1x1 | 64 |
+| `PITCH_MOVEMENT_5` | 1 | 1x1 | 65 |
+| `PITCH_USAGE_0` | 1 | 1x1 | 66 |
+| `PITCH_USAGE_1` | 1 | 1x1 | 67 |
+| `PITCH_USAGE_2` | 1 | 1x1 | 68 |
+| `PITCH_USAGE_3` | 1 | 1x1 | 69 |
+| `PITCH_USAGE_4` | 1 | 1x1 | 70 |
+| `PITCH_USAGE_5` | 1 | 1x1 | 71 |
+| `PITCH_TYPE_0` | 1 | 1x1 | 72 |
+| `PITCH_TYPE_1` | 1 | 1x1 | 73 |
+| `PITCH_TYPE_2` | 1 | 1x1 | 74 |
+| `PITCH_TYPE_3` | 1 | 1x1 | 75 |
+| `PITCH_TYPE_4` | 1 | 1x1 | 76 |
+| `PITCH_TYPE_5` | 1 | 1x1 | 77 |
 
 </details>
 <details>
@@ -411,8 +411,8 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| PITCH_TYPES | 1 | 6x6 | 0 |
-| PITCHER_ATTS | 1 | 24x24 | 6 |
+| `PITCH_TYPES` | 1 | 6x6 | 0 |
+| `PITCHER_ATTS` | 1 | 24x24 | 6 |
 
 </details>
 <details>
@@ -420,9 +420,9 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| PACKED_DATA | 2 | 1x2 | 0 |
-| STAT_TYPE | 1 | 4x4 | 2 |
-| STAT_VAL | 1 | 4x4 | 6 |
+| `PACKED_DATA` | 2 | 1x2 | 0 |
+| `STAT_TYPE` | 1 | 4x4 | 2 |
+| `STAT_VAL` | 1 | 4x4 | 6 |
 
 </details>
 <details>
@@ -430,24 +430,24 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| UNSIGNED_PACK | 4 | 7x28 | 0 |
-| SIGNED_PACK | 4 | 1x4 | 28 |
-| PLAYER_ID | 2 | 1x2 | 32 |
-| FIRST_NAME_ID | 2 | 1x2 | 34 |
-| LAST_NAME_ID | 2 | 1x2 | 36 |
-| FIRST_NAME | 1 | 16x16 | 38 |
-| LAST_NAME | 1 | 16x16 | 54 |
-| DATABASE_INDEX | 2 | 1x2 | 70 |
-| ENERGY | 1 | 1x1 | 72 |
-| CONFIDENCE | 1 | 1x1 | 73 |
-| INJURY_DUR | 1 | 1x1 | 74 |
+| `UNSIGNED_PACK` | 4 | 7x28 | 0 |
+| `SIGNED_PACK` | 4 | 1x4 | 28 |
+| `PLAYER_ID` | 2 | 1x2 | 32 |
+| `FIRST_NAME_ID` | 2 | 1x2 | 34 |
+| `LAST_NAME_ID` | 2 | 1x2 | 36 |
+| `FIRST_NAME` | 1 | 16x16 | 38 |
+| `LAST_NAME` | 1 | 16x16 | 54 |
+| `DATABASE_INDEX` | 2 | 1x2 | 70 |
+| `ENERGY` | 1 | 1x1 | 72 |
+| `CONFIDENCE` | 1 | 1x1 | 73 |
+| `INJURY_DUR` | 1 | 1x1 | 74 |
 | DL_TIME | 1 | 1x1 | 75 |
 | `MLB_SD_SEASON` | 1 | 1x1 | 76 |
 | `MLB_SERVICE_DAYS` | 1 | 1x1 | 77 |
-| WAIVER_CLAIMS | 4 | 1x4 | 78 |
-| ONLINE_ID | 4 | 1x4 | 82 |
+| `WAIVER_CLAIMS` | 4 | 1x4 | 78 |
+| `ONLINE_ID` | 4 | 1x4 | 82 |
 | INJ_DATE | 2 | 1x2 | 86 |
-| POSITION | 1 | 1x1 | 88 |
+| `POSITION` | 1 | 1x1 | 88 |
 
 </details>
 <details>
@@ -455,13 +455,13 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| BATTING_STYLE | 2 | 1x2 | 0 |
-| HOME_RUN_CELEB | 2 | 1x2 | 2 |
-| PITCHING_STYLE | 2 | 1x2 | 4 |
-| HOME_RUN_LEFT | 1 | 1x1 | 6 |
-| HOME_RUN_RIGHT | 1 | 1x1 | 7 |
-| BASE_HIT_CELEB | 2 | 1x2 | 8 |
-| CLOSER_ENTRANCE | 2 | 1x2 | 10 |
+| `BATTING_STYLE` | 2 | 1x2 | 0 |
+| `HOME_RUN_CELEB` | 2 | 1x2 | 2 |
+| `PITCHING_STYLE` | 2 | 1x2 | 4 |
+| `HOME_RUN_LEFT` | 1 | 1x1 | 6 |
+| `HOME_RUN_RIGHT` | 1 | 1x1 | 7 |
+| `BASE_HIT_CELEB` | 2 | 1x2 | 8 |
+| `CLOSER_ENTRANCE` | 2 | 1x2 | 10 |
 
 </details>
 <details>
@@ -469,12 +469,12 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| HOMERUN_HANDLE | 2 | 1x2 | 0 |
-| MOUND_MUSIC_HNDL | 2 | 1x2 | 2 |
-| WALKUP_MUS_HNDL | 2 | 1x2 | 4 |
-| HOMERUN_START | 1 | 1x1 | 6 |
-| MOUND_MUS_START | 1 | 1x1 | 7 |
-| WALKUP_START | 1 | 1x1 | 8 |
+| `HOMERUN_HANDLE` | 2 | 1x2 | 0 |
+| `MOUND_MUSIC_HNDL` | 2 | 1x2 | 2 |
+| `WALKUP_MUS_HNDL` | 2 | 1x2 | 4 |
+| `HOMERUN_START` | 1 | 1x1 | 6 |
+| `MOUND_MUS_START` | 1 | 1x1 | 7 |
+| `WALKUP_START` | 1 | 1x1 | 8 |
 
 </details>
 <details>
@@ -482,7 +482,7 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| FLAGS | 4 | 1x4 | 0 |
+| `FLAGS` | 4 | 1x4 | 0 |
 
 </details>
 <details>
@@ -499,9 +499,9 @@ Fields are listed per class below. Type is the element width, Dims the element c
 | Field | Type | Dims | Offset |
 |---|---|---|---|
 | DATA | 2 | 1x2 | 0 |
-| TOTAL_SAL | 4 | 1x4 | 2 |
-| CURR_SALARY | 4 | 1x4 | 6 |
-| DATA_BYTE | 1 | 1x1 | 10 |
+| `TOTAL_SAL` | 4 | 1x4 | 2 |
+| `CURR_SALARY` | 4 | 1x4 | 6 |
+| `DATA_BYTE` | 1 | 1x1 | 10 |
 
 </details>
 <details>
@@ -509,8 +509,8 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| ROSTER | 1 | 10x10 | 0 |
-| BATTING_ORDER | 1 | 9x9 | 10 |
+| `ROSTER` | 1 | 10x10 | 0 |
+| `BATTING_ORDER` | 1 | 9x9 | 10 |
 
 </details>
 <details>
@@ -519,7 +519,7 @@ Fields are listed per class below. Type is the element width, Dims the element c
 | Field | Type | Dims | Offset |
 |---|---|---|---|
 | DB_TYPE | 4 | 1x4 | 0 |
-| PLAYER_NUMS | 380 | 1x380 | 4 |
+| `PLAYER_NUMS` | 380 | 1x380 | 4 |
 | ROT_INDEX | 1 | 1x1 | 384 |
 | BG_PLAYER_ID | 2 | 1x2 | 385 |
 | BG_ROT_INDEX | 1 | 1x1 | 387 |
@@ -530,7 +530,7 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| GAMES | 1 | 1x1 | 0 |
+| `GAMES` | 1 | 1x1 | 0 |
 | AT_BATS | 2 | 1x2 | 1 |
 | AT_BATS_RHP | 2 | 1x2 | 3 |
 | AT_BATS_LHP | 2 | 1x2 | 5 |
@@ -543,24 +543,24 @@ Fields are listed per class below. Type is the element width, Dims the element c
 | AT_BATS_LMON | 1 | 1x1 | 15 |
 | AT_BATS_SERIES | 1 | 1x1 | 16 |
 | HITS | 2 | 1x2 | 17 |
-| HITS_RHP | 2 | 1x2 | 19 |
-| HITS_LHP | 2 | 1x2 | 21 |
-| HITS_RSP | 1 | 1x1 | 23 |
-| HITS_HOME | 1 | 1x1 | 24 |
-| HITS_AWAY | 1 | 1x1 | 25 |
-| HITS_TMON | 1 | 1x1 | 26 |
-| HITS_TMON_RHP | 1 | 1x1 | 27 |
-| HITS_TMON_LHP | 1 | 1x1 | 28 |
-| HITS_LMON | 1 | 1x1 | 29 |
-| HITS_SERIES | 1 | 1x1 | 30 |
-| DOUBLES | 1 | 1x1 | 31 |
-| DOUBLES_TMON | 1 | 1x1 | 32 |
-| DOUBLES_LMON | 1 | 1x1 | 33 |
-| DOUBLES_SERIES | 1 | 1x1 | 34 |
-| TRIPLES | 1 | 1x1 | 35 |
-| TRIPLES_TMON | 1 | 1x1 | 36 |
-| TRIPLES_LMON | 1 | 1x1 | 37 |
-| TRIPLES_SERIES | 1 | 1x1 | 38 |
+| `HITS_RHP` | 2 | 1x2 | 19 |
+| `HITS_LHP` | 2 | 1x2 | 21 |
+| `HITS_RSP` | 1 | 1x1 | 23 |
+| `HITS_HOME` | 1 | 1x1 | 24 |
+| `HITS_AWAY` | 1 | 1x1 | 25 |
+| `HITS_TMON` | 1 | 1x1 | 26 |
+| `HITS_TMON_RHP` | 1 | 1x1 | 27 |
+| `HITS_TMON_LHP` | 1 | 1x1 | 28 |
+| `HITS_LMON` | 1 | 1x1 | 29 |
+| `HITS_SERIES` | 1 | 1x1 | 30 |
+| `DOUBLES` | 1 | 1x1 | 31 |
+| `DOUBLES_TMON` | 1 | 1x1 | 32 |
+| `DOUBLES_LMON` | 1 | 1x1 | 33 |
+| `DOUBLES_SERIES` | 1 | 1x1 | 34 |
+| `TRIPLES` | 1 | 1x1 | 35 |
+| `TRIPLES_TMON` | 1 | 1x1 | 36 |
+| `TRIPLES_LMON` | 1 | 1x1 | 37 |
+| `TRIPLES_SERIES` | 1 | 1x1 | 38 |
 | HR | 1 | 1x1 | 39 |
 | HR_RHP | 1 | 1x1 | 40 |
 | HR_LHP | 1 | 1x1 | 41 |
@@ -581,11 +581,11 @@ Fields are listed per class below. Type is the element width, Dims the element c
 | RBI_TMON | 1 | 1x1 | 58 |
 | RBI_LMON | 1 | 1x1 | 59 |
 | RBI_SERIES | 1 | 1x1 | 60 |
-| STRIKEOUTS | 2 | 1x2 | 61 |
-| STRIKEOUTS_RHP | 1 | 1x1 | 63 |
-| STRIKEOUTS_LHP | 1 | 1x1 | 64 |
-| STRIKEOUTS_TMON | 1 | 1x1 | 65 |
-| STRIKEOUTS_SRS | 1 | 1x1 | 66 |
+| `STRIKEOUTS` | 2 | 1x2 | 61 |
+| `STRIKEOUTS_RHP` | 1 | 1x1 | 63 |
+| `STRIKEOUTS_LHP` | 1 | 1x1 | 64 |
+| `STRIKEOUTS_TMON` | 1 | 1x1 | 65 |
+| `STRIKEOUTS_SRS` | 1 | 1x1 | 66 |
 | BASE_on_BALLS | 1 | 1x1 | 67 |
 | BB_TMON | 1 | 1x1 | 68 |
 | BB_LMON | 1 | 1x1 | 69 |
@@ -593,24 +593,24 @@ Fields are listed per class below. Type is the element width, Dims the element c
 | HIT_BY_PITCH | 1 | 1x1 | 71 |
 | SAC_FLY | 1 | 1x1 | 72 |
 | SAC_HITS | 1 | 1x1 | 73 |
-| GROUNDED_DP | 1 | 1x1 | 74 |
-| ASSISTS | 2 | 1x2 | 75 |
-| ASSISTS_TMON | 1 | 1x1 | 77 |
-| PUTOUTS | 2 | 1x2 | 78 |
-| PUTOUTS_TMON | 1 | 1x1 | 80 |
-| ERRORS | 1 | 1x1 | 81 |
-| ERRORS_TMON | 1 | 1x1 | 82 |
-| INNINGS | 2 | 1x2 | 83 |
-| PASSED_BALLS | 1 | 1x1 | 85 |
-| TOTAL_BASES | 2 | 1x2 | 86 |
-| TOTAL_BASES_TMON | 2 | 1x2 | 88 |
-| TOTAL_BASES_LMON | 2 | 1x2 | 90 |
-| EXTRA_BASE_HITS | 2 | 1x2 | 92 |
+| `GROUNDED_DP` | 1 | 1x1 | 74 |
+| `ASSISTS` | 2 | 1x2 | 75 |
+| `ASSISTS_TMON` | 1 | 1x1 | 77 |
+| `PUTOUTS` | 2 | 1x2 | 78 |
+| `PUTOUTS_TMON` | 1 | 1x1 | 80 |
+| `ERRORS` | 1 | 1x1 | 81 |
+| `ERRORS_TMON` | 1 | 1x1 | 82 |
+| `INNINGS` | 2 | 1x2 | 83 |
+| `PASSED_BALLS` | 1 | 1x1 | 85 |
+| `TOTAL_BASES` | 2 | 1x2 | 86 |
+| `TOTAL_BASES_TMON` | 2 | 1x2 | 88 |
+| `TOTAL_BASES_LMON` | 2 | 1x2 | 90 |
+| `EXTRA_BASE_HITS` | 2 | 1x2 | 92 |
 | TPA | 2 | 1x2 | 94 |
-| STOLEN_BASES | 1 | 1x1 | 96 |
+| `STOLEN_BASES` | 1 | 1x1 | 96 |
 | SB_TMON | 1 | 1x1 | 97 |
 | SB_SERIES | 1 | 1x1 | 98 |
-| CAUGHT_STEALING | 1 | 1x1 | 99 |
+| `CAUGHT_STEALING` | 1 | 1x1 | 99 |
 | CS_TMON | 1 | 1x1 | 100 |
 | HIT_STRK_DATA | 1 | 1x1 | 101 |
 | HIT_STRK_GAMES | 1 | 1x1 | 102 |
@@ -694,13 +694,13 @@ Fields are listed per class below. Type is the element width, Dims the element c
 | P_IP_SERIES | 1 | 1x1 | 92 |
 | P_WILDPITCHES | 1 | 1x1 | 93 |
 | P_HIT_BATSMEN | 1 | 1x1 | 94 |
-| PITCHES_TODAY | 1 | 1x1 | 95 |
-| PITCHES_1D_AGO | 1 | 1x1 | 96 |
-| PITCHES_2D_AGO | 1 | 1x1 | 97 |
-| PITCHES_3D_AGO | 1 | 1x1 | 98 |
-| PITCHES_4D_AGO | 1 | 1x1 | 99 |
-| PITCHES_5D_AGO | 1 | 1x1 | 100 |
-| PITCHES_6D_AGO | 1 | 1x1 | 101 |
+| `PITCHES_TODAY` | 1 | 1x1 | 95 |
+| `PITCHES_1D_AGO` | 1 | 1x1 | 96 |
+| `PITCHES_2D_AGO` | 1 | 1x1 | 97 |
+| `PITCHES_3D_AGO` | 1 | 1x1 | 98 |
+| `PITCHES_4D_AGO` | 1 | 1x1 | 99 |
+| `PITCHES_5D_AGO` | 1 | 1x1 | 100 |
+| `PITCHES_6D_AGO` | 1 | 1x1 | 101 |
 
 </details>
 <details>
@@ -708,20 +708,20 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| CITY_NAME | 1 | 20x20 | 0 |
-| TEAM_NAME | 1 | 20x20 | 20 |
-| SHORT_NAME | 1 | 5x5 | 40 |
-| LEAGUE_INX | 1 | 1x1 | 45 |
-| DIVISION_INX | 1 | 1x1 | 46 |
-| TEAM_INX | 4 | 1x4 | 47 |
-| LONGITUDE | 1 | 1x1 | 51 |
-| DATA_8_BIT | 1 | 1x1 | 52 |
-| CUSTOM_TYPE | 1 | 1x1 | 53 |
-| AUDIO_LOCATION | 2 | 1x2 | 54 |
-| AUDIO_NAME | 2 | 1x2 | 56 |
-| STADIUM_LASTGEN | 2 | 1x2 | 58 |
-| STADIUM_NEXTGEN | 2 | 1x2 | 60 |
-| YEAR_EDITED | 2 | 1x2 | 62 |
+| `CITY_NAME` | 1 | 20x20 | 0 |
+| `TEAM_NAME` | 1 | 20x20 | 20 |
+| `SHORT_NAME` | 1 | 5x5 | 40 |
+| `LEAGUE_INX` | 1 | 1x1 | 45 |
+| `DIVISION_INX` | 1 | 1x1 | 46 |
+| `TEAM_INX` | 4 | 1x4 | 47 |
+| `LONGITUDE` | 1 | 1x1 | 51 |
+| `DATA_8_BIT` | 1 | 1x1 | 52 |
+| `CUSTOM_TYPE` | 1 | 1x1 | 53 |
+| `AUDIO_LOCATION` | 2 | 1x2 | 54 |
+| `AUDIO_NAME` | 2 | 1x2 | 56 |
+| `STADIUM_LASTGEN` | 2 | 1x2 | 58 |
+| `STADIUM_NEXTGEN` | 2 | 1x2 | 60 |
+| `YEAR_EDITED` | 2 | 1x2 | 62 |
 
 </details>
 <details>
@@ -730,9 +730,9 @@ Fields are listed per class below. Type is the element width, Dims the element c
 | Field | Type | Dims | Offset |
 |---|---|---|---|
 | NUM_PLAYERS | 1 | 1x1 | 0 |
-| PLAYERS | 2 | 20x40 | 1 |
-| CATEGORIES | 4 | 1x4 | 41 |
-| TARGETS | 2 | 4x8 | 45 |
+| `PLAYERS` | 2 | 20x40 | 1 |
+| `CATEGORIES` | 4 | 1x4 | 41 |
+| `TARGETS` | 2 | 4x8 | 45 |
 
 </details>
 <details>
@@ -740,7 +740,7 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| GAMES | 2 | 1x2 | 0 |
+| `GAMES` | 2 | 1x2 | 0 |
 | AT_BATS | 2 | 1x2 | 2 |
 | AT_BATS_RHP | 2 | 1x2 | 4 |
 | AT_BATS_LHP | 2 | 1x2 | 6 |
@@ -753,24 +753,24 @@ Fields are listed per class below. Type is the element width, Dims the element c
 | AT_BATS_LMON | 2 | 1x2 | 20 |
 | AT_BATS_SERIES | 2 | 1x2 | 22 |
 | HITS | 2 | 1x2 | 24 |
-| HITS_RHP | 2 | 1x2 | 26 |
-| HITS_LHP | 2 | 1x2 | 28 |
-| HITS_RSP | 2 | 1x2 | 30 |
-| HITS_HOME | 2 | 1x2 | 32 |
-| HITS_AWAY | 2 | 1x2 | 34 |
-| HITS_TMON | 2 | 1x2 | 36 |
-| HITS_TMON_RHP | 2 | 1x2 | 38 |
-| HITS_TMON_LHP | 2 | 1x2 | 40 |
-| HITS_LMON | 2 | 1x2 | 42 |
-| HITS_SERIES | 2 | 1x2 | 44 |
-| DOUBLES | 2 | 1x2 | 46 |
-| DOUBLES_TMON | 2 | 1x2 | 48 |
-| DOUBLES_LMON | 2 | 1x2 | 50 |
-| DOUBLES_SERIES | 2 | 1x2 | 52 |
-| TRIPLES | 2 | 1x2 | 54 |
-| TRIPLES_TMON | 2 | 1x2 | 56 |
-| TRIPLES_LMON | 2 | 1x2 | 58 |
-| TRIPLES_SERIES | 2 | 1x2 | 60 |
+| `HITS_RHP` | 2 | 1x2 | 26 |
+| `HITS_LHP` | 2 | 1x2 | 28 |
+| `HITS_RSP` | 2 | 1x2 | 30 |
+| `HITS_HOME` | 2 | 1x2 | 32 |
+| `HITS_AWAY` | 2 | 1x2 | 34 |
+| `HITS_TMON` | 2 | 1x2 | 36 |
+| `HITS_TMON_RHP` | 2 | 1x2 | 38 |
+| `HITS_TMON_LHP` | 2 | 1x2 | 40 |
+| `HITS_LMON` | 2 | 1x2 | 42 |
+| `HITS_SERIES` | 2 | 1x2 | 44 |
+| `DOUBLES` | 2 | 1x2 | 46 |
+| `DOUBLES_TMON` | 2 | 1x2 | 48 |
+| `DOUBLES_LMON` | 2 | 1x2 | 50 |
+| `DOUBLES_SERIES` | 2 | 1x2 | 52 |
+| `TRIPLES` | 2 | 1x2 | 54 |
+| `TRIPLES_TMON` | 2 | 1x2 | 56 |
+| `TRIPLES_LMON` | 2 | 1x2 | 58 |
+| `TRIPLES_SERIES` | 2 | 1x2 | 60 |
 | HR | 2 | 1x2 | 62 |
 | HR_RHP | 2 | 1x2 | 64 |
 | HR_LHP | 2 | 1x2 | 66 |
@@ -791,11 +791,11 @@ Fields are listed per class below. Type is the element width, Dims the element c
 | RBI_TMON | 2 | 1x2 | 96 |
 | RBI_LMON | 2 | 1x2 | 98 |
 | RBI_SERIES | 2 | 1x2 | 100 |
-| STRIKEOUTS | 2 | 1x2 | 102 |
-| STRIKEOUTS_RHP | 2 | 1x2 | 104 |
-| STRIKEOUTS_LHP | 2 | 1x2 | 106 |
-| STRIKEOUTS_TMON | 2 | 1x2 | 108 |
-| STRIKEOUTS_SRS | 2 | 1x2 | 110 |
+| `STRIKEOUTS` | 2 | 1x2 | 102 |
+| `STRIKEOUTS_RHP` | 2 | 1x2 | 104 |
+| `STRIKEOUTS_LHP` | 2 | 1x2 | 106 |
+| `STRIKEOUTS_TMON` | 2 | 1x2 | 108 |
+| `STRIKEOUTS_SRS` | 2 | 1x2 | 110 |
 | BASE_on_BALLS | 2 | 1x2 | 112 |
 | BB_TMON | 2 | 1x2 | 114 |
 | BB_LMON | 2 | 1x2 | 116 |
@@ -803,27 +803,27 @@ Fields are listed per class below. Type is the element width, Dims the element c
 | HIT_BY_PITCH | 2 | 1x2 | 120 |
 | SAC_FLY | 2 | 1x2 | 122 |
 | SAC_HITS | 2 | 1x2 | 124 |
-| GROUNDED_DP | 2 | 1x2 | 126 |
-| ASSISTS | 2 | 1x2 | 128 |
-| ASSISTS_TMON | 2 | 1x2 | 130 |
-| PUTOUTS | 2 | 1x2 | 132 |
-| PUTOUTS_TMON | 2 | 1x2 | 134 |
-| ERRORS | 2 | 1x2 | 136 |
-| ERRORS_TMON | 2 | 1x2 | 138 |
-| INNINGS | 2 | 1x2 | 140 |
-| PASSED_BALLS | 2 | 1x2 | 142 |
-| STOLEN_BASES | 2 | 1x2 | 144 |
+| `GROUNDED_DP` | 2 | 1x2 | 126 |
+| `ASSISTS` | 2 | 1x2 | 128 |
+| `ASSISTS_TMON` | 2 | 1x2 | 130 |
+| `PUTOUTS` | 2 | 1x2 | 132 |
+| `PUTOUTS_TMON` | 2 | 1x2 | 134 |
+| `ERRORS` | 2 | 1x2 | 136 |
+| `ERRORS_TMON` | 2 | 1x2 | 138 |
+| `INNINGS` | 2 | 1x2 | 140 |
+| `PASSED_BALLS` | 2 | 1x2 | 142 |
+| `STOLEN_BASES` | 2 | 1x2 | 144 |
 | SB_TMON | 2 | 1x2 | 146 |
 | SB_SERIES | 2 | 1x2 | 148 |
-| CAUGHT_STEALING | 2 | 1x2 | 150 |
+| `CAUGHT_STEALING` | 2 | 1x2 | 150 |
 | CS_TMON | 2 | 1x2 | 152 |
 | HIT_STRK_DATA | 2 | 1x2 | 154 |
 | HIT_STRK_GAMES | 2 | 1x2 | 156 |
-| TOTAL_BASES | 2 | 1x2 | 158 |
-| TOTAL_BASES_TMON | 2 | 1x2 | 160 |
-| TOTAL_BASES_LMON | 2 | 1x2 | 162 |
-| EXTRA_BASE_HITS | 2 | 1x2 | 164 |
-| PLATE_APP | 2 | 1x2 | 166 |
+| `TOTAL_BASES` | 2 | 1x2 | 158 |
+| `TOTAL_BASES_TMON` | 2 | 1x2 | 160 |
+| `TOTAL_BASES_LMON` | 2 | 1x2 | 162 |
+| `EXTRA_BASE_HITS` | 2 | 1x2 | 164 |
+| `PLATE_APP` | 2 | 1x2 | 166 |
 | P_GAMES | 2 | 1x2 | 168 |
 | P_G_HOME | 2 | 1x2 | 170 |
 | P_G_AWAY | 2 | 1x2 | 172 |
@@ -930,10 +930,10 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| PROFILE_NAME | 1 | 16x16 | 0 |
+| `PROFILE_NAME` | 1 | 16x16 | 0 |
 | ORG_ID | 1 | 1x1 | 16 |
-| LOADED | 1 | 1x1 | 17 |
-| DEFAULT | 1 | 1x1 | 18 |
+| `LOADED` | 1 | 1x1 | 17 |
+| `DEFAULT` | 1 | 1x1 | 18 |
 
 </details>
 <details>
@@ -941,69 +941,69 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| HITTING_DIFF | 1 | 1x1 | 0 |
-| PITCHING_DIFF | 1 | 1x1 | 1 |
-| PITCHING_INT | 1 | 1x1 | 2 |
-| BATTING_INT | 1 | 1x1 | 3 |
-| GUESS_PITCH | 1 | 1x1 | 4 |
-| SWING_ANALYSIS | 1 | 1x1 | 5 |
-| PITCHER_CONF | 1 | 1x1 | 6 |
-| BATTING_CURSOR | 1 | 1x1 | 7 |
-| BATTER_WALKUP | 1 | 1x1 | 8 |
+| `HITTING_DIFF` | 1 | 1x1 | 0 |
+| `PITCHING_DIFF` | 1 | 1x1 | 1 |
+| `PITCHING_INT` | 1 | 1x1 | 2 |
+| `BATTING_INT` | 1 | 1x1 | 3 |
+| `GUESS_PITCH` | 1 | 1x1 | 4 |
+| `SWING_ANALYSIS` | 1 | 1x1 | 5 |
+| `PITCHER_CONF` | 1 | 1x1 | 6 |
+| `BATTING_CURSOR` | 1 | 1x1 | 7 |
+| `BATTER_WALKUP` | 1 | 1x1 | 8 |
 | UMP_TENDENCIES | 1 | 1x1 | 9 |
 | ABS_CHALLENGE | 1 | 1x1 | 10 |
 | UMP_CLOSEPLAYS | 1 | 1x1 | 11 |
-| CHECKSWING_APP | 1 | 1x1 | 12 |
-| BALKS | 1 | 1x1 | 13 |
+| `CHECKSWING_APP` | 1 | 1x1 | 12 |
+| `BALKS` | 1 | 1x1 | 13 |
 | API | 1 | 1x1 | 14 |
-| RTTS_FLD | 1 | 1x1 | 15 |
-| BATTINGVIEW | 1 | 1x1 | 16 |
-| PITCHING_VIEW | 1 | 1x1 | 17 |
-| FIELDINGVW_OFF | 1 | 1x1 | 18 |
-| FIELDINGVW_DEF | 1 | 1x1 | 19 |
+| `RTTS_FLD` | 1 | 1x1 | 15 |
+| `BATTINGVIEW` | 1 | 1x1 | 16 |
+| `PITCHING_VIEW` | 1 | 1x1 | 17 |
+| `FIELDINGVW_OFF` | 1 | 1x1 | 18 |
+| `FIELDINGVW_DEF` | 1 | 1x1 | 19 |
 | MM_BAT_VIEW | 1 | 1x1 | 20 |
 | MM_FLD_VIEW | 1 | 1x1 | 21 |
-| STRIKEZONES | 1 | 1x1 | 22 |
-| HOTZONES | 1 | 1x1 | 23 |
-| BALLMARKER_FLD | 1 | 1x1 | 24 |
-| BALLMARKER_PIT | 1 | 1x1 | 25 |
-| CALLTEXT | 1 | 1x1 | 26 |
-| AUTO_BASE_RUN | 1 | 1x1 | 27 |
-| AUTOSLIDING | 1 | 1x1 | 28 |
-| AUTO_THROWING | 1 | 1x1 | 29 |
-| FIELDER_ASSIST | 1 | 1x1 | 30 |
-| FIELDER_DJ | 1 | 1x1 | 31 |
-| CROWDSOUND | 1 | 1x1 | 32 |
-| SOUNDEFFECTS | 1 | 1x1 | 33 |
+| `STRIKEZONES` | 1 | 1x1 | 22 |
+| `HOTZONES` | 1 | 1x1 | 23 |
+| `BALLMARKER_FLD` | 1 | 1x1 | 24 |
+| `BALLMARKER_PIT` | 1 | 1x1 | 25 |
+| `CALLTEXT` | 1 | 1x1 | 26 |
+| `AUTO_BASE_RUN` | 1 | 1x1 | 27 |
+| `AUTOSLIDING` | 1 | 1x1 | 28 |
+| `AUTO_THROWING` | 1 | 1x1 | 29 |
+| `FIELDER_ASSIST` | 1 | 1x1 | 30 |
+| `FIELDER_DJ` | 1 | 1x1 | 31 |
+| `CROWDSOUND` | 1 | 1x1 | 32 |
+| `SOUNDEFFECTS` | 1 | 1x1 | 33 |
 | ANNOUNCER1 | 1 | 1x1 | 34 |
 | PA_VOLUME | 1 | 1x1 | 35 |
-| CDVOLUME | 1 | 1x1 | 36 |
-| DUALSHOCKFLAG | 1 | 1x1 | 37 |
-| BROADCAST_VIEWS | 1 | 1x1 | 38 |
-| BASERUNNINGWIND | 1 | 1x1 | 39 |
-| BASERUN_CTRL | 1 | 1x1 | 40 |
+| `CDVOLUME` | 1 | 1x1 | 36 |
+| `DUALSHOCKFLAG` | 1 | 1x1 | 37 |
+| `BROADCAST_VIEWS` | 1 | 1x1 | 38 |
+| `BASERUNNINGWIND` | 1 | 1x1 | 39 |
+| `BASERUN_CTRL` | 1 | 1x1 | 40 |
 | HR_CEL_CAMERA | 1 | 1x1 | 41 |
-| HEADSET | 1 | 1x1 | 42 |
-| THROWING_METER | 1 | 1x1 | 43 |
-| RTTS_FIELDOPPS | 1 | 1x1 | 44 |
-| RTTS_BASERUNOPPS | 1 | 1x1 | 45 |
-| RTTS_CPUTTEAMHIT | 1 | 1x1 | 46 |
-| AUTO_WARM_UP | 1 | 1x1 | 47 |
-| PITCH_DELAY | 1 | 1x1 | 48 |
-| CATCHER_OPP | 1 | 1x1 | 49 |
-| RTTS_BASERUNNING | 1 | 1x1 | 50 |
+| `HEADSET` | 1 | 1x1 | 42 |
+| `THROWING_METER` | 1 | 1x1 | 43 |
+| `RTTS_FIELDOPPS` | 1 | 1x1 | 44 |
+| `RTTS_BASERUNOPPS` | 1 | 1x1 | 45 |
+| `RTTS_CPUTTEAMHIT` | 1 | 1x1 | 46 |
+| `AUTO_WARM_UP` | 1 | 1x1 | 47 |
+| `PITCH_DELAY` | 1 | 1x1 | 48 |
+| `CATCHER_OPP` | 1 | 1x1 | 49 |
+| `RTTS_BASERUNNING` | 1 | 1x1 | 50 |
 | HR_DERBY_CAMERA | 1 | 1x1 | 51 |
-| THROW_INTERFACE | 1 | 1x1 | 52 |
-| THROW_CANCELLING | 1 | 1x1 | 53 |
-| EJECTIONS | 1 | 1x1 | 54 |
-| INJURIES | 1 | 1x1 | 55 |
-| TICK_PSN_UPDATES | 1 | 1x1 | 56 |
-| AUTO_SAVING | 1 | 1x1 | 57 |
-| FOUL_BALL_CAMERA | 1 | 1x1 | 58 |
-| MOTION_BAT_STYLE | 1 | 1x1 | 59 |
-| MOTION_BAT_STNCE | 1 | 1x1 | 60 |
-| MOTION_PIT_TYPE | 1 | 1x1 | 61 |
-| MOTION_FLDG_CTRL | 1 | 1x1 | 62 |
+| `THROW_INTERFACE` | 1 | 1x1 | 52 |
+| `THROW_CANCELLING` | 1 | 1x1 | 53 |
+| `EJECTIONS` | 1 | 1x1 | 54 |
+| `INJURIES` | 1 | 1x1 | 55 |
+| `TICK_PSN_UPDATES` | 1 | 1x1 | 56 |
+| `AUTO_SAVING` | 1 | 1x1 | 57 |
+| `FOUL_BALL_CAMERA` | 1 | 1x1 | 58 |
+| `MOTION_BAT_STYLE` | 1 | 1x1 | 59 |
+| `MOTION_BAT_STNCE` | 1 | 1x1 | 60 |
+| `MOTION_PIT_TYPE` | 1 | 1x1 | 61 |
+| `MOTION_FLDG_CTRL` | 1 | 1x1 | 62 |
 | MN_FLDG_CTRL_DIF | 1 | 1x1 | 63 |
 | PN_HITTING_DIFF | 1 | 1x1 | 64 |
 | PN_PITCHING_DIFF | 1 | 1x1 | 65 |
@@ -1015,9 +1015,9 @@ Fields are listed per class below. Type is the element width, Dims the element c
 | PN_INJURIES | 1 | 1x1 | 71 |
 | PN_BCAST_VIEWS | 1 | 1x1 | 72 |
 | PN_BALKS | 1 | 1x1 | 73 |
-| PITCH_INFO | 1 | 1x1 | 74 |
-| BACK_TOUCH | 1 | 1x1 | 75 |
-| DEFENSIVE_SHIFT | 1 | 1x1 | 76 |
+| `PITCH_INFO` | 1 | 1x1 | 74 |
+| `BACK_TOUCH` | 1 | 1x1 | 75 |
+| `DEFENSIVE_SHIFT` | 1 | 1x1 | 76 |
 | GR_HITTING_DIFF | 1 | 1x1 | 77 |
 | GR_PITCHING_DIFF | 1 | 1x1 | 78 |
 | GR_INNINGS | 1 | 1x1 | 79 |
@@ -1029,72 +1029,72 @@ Fields are listed per class below. Type is the element width, Dims the element c
 | GR_BCAST_VIEWS | 1 | 1x1 | 85 |
 | GR_GAME_MODE | 1 | 1x1 | 86 |
 | GR_BALKS | 1 | 1x1 | 87 |
-| PULSE_METER_DISP | 1 | 1x1 | 88 |
+| `PULSE_METER_DISP` | 1 | 1x1 | 88 |
 | PCI_TRANSPARENCY | 1 | 1x1 | 89 |
-| GAME_LOG_ORDER | 1 | 1x1 | 90 |
-| SCOREBAR_DISPLAY | 1 | 1x1 | 91 |
-| PITCH_SELECT_DIS | 1 | 1x1 | 92 |
-| BEGINNER_SLIDER | 1 | 1x1 | 93 |
-| DECISION_TIMER | 1 | 1x1 | 94 |
-| BEGINNERSLIDER_P | 1 | 1x1 | 95 |
+| `GAME_LOG_ORDER` | 1 | 1x1 | 90 |
+| `SCOREBAR_DISPLAY` | 1 | 1x1 | 91 |
+| `PITCH_SELECT_DIS` | 1 | 1x1 | 92 |
+| `BEGINNER_SLIDER` | 1 | 1x1 | 93 |
+| `DECISION_TIMER` | 1 | 1x1 | 94 |
+| `BEGINNERSLIDER_P` | 1 | 1x1 | 95 |
 | SIM_SPEED | 1 | 1x1 | 96 |
-| DYNAMIC_PROG_B | 1 | 1x1 | 97 |
-| DYNAMIC_PROG_P | 1 | 1x1 | 98 |
-| PLAYNOW_GPC | 1 | 1x1 | 99 |
-| GAMEROOM_GPC | 1 | 1x1 | 100 |
+| `DYNAMIC_PROG_B` | 1 | 1x1 | 97 |
+| `DYNAMIC_PROG_P` | 1 | 1x1 | 98 |
+| `PLAYNOW_GPC` | 1 | 1x1 | 99 |
+| `GAMEROOM_GPC` | 1 | 1x1 | 100 |
 | DIR_HIT_INDCATR | 1 | 1x1 | 101 |
 | BAT_INT_INPUT | 1 | 1x1 | 102 |
 | BAT_INT_CAMSHIFT | 1 | 1x1 | 103 |
-| LEADERBOARD_DISP | 1 | 1x1 | 104 |
-| LDRBRD_DSPLY_TYP | 1 | 1x1 | 105 |
-| AUDIO_PRESETS | 1 | 1x1 | 106 |
+| `LEADERBOARD_DISP` | 1 | 1x1 | 104 |
+| `LDRBRD_DSPLY_TYP` | 1 | 1x1 | 105 |
+| `AUDIO_PRESETS` | 1 | 1x1 | 106 |
 | DYN_DIFF_UPDATES | 1 | 1x1 | 107 |
 | GT_BATTING | 1 | 1x1 | 108 |
 | GT_BASERUNNING | 1 | 1x1 | 109 |
 | GT_PITCHING | 1 | 1x1 | 110 |
 | GT_FIELDING | 1 | 1x1 | 111 |
-| SHOWTIME_DISPLAY | 1 | 1x1 | 112 |
-| RTTS_THROW_IFACE | 1 | 1x1 | 113 |
+| `SHOWTIME_DISPLAY` | 1 | 1x1 | 112 |
+| `RTTS_THROW_IFACE` | 1 | 1x1 | 113 |
 | PCI_ANCHOR_RESET | 1 | 1x1 | 114 |
-| PITCH_FEEDBACK | 1 | 1x1 | 115 |
-| GAME_RESOLUTION | 1 | 1x1 | 116 |
+| `PITCH_FEEDBACK` | 1 | 1x1 | 115 |
+| `GAME_RESOLUTION` | 1 | 1x1 | 116 |
 | HDR_MODE | 1 | 1x1 | 117 |
-| RTTS_IF_FLD_RCTN | 1 | 1x1 | 118 |
-| SOTS_VOLUME | 1 | 1x1 | 119 |
-| PREPITCH_CAMERAS | 1 | 1x1 | 120 |
-| PREPITCH_TYPES | 1 | 1x1 | 121 |
+| `RTTS_IF_FLD_RCTN` | 1 | 1x1 | 118 |
+| `SOTS_VOLUME` | 1 | 1x1 | 119 |
+| `PREPITCH_CAMERAS` | 1 | 1x1 | 120 |
+| `PREPITCH_TYPES` | 1 | 1x1 | 121 |
 | PRE_PITCH_FREQ | 1 | 1x1 | 122 |
-| WALL_RIBBON | 1 | 1x1 | 123 |
-| AUTO_INF_JUMP | 1 | 1x1 | 124 |
-| AUTO_INF_DIVE | 1 | 1x1 | 125 |
+| `WALL_RIBBON` | 1 | 1x1 | 123 |
+| `AUTO_INF_JUMP` | 1 | 1x1 | 124 |
+| `AUTO_INF_DIVE` | 1 | 1x1 | 125 |
 | PCI_CENTER | 1 | 1x1 | 126 |
 | PCI_INNER | 1 | 1x1 | 127 |
 | PCI_OUTER | 1 | 1x1 | 128 |
 | PCI_COLOR | 1 | 1x1 | 129 |
 | PCI_FADEOUT | 1 | 1x1 | 130 |
-| CROSS_PLAT_PLAY | 1 | 1x1 | 131 |
+| `CROSS_PLAT_PLAY` | 1 | 1x1 | 131 |
 | WIND | 1 | 1x1 | 132 |
 | V_CAM_MOVEMENT | 1 | 1x1 | 133 |
 | H_CAM_MOVEMENT | 1 | 1x1 | 134 |
-| JUKEBOX_MUSIC | 1 | 1x1 | 135 |
-| CRAS_TUTORIAL | 1 | 1x1 | 136 |
-| FIELDING_DIFF | 1 | 1x1 | 137 |
-| ROUTE_BALL_IND | 1 | 1x1 | 138 |
-| BASE_PLAY_ICON | 1 | 1x1 | 139 |
+| `JUKEBOX_MUSIC` | 1 | 1x1 | 135 |
+| `CRAS_TUTORIAL` | 1 | 1x1 | 136 |
+| `FIELDING_DIFF` | 1 | 1x1 | 137 |
+| `ROUTE_BALL_IND` | 1 | 1x1 | 138 |
+| `BASE_PLAY_ICON` | 1 | 1x1 | 139 |
 | NO_MARKER_DRIFT | 1 | 1x1 | 140 |
-| GAME_BALANCE | 1 | 1x1 | 141 |
-| RTTS_GAME_FLOW | 1 | 1x1 | 142 |
-| CAMERA_SPEED | 1 | 1x1 | 143 |
-| PROP_SORTING | 1 | 1x1 | 144 |
-| PROP_SEARCHING | 1 | 1x1 | 145 |
-| PROP_ROTATION | 1 | 1x1 | 146 |
-| PROP_MOVEMENT | 1 | 1x1 | 147 |
-| WALL_SORTING | 1 | 1x1 | 148 |
-| RAISE_WALL | 1 | 1x1 | 149 |
-| ACCESSIBILITY | 1 | 1x1 | 150 |
+| `GAME_BALANCE` | 1 | 1x1 | 141 |
+| `RTTS_GAME_FLOW` | 1 | 1x1 | 142 |
+| `CAMERA_SPEED` | 1 | 1x1 | 143 |
+| `PROP_SORTING` | 1 | 1x1 | 144 |
+| `PROP_SEARCHING` | 1 | 1x1 | 145 |
+| `PROP_ROTATION` | 1 | 1x1 | 146 |
+| `PROP_MOVEMENT` | 1 | 1x1 | 147 |
+| `WALL_SORTING` | 1 | 1x1 | 148 |
+| `RAISE_WALL` | 1 | 1x1 | 149 |
+| `ACCESSIBILITY` | 1 | 1x1 | 150 |
 | PCI_ANCHOR | 1 | 1x1 | 151 |
 | PCI_ANCHOR_DOTS | 1 | 1x1 | 152 |
-| PLAYER_NAME_DIS | 1 | 1x1 | 153 |
+| `PLAYER_NAME_DIS` | 1 | 1x1 | 153 |
 | GT_NEW_FEATURE | 1 | 1x1 | 154 |
 | IG_NOTIFICATIONS | 1 | 1x1 | 155 |
 | BAT_CNTRLS_DSPLY | 1 | 1x1 | 156 |
@@ -1102,67 +1102,67 @@ Fields are listed per class below. Type is the element width, Dims the element c
 | MOB_PITCH_DIFF | 1 | 1x1 | 158 |
 | MOB_HIT_CAM | 1 | 1x1 | 159 |
 | MOB_PITCH_CAM | 1 | 1x1 | 160 |
-| PITCH_CLOCK | 1 | 1x1 | 161 |
-| RTTS_BFP_PROMPT | 1 | 1x1 | 162 |
-| RTTS_BR_PROMPT | 1 | 1x1 | 163 |
+| `PITCH_CLOCK` | 1 | 1x1 | 161 |
+| `RTTS_BFP_PROMPT` | 1 | 1x1 | 162 |
+| `RTTS_BR_PROMPT` | 1 | 1x1 | 163 |
 | PCI_ANC_RHP_RHH | 1 | 1x1 | 164 |
 | PCI_ANC_RHP_LHH | 1 | 1x1 | 165 |
 | BUG_ANC_LHP_RHH | 1 | 1x1 | 166 |
 | BUG_ANC_LHP_LHH | 1 | 1x1 | 167 |
-| AUTO_BULLPEN | 1 | 1x1 | 168 |
-| INTERACTIVESTORY | 1 | 1x1 | 169 |
-| REACTION_DISPLAY | 1 | 1x1 | 170 |
-| AMBUSH_HIT_CTRLS | 1 | 1x1 | 171 |
-| PITCH_HIST_DIS | 1 | 1x1 | 172 |
+| `AUTO_BULLPEN` | 1 | 1x1 | 168 |
+| `INTERACTIVESTORY` | 1 | 1x1 | 169 |
+| `REACTION_DISPLAY` | 1 | 1x1 | 170 |
+| `AMBUSH_HIT_CTRLS` | 1 | 1x1 | 171 |
+| `PITCH_HIST_DIS` | 1 | 1x1 | 172 |
 | PM_RING_COLOR | 1 | 1x1 | 173 |
-| PITCHER_DELIVERY | 1 | 1x1 | 174 |
+| `PITCHER_DELIVERY` | 1 | 1x1 | 174 |
 | HR_CAM | 1 | 1x1 | 175 |
-| PITCH_COM | 1 | 1x1 | 176 |
-| PITCHCOM_AUDIO | 1 | 1x1 | 177 |
-| PITCHCOM_VOLUME | 1 | 1x1 | 178 |
-| MOTION_BLUR | 1 | 1x1 | 179 |
+| `PITCH_COM` | 1 | 1x1 | 176 |
+| `PITCHCOM_AUDIO` | 1 | 1x1 | 177 |
+| `PITCHCOM_VOLUME` | 1 | 1x1 | 178 |
+| `MOTION_BLUR` | 1 | 1x1 | 179 |
 | FAN_YELLS | 1 | 1x1 | 180 |
 | PA_MUSIC | 1 | 1x1 | 181 |
 | PA_SFX | 1 | 1x1 | 182 |
-| MENU_SFX | 1 | 1x1 | 183 |
+| `MENU_SFX` | 1 | 1x1 | 183 |
 | UMP_VOLUME | 1 | 1x1 | 184 |
 | PL_YELLS | 1 | 1x1 | 185 |
 | PL_YELLS_VOL | 1 | 1x1 | 186 |
 | PCI_SENSITIVITY | 1 | 1x1 | 187 |
 | PCI_ZF_SENS | 1 | 1x1 | 188 |
 | PCI_ANCHOR_MIR | 1 | 1x1 | 189 |
-| PLOT_COLORS | 1 | 1x1 | 190 |
-| PLOT_FILL | 1 | 1x1 | 191 |
-| PLOT_TEXT | 1 | 1x1 | 192 |
-| PLOT_FILTER | 1 | 1x1 | 193 |
-| PLOT_SITUATION | 1 | 1x1 | 194 |
-| MONO_AUDIO | 1 | 1x1 | 195 |
+| `PLOT_COLORS` | 1 | 1x1 | 190 |
+| `PLOT_FILL` | 1 | 1x1 | 191 |
+| `PLOT_TEXT` | 1 | 1x1 | 192 |
+| `PLOT_FILTER` | 1 | 1x1 | 193 |
+| `PLOT_SITUATION` | 1 | 1x1 | 194 |
+| `MONO_AUDIO` | 1 | 1x1 | 195 |
 | CC | 1 | 1x1 | 196 |
-| LEAGUE_UPD | 1 | 1x1 | 197 |
+| `LEAGUE_UPD` | 1 | 1x1 | 197 |
 | P_FIXED_LOC | 1 | 1x1 | 198 |
 | P_PLOT_COLORS | 1 | 1x1 | 199 |
 | P_PLOT_FILL | 1 | 1x1 | 200 |
 | P_PLOT_TEXT | 1 | 1x1 | 201 |
 | P_PLOT_FILTER | 1 | 1x1 | 202 |
 | P_PLOT_SITUATION | 1 | 1x1 | 203 |
-| COOP_BR_CAM | 1 | 1x1 | 204 |
+| `COOP_BR_CAM` | 1 | 1x1 | 204 |
 | MAS_VOL | 1 | 1x1 | 205 |
-| MONO_AUD_BAL | 1 | 1x1 | 206 |
+| `MONO_AUD_BAL` | 1 | 1x1 | 206 |
 | OFF_P_HIS | 1 | 1x1 | 207 |
 | DEF_P_HIS | 1 | 1x1 | 208 |
-| PLOC_SENS | 1 | 1x1 | 209 |
-| STICK_DRIFT_P | 1 | 1x1 | 210 |
-| STICK_DRIFT | 1 | 1x1 | 211 |
+| `PLOC_SENS` | 1 | 1x1 | 209 |
+| `STICK_DRIFT_P` | 1 | 1x1 | 210 |
+| `STICK_DRIFT` | 1 | 1x1 | 211 |
 | BZ_HIT_INDCATR | 1 | 1x1 | 212 |
 | C_FIXED_LOC | 1 | 1x1 | 213 |
-| CLOC_SENS | 1 | 1x1 | 214 |
-| STICK_DRIFT_C | 1 | 1x1 | 215 |
+| `CLOC_SENS` | 1 | 1x1 | 214 |
+| `STICK_DRIFT_C` | 1 | 1x1 | 215 |
 | H_DOF | 1 | 1x1 | 216 |
 | BZ_COLOR | 1 | 1x1 | 217 |
 | BZ_TRANSPARENCY | 1 | 1x1 | 218 |
 | BZ_CDISPLAY | 1 | 1x1 | 219 |
 | BZ_FADEOUT | 1 | 1x1 | 220 |
-| GAME_TIPS | 1 | 16x16 | 221 |
+| `GAME_TIPS` | 1 | 16x16 | 221 |
 
 </details>
 <details>
@@ -1170,18 +1170,18 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 | Field | Type | Dims | Offset |
 |---|---|---|---|
-| LINEUPS | 1 | 1x1 | 0 |
-| ROSTER_MOVES | 1 | 1x1 | 1 |
+| `LINEUPS` | 1 | 1x1 | 0 |
+| `ROSTER_MOVES` | 1 | 1x1 | 1 |
 | 40_MAN_ROSTER | 1 | 1x1 | 2 |
-| WAIVERS | 1 | 1x1 | 3 |
-| INJURIES | 1 | 1x1 | 4 |
-| MANAGEMENT | 1 | 1x1 | 5 |
-| TRADES | 1 | 1x1 | 6 |
-| FREEAGENCY | 1 | 1x1 | 7 |
-| CONTRACTS | 1 | 1x1 | 8 |
-| SCOUTING | 1 | 1x1 | 9 |
-| ARBITRATION | 1 | 1x1 | 10 |
-| RENEWABLES | 1 | 1x1 | 11 |
+| `WAIVERS` | 1 | 1x1 | 3 |
+| `INJURIES` | 1 | 1x1 | 4 |
+| `MANAGEMENT` | 1 | 1x1 | 5 |
+| `TRADES` | 1 | 1x1 | 6 |
+| `FREEAGENCY` | 1 | 1x1 | 7 |
+| `CONTRACTS` | 1 | 1x1 | 8 |
+| `SCOUTING` | 1 | 1x1 | 9 |
+| `ARBITRATION` | 1 | 1x1 | 10 |
+| `RENEWABLES` | 1 | 1x1 | 11 |
 
 </details>
 <details>
@@ -1236,7 +1236,7 @@ python -I tools/save_edit.py set-field --profile <profile> --slot SETT0000000012
 
 On a copy of the settings save it turned `CASUAL` into `TESTNAME` at archive offset `0x1e68`; the archive re-read identical and the hash verified.
 
-**The edit loads.** Proof, 2026-11-24: the edit was applied to a copy of the whole profile (`work/scratch/load-test`, the real profile untouched), `mlb.exe --profile work/scratch/load-test` started, and the settings preset list showed **TESTNAME** in the row that read `CASUAL`; a memory dump of that run contains `TESTNAME`. A minimal profile with only the save slot failed, because the game created a new user id and never read the edited save; the full copy preserved the user id.
+**The edit loads.** Proof, 2026-11-24: the edit was applied to a copy of the whole profile (`work/scratch/load-test`, the real profile untouched), `mlb.exe --profile work/scratch/load-test` started, and the settings preset list showed **`TESTNAME`** in the row that read `CASUAL`; a memory dump of that run contains `TESTNAME`. A minimal profile with only the save slot failed, because the game created a new user id and never read the edited save; the full copy preserved the user id.
 
 ## Where the values land
 

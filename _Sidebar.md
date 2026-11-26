@@ -1,31 +1,31 @@
 [Home](Home)
 
 How the port works
-- [How the port works](How-the-port-works)
-- [The game binary](The-game-binary)
-- [Known game functions](Known-game-functions)
-- [Tracing playbook](Tracing-playbook)
 - [Dev harness and measuring](Dev-harness-and-measuring)
+- [How the port works](How-the-port-works)
+- [Known game functions](Known-game-functions)
+- [The game binary](The-game-binary)
+- [Tracing playbook](Tracing-playbook)
 
 Game flow
+- [Batter up state](Batter-up-state)
+- [End states](End-states)
 - [Game state machine](Game-state-machine)
 - [Intro states](Intro-states)
-- [Batter up state](Batter-up-state)
 - [Play states](Play-states)
-- [End states](End-states)
 
 Subsystems
+- [AI actor API](AI-actor-API)
+- [Audio](Audio)
 - [Fielding](Fielding)
 - [Frontend](Frontend)
-- [Menu](Menu)
-- [Audio](Audio)
-- [AI actor API](AI-actor-API)
-- [Lighting](Lighting)
 - [Game modes](Game-modes)
+- [Lighting](Lighting)
+- [Menu](Menu)
 
 Function map
-- [Function map](Function-map)
 - [Function census](Function-census)
+- [Function map](Function-map)
 
 * A: [`0x7000000000-0x70005fffff`](Functions-A)
 * B: [`0x7000600000-0x7000bfffff`](Functions-B)
@@ -35,10 +35,32 @@ Function map
 * F: [`0x7001800000-0x7001c227ff`](Functions-F)
 * SDK: [`0x7004c00000-0x700524e22f`](Functions-SDK)
 
-- [Read roles](Read-roles)
 - [Class fields](Class-fields)
+- [Read roles](Read-roles)
 - [Save schema](Save-schema)
 - [Theming progress](Theming-progress)
+
+Game binary regions
+* A: [`0x7000000000-0x70005fffff`](Region-A)
+* B: [`0x7000600000-0x7000bfffff`](Region-B)
+* C: [`0x7000c00000-0x7000ffffff`](Region-C)
+* D: [`0x7001000000-0x70013fffff`](Region-D)
+* E: [`0x7001400000-0x70017fffff`](Region-E)
+* F: [`0x7001800000-0x7001c227ff`](Region-F)
+
+Findings
+- [Frame rate and GPU waits](Frame-rate-and-GPU-waits)
+- [Load stalls](Load-stalls)
+- [Match start freeze](Match-start-freeze)
+- [PS5 textures](PS5-textures)
+- [Upstream bug research](Upstream-bug-research)
+- [Walk up freeze](Walk-up-freeze)
+
+Reference
+- [History and open questions](History-and-open-questions)
+- [Reading every function body](Reading-every-function-body)
+- [Start here](Start-here)
+- [Tools and the code map](Tools-and-the-code-map)
 
 Read roles
 
@@ -82,25 +104,3 @@ Read roles
 1. [`0x7004c00000-0x7004cd5b5f`](Read-SDK-1)
 2. [`0x7004cd5d00-0x7004d719ef`](Read-SDK-2)
 3. [`0x7004d719e8-0x7004dcd507`](Read-SDK-3)
-
-Game binary regions
-* A: [`0x7000000000-0x70005fffff`](Region-A)
-* B: [`0x7000600000-0x7000bfffff`](Region-B)
-* C: [`0x7000c00000-0x7000ffffff`](Region-C)
-* D: [`0x7001000000-0x70013fffff`](Region-D)
-* E: [`0x7001400000-0x70017fffff`](Region-E)
-* F: [`0x7001800000-0x7001c227ff`](Region-F)
-
-Findings
-- [Walk up freeze](Walk-up-freeze)
-- [Match start freeze](Match-start-freeze)
-- [Load stalls](Load-stalls)
-- [Frame rate and GPU waits](Frame-rate-and-GPU-waits)
-- [PS5 textures](PS5-textures)
-- [Upstream bug research](Upstream-bug-research)
-
-Reference
-- [History and open questions](History-and-open-questions)
-- [Tools and the code map](Tools-and-the-code-map)
-- [Reading every function body](Reading-every-function-body)
-- [Start here](Start-here)

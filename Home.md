@@ -23,12 +23,12 @@ Throughout the wiki, functions are tagged with the following letters to indicate
 
 ## How complete the map is
 
-![Function map coverage](completeness-09f6e7c3.svg)
+![Function map coverage](completeness-77157b80.svg)
 
 <br>
 
 
-![Functions by aspect of the game](aspects-7ec064a5.svg)
+![Functions by aspect of the game](aspects-39b97bbf.svg)
 
 
 ## How far the theme labels have got

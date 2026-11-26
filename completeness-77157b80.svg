@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="488" viewBox="0 0 1000 488" role="img" aria-label="">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="488" viewBox="0 0 1000 488" role="img" aria-label="Function map coverage by region">
 <title>Function map coverage</title>
-<desc>. Top bar: Evidence behind each role</desc>
+<desc>Function map coverage by region. Top bar: Evidence behind each role</desc>
 <style>
   .bg { fill: var(--bg); }
   .card { fill: none; stroke: var(--border); stroke-width: 1; }

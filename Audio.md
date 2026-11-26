@@ -8,10 +8,10 @@ Read-only analysis of `main` (base `0x7000000000`), game version 1.0.20: no repo
 |---|---|---|
 | Mix output | The game mixes in software (Scream), hands 48 kHz 6-channel PCM16 to `audout:u` in 256-frame buffers, and the port reports a single 6-channel session plus one 2-channel session. | [C] |
 | Submission point | A `DeviceOut` thread (`0x70018cfd10` → open `0x70018cff0c` → pump `0x70018d00e0`) drains a PCM ring (`0x700153b740` / `0x700153b95c`) into `nn::audio::AppendAudioOutBuffer`. | [C] |
-| Stream engine | The game's own per-slot stream engine (`0x70003dde10`): a 7-state machine over 0x4f0-byte slots with states IDLE, WAITING`_FOR_HANDLE`, QUEUING, BUFFERING, PLAYING, CHECK`_FOR_IDLE` and WAITING`_TO_ISSUE_STOP`; music, PA, umpire and commentary are all such streams, started by name through the `SKAT_*` sound categories. | [C] |
+| Stream engine | The game's own per-slot stream engine (`0x70003dde10`): a 7-state machine over `0x4f0`-byte slots with states IDLE, WAITING_FOR_HANDLE, QUEUING, BUFFERING, PLAYING, CHECK_FOR_IDLE and WAITING_TO_ISSUE_STOP; music, PA, umpire and commentary are all such streams, started by name through the `SKAT_*` sound categories. | [C] |
 | Fading | Not a separate mixer path: a "manual fade" either issues a stop (state 6) or calls Scream's `snd_AutoGain` (`0x7001aa3ba0`). | [C] |
 | Commentary ("PXP") | A per-pack object with a 129-entry vtable of play-event handlers; a handler copies an **event name string** (`PitchGetsAwayResult`, `PickoffStealResult`, `IntentionalWalk`, …) and calls vtable slot 9 (`+0x48`) with it, and the engine resolves that name to a sound in the pack's bank (`Audio\PXP.TBL/.MRK/.CTL/.SKX`), whose playlist picks a line and rejects ones in the recent history. | [C] |
-| Variants | Three full copies of the PXP engine and five `PlayByPlay*` pack names exist, so the game ships several commentary variants ("TV", "MiLB", "PG", "Griffey", "RF`_RF`") compiled separately. | [C] |
+| Variants | Three full copies of the PXP engine and five `PlayByPlay*` pack names exist, so the game ships several commentary variants ("TV", "MiLB", "PG", "Griffey", `"RF_RF"`) compiled separately. | [C] |
 
 ## 1. The one PCM stream to audout
 
@@ -55,12 +55,12 @@ The buffering state machine. `0x70003dde10` is the game's stream state machine, 
 | State | Name | Jump target | Evidence | Tag |
 |---|---|---|---|---|
 | 0 | IDLE | `0x70003dde9c` | `'%010d, Moving to STATE_IDLE\n'` then `str wzr, [x20]` at `0x70003de17c` | [C] |
-| 1 | WAITING`_FOR_HANDLE` | `0x70003dde44` | `'%010d, Moving to STATE_WAITING_FOR_HANDLE\n'` then `mov w8, #1` at `0x70003de6e8` | [C] |
+| 1 | WAITING_FOR_HANDLE | `0x70003dde44` | `'%010d, Moving to STATE_WAITING_FOR_HANDLE\n'` then `mov w8, #1` at `0x70003de6e8` | [C] |
 | 2 | QUEUING | `0x70003ddec4` | `'%010d, Moving to STATE_QUEUING\n'` then `mov w8, #2; str w8,[x20]` at `0x70003de464` | [C] |
 | 3 | BUFFERING | `0x70003ddf9c` | `'%010d, Moving to STATE BUFFERING\n'` then `mov w8, #3` at `0x70003ddf90` | [C] |
 | 4 | PLAYING | `0x70003ddffc` | `'%010d, Starting user1, going to STATE_PLAYING\n'` then `mov w8, #4` at `0x70003de348` | [C] |
-| 5 | CHECK`_FOR_IDLE` | `0x70003de138` | `'%010d, Moving to STATE_CHECK_FOR_IDLE\n'` then `mov w8, #5` at `0x70003de6bc` | [C] |
-| 6 | WAITING`_TO_ISSUE_STOP` | `0x70003de184` | `'%010d, Manual stop: Moving to STATE_WAITING_TO_ISSUE_STOP\n'` then `mov w8, #6` at `0x70003de4bc` | [C] |
+| 5 | CHECK_FOR_IDLE | `0x70003de138` | `'%010d, Moving to STATE_CHECK_FOR_IDLE\n'` then `mov w8, #5` at `0x70003de6bc` | [C] |
+| 6 | WAITING_TO_ISSUE_STOP | `0x70003de184` | `'%010d, Manual stop: Moving to STATE_WAITING_TO_ISSUE_STOP\n'` then `mov w8, #6` at `0x70003de4bc` | [C] |
 
 Full state strings quoted from the binary (`fnxref` on `0x70003dde10`, `0x70003df214`, `0x70003df384`, `0x70003de940`, `0x70003dea10`) [C]:
 
@@ -164,8 +164,8 @@ Dispatch is by vtable slot, not by string, but the event name is passed as data 
 
 | Function | Address | Slot | Evidence | Tag |
 |---|---|---|---|---|
-| `DoIntroLineupLeadInPXP`, pack 1 | `0x7000f64f94` | 31 of 129, vtable `0x70021e07d8` | Identified "in vtable `0x70021e07d8` slot 31 of 129"; string `'DoIntroLineupLeadInPXP'`. | [C] |
-| `DoIntroLineupLeadInPXP`, pack 2 | `0x7000fad928` | 31 of 129, vtable `0x70021e0bf0` | Identified "in vtable `0x70021e0bf0` slot 31 of 129", i.e. the same slot in two adjacent vtables (`0x70021e0bf0 - 0x70021e07d8 = 0x418` = 131 slots of 8 bytes), two instantiations. | [C] |
+| `DoIntroLineupLeadInPXP`, pack 1 | `0x7000f64f94` | 31 of 129, vtable `0x70021e07d8` | Identified "in vtable 0x70021e07d8 slot 31 of 129"; string `'DoIntroLineupLeadInPXP'`. | [C] |
+| `DoIntroLineupLeadInPXP`, pack 2 | `0x7000fad928` | 31 of 129, vtable `0x70021e0bf0` | Identified "in vtable 0x70021e0bf0 slot 31 of 129", i.e. the same slot in two adjacent vtables (`0x70021e0bf0 - 0x70021e07d8 = 0x418` = 131 slots of 8 bytes), two instantiations. | [C] |
 | `PxPHitResultFoul` | `0x7000f846a8` | 61 of 129, vtable `0x70021e07d8` | `'[PxPHitResultFoul: Cleared Event Buffer]'`, `'[PxPHitResultFoul: Stop]'`. | [C] |
 | Walk handler | `0x7000f76770` | 16 of 129, vtable `0x70021e07d8` | `'[Walk: Clear Script Phrases]'`, `'IntentionalWalk'`. | [C] |
 
@@ -179,12 +179,12 @@ The event name is the selector. In `DoPickoffResultPXP` (`0x7000e37630`) the str
 | `0xe37a1c` | `mov w2, #0xff` | — |
 | `0xe37a20` | `bl #0x1c1fbe0` | plt strncpy |
 | `0xe37a2c` | `fmov s0, #0.50000000` | — |
-| `0xe37a30` | `add x1, sp, #0x330` | x1 = the copied event name |
-| `0xe37a34` | `mov x0, x19` | x0 = the commentary engine |
+| `0xe37a30` | `add x1, sp, #0x330` | `x1` = the copied event name |
+| `0xe37a34` | `mov x0, x19` | `x0` = the commentary engine |
 | `0xe37a38` | `mov w2, wzr` | — |
 | `0xe37a3c` | `ldr x8, [x8, #0x48]` | vtable slot 9 |
 | `0xe37a40` | `blr x8` | the call with the event name |
-| `0xe37a44` | `ldr x0, [x19, #0x18]` | engine`+0x18` holds the sound-system pointer |
+| `0xe37a44` | `ldr x0, [x19, #0x18]` | engine+`0x18` holds the sound-system pointer |
 
 | Step | What it does | Tag |
 |---|---|---|
@@ -254,7 +254,7 @@ End to end (each hop is [C] at the address given):
 | `0x70003df214` | waiting-for-handle substate; handle adoption | `'%010d, Received stream handle\n'`, `'Audio is running out of stream handles. Please alert!\n'` | [C] |
 | `0x70003df384` | start of a queued stream, handle mismatch check | `'%010d, 989snd queued stream ok, but returned a different handle!\n'`, `'%010d, Accepting new handle!\n'` | [C] |
 | `0x70003de940` | buffering complete → PLAYING | `'%010d, Buffering complete\n'`, `'%010d, Releasing stream (continuing)\n'`, `'%010d, Moving to STATE_PLAYING\n'` | [C] |
-| `0x70003dea10` | stream finished → CHECK`_FOR_IDLE` | `'%010d, Sound finished\n'`, `'%010d, Moving to STATE_CHECK_FOR_IDLE\n'` | [C] |
+| `0x70003dea10` | stream finished → CHECK_FOR_IDLE | `'%010d, Sound finished\n'`, `'%010d, Moving to STATE_CHECK_FOR_IDLE\n'` | [C] |
 | `0x70003e1ac4` | per-fragment play attempt inside the QUEUING loop | called once per fragment at `0x70003ddef4`; its returned bit selects `'playFragment failed, going to CHECK_FOR_IDLE'` | [I] |
 | `0x70003d95f0` | starts a stream slot from a caller request (237 lines, 20 callers) | called from `DoPickoffResultPXP` (`0x7000e37630`) and from the fade site; all callees via vtables | [I] |
 | `0x70003dead0` | builds a `'%s%d.%s'` key and starts a stream sound | string `'%s%d.%s'`; calls `0x70003e0960` | [I] |

@@ -10,7 +10,7 @@ It makes about 67 to 70 million NaN results per match start. About 18.4 million 
 
 ## The fix
 
-A code patch set `msdf_skip`: at main`+0x311a0` the pass already skips a flagged pixel, and the patch makes it also skip a pixel whose three channels are all infinite. It is 19 instructions using only free registers (x10 to x13). Setting `MLB_MSDF_SKIP`, default on, with a menu row "Shorter freeze at match start".
+A code patch set `msdf_skip`: at `main+0x311a0` the pass already skips a flagged pixel, and the patch makes it also skip a pixel whose three channels are all infinite. It is 19 instructions using only free registers (`x10` to `x13`). Setting `MLB_MSDF_SKIP`, default on, with a menu row "Shorter freeze at match start".
 
 | Function | Role |
 |---|---|
@@ -27,7 +27,7 @@ Timing, the MSDF step in ms, runs alternating skip off and on:
 | Dodger Stadium (LAD home, TOR away) | 6 of 35 s | 683, 706, 673 (mean 687) | 166, 221, 182 (mean 189) |
 | Baltimore (BAL home, BOS away) | 4 of 40 s | 723, 727 (mean 725) | 187, 186 (mean 187) |
 
-Output, the finished 512x512 field texture (format 0x25), skip off against on:
+Output, the finished 512x512 field texture (format `0x25`), skip off against on:
 
 | Stadium | Bytes | Differing | Sum | SHA-256 |
 |---|---|---|---|---|

@@ -10,7 +10,7 @@ This 6 MB block holds about 15,200 of the game's functions and is the most mixed
 | `0x7000300000` to `0x7000400000` | Middle: more fielding and runner behaviour, then the audio stream system | [I] |
 | `0x7000400000` to `0x70004fffff` | Upper part: Road To The Show and franchise UI, stats, player and stadium data fields, and save handling | [I] |
 | `0x7000500000` to `0x70005fffff` | Top: Dear ImGui debug UI, the memory allocator, the NVN graphics driver and kick wait, the Scream audio synth, and a class-registration framework | [C] names, [I] roles |
-| Scattered through the block | Third-party libraries: an ASTC texture decoder, tinyexr, nlohmann JSON, stb`_image`, the msdfgen/mesh-repair code for the field distance texture, and Dear ImGui | [C] |
+| Scattered through the block | Third-party libraries: an ASTC texture decoder, tinyexr, nlohmann JSON, stb_image, the msdfgen/mesh-repair code for the field distance texture, and Dear ImGui | [C] |
 
 ## Windows
 
@@ -19,8 +19,8 @@ Each row is one 256 KB window (start address). Subsystem and tag describe the wi
 | Window | Subsystem | Tag | Evidence |
 |---|---|---|---|
 | `0x7000000000` | Texture decoding: ASTC codec (trits/quints tables), with a frontend loop near `0x70000008f0` | [C] ASTC, [I] rest | "astc-codec" path; "trits != nullptr"; "Frontend Active"; "Outer FE-Game Loop" |
-| `0x7000040000` | JSON parsing (nlohmann), image loading (stb`_image`), texture helpers | [C] nlohmann, stb`_image` | "nlohmann/detail"; "stb`_image`"; "GraphicsUtils" |
-| `0x7000060000` | OpenEXR image writer/reader (tinyexr) plus JSON number formatting | [C] tinyexr, [C] nlohmann | "Invalid argument for ParseEXRHeaderFromFile"; "to`_chars`.hpp" |
+| `0x7000040000` | JSON parsing (nlohmann), image loading (stb_image), texture helpers | [C] nlohmann, stb_image | `"nlohmann/detail"`; `"stb_image"`; "GraphicsUtils" |
+| `0x7000060000` | OpenEXR image writer/reader (tinyexr) plus JSON number formatting | [C] tinyexr, [C] nlohmann | "Invalid argument for ParseEXRHeaderFromFile"; `"to_chars.hpp"` |
 | `0x7000080000` | Scene/mesh loading and field-distance (MSDF) generation, with mesh repair | [C] msdfgen, [C] mesh repair; [I] stadium field use | "MSDF took %.4fms"; "smesh is%s not manifold"; "edge coloring = %.4fms"; "msdfgen (SDF)" |
 | `0x70000a0000` | Scene instances and mesh warnings | [I] | "instance of %s has non-uniform scale"; "WARNING: mesh contains duplicate triangles" |
 | `0x70000c0000` | Pitch and play analysis helpers ("analyzer" objects, weighted random choice) | [I] | "BounceAnalyzer: Pos %d"; "Weight2Chance() was given weights"; "pBest" |
@@ -29,7 +29,7 @@ Each row is one 256 KB window (start address). Subsystem and tag describe the wi
 | `0x7000180000` | Fielder and runner avoidance rings, throws, rundowns | [I] | "Working Ring"; "Moving avoid"; "rundown"; "bobble" |
 | `0x70001c0000` | Game-record bookkeeping: scoring, pitch info, runners | [I] | "SetPitchInfo"; "Verify"; "Inning"; "stole" |
 | `0x7000200000` | Pickoffs, play-result text, mound visits, throw cancel | [I] | "Two-Run Home Run"; "Mound Visit: %d"; "BackPick"; "Single", "Double" |
-| `0x7000240000` | Player animation state machines (stand, turn, crouch, strides) | [I] | "STAND`_TO_HIPS`"; "CROUCH`_TO_FACE_BATTER`"; "TURN`_TO_FACE`" |
+| `0x7000240000` | Player animation state machines (stand, turn, crouch, strides) | [I] | `"STAND_TO_HIPS"`; `"CROUCH_TO_FACE_BATTER"`; `"TURN_TO_FACE"` |
 | `0x7000260000` | Pitch meter, throw and catch rings | [I] | "Pitch Meter Initialized!"; "Throw Ring"; "Catch Ring" |
 | `0x7000280000` | Batting and catcher reactions, bullpen | [I] | "Swing reaction"; "Catcher Trans Ring"; "Bullpen"; "Pitchout Ring" |
 | `0x70002c0000` | In-play stance states (watch, stand, pickoff, appeal, home run) | [I] | "WATCH PLAY"; "PICKOFF"; "APPEAL"; "HOMERUN" |
@@ -37,14 +37,14 @@ Each row is one 256 KB window (start address). Subsystem and tag describe the wi
 | `0x7000340000` | Runner leadoff, timing frames, pitcher-to-catcher timing | [I] | "Runner Leadoff Ring"; "TIMING FRAMES"; "Leadoff" |
 | `0x7000360000` | Hit and contact model (hit chance, broken bat) | [I] | "HIT CHANCE HERE???"; "Broken Bat Chance"; "TIMING FRAMES A" |
 | `0x7000380000` | Fielder catch and throw decisions, predictive catches | [I] | "Canned catch"; "Deflection catch"; "predictive idle"; "throw re-direct" |
-| `0x70003c0000` | Audio system: music, playlists, announcer lines, umpire voice | [C] names; [I] function roles | "Jukebox_%02d"; "PA`_BEN`"; "UMPIRE"; "playlist" |
-| `0x7000400000` | Road To The Show (RTTS) frontend data and calendar | [C] | "frontend//rtts//Goals.xml"; "College"; "Draft" |
-| `0x7000440000` | Stats, training, player-card data, attributes | [C] names; [I] roles | "D`_PITCHER_STATS`"; "TRAINING`_LEVELS`"; "years`_played`" |
-| `0x7000480000` | Player, team and stadium database fields | [C] | "FULL`_NAME`"; "CAPACITY"; "Grass"; "HOME`_RUNS`" |
-| `0x7000500000` | Dear ImGui debug UI (windows, docking) | [C] | "imgui`_widgets`"; "[docking] DockNodeAddWindow" |
-| `0x7000540000` | nlohmann JSON and exceptions, DataStream threads | [C] | "DataStream Process Thread"; "regex`_error`"; "nlohmann/detail" |
+| `0x70003c0000` | Audio system: music, playlists, announcer lines, umpire voice | [C] names; [I] function roles | `"Jukebox_%02d"`; `"PA_BEN"`; "UMPIRE"; "playlist" |
+| `0x7000400000` | Road To The Show (RTTS) frontend data and calendar | [C] | `"frontend//rtts//Goals.xml"`; "College"; "Draft" |
+| `0x7000440000` | Stats, training, player-card data, attributes | [C] names; [I] roles | `"D_PITCHER_STATS"`; `"TRAINING_LEVELS"`; `"years_played"` |
+| `0x7000480000` | Player, team and stadium database fields | [C] | `"FULL_NAME"`; "CAPACITY"; "Grass"; `"HOME_RUNS"` |
+| `0x7000500000` | Dear ImGui debug UI (windows, docking) | [C] | `"imgui_widgets"`; "[docking] DockNodeAddWindow" |
+| `0x7000540000` | nlohmann JSON and exceptions, DataStream threads | [C] | "DataStream Process Thread"; `"regex_error"`; `"nlohmann/detail"` |
 | `0x7000580000` | NVN graphics device, kick wait, display, Scream audio synth | [C] | "hang in kick %u"; "Display Engine"; "ScreamSynthParams" |
-| `0x70005c0000` | Class registration framework (Flux), ABS challenge, JSON iterators | [C] Flux names; [I] roles | "FluxClassBroker_T"; "Method`_Broadcaster`"; "ABSChallengeStart"; "object`_iterator`" |
+| `0x70005c0000` | Class registration framework (Flux), ABS challenge, JSON iterators | [C] Flux names; [I] roles | `"FluxClassBroker_T"`; `"Method_Broadcaster"`; "ABSChallengeStart"; `"object_iterator"` |
 
 Windows `0x7000540000` and `0x7000580000` also hold the memory allocator (`0x700055a820`, MemAlign) and the NVN kick code (`0x70005a1a90`), both listed under Key functions.
 
@@ -83,12 +83,12 @@ Windows `0x7000540000` and `0x7000580000` also hold the memory allocator (`0x700
 | `0x700059a690` | NVN device builder defaults (NVN is the Switch GPU API) | [C] | "nvnDeviceBuilderSetDefaults" |
 | `0x70005dee24` | ABS (automated ball and strike) challenge start and result | [C] strings, [I] role | "ABSChallengeStart"; "ABSChallengeResult"; 7744 lines |
 | `0x70005e7a9c` | Debug print for a knuckleball seed | [C] string | "KNUCLE SEED %d" |
-| `0x700001e2e0` | ASTC texture decoder helper (range checks) | [C] path string | "range`_max_value` >= kEndpointRangeMinValue"; astc-codec path |
-| `0x7000074c60` | Texture-format handling (26 callers) | [C] string | "R5G5B5A1`_UNORM`" |
+| `0x700001e2e0` | ASTC texture decoder helper (range checks) | [C] path string | "range_max_value >= kEndpointRangeMinValue"; astc-codec path |
+| `0x7000074c60` | Texture-format handling (26 callers) | [C] string | `"R5G5B5A1_UNORM"` |
 | `0x70001ecb90` | tinyexr writer (saves an EXR image to memory) | [C] | "id argument for SaveEXRNPartImageToMemory"; 9349 lines |
 | `0x700009dd1c` | Warns that a scene instance has a non-uniform scale | [C] string | "instance of %s has non-uniform scale" |
-| `0x7000482830` | Player appearance fields (cap style, pants type) | [C] strings | "cap`_style`"; "pants`_type`" |
-| `0x7000485cc0` | Batter stance (hands) | [C] string | "batter`_moves_hands`" |
+| `0x7000482830` | Player appearance fields (cap style, pants type) | [C] strings | `"cap_style"`; `"pants_type"` |
+| `0x7000485cc0` | Batter stance (hands) | [C] string | `"batter_moves_hands"` |
 | `0x70005b2360` | Graphics allocation helper (20 callers) | [C] string | "Graphics Allocation" |
 
 ## Vtables
@@ -97,7 +97,7 @@ The vtables file lists 6125 tables. About 700 of them have at least three functi
 
 | Vtable | Addresses | Shape | What it does | Tag |
 |---|---|---|---|---|
-| 119-slot actor API | `0x7002164248` to `0x700216f038` | Exactly 47 tables, stride 0x3c8, zero pad between; array of 47 table pointers at `0x700216f3f0` | The actor/play-control interface that AI decision code drives, not the AI's scoring logic | [I] |
+| 119-slot actor API | `0x7002164248` to `0x700216f038` | Exactly 47 tables, stride `0x3c8`, zero pad between; array of 47 table pointers at `0x700216f3f0` | The actor/play-control interface that AI decision code drives, not the AI's scoring logic | [I] |
 | Pure default table | `0x70000b7d34` to `0x70000b8084` | One table whose 119 entries are stubs | Default implementation of the actor API | [I] |
 | Slot trampolines | `0x70000b4ad4` to `0x70000b7cc4` | One public trampoline per slot; every trampoline calls the resolver `0x70000b4b4c` (119 callers) | The resolver reads the object's table through the pointer array | [I] |
 | 1025-slot table | `0x700215c000` | 1025 slots, 210 of them in this region | No class name found in the index; a large interface or dispatch table, not examined further | [H] |
@@ -118,10 +118,10 @@ The Flux framework sits in the `0x70005c0000` window: the names are [C], the sys
 | Name | Evidence | Tag |
 |---|---|---|
 | FluxClassBroker_T | Name found in the index | [C] |
-| Method`_Broadcaster` | Name found in the index | [C] |
+| Method_Broadcaster | Name found in the index | [C] |
 | FluxDependency | Name found in the index | [C] |
 | FluxGroup | Name found in the index | [C] |
-| Method`_RecurseGroup` | Name found in the index | [C] |
+| Method_RecurseGroup | Name found in the index | [C] |
 | ClassBroker | Name found in the index | [C] |
 | Template comment | "Cut and paste this in for the most minimal Class" | [C] |
 

@@ -2,7 +2,7 @@
 
 This is the complete function map of MLB The Show 26 for Switch, version 1.0.20. It covers every recompiled function of both modules: 94,991 in `main` (the game) and 40,069 in `sdk` (Nintendo's SDK and the NVN driver). Each function has one row in a local index, and every one of them is counted on [Function census](Function-census) and in a region register ([A](Functions-A), [B](Functions-B), [C](Functions-C), [D](Functions-D), [E](Functions-E), [F](Functions-F), [SDK](Functions-SDK)).
 
-A function's name *is* its address: `f_70012c54ec` is `main + 0x12c54ec`. Addresses here are 1.0.20; 1.0.15 code sits 0x20 to 0x1500 lower (`tools/addrmap.py` maps one to the other).
+A function's name *is* its address: `f_70012c54ec` is `main + 0x12c54ec`. Addresses here are 1.0.20; 1.0.15 code sits `0x20` to `0x1500` lower (`tools/addrmap.py` maps one to the other).
 
 ## How much is known
 

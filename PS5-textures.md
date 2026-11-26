@@ -16,11 +16,11 @@ Found by decoding the files; none of it is documented. Same TX12 container as th
 
 | Field | Where |
 |---|---|
-| Header size | file size minus the data size at 0x0c |
-| Width, height | 0x84 |
-| Mip count | 0x8c |
-| Format | low 16 bits of the dword at 0x15c (13 is BC1, 22 is BC7) |
-| Level table | one 32-byte row per level from 0x1a0 |
+| Header size | file size minus the data size at `0x0c` |
+| Width, height | `0x84` |
+| Mip count | `0x8c` |
+| Format | low 16 bits of the dword at `0x15c` (13 is BC1, 22 is BC7) |
+| Level table | one 32-byte row per level from `0x1a0` |
 | Level order | levels 0 and 1 first, then the smaller levels in reverse order |
 | Blocks | 64-byte units along strips four block rows high |
 

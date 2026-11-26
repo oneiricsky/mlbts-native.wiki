@@ -30,8 +30,8 @@ Read-only analysis of `work/gen` (generated C) and `work/build/game/exefs/main`;
 | Slots | Meaning | Evidence | Tag |
 |---|---|---|---|
 | 0, 1 | movement-parameter getter pair, per move type (27 tables override, base returns 0) | `f_70000b8f68`: `x2 == 2` → `0x3e4c0000` (0.2) stored to `*x1`; `f_70000b85c0`: `x2 == 4` → `2`, `x2 == 5` → `5` | C |
-| 2, 3 | "interface supported" constant pair; 33 tables use the shared `0x70000b8170`/`0x70000b8178`, 14 use the base 0 | `f_70000b8170`: `x0 = (uint32_t)(0x1ull);`; base `f_70000b7d3c` zeroes x0 and stores it (see function map) | C |
-| 4 | default 0; only one table (`0x700216c6a0`) overrides it | `f_70000b7d4c` zeroes x0 and is slot 4 in 46 tables | C |
+| 2, 3 | "interface supported" constant pair; 33 tables use the shared `0x70000b8170`/`0x70000b8178`, 14 use the base 0 | `f_70000b8170`: `x0 = (uint32_t)(0x1ull);`; base `f_70000b7d3c` zeroes `x0` and stores it (see function map) | C |
+| 4 | default 0; only one table (`0x700216c6a0`) overrides it | `f_70000b7d4c` zeroes `x0` and is slot 4 in 46 tables | C |
 | 5 | speed/rate query, optionally plus a class-id-specific bonus (90.0) | `f_70000b8090`: `fsub32(x2, 0x6)` then `0x42b40000` added when id `0x2cd8`; `f_70000b8590`: `0x3eb33333`/`0x3e4ccccc` | C |
 | 6–19 | state/anim predicates and ids | `f_70000b8370` (`x1 == 8`), `f_70000b8388` (returns id `0x2d08`), `f_70000b8c44` (ids `0x11e9`,`0x11ea`,`0x3068`) | C |
 | 20–25 | fielding / catch selection, checked by catch code | callers `0x700038b57c` ("Deflection catch"), `0x70003892d4` ("Replacing catch %d with low catch %d."), `0x700038a97c` ("Working catch ring") | I |
@@ -40,7 +40,7 @@ Read-only analysis of `work/gen` (generated C) and `work/build/game/exefs/main`;
 | 37, 38 | predicate pair, overridden by 34 of 47 tables | 34 tables list a non-base function at slot 37/38, e.g. `0x70000b8650`/`0x70000b8658` | C |
 | 43, 50, 56–60 | baserunning / steal decisions | slot 57 caller `0x700032fd94` has `RUNNER DECIDE %s foul = %s\n`; slot 59 caller `0x7000335b04` has `[STEAL-JUMPTIMING] …` | I |
 | 61, 63 | shared predicates; slot 61 is the same 7-line function in 30 tables | 30 tables use `0x70000b848c` at slot 61 (body returns 1); 33 override the slot | C |
-| 73–75 | bulk loco-parameter fill (7 floats + flag at `+0x28`) | `f_70000b8494`: writes `0x42dc0000` (110.0), `0xc23f6666` (-47.85), `ST32(x19+0x28, 1)`; `f_70000ba4d4`: `0x420e`, `0x40d6`, `0x4249` | C |
+| 73–75 | bulk loco-parameter fill (7 floats + flag at +`0x28`) | `f_70000b8494`: writes `0x42dc0000` (110.0), `0xc23f6666` (-47.85), `ST32(x19+0x28, 1)`; `f_70000ba4d4`: `0x420e`, `0x40d6`, `0x4249` | C |
 | 76–89 | batting / pitch inputs read by swing and pitch code | slot 80 caller `0x70000c6f20` ("ONLINE AI BATTER"); `0x7000358520` has `{Hitchance: %.2f, Hitroll: %.2f …}` | I |
 | 90–96 | capability flags and byte clears | `f_70000b8540`/`f_70000b8548`: `ST8(x1, 0u)`; `f_70000b8efc`: returns 1 and `ST32(x2, 0u)` | C |
 | 104–118 | flags plus id mapping | `f_70000b8578`: `x1 == 5` → `0x36d2` else `0x3600` | C |
@@ -84,7 +84,7 @@ Grouping by the set of slots a table overrides (base table excluded) gives these
 | `0x70000b7764` | public trampoline, slot 89 (pitch selection input) | caller `0x70000cd760` (`AI Chose #%d (%s)`, pitch-percent warnings) | C |
 | `0x70000b7c64` | public trampoline, slot 20 (deflection) | caller `0x700038b57c`: `Deflection catch` | C |
 | `0x70000b7d34` | base slot 0, empty default | `void f_70000b7d34(Cpu *c) { FN_ENTER(0x70000b7d34ull); return; }` | C |
-| `0x70000b7d3c` | base slot 2, returns 0 | zeroes x0 then `c->x[0] = x0; return;` (`main_0006.c:49800-49804`) | C |
+| `0x70000b7d3c` | base slot 2, returns 0 | zeroes `x0` then `c->x[0] = x0; return;` (`main_0006.c:49800-49804`) | C |
 | `0x70000b8170` | shared slot 2 in 33 tables, returns 1 | `x0 = (uint32_t)(0x1ull);`; `map_find fn 0x70000b8170` lists slot 2 of 33 tables | C |
 | `0x70000b8178` | shared slot 3, returns 1 | identical 7-line body | C |
 | `0x70000b8090` | slot 5 impl: +90.0 speed for class id `0x2cd8` at move type 6 | `fsub32(x2, 0x6)` … `x8 = (uint32_t)(0x42b40000ull)` … `compare x0, 0x2cd8` | C |
@@ -101,7 +101,7 @@ Grouping by the set of slots a table overrides (base table excluded) gives these
 | `0x70000b8f68` | slot 0 impl (class `0x7002167370`): 0.2 for move type 2 | `fsub32(x2, 0x2); … 0x3e4c0000` stored to `*x1` | C |
 | `0x70000b8f94` | slot 5 impl: +90.0 for class id `0xbfc` | `fsub32(x0, 0xbfc)` … `x8 = (uint32_t)(0x42b40000ull)` | C |
 | `0x70000ba4d4` | slot 74 impl: second loco parameter block (35.5, 6.7, 50.25 …) | `0x420e0000` / `0x40d60000` / `0x42490000` stores at `x19+0x30..0x5c` | C |
-| `0x70000bb414` | shared helper, always returns 0 (30 callers) | `c->x[0] = x0; return;` with x0 zeroed (`main_0006.c:56718-56722`) | C |
+| `0x70000bb414` | shared helper, always returns 0 (30 callers) | `c->x[0] = x0; return;` with `x0` zeroed (`main_0006.c:56718-56722`) | C |
 | `0x70000b3154` | ONLINE RUNNER DECISION site | string `ONLINE RUNNER DECISION` (rodata `0x7001cfb0a4`) | C |
 | `0x70000c6f20` | ONLINE AI BATTER decision site | `c->x[1] = (uint64_t)(0x7001d4d000ull); c->x[1] = (c->x[1] + 0xb03ull);` → `ONLINE AI BATTER` at `0x7001d4db03` (`main_0007.c:14607-14608`) | C |
 | `0x70000acfe8` | fielder decision dispatcher (role name → `ONLINE %s DECISION`) | strings `ONLINE FIELDER DECISION`, `ONLINE %s DECISION`, `SUPPORT`, `PUPPET`, `CUTOFF`, `COVER` | C |
@@ -109,8 +109,8 @@ Grouping by the set of slots a table overrides (base table excluded) gives these
 | `0x70000ae8b0` | manager/substitution decision (`ACT_*` actions) | strings `ACT_Slot1Out`, `ACT_Slot2Out`, `ACT_OpponentsBullpen` | I |
 | `0x70000a8fe0` | weighted-random decision helper (`Weight2Chance`) | `VIRTUAL ASSERT: Weight2Chance() was given weights that summed to 0 …` | C |
 | `0x70000bff54` | loco-ring debug/label function | string `Loco Ring` | C |
-| `0x70001c2384` | decision gate: takes the role label, stores the decision flag at object`+0x35c8` | `x19` = object, `x1` = label; `{ uint64_t ea = x19 + x9; ST8(ea, (uint32_t)x8); }` with `x9 = 0x35c8` (`main_0013.c:36104-36105`) | C |
-| `0x70001c877c` | play-candidate dispatcher, slot 5 of a 6-slot vtable | `map_find fn 0x70001c877c`: "in vtable `0x7002175c00` slot 5 of 6"; calls `0x70000c6f20` | C |
+| `0x70001c2384` | decision gate: takes the role label, stores the decision flag at object+`0x35c8` | `x19` = object, `x1` = label; `{ uint64_t ea = x19 + x9; ST8(ea, (uint32_t)x8); }` with `x9 = 0x35c8` (`main_0013.c:36104-36105`) | C |
+| `0x70001c877c` | play-candidate dispatcher, slot 5 of a 6-slot vtable | `map_find fn 0x70001c877c`: "in vtable 0x7002175c00 slot 5 of 6"; calls `0x70000c6f20` | C |
 | `0x70001c1540` | "STEAL HIT BATTER SWING" play-candidate selector | string `STEAL HIT BATTER SWING` (rodata `0x7001cc92ef`) | I |
 | `0x700032fd94` | runner foul/decision code that consumes slot 57 | strings `RUNNER DECIDE %s foul = %s\n`, `RUNNER COMMAND SET TO FOUL BALL!!!!` | C |
 | `0x7000335b04` | steal jump-timing code that consumes slot 59 | string `[STEAL-JUMPTIMING] Steal attempt success/timing roll: …` | C |

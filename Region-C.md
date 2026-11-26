@@ -24,7 +24,7 @@ This page covers `0x7000c00000` to `0x7000ffffff`: 4 MB of code in module `main`
 | Topic | Finding |
 |---|---|
 | Contents | Most of the game's front-end and in-game logic that is not core rendering: the franchise and league database screens (teams, players, rosters, leaderboards), storylines, trades and free agency, challenges, the replay vault and camera editor, audio tables, and the in-game event system |
-| PXP commentary | First of two sub-systems: a play-by-play "PXP" commentary system — a driver function (`<PXP>` string, `0x7000e59c50`), per-event handlers ("PitcherHit", "RunnerScores", "CatchFly"), and audio marker tables for two commentator sets (PXP`_RF` and pxp`_milb`) |
+| PXP commentary | First of two sub-systems: a play-by-play "PXP" commentary system — a driver function (`<PXP>` string, `0x7000e59c50`), per-event handlers ("PitcherHit", "RunnerScores", "CatchFly"), and audio marker tables for two commentator sets (PXP_RF and pxp_milb) |
 | End-game text | Second sub-system: end-of-game and end-of-plate-appearance summary text generation with records, awards and milestone wording |
 | Layout | Top of the region (`0x7000c00000` to `0x7000d40000`) is mostly menus and data screens; the bottom (`0x7000f00000` to `0x7001000000`) is mostly in-game play and commentary |
 | Confidence | Many subsystem labels are [I]; the strings are [C] but the exact role of most functions has not been checked against code |
@@ -47,14 +47,14 @@ This page covers `0x7000c00000` to `0x7000ffffff`: 4 MB of code in module `main`
 | `0x7000ec0000` | 556 | In-game state: lineup, current batter and pitcher, manager, transitions, theme | [C] strings, [I] role | `CURRENT_PITCHER`, `CURRENT_BATTER`, `Lineup`, `Manager`, `Transitions`, `Theme` |
 | `0x7000f00000` | 891 | Pitching: pitcher and bullpen tables, shifts, cancel and action menus | [C] strings, [I] role | `Bullpen_Table`, `ACT_SET_PITCH_TYPES_BP`, `ACT_DEF_POS_EXIT_MENU`, `Shift`, `rested`, `pinch` |
 | `0x7000f40000` | 516 | Substitutions, batter and pitcher bars, lineup and bench tables, pitch-speed display | [C] strings, [I] role | `LineUp_Table`, `Bench_Table`, `SUBSTITUTION`, `ACT_PITCHER_BAR_OUT`, `%d mph` |
-| `0x7000f80000` | 556 | Play-by-play event handlers (PXP`_RF` commentary) and its save data | [C] strings, [I] role | `PXP_RF` (6), `PitcherHit`, `BaseHitOutfield`, `Misplay`, `RunnerScores`, `CatchFly`, `pxpSave` |
-| `0x7000fc0000` | 567 | Play-by-play event handlers, second commentary set (pxp`_milb`), intro scripts | [C] strings, [I] role | `PGPXP` (5), `pxp_milb` (4), `PitchGetsAway`, `HitByPitch`, `TagOutBetweenBases`, `Phrases` |
+| `0x7000f80000` | 556 | Play-by-play event handlers (PXP_RF commentary) and its save data | [C] strings, [I] role | `PXP_RF` (6), `PitcherHit`, `BaseHitOutfield`, `Misplay`, `RunnerScores`, `CatchFly`, `pxpSave` |
+| `0x7000fc0000` | 567 | Play-by-play event handlers, second commentary set (pxp_milb), intro scripts | [C] strings, [I] role | `PGPXP` (5), `pxp_milb` (4), `PitchGetsAway`, `HitByPitch`, `TagOutBetweenBases`, `Phrases` |
 
 ## Key functions
 
 | Address | Role | Tag | Evidence |
 |---|---|---|---|
-| `0x7000e0fb10` | Builds the end-of-game telemetry record; its mode-name ladder (HR Derby, Retro, Demo, Spring Training, Moments, Playoffs, Season, Franchise, RTTS, Challenge of the Week, Non-DD Co-op) produces `game_mode_description` | [C] ladder and fields, [I] purpose | 21,030 generated lines; one caller (`0x7000df7fc0`); 334 record fields; the mode is read from option 0 and option 0x13 (2026-11-23) |
+| `0x7000e0fb10` | Builds the end-of-game telemetry record; its mode-name ladder (HR Derby, Retro, Demo, Spring Training, Moments, Playoffs, Season, Franchise, RTTS, Challenge of the Week, Non-DD Co-op) produces `game_mode_description` | [C] ladder and fields, [I] purpose | 21,030 generated lines; one caller (`0x7000df7fc0`); 334 record fields; the mode is read from option 0 and option `0x13` (2026-11-23) |
 | `0x7000e07820` | Builds the end-of-plate-appearance summary (play mode, event type, zone types such as "Fixed Zone", "Big Zone") | [I] | 8,700 lines; strings `MblEndPlateAppearanceSummary`, `EndPlateAppearanceSummary`, `batter_interface` |
 | `0x7000e03ea0` | Builds the end-of-game summary, including player counts, ping and home/away control fields | [I] | strings `MblEndOfGameSummary`, `average_ping`, `local_player_count`, `online_players`, `home_control` |
 | `0x7000e59c50` | Play-by-play ("PXP") driver: the largest function here by callees (124 direct, 16 indirect dispatch sites); calls the leaders refresh (`0x7000e5640c`) | [I] | string `<PXP>`; 5,856 lines; no direct callers (entered by dispatch) |
@@ -69,7 +69,7 @@ This page covers `0x7000c00000` to `0x7000ffffff`: 4 MB of code in module `main`
 | `0x7000e882f0` | Writes the "Player of the Month" award text | [C] | string `Won the Player of the Month Award for %s` |
 | `0x7000e8a540` | Writes the All-Star representation text | [C] | string `Represented the %s in the %d %s All-Star Game` |
 | `0x7000f4b784` | In-game statistics overlay: pitch speed in mph, solo, left on base, home runs, strikeouts, stolen bases, walks | [I] | strings `%d mph`, `LEFT ON BASE`, `STRIKEOUTS`, `HIT BY PITCHES`; 4,773 lines |
-| `0x7000f93834` | Loads and saves the PXP`_RF` commentary audio marker and table data | [I] | strings `Audio\PXP_RF.mrk`, `Audio\PXP_RF.tbl`, `PXP_RF_SAVE.BIN`, `ReloadSaveData` |
+| `0x7000f93834` | Loads and saves the PXP_RF commentary audio marker and table data | [I] | strings `Audio\PXP_RF.mrk`, `Audio\PXP_RF.tbl`, `PXP_RF_SAVE.BIN`, `ReloadSaveData` |
 | `0x7000f94700` | Pitcher-introduction commentary script | [I] | 2,665 lines; string `[Pitcher Intro: Clear Script Phrases]` |
 | `0x7000f84f20` / `0x7000fcc354` | Play-by-play handler for a ball hit into the outfield | [I] | string `BaseHitOutfield`; 1,103 and 1,053 lines |
 | `0x7000f8a7f0` | Play-by-play handler for runners scoring (also for the winning run) | [I] | strings `RunnerScores`, `RunnerScoresWinning`; 1,143 lines |
@@ -96,8 +96,8 @@ This page covers `0x7000c00000` to `0x7000ffffff`: 4 MB of code in module `main`
 
 | Vtable | Size | Count | Strings | Role |
 |---|---|---|---|---|
-| `0x70021e0bf0` | 129 | 129 | `Audio\pxp_milb.ctl`, `.mrk`, `.skx`, `.tbl`, `BaseHitOutfield` | [I] play-by-play handler class for the pxp`_milb` commentary set |
-| `0x70021e07d8` | 129 | 129 | `Audio\PXP_RF.ctl`, `.mrk`, `.skx`, `.tbl`, `BaseHitOutfield` | [I] play-by-play handler class for the PXP`_RF` commentary set; sibling of the row above |
+| `0x70021e0bf0` | 129 | 129 | `Audio\pxp_milb.ctl`, `.mrk`, `.skx`, `.tbl`, `BaseHitOutfield` | [I] play-by-play handler class for the pxp_milb commentary set |
+| `0x70021e07d8` | 129 | 129 | `Audio\PXP_RF.ctl`, `.mrk`, `.skx`, `.tbl`, `BaseHitOutfield` | [I] play-by-play handler class for the PXP_RF commentary set; sibling of the row above |
 | `0x70021d6448` | 129 | 128 | `[FielderMissedCatchHandler: ...]`, `[Chatter Registered By Tsunami]`, `[KillConversation: ...]` | [I] in-game event handler base (missed catch, chatter, conversation kill) |
 | `0x70021cf598` | 97 | 70 | `AR_Primary_Basecolor`, `Home_Primary_Basecolor`, `Away_Secondary_Basecolor` | [I] team colour and uniform material settings |
 | `0x70021d61f8` | 65 | 55 | `Bullpen %d: %s (%d)`, `Enter Game Loop`, `Exit Game Loop` | [I] game-loop and bullpen state |
@@ -118,7 +118,7 @@ This page covers `0x7000c00000` to `0x7000ffffff`: 4 MB of code in module `main`
 | `0x7000e4c0d4` | 67 callers, string `9AGQ_`; no explained purpose |
 | Large tables | `0x700215c000` (1025 methods) and the vtable at `0x70021d1188` (54 methods, one string `none`) are unidentified |
 | Role guesses | Generated C was read for none of these functions, so every [I] role is a guess from strings and neighbours |
-| Abbreviations | The play-by-play abbreviations ("PXP", "PXP`_RF`", "pxp`_milb`", "PGPXP") and "FF" are used as they appear in the strings; their full meaning is not stated in the binary and is not guessed here |
+| Abbreviations | The play-by-play abbreviations ("PXP", `"PXP_RF"`, `"pxp_milb"`, "PGPXP") and "FF" are used as they appear in the strings; their full meaning is not stated in the binary and is not guessed here |
 | Version | Strings and function sizes were not checked against 1.0.15; addresses are 1.0.20 |
 | Thin windows | Windows `0x7000e00000` and `0x7000e40000` have few functions per window (265 and 506); they were scanned by theme only |
 

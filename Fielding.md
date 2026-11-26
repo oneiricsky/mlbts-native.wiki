@@ -45,7 +45,7 @@ callees; [H] guess.
 |---|---|---|---|---|
 | 1 | `0x70003915c8` | 116-line body (`main_0029.c:4460-4507`); `main_0029.c:4470` `f_7000379ea0(c)`, then `if (((x0 >> 0) & 1) == 0) { goto L_700039166c; }` | Catch-attempt dispatcher, try-chain: `"Canned catch"` is tried first; the test on the call's low bit jumps to L_700039166c and returns false | [C] |
 | 2 | `0x7000391000` | flag at `+0xe0`; calls `0x700037db00` (`"predictive catch"`) and `0x7000384a60` (`"Throw"`) | Next in the chain: if the flag at `+0xe0` is set, the predictive catch + throw selector is tried | [I] |
-| 3 | `0x700037cf68` | sub-target request; 0xa0 bytes copied; `f_7000378c64` called; recursion at line 4501 | Otherwise `f_700037cf68` is asked for a sub-target, and when it returns one the copy is made, `f_7000378c64` is called and then `0x70003915c8` recurses on the copy | [C] |
+| 3 | `0x700037cf68` | sub-target request; `0xa0` bytes copied; `f_7000378c64` called; recursion at line 4501 | Otherwise `f_700037cf68` is asked for a sub-target, and when it returns one the copy is made, `f_7000378c64` is called and then `0x70003915c8` recurses on the copy | [C] |
 | 4 | `f_7000389da4`, `f_700038a6e0`, `f_700038a97c`, `f_700038f844` | the result is masked to 16 bits and compared with `0x100`; `"Working catch ring"` | Fall-through path: calls `0x7000389da4`, then `0x700038a6e0`, then the working catch ring `0x700038a97c` and `0x700038f844` | [C] |
 | 5 | `0x70003915c8` (callers) | 7 callers include `0x7000391000`, `0x700038b57c` and `0x7000392fbc` | The shared catch-attempt entry for canned, deflection and redirect throws | [I] |
 
@@ -87,7 +87,7 @@ callees; [H] guess.
 |---|---|---|---|---|
 | 1 | `0x700032fd94` | 8,427 lines, 129 callees, 1 indirect; strings `"RUNNER DECIDE %s foul = %s"`, `"RUNNER COMMAND SET TO FOUL BALL!!!!"`, `"FOUL"`, `"{PICKOFF-SAFECHANCE} Pickoff + Return: RunnerSafe: %d, RunbackDelay: %.2f, Margin: %d"`, plus the joke labels `"POOPY PANTS"` and `"Prehistoric Flood"` | The runner's advance decision: one body holds both the fair/foul advance text and the pickoff return-or-go roll, so it is the same decision | [C] str, [I] role |
 | 2 | `0x70003387f0` → `0x70003378ec` → `0x7000336378` → `0x700032fd94` | none of those three wrappers carries a string | The decision is reached through an unnamed chain: `0x70003387f0`, then `0x70003378ec`, then `0x7000336378`, then `0x700032fd94` | [C] |
-| 3 | `0x7000329fb8` | 126 callers | Runner-side helper of the mostly stringless `0x7000329`xxx group | [I] |
+| 3 | `0x7000329fb8` | 126 callers | Runner-side helper of the mostly stringless 0x7000329xxx group | [I] |
 | 4 | `0x700032a000` | 205 callers | Second runner-side helper of the same group | [I] |
 | 5 | `0x7000335b04` | `"[STEAL-JUMPTIMING] Steal attempt success/timing roll: FinalStealtime %.2f ..."` | Steal jump timing roll; called by the runner hub `0x700031d438` (`"working ring"`) | [C] |
 | 6 | `0x700031d438` | stringless, 77 callees; called only by `0x700031bc4c` (`"working ring"`) | Runner update hub that pumps the runner rings | [I] |
@@ -128,7 +128,7 @@ callees; [H] guess.
 | `0x70002af6c0` | `0x70002a8920` (`"Working ring"`, `"Temp"`, `"catcher-to-stand"`, 3,548 lines, 4 callers), `0x70002b8260` (the catcher ring), `0x70002ad01c`, `0x70002bb430`, `0x70002b7470`, `0x70002b78b0`, `0x70002bbd30` | `0x70002ad324` (`"RoleCover working ring"`), `0x70002aef88` (`"hold runner shuffle to tag setup"`), `0x70002aed50` |
 | `0x70002b8260` | stringless animation helpers `0x70002b7a68` (392 lines), `0x7001473030` and `0x7001473070` (one caller each); the duck pair sits next door: `0x70002b6834` (`"duck anim"`, `"duck idle"`), `0x70002b6c6c` (`"Un-duck"`), `0x70002b5560` (`"back away on TIY"`) | `0x70002af6c0` and `0x70002ad9b0` (`"working"`, `"1_Off"`, `"Working ring"`) |
 | `0x70002dd390` | `0x700144cd84` (character predicate, 125 callers), `0x7001435640` (364 lines), `0x700144b3c0` (280 lines, 360 callers), `0x7001412360` (240 lines), `0x700135027c` (list walk, 220 callers) | `0x70002d8f90`, `0x70002dd92c` (`"AVOID TRANS"`), `0x70002dadb8` |
-| `0x700032fd94` | the small runner predicates in `0x7000329`xxx-`0x700032a`xxx (`0x7000329fb8`, 126 callers; `0x700032a000`, 205; `0x7000329ecc`, 96; `0x7000329c4c`, 80; `0x700032a130`; `0x700032b910`) and two real workers: `0x700032e36c` (976 lines, 1 caller), `0x7000333f54` (157 lines, 1 caller) | `0x7000336378` and `0x70003378ec`, both stringless |
+| `0x700032fd94` | the small runner predicates in 0x7000329xxx-0x700032axxx (`0x7000329fb8`, 126 callers; `0x700032a000`, 205; `0x7000329ecc`, 96; `0x7000329c4c`, 80; `0x700032a130`; `0x700032b910`) and two real workers: `0x700032e36c` (976 lines, 1 caller), `0x7000333f54` (157 lines, 1 caller) | `0x7000336378` and `0x70003378ec`, both stringless |
 
 ### Ballpark state rings
 
@@ -139,12 +139,12 @@ callees; [H] guess.
 | `0x70002d3370` | WATCH PLAY IDLE, BREAKDOWN | named only by its state strings | [C] |
 | `0x70002d58c0` | WATCH PLAY STAND, RETURN TO POS IDLE, RETURN TO POS TURN | named only by its state strings | [C] |
 | `0x70002dca50` | RETURN TO POS FACE HOME, RETURN TO POS, RETURN TO POS EOI, RETURN TO POS IDLE | named only by its state strings | [C] |
-| `0x70002cfa40` | PICKOFF DUCK, PICKOFF TURN, PICKOFF PRE`_TURN_IDLE`, PICKOFF DUCK IDLE, PICKOFF CROUCH IDLE, PICKOFF KNEES IDLE, PICKOFF IDLE | named only by its state strings | [C] |
+| `0x70002cfa40` | PICKOFF DUCK, PICKOFF TURN, PICKOFF PRE_TURN_IDLE, PICKOFF DUCK IDLE, PICKOFF CROUCH IDLE, PICKOFF KNEES IDLE, PICKOFF IDLE | named only by its state strings | [C] |
 | `0x70002ce7b0` | PRE FAIR IDLE, FAIR CALL, POST FAIR IDLE, PRE FOUL IDLE, FOUL CALL, POST FOUL IDLE | named only by its state strings | [C] |
 | `0x70002cf420` | PRE HOMERUN IDLE, HOMERUN CALL, HOMERUN TURN, HOMERUN STAND, HOMERUN IDLE | named only by its state strings | [C] |
 | `0x70002cde88` | APPEAL SWING, APPEAL NO SWING, POST APPEAL SWING IDLE, POST APPEAL NO SWING IDLE | named only by its state strings | [C] |
 | `0x70002db718` | SAFE CALL, SAFE CALL CLOSE, OUT CALL, OUT CALL CLOSE, NO CALL, MAKE CALL IDLE | named only by its state strings | [C] |
-| `0x70002ddd00` | WARMUP, CLEAN PLATE, PRE`_SET`, WALKUP | named only by its state strings | [C] |
+| `0x70002ddd00` | WARMUP, CLEAN PLATE, PRE_SET, WALKUP | named only by its state strings | [C] |
 | `0x70002d9cc4` | BALL STAND, BALL IDLE | named only by its state strings | [C] |
 
 ## 3. Functions mapped here
@@ -204,7 +204,7 @@ callees; [H] guess.
 | `0x70002c14ec` | Fake cutoff catch (deke) | [C] | string `"Fake cutoff catch"` |
 | `0x70002b6834` | Duck animation state | [C] | strings `"duck anim"`, `"duck idle"` |
 | `0x70002a8920` | Catcher's own working ring (3,548 lines) | [I] | strings `"Working ring"`, `"Temp"`, `"catcher-to-stand"`, `"Hit reaction"`; 4 callers |
-| `0x70002ad9b0` | "1`_Off`" working ring used before the catcher ring | [I] | strings `"working"`, `"1_Off"`, `"Working ring"`; calls `0x70002b8260` |
+| `0x70002ad9b0` | `"1_Off"` working ring used before the catcher ring | [I] | strings `"working"`, `"1_Off"`, `"Working ring"`; calls `0x70002b8260` |
 | `0x700036dcc0` | Working running tag ring (tag while moving) | [C] | strings `"Working running tag ring"`, `"working ring"`; calls `0x70003602c0` |
 | `0x7000373e74` | Working tag ring used by three ring owners | [C] | strings `"Working tag ring"`, `"working"`; 3 callers |
 | `0x7000373a40` | Cancel a tag attempt | [C] | string `"Cancel tag ring"` |
@@ -229,7 +229,7 @@ callees; [H] guess.
 | Interval type | The interval type behind `"Selecting flyball intervals"` is unknown: `0x700010b5c0` and `0x7000117700` print `[%.2f-%.2f]` with a player index, but the struct fields and the scoring formula were not recovered; `0x7000101090` (`"Player=%d Sorting: nIntervals = %d"`) and `0x70001130e0` (`"Selecting intervals for %d"`) have **no direct callers**, so they are reached virtually or from a table that was not followed | [H] |
 | Seen, no role | Candidates, listed so the next pass does not rescan them: `0x7000101090`; `0x70001130e0`; `0x7000104990` (`"test change-of-dir"`); `0x7000175b0c` (`"Loco Ring"`); `0x700018c160` (`"stopped moving loc"`); `0x700018cee4` and `0x700018f510` (`"Working ring"` drivers); `0x700019a094` (`"AVOID BREAKDOWN"`); `0x7000256530` (`"Working throw ring"`), `0x70002569b0` (`"Throw Ring"`), `0x700025a7c0` (`"working throw ring"`); `0x7000274360` (second throw-cancel text); `0x700038f6f4` and `0x7000394370` (canned-catch callers); `0x70003a1610` (`"Working ring 0"`), `0x70003a1a0c` (`"predictive idle"`), `0x70003a4714` (`"TIY Loco ring"`), `0x70003a5350` (`"DP Relay Throw"`); `0x70003892d4` (`"Replacing catch %d with low catch %d"`); `0x7000387fd0` (`"Post-throw idle"`); `0x70002bf1f4` (`"Avoid outfielder"`); `0x70002be070` (`"Celebrate Great Catch"`); `0x70002c1864` (`"OLE catch"`); `0x70002b6c6c` (`"Un-duck"`); `0x700036d91c` (`"working tag ring"`), `0x7000365c80` (`"temp tag"`), `0x7000366210` (`"Pre-tag idle"`), `0x7000360f2c` (`"Post-tag idle"`); `0x7000304604` (`"Runner reaction ring"`); `0x7000335a24` and `0x7000337d70` (base-name formatters); the twelve ballpark state rings in §2 are likewise named only by their states, not by a per-function role | [C] strings |
 | Runner wrappers | `0x70003387f0`, `0x70003378ec` and `0x7000336378` are stringless and were followed one call edge only; what invokes `0x70003387f0` is not mapped | [H] |
-| Runner decision depth | `0x700032fd94` was read by its strings and its callee list, not line by line (8,427 generated lines); its 129 callees include ~60 small `0x7000329`xxx accessors with no strings, and their fields and predicates are not named | [H] |
+| Runner decision depth | `0x700032fd94` was read by its strings and its callee list, not line by line (8,427 generated lines); its 129 callees include ~60 small 0x7000329xxx accessors with no strings, and their fields and predicates are not named | [H] |
 | `"three slots"` | The meaning of "three slots" in the watch-play loop (`vtable+0xa8`, three iterations) is a guess: it may be three players, three rings, or three bases | [H] |
 | Debug labels | "ARB" in `"ARB Working ring"` is not expanded; `"inkerflyball"` in `0x700026b5e0` is unexplained (looks like "inker fly ball" with a typo) [H]; `"POOPY PANTS"`, `"Prehistoric Flood"` and `"mpt3rd"` in `0x700032fd94` are debug labels, sitting beside real strings in the same body [C strings, H meaning] | [H] |
 | Predictive block | The `0x70003a0000` predictive block is named by strings but not traced end to end: which of `0x70003a0410`, `0x700039fb90` and `0x70003a2360` owns the final catch target is not settled | [H] |
@@ -237,4 +237,4 @@ callees; [H] guess.
 | Shared leaf | `0x700033a5f0` has 105 callers and **zero** callees, so it looks like a shared leaf (timer or random), not verified | [H] |
 | Version and evidence | Everything here is 1.0.20: no row was checked against 1.0.15 (`tools/addrmap.py` was not run), and no game run or runtime trace was used, so every role above rests on static evidence only | [C] version, [I] roles |
 
-<!-- table`_check`.py reads raw text, so the two strings the original wrapped across lines also leave the fragments it sees: "`, `" (from "RUNNER COMMAND SET TO FOUL / BALL!!!!") and "), `0x7000377230` (" (from the "Canned catch" caller list). Both are artifacts, not game strings; every real string above is quoted in full on one line. -->
+<!-- `table_check.py` reads raw text, so the two strings the original wrapped across lines also leave the fragments it sees: "\`, \`" (from "RUNNER COMMAND SET TO FOUL / BALL!!!!") and "), 0x7000377230 (" (from the "Canned catch" caller list). Both are artifacts, not game strings; every real string above is quoted in full on one line. -->

@@ -190,7 +190,7 @@ Every named SDK function is in the local index with its demangled symbol (`tools
 | ISurfaceComposer | 7 | `0x7004d90bb8` | `0x7004d90d7c` |
 | ISurfaceComposerClient | 7 | `0x7004d94514` | `0x7004d946d8` |
 | GraphicBufferAllocator | 7 | `0x7004d9eabc` | `0x7004d9f6bc` |
-| weakref`_type` | 7 | `0x7004da2838` | `0x7004da2bd0` |
+| weakref_type | 7 | `0x7004da2838` | `0x7004da2bd0` |
 | SharedBuffer | 7 | `0x7004da2d1c` | `0x7004da3030` |
 | `nn::cstd` | 6 | `0x7004c146a0` | `0x7004c14720` |
 | DisplayEDID | 6 | `0x7004d9db64` | `0x7004d9dc30` |
@@ -234,7 +234,7 @@ Every named SDK function is in the local index with its demangled symbol (`tools
 | ContextApiImpl | 2 | `0x7004f60400` | `0x7004f60428` |
 | `nn::pdm` | 2 | `0x7004fffcb0` | `0x7004fffda0` |
 | HeartRateCaptureState | 2 | `0x7005143a90` | `0x7005143aac` |
-| peak`_detector` | 2 | `0x7005143ad0` | `0x7005143ce0` |
+| peak_detector | 2 | `0x7005143ad0` | `0x7005143ce0` |
 | istrstream | 2 | `0x700520e618` | `0x700520e6d4` |
 | ostrstream | 2 | `0x700520e7d0` | `0x700520e88c` |
 | FiberTaskCoordinatorBase | 1 | `0x7004c8de40` | `0x7004c8de40` |
@@ -250,10 +250,10 @@ Every named SDK function is in the local index with its demangled symbol (`tools
 | StreamSplitter | 1 | `0x7004d96830` | `0x7004d96830` |
 | util | 1 | `0x7004e57080` | `0x7004e57080` |
 | `nn::http` | 1 | `0x7004fc0004` | `0x7004fc0004` |
-| nerd`_gillette_internal` | 1 | `0x700512f850` | `0x700512f850` |
+| nerd_gillette_internal | 1 | `0x700512f850` | `0x700512f850` |
 | plato | 1 | `0x7005135dc0` | `0x7005135dc0` |
-| MaximumForPeriodAndPhaseSearch cos`_fitting` | 1 | `0x7005144d20` | `0x7005144d20` |
-| void cos`_fitting` | 1 | `0x70051458d0` | `0x70051458d0` |
+| MaximumForPeriodAndPhaseSearch cos_fitting | 1 | `0x7005144d20` | `0x7005144d20` |
+| void cos_fitting | 1 | `0x70051458d0` | `0x70051458d0` |
 
 ## Unnamed functions by shape
 

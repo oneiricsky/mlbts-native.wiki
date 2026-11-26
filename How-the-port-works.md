@@ -30,7 +30,7 @@ The port also wraps game functions/globals at known per-version addresses (`rtts
 | 1 | The loader maps `main` at `0x7000000000` and `sdk` at `0x7004c00000`, applies 122,737 + 33,849 relocations and binds 765 imports |
 | 2 | The main thread (priority 44, core 0, 1 MiB stack) runs `nn::init::Start` |
 | 3 | SDK init opens `lm`, `apm`, `appletOE`, `aoc:u`, `ectx:aw`, `pctl` and `time:u` |
-| 4 | Module constructors run (`main` 1,025 init`_array` entries, `sdk` 87) |
+| 4 | Module constructors run (`main` 1,025 init_array entries, `sdk` 87) |
 | 5 | `nnMain` mounts the RomFS as `FS_Rom`, temporary storage as `FS_Temp` and cache storage 0 as `FS_GameData` (only with `MLB_CACHE_STORAGE`), and reads `FS_Rom:/BOOT/CONFIG_MAIN_USER.TXT` or `CONFIG_MAIN.TXT` |
 | 6 | Graphics bring-up |
 | 7 | Bink intro movies (decoded by the game itself), then menus; the console is docked, 1920x1080 |
@@ -41,7 +41,7 @@ The port also wraps game functions/globals at known per-version addresses (`rtts
 |---|---|
 | Pipeline | the game records NVN command buffers and calls `nvnQueueSubmitCommands`; the front end builds an op stream; an async replay thread (`MLB_REPLAY_ASYNC`, default on) walks it (`vk_exec.c`, draws in `vk_exec_draw.c`); a recorder thread (`vk_rec.c`) makes the Vulkan calls |
 | Frame cost | a sum, not an overlap: after the submit the game polls an event word (`f_70005a1a90`) until the GPU signals, then runs its own code; a heavy frame is game code 5 to 7 ms + replay 7 to 10 ms + GPU tail about 2 ms (see Frame rate and GPU waits) |
-| Textures | live in guest memory (Tegra block-linear); `vk_texture.c` keeps a VkImage cache keyed by the full descriptor plus a per-address list; several images at one address is aliasing (on console an image is its memory) and causes most "image from another menu" bugs: `alias_copy`, `alias_overwritten`, `slot_resolve`; GPU-compressed textures (BC7 via an R32G32B32A32`_UINT` render) are caught by `cpu_rewrite_refresh` |
+| Textures | live in guest memory (Tegra block-linear); `vk_texture.c` keeps a VkImage cache keyed by the full descriptor plus a per-address list; several images at one address is aliasing (on console an image is its memory) and causes most "image from another menu" bugs: `alias_copy`, `alias_overwritten`, `slot_resolve`; GPU-compressed textures (BC7 via an R32G32B32A32_UINT render) are caught by `cpu_rewrite_refresh` |
 | Shaders | precompiled Maxwell binaries in the RomFS (456 `.FXBNVN` banks, about 4,505 unique graphics stages) go through the Ryujinx translator (`tools/xlate`) to SPIR-V; caches in `work/build/` |
 | Scene image | one HDR image 1440x810 (B10G11R11) stretched to 1080p in the game's last pass; `resolution.c` changes the table the game reads; DLAA and FSR work on that image |
 | PS5 images | a compute dispatch binds them at the Switch-size mip (`get_view`, `hd_shift`); a new PS5 category needs its compute consumers checked first |
@@ -49,7 +49,7 @@ The port also wraps game functions/globals at known per-version addresses (`rtts
 
 ## Frame rate [C]
 
-The game does not count frames. Its timer (1.0.20 `main+0x58a9f0`) sleeps to a vsync count it keeps (`main+0x22ad028`, 1 = 60 fps) and sets the time step `s_fDeltaTime` from measured frame times (`main+0x22c90c4`; averaging flag `main+0x22c9078`). With a limit other than 60, `framerate.c` writes 0 into the vsync count at each present, so the game runs at the rate frames come, at normal speed, and the present pacer holds the limit. Whole-vsync mode (event 0x220 handled at `main+0xd514e0`) makes the game hold its own 60. Carry guard `main+0x2cb6150`. Highest limit 240. No game code patched.
+The game does not count frames. Its timer (1.0.20 `main+0x58a9f0`) sleeps to a vsync count it keeps (`main+0x22ad028`, 1 = 60 fps) and sets the time step `s_fDeltaTime` from measured frame times (`main+0x22c90c4`; averaging flag `main+0x22c9078`). With a limit other than 60, `framerate.c` writes 0 into the vsync count at each present, so the game runs at the rate frames come, at normal speed, and the present pacer holds the limit. Whole-vsync mode (event `0x220` handled at `main+0xd514e0`) makes the game hold its own 60. Carry guard `main+0x2cb6150`. Highest limit 240. No game code patched.
 
 ## Settings, versions, patches
 

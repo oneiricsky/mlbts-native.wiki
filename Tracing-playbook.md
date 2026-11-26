@@ -29,7 +29,7 @@ sed -n <line>,<line+N>p work/gen/main/<file> | sed -E 's/x30 = 0x[0-9a-f]+ull;.*
 |---|---|
 | `x0` | first argument and result |
 | `x19` to `x28` | survive calls; `x19` is usually `this` |
-| `x = 0x700227e000; x = ld64[x+0x128]` | load global #0x128 of that pointer table (others: `0x700227d000`, `0x7002291000`, `0x7002294000` to `0x7002298000`) |
+| `x = 0x700227e000; x = ld64[x+0x128]` | load global #`0x128` of that pointer table (others: `0x700227d000`, `0x7002291000`, `0x7002294000` to `0x7002298000`) |
 | `rt_dispatch` after `ld64[ld64[obj]+off]` | a virtual call; `off` is 8 times the vtable slot |
 | `rt_patch_on[n]` | a code-patch switch; the original and the patched code both sit in the function |
 | `fsub32`, `fc_sub32` | flag-setting compares |
@@ -39,8 +39,8 @@ sed -n <line>,<line+N>p work/gen/main/<file> | sed -E 's/x30 = 0x[0-9a-f]+ull;.*
 
 | Setting | Logs | Notes |
 |---|---|---|
-| `MLB_FNTRACE=<addr>,...` | each call of those game functions: caller, x0 (shown as text if it points at a string) | `<lo>-<hi>` logs the first call of every function in a range |
-| `MLB_FNTRACE_PEEK=<off>,...` | a value behind x0 when it changes | |
+| `MLB_FNTRACE=<addr>,...` | each call of those game functions: caller, `x0` (shown as text if it points at a string) | `<lo>-<hi>` logs the first call of every function in a range |
+| `MLB_FNTRACE_PEEK=<off>,...` | a value behind `x0` when it changes | |
 | `MLB_FNDUMP` | fields of the object a traced function receives, whenever they change | dev builds; documented use `MLB_FNDUMP=70012e0150:d3c,d38,101400:f,101404:f` (function, offsets, `:f` reads a float); read the parser in `runtime/mlb/` before relying on another form |
 | `MLB_TRACE=fs` | every file open, read and close | with `MLB_FS_STACK=<path text>` also the game's call stack; other channels `svc,host,ipc,gfx,perf,sched,audio,present,all` |
 | game log | the game's own `[lm 0]` lines; `uiEngine: Entering screen: [<movie>-><screen>]` names every UI screen entered | |

@@ -35,7 +35,7 @@ Those read roles are leads, not verified facts: a 10-function audit found 6 righ
 on a detail (the wiki's Read roles page carries the same warning). Function bodies read in full: the handlers of all 12 game-state classes (about 60 functions, read by agents
 and spot-checked, 20 claims per report, with the wrong ones corrected; see `docs/map/bodies/`) and about 300 more from the subsystem passes.
 Treat region-note roles tagged [I] or [H] as leads, not facts, and read the body (see the playbook) before building on one. Next step if more fluency is wanted: verify
-the read roles in a second pass, and add what you verify to known-functions.md.
+the read roles in a second pass, and add what you verify to `known-functions.md`.
 
 ## First 60 seconds on any task
 
@@ -58,7 +58,7 @@ the read roles in a second pass, and add what you verify to known-functions.md.
    | `python -I tools/map_read_prep.py --limit 200` | normalise the next unread functions into a dossier for body reading |
    | `python -I tools/map_read_merge.py` | validate the read answers into `work/map/index/roles_read.jsonl` (applied by `tools/map_roles.py`) |
 3. Read the generated C at the file:line `fn` prints, or `python -I tools/disasm.py work/build/game/exefs/main <addr> <len>`.
-4. To see it run: `MLB_FNTRACE`, `MLB_FNDUMP`, the harness (reference: tracing-playbook.md).
+4. To see it run: `MLB_FNTRACE`, `MLB_FNDUMP`, the harness (reference: `tracing-playbook.md`).
 5. Before changing anything: the repo rules in `CLAUDE.md` (diagnose first, numbers before and after, commit style,
    one game instance per run slot, no game data in commits).
 
@@ -81,7 +81,7 @@ the read roles in a second pass, and add what you verify to known-functions.md.
 | Rule | Why |
 |---|---|
 | Diagnose before fixing; numbers before and after, with run counts | The pitch hitch was first written off as "inherent GPU waits" and was one redundant lighting bake (fixed by a code patch: 6 sites for the lighting plus 1 for the league-leader lists). Never call a game behaviour inherent until you have asked why the game does that work |
-| 1.0.15 and 1.0.20 differ | Code addresses moved by `+0x20` to `+0x1500`, data by about `+0x1000`. Comments in `runtime/` are 1.0.15's unless they say otherwise. `tools/addrmap.py` maps an address between versions, and every patch and game-address hook picks its address per version. All addresses in this skill are 1.0.20 unless marked |
+| 1.0.15 and 1.0.20 differ | Code addresses moved by +`0x20` to +`0x1500`, data by about +`0x1000`. Comments in `runtime/` are 1.0.15's unless they say otherwise. `tools/addrmap.py` maps an address between versions, and every patch and game-address hook picks its address per version. All addresses in this skill are 1.0.20 unless marked |
 | The game steps by measured frame time | Frame-rate work does not need game patches (see port-architecture) |
 | No env or config lookup in a per-draw or per-call path | Even in diagnostics: it cost 12 ms a frame once |
 | The dev harness drifts | Compare fixed-from-frame-0 configurations or matched game events, never frame numbers |
@@ -98,7 +98,7 @@ Rebuild every page with `python -I tools/wiki_build.py` (writes `work/wiki/`, ch
 here. Publishing is a push to `git@github.com:oneiricsky/mlbts-native.wiki.git` (branch `master`), only when the owner asks. Steps that worked on 2026-11-23: run
 `wiki_build.py`; with `GIT_TERMINAL_PROMPT=0` and `GIT_SSH_COMMAND="C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes -o ConnectTimeout=15"` clone the wiki to `work/wikirepo`
 (the clone and `ls-remote` print a harmless "IO is still pending on closed socket" line; if a clone fails, run it again); `cp work/wiki/*.md work/wikirepo/`; commit there with
-`git -c user.name="Sky Miles" -c user.email="14169181+oneiricsky@users.noreply.github.com" commit` (signing comes from the global config; do not change config); `git push origin master`.
+`git -c user.name="Sky Miles" -c user.email=`"14169181+oneiricsky@users.noreply.github.com"` commit` (signing comes from the global config; do not change config); `git push origin master`.
 GitHub creates the wiki repository only when someone saves a first page in the web UI, and the owner has to be signed in for that. Check the result by fetching each page
 (`/oneiricsky/mlbts-native/wiki/<Page>` should return 200).
 

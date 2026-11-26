@@ -14,10 +14,10 @@ The game's variables (1.0.20):
 | Vsync count | `main+0x22ad028` | vsyncs a frame should last (1 = 60 fps); the port writes 0 |
 | Time step | `main+0x22c90c4` | copied into a global that about 200 places read |
 | Averaging flag | `main+0x22c9078` | on: the step is the mean of the last 15 frame times |
-| Mode event | `main+0xd514e0` | event 0x220 turns averaging off; 0x61, 0x11c and 0x213 turn it on |
+| Mode event | `main+0xd514e0` | event `0x220` turns averaging off; `0x61`, `0x11c` and `0x213` turn it on |
 | Timer carry | `main+0x2cb6150` | frame time left over from whole vsyncs |
 
-Two guards. In the game's whole-vsync mode (switched by event 0x220 at `main+0xd514e0`; 0x61, 0x11c and 0x213 switch it back) a frame shorter than 1/60 s would step the game by 0, so there the port hands the game its own count back and the game holds 60. The game switches to that mode right before its timer runs, so the port also fills the timer's carry (`main+0x2cb6150`) with 1/60 s at every unlocked present; otherwise one frame could step by exactly 0 and anything dividing by the step would get an invalid number. Loading loops pass 1 themselves, so loading screens stay at 60.
+Two guards. In the game's whole-vsync mode (switched by event `0x220` at `main+0xd514e0`; `0x61`, `0x11c` and `0x213` switch it back) a frame shorter than 1/60 s would step the game by 0, so there the port hands the game its own count back and the game holds 60. The game switches to that mode right before its timer runs, so the port also fills the timer's carry (`main+0x2cb6150`) with 1/60 s at every unlocked present; otherwise one frame could step by exactly 0 and anything dividing by the step would get an invalid number. Loading loops pass 1 themselves, so loading screens stay at 60.
 
 Check: `MLB_TRACE=perf` logs game time against wall time every 600 frames. 1.00 means normal speed. At a limit of 144, 123 to 141 fps and 0.99 to 1.02.
 

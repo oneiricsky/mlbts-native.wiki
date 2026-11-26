@@ -10,20 +10,20 @@ string/symbol/measurement, [I] inferred, [H] guess. Addresses are `main` virtual
 | Title | `0100AA7024094000`; 1.0.15 is update v983040, 1.0.20 is v1310720 |
 | Modules | `main` (28.1 MiB text, 94,991 functions) and `sdk` (6.3 MiB text, 40,069); no `subsdk` |
 | Engine | Sony San Diego's in-house engine descended from the PS3 era (build paths `c:/Jenkins/workspace/MLB26PATCH/BRANCHES/MLB26_PATCH/MLBPS3/SRC/...`), native NVN renderer; not Nintendo's sead |
-| Libraries in `main` | libc++ (nnmusl libc), OpenSSL, libcurl, libwebp, nlohmann JSON, mini-XML, Opus, zlib, stb`_image`, EXR, Dear ImGui (debug), Lua 5.3, RAD Bink/Bink 2 (decoded by the game, no host decoder), Sony SCREAM audio with a `wws_gattaca` DSP graph, libfvad |
+| Libraries in `main` | libc++ (nnmusl libc), OpenSSL, libcurl, libwebp, nlohmann JSON, mini-XML, Opus, zlib, stb_image, EXR, Dear ImGui (debug), Lua 5.3, RAD Bink/Bink 2 (decoded by the game, no host decoder), Sony SCREAM audio with a `wws_gattaca` DSP graph, libfvad |
 | SDK | 19.3.11 (NVN 19.3.11); `main` makes no SVCs, every OS call goes through `sdk` (58 `svc` sites); 765 imports from `sdk`; 124 exported symbols in `main`, 39 of them code (nnMain, new/delete, malloc family, a few libc++ methods) |
-| CPU | ARMv8.0-A only (no LSE atomics, no SVE); heavy `thread_local` (2,543 TPIDR`_EL0` reads); 499,842 scalar FP instructions and about 30k FMA (fused rounding must be exact); `blr` 38,320 and `br` 8,104 in `main` |
+| CPU | ARMv8.0-A only (no LSE atomics, no SVE); heavy `thread_local` (2,543 TPIDR_EL0 reads); 499,842 scalar FP instructions and about 30k FMA (fused rounding must be exact); `blr` 38,320 and `br` 8,104 in `main` |
 | Generated code | `main`: 3,659 jump tables, 4,345 `br` through `rt_dispatch`, 1,370 materialised targets; about 540 MB of C in 198 chunks |
 | RomFS (1.0.20) | 86,235 files, 37.9 GB: `NSW/` (Switch assets: textures `.TEX`, models `.MOD`, shaders `NSW/SHADERS/*.FXBNVN`, audio `.SKX`), `PS4/` (shared animation `.xbn`), `PS5/`, `CROSS/` (movies, stadium audio), `FRONTEND/`, `BOOT/CONFIG_MAIN.TXT` |
 | Formats | textures are `TX12NSW` containers (LZ4 blocks of block-linear data), PS5 files `TX12PS5` (raw); UI screens are movies (`.webp` art), logged as `uiEngine: Entering screen: [...]` |
 
-## Address map of `main` (windows of 256 KB = 0x40000)
+## Address map of `main` (windows of 256 KB = `0x40000`)
 
 Where the linker placed things. Boundaries are approximate (to the window) unless a specific address is given. Functions per region and detail are in the region notes.
 
 | Range | Contents | Tag | Note |
 |---|---|---|---|
-| `0x7000000000`-`0x70000fffff` | `_init`/`_fini`, `nnMain` (`0x7000000880`), then third-party/utility code: ASTC codec (~`0x700001e2e0`), nlohmann JSON, stb`_image`, tinyexr (`0x70001ecb90`), scene/mesh loading with mesh repair (`0x7000096960`, "smesh is not manifold") and the MSDF generator (`0x7000095390`, correction pass `0x7000030ec0`) | C | A |
+| `0x7000000000`-`0x70000fffff` | `_init`/`_fini`, `nnMain` (`0x7000000880`), then third-party/utility code: ASTC codec (~`0x700001e2e0`), nlohmann JSON, stb_image, tinyexr (`0x70001ecb90`), scene/mesh loading with mesh repair (`0x7000096960`, "smesh is not manifold") and the MSDF generator (`0x7000095390`, correction pass `0x7000030ec0`) | C | A |
 | `0x7000100000`-`0x70003fffff` | core match simulation and AI: fielding, throwing, catching, baserunning, batting reaction (strings STANDING, WATCH, Catcher, Swing reaction, Leadoff, BounceAnalyzer); the 119-slot actor API family (47 tables; role strings such as "ONLINE AI BATTER" at `0x70000c6f20` and "ONLINE RUNNER DECISION" sit in the client code that drives it, not in the tables) | I (names C) | A |
 | `0x7000380000`-`0x7000400000` | audio playlists/streams | I | A |
 | `0x7000400000`-`0x7000500000` | UI/frontend, player cards, stats, calendar/rewards | I | A |
@@ -35,7 +35,7 @@ Where the linker placed things. Boundaries are approximate (to the window) unles
 | `0x7000c00000`-`0x7000d3ffff` | league/team/player database screens, challenges, storylines, trades and free agency, inventory, crowd audio data | I | C |
 | `0x7000d40000`-`0x7000e00000` | replay vault and camera editor, in-game HUD action groups, game session/telemetry, ambience; the time-of-day clock (`0x7000d52680`) and game event handler (`main+0xd514e0`) | I/C | C |
 | `0x7000e00000`-`0x7000efffff` | end-of-game telemetry builder (`0x7000e0fb10`, 21,030 generated lines, the largest function: 334 record fields, and the settings-to-mode-name ladder), end-of-game and end-of-plate-appearance summaries, records/awards text, broadcast leaders (`0x7000e54c00`), base game-state stubs (`0x7000eb72c0`) | C/I | C |
-| `0x7000f00000`-`0x7000ffffff` | pitching/bullpen/substitution UI, play-by-play commentary events (PXP`_RF`, pxp`_milb`: PitcherHit, RunnerScores, CatchFly) | C | C |
+| `0x7000f00000`-`0x7000ffffff` | pitching/bullpen/substitution UI, play-by-play commentary events (PXP_RF, pxp_milb: PitcherHit, RunnerScores, CatchFly) | C | C |
 | `0x7001000000`-`0x70010fffff` | game flow: the 12 game-state classes and their handlers (`0x700106d054`-`0x70010a3b5c`), crowd audio, quick-sim results | C | D |
 | `0x7001100000`-`0x70012fffff` | libwebp (~`0x70011468b0`), mini-XML, Flux class registry, stadium lighting manager (`0x70012c54ec`, `0x70012d....`, `0x70012e0150`), indirect-light probes (`0x700128d2a0`) | C | D |
 | `0x7001300000`-`0x70013fffff` | Home Run Derby state machine (`0x700133da9c`), pad update (`0x7001341c20`), batter streaming, saves, animation core | C | D |
@@ -70,7 +70,7 @@ What the strings and vtables prove:
 | Data | player, team and league data in named tables (`D_PLR_PROFILE`, `D_PLYR_CONTRACT`, `LG_STATS_DATA`, `D_SINGLE_G_DATA`), serialized through Flux archives and JSON |
 | Commentary | play-by-play `PXP` events pick phrases per play; audio banks `PXP.SKX` (3.9 GB) on disk; text generators for records and awards; Sony SCREAM mixes in software and sends one 5.1 stream |
 | Online | `ol*`, `CNet*` and `CPlugin*` classes over libcurl, OpenSSL and nifm; offline play follows the "no network" paths; a few online-profile behaviours leak into offline play (tutorials list, hub upgrade autosave, cache storage) |
-| Config | `BOOT/CONFIG_MAIN(_USER).TXT` bare lines turn options on, matched by 32-bit hash (`AIvAI` 0xAA21F9C5 with `GameOnly` 0xC6F7ECA5 starts an AI match with no input; 27 of 109 queried hashes are named); three config-query functions, 319 call sites |
+| Config | `BOOT/CONFIG_MAIN(_USER).TXT` bare lines turn options on, matched by 32-bit hash (`AIvAI` `0xAA21F9C5` with `GameOnly` `0xC6F7ECA5` starts an AI match with no input; 27 of 109 queried hashes are named); three config-query functions, 319 call sites |
 | Time of day | advances per pitch; stadium lighting is re-baked per new time into one of two buffers; stadium props flip at 19.5 h |
 | Coverage | about 12,800 of 94,991 `main` functions reference a string; the rest are known by neighbours, vtable slots, callers and size |
 

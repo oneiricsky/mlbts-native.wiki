@@ -22,28 +22,29 @@ Subsystems
 - [Lighting](Lighting)
 - [Game modes](Game-modes)
 
-Function map
+Function map\
+A. [0x7000000000-0x70005fffff](Functions-A)\
+B. [0x7000600000-0x7000bfffff](Functions-B)\
+C. [0x7000c00000-0x7000ffffff](Functions-C)\
+D. [0x7001000000-0x70013fffff](Functions-D)\
+E. [0x7001400000-0x70017fffff](Functions-E)\
+F. [0x7001800000-0x7001c227ff](Functions-F)\
+SDK: [0x7004c00000-0x700524e22f](Functions-SDK)
+
 - [Function map](Function-map)
 - [Function census](Function-census)
-1. [0x7000000000-0x70005fffff](Functions-A)
-1. [0x7000600000-0x7000bfffff](Functions-B)
-1. [0x7000c00000-0x7000ffffff](Functions-C)
-1. [0x7001000000-0x70013fffff](Functions-D)
-1. [0x7001400000-0x70017fffff](Functions-E)
-1. [0x7001800000-0x7001c227ff](Functions-F)
-1. [0x7004c00000-0x700524e22f](Functions-SDK)
 - [Read roles](Read-roles)
 - [Class fields](Class-fields)
 - [Save schema](Save-schema)
 - [Theming progress](Theming-progress)
 
-Game binary regions
-1. [0x7000000000-0x70005fffff](Region-A)
-1. [0x7000600000-0x7000bfffff](Region-B)
-1. [0x7000c00000-0x7000ffffff](Region-C)
-1. [0x7001000000-0x70013fffff](Region-D)
-1. [0x7001400000-0x70017fffff](Region-E)
-1. [0x7001800000-0x7001c227ff](Region-F)
+Game binary regions\
+A. [0x7000000000-0x70005fffff](Region-A)\
+B. [0x7000600000-0x7000bfffff](Region-B)\
+C. [0x7000c00000-0x7000ffffff](Region-C)\
+D. [0x7001000000-0x70013fffff](Region-D)\
+E. [0x7001400000-0x70017fffff](Region-E)\
+F. [0x7001800000-0x7001c227ff](Region-F)
 
 Findings
 - [Walk up freeze](Walk-up-freeze)

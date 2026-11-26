@@ -53,10 +53,10 @@ Every recompiled function belongs to exactly one 256 KB window of its module. Th
 | 0x70009c0000 | 817 | 285 | 532 | 0 | 817 | 0 | 205 | unhandled state; [CPluginChallenge] State changed to %s |
 | 0x7000a00000 | 513 | 129 | 374 | 10 | 513 | 0 | 104 | store_session_id; universal_profile |
 | 0x7000a40000 | 567 | 187 | 380 | 0 | 567 | 0 | 93 | arena_submode; rarity_id |
-| 0x7000a80000 | 1360 | 424 | 934 | 2 | 1280 | 0 | 257 | Focus FAILED to Change to '%s'; UNIVERSAL_PROFILE |
-| 0x7000ac0000 | 1540 | 315 | 1217 | 8 | 375 | 0 | 286 | league_id; CURRENT_PLAYER |
-| 0x7000b00000 | 1371 | 440 | 929 | 2 | 291 | 0 | 354 | squad_type; DD_LINEUP_DATA |
-| 0x7000b40000 | 1478 | 385 | 1081 | 12 | 355 | 0 | 333 | DATA_CC_CURRENT; collection_id |
+| 0x7000a80000 | 1360 | 438 | 920 | 2 | 1360 | 0 | 257 | Focus FAILED to Change to '%s'; UNIVERSAL_PROFILE |
+| 0x7000ac0000 | 1540 | 440 | 1092 | 8 | 1540 | 0 | 286 | league_id; CURRENT_PLAYER |
+| 0x7000b00000 | 1371 | 574 | 795 | 2 | 1371 | 0 | 354 | squad_type; DD_LINEUP_DATA |
+| 0x7000b40000 | 1478 | 489 | 977 | 12 | 1230 | 0 | 333 | DATA_CC_CURRENT; collection_id |
 | 0x7000b80000 | 1103 | 338 | 763 | 2 | 303 | 0 | 259 | CV_PLATFORM_DATA; VAULT_SEARCH_OPTIONS |
 | 0x7000bc0000 | 1077 | 226 | 849 | 2 | 511 | 0 | 135 | calendar_date; INV_DATA |
 | 0x7000c00000 | 1377 | 402 | 975 | 0 | 302 | 0 | 337 | league_id; mlb_team_id |

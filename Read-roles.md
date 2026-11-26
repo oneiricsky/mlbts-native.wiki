@@ -11,11 +11,12 @@ These roles are unverified. They were written by a model reading each function's
 | [Read A part 3](Read-A-3) | 3500 | 0x700032c924 to 0x700046781c |
 | [Read A part 4](Read-A-4) | 3500 | 0x7000467870 to 0x700058a920 |
 | [Read A part 5](Read-A-5) | 1237 | 0x700058a930 to 0x70005ff7a0 |
-| [Read B](Read-B-1) | 16,912 | 0x70006003a0 to 0x7000bffff0 |
+| [Read B](Read-B-1) | 20,112 | 0x70006003a0 to 0x7000bffff0 |
 | [Read B part 2](Read-B-2) | 3500 | 0x700072be9c to 0x700087f77c |
 | [Read B part 3](Read-B-3) | 3500 | 0x700087f88c to 0x7000961a44 |
 | [Read B part 4](Read-B-4) | 3500 | 0x70009628fc to 0x7000a8f0ec |
-| [Read B part 5](Read-B-5) | 2912 | 0x7000a8f0f8 to 0x7000bffff0 |
+| [Read B part 5](Read-B-5) | 3500 | 0x7000a8f0f8 to 0x7000b23dc4 |
+| [Read B part 6](Read-B-6) | 2612 | 0x7000b23e7c to 0x7000bffff0 |
 | [Read C](Read-C-1) | 6,057 | 0x7000c00254 to 0x7000ffa368 |
 | [Read C part 2](Read-C-2) | 2557 | 0x7000dec550 to 0x7000ffa368 |
 | [Read D](Read-D-1) | 7,834 | 0x7001009210 to 0x70013ffd20 |

@@ -17,43 +17,63 @@ Game flow
 Subsystems
 - [Fielding](Fielding)
 - [Frontend](Frontend)
+- [Menu](Menu)
 - [Audio](Audio)
 - [AI actor API](AI-actor-API)
 - [Lighting](Lighting)
 - [Game modes](Game-modes)
 
-Function map\
-Functions: A. [`0x7000000000-0x70005fffff`](Functions-A)\
-Functions: B. [`0x7000600000-0x7000bfffff`](Functions-B)\
-Functions: C. [`0x7000c00000-0x7000ffffff`](Functions-C)\
-Functions: D. [`0x7001000000-0x70013fffff`](Functions-D)\
-Functions: E. [`0x7001400000-0x70017fffff`](Functions-E)\
-Functions: F. [`0x7001800000-0x7001c227ff`](Functions-F)\
-Functions SDK: [`0x7004c00000-0x700524e22f`](Functions-SDK)
-
+Function map
 - [Function map](Function-map)
 - [Function census](Function-census)
+- A: [`0x7000000000-0x70005fffff`](Functions-A)
+- B: [`0x7000600000-0x7000bfffff`](Functions-B)
+- C: [`0x7000c00000-0x7000ffffff`](Functions-C)
+- D: [`0x7001000000-0x70013fffff`](Functions-D)
+- E: [`0x7001400000-0x70017fffff`](Functions-E)
+- F: [`0x7001800000-0x7001c227ff`](Functions-F)
+- SDK: [`0x7004c00000-0x700524e22f`](Functions-SDK)
 - [Read roles](Read-roles)
 - [Class fields](Class-fields)
 - [Save schema](Save-schema)
 - [Theming progress](Theming-progress)
 
-Read roles\
-Read: A part 1. [`0x7000000000-0x700016955f`](Read-A-1)\
-Read: B part 1. [`0x70006003a0-0x700072bda7`](Read-B-1)\
-Read: C part 1. [`0x7000c0006c-0x7000ca93ff`](Read-C-1)\
-Read: D part 1. [`0x70010017bc-0x700111769b`](Read-D-1)\
-Read: E part 1. [`0x7001400470-0x70015b1aef`](Read-E-1)\
-Read: F part 1. [`0x7001804014-0x70019c8b47`](Read-F-1)\
-Read: SDK part 1. [`0x7004c00000-0x7004cd5b5f`](Read-SDK-1)
+Read roles
+- A part 1: [`0x7000000000-0x700016955f`](Read-A-1)
+- A part 2: [`0x7000169a48-0x700032c8db`](Read-A-2)
+- A part 3: [`0x700032c924-0x700046782b`](Read-A-3)
+- A part 4: [`0x7000467870-0x700058a92f`](Read-A-4)
+- A part 5: [`0x700058a930-0x70005ff7af`](Read-A-5)
+- B part 1: [`0x70006003a0-0x700072bda7`](Read-B-1)
+- B part 2: [`0x700072be9c-0x700087f78b`](Read-B-2)
+- B part 3: [`0x700087f88c-0x7000961a53`](Read-B-3)
+- B part 4: [`0x70009628fc-0x7000a8f0fb`](Read-B-4)
+- B part 5: [`0x7000a8f0f8-0x7000b23dd3`](Read-B-5)
+- B part 6: [`0x7000b23e7c-0x7000bd0367`](Read-B-6)
+- B part 7: [`0x7000bd0360-0x7000bfffff`](Read-B-7)
+- C part 1: [`0x7000c0006c-0x7000ca93ff`](Read-C-1)
+- C part 2: [`0x7000ca94a0-0x7000d8c9c7`](Read-C-2)
+- C part 3: [`0x7000d8c9e4-0x7000ef9477`](Read-C-3)
+- C part 4: [`0x7000ef94f0-0x7000fff327`](Read-C-4)
+- D part 1: [`0x70010017bc-0x700111769b`](Read-D-1)
+- D part 2: [`0x700111770c-0x7001335aeb`](Read-D-2)
+- D part 3: [`0x7001335e24-0x70013ffd2f`](Read-D-3)
+- E part 1: [`0x7001400470-0x70015b1aef`](Read-E-1)
+- E part 2: [`0x70015b1af0-0x70017ef9bb`](Read-E-2)
+- E part 3: [`0x70017efa14-0x70017ff9c7`](Read-E-3)
+- F part 1: [`0x7001804014-0x70019c8b47`](Read-F-1)
+- F part 2: [`0x70019c8b9c-0x7001c1f8bf`](Read-F-2)
+- SDK part 1: [`0x7004c00000-0x7004cd5b5f`](Read-SDK-1)
+- SDK part 2: [`0x7004cd5d00-0x7004d719ef`](Read-SDK-2)
+- SDK part 3: [`0x7004d719e8-0x7004dcd507`](Read-SDK-3)
 
-Game binary regions\
-Regions: A. [`0x7000000000-0x70005fffff`](Region-A)\
-Regions: B. [`0x7000600000-0x7000bfffff`](Region-B)\
-Regions: C. [`0x7000c00000-0x7000ffffff`](Region-C)\
-Regions: D. [`0x7001000000-0x70013fffff`](Region-D)\
-Regions: E. [`0x7001400000-0x70017fffff`](Region-E)\
-Regions: F. [`0x7001800000-0x7001c227ff`](Region-F)
+Game binary regions
+- A: [`0x7000000000-0x70005fffff`](Region-A)
+- B: [`0x7000600000-0x7000bfffff`](Region-B)
+- C: [`0x7000c00000-0x7000ffffff`](Region-C)
+- D: [`0x7001000000-0x70013fffff`](Region-D)
+- E: [`0x7001400000-0x70017fffff`](Region-E)
+- F: [`0x7001800000-0x7001c227ff`](Region-F)
 
 Findings
 - [Walk up freeze](Walk-up-freeze)
@@ -61,7 +81,6 @@ Findings
 - [Load stalls](Load-stalls)
 - [Frame rate and GPU waits](Frame-rate-and-GPU-waits)
 - [PS5 textures](PS5-textures)
-- [Main menu offline panel](Main-menu-offline-panel)
 - [Upstream bug research](Upstream-bug-research)
 
 Reference

@@ -32,7 +32,7 @@ So the one Down press stays. It is the game's own focus scroll and it also trigg
 
 ## The startup sequence
 
-At start the window shows black from the first `GameModesMain` until 0.7 s after the Down, and the player's buttons are ignored then. The presses and the end of the black run on a clock that counts only while the game polls its input: the game pauses without the window focus, and a first version on wall time missed its presses when the window lost the focus.
+At start the window shows black from the first `GameModesMain` until 0.7 s after the Down, and the player's buttons are ignored then. After a press on a tile that needs the network the same black runs from the online entry until 0.7 s after the Ok. The presses and the end of the black run on a clock that counts only while the game polls its input: the game pauses without the window focus, and a first version on wall time missed its presses when the window lost the focus.
 
 ## Numbers
 
@@ -45,6 +45,7 @@ Control (both settings off) against fixed, headless, same game files:
 | Teal frame-edge pixels | 2151 | 0 |
 | Screenshots showing the error box (every 10 frames, 2600 to 4590) | 89 of 200 | 3 of 200 |
 | Startup, every 10 frames | gap and box visible for seconds | 22 black samples, then the menu; 0 gap, 0 box |
+| Press on Diamond Dynasty, every 8 frames | the box for about 0.5 s | 21 black samples, then the menu; 0 box |
 
 The checks are `tools/menu_offline_check.py`, `tools/network_error_check.py` and `tools/menu_startup_check.py`; each takes screenshots from a run with `MLB_SHOT`.
 
@@ -53,7 +54,6 @@ The checks are `tools/menu_offline_check.py`, `tools/network_error_check.py` and
 - 1.0.15: not run. The log lines are the same, but the hook's addresses for the panel are 1.0.20 only, so there the panel stays.
 - A real connection: the steps need "Setting Online to ONLINE_NOT"; with a server the port does nothing.
 - A slow machine: the 0.3 s before the Ok is wall time. If the box comes later than that, the press lands early and, on the menu, would open the focused mode.
-- After a tile press the box still flashes for under half a second (the black is used only at start).
 - The tile row's place is set in the layout, but the engine computes the scroll from the focused row; changing the layout position alone is not enough to move the menu's look.
 
 ## Related

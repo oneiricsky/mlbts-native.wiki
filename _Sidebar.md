@@ -38,6 +38,15 @@ Functions SDK: [`0x7004c00000-0x700524e22f`](Functions-SDK)
 - [Save schema](Save-schema)
 - [Theming progress](Theming-progress)
 
+Read roles\
+Read: A part 1. [`0x7000000000-0x700016955f`](Read-A-1)\
+Read: B part 1. [`0x70006003a0-0x700072bda7`](Read-B-1)\
+Read: C part 1. [`0x7000c0006c-0x7000ca93ff`](Read-C-1)\
+Read: D part 1. [`0x70010017bc-0x700111769b`](Read-D-1)\
+Read: E part 1. [`0x7001400470-0x70015b1aef`](Read-E-1)\
+Read: F part 1. [`0x7001804014-0x70019c8b47`](Read-F-1)\
+Read: SDK part 1. [`0x7004c00000-0x7004cd5b5f`](Read-SDK-1)
+
 Game binary regions\
 Regions: A. [`0x7000000000-0x70005fffff`](Region-A)\
 Regions: B. [`0x7000600000-0x7000bfffff`](Region-B)\

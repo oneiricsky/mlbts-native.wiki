@@ -14,16 +14,16 @@ This page covers 16 windows of 256 KB, about 4 MB, of module `main`, where most 
 | Home Run Derby state machine | `0x7001300000`-`0x7001340000` | Strings `"HRDERBY_STATE_IN_PLAY"`, "ROUND", "YELLS", `"CROWD_REACTIONS"`, "UITransitionMovie", "MY HRDERBY ROUND IS COMPLETE" | [C] |
 | Save and batter-streaming code | `0x7001340000`-`0x7001380000` | Strings "BatterStreamerAlt", "SaveDataLock", "SaveDataSema", `"PXP_SAVE"`, `"PXP_SAVE.BIN"`, "ReloadSaveData" | [C] |
 | Animation core | `0x7001380000`-`0x70013c0000` | Strings `"KineCore_MT"`, `"KineCore::CoreAnimationState::SetupNewAnimation"`, "ERROR: In AnimWrap::InitByMem()", `"MlbBattingCore_PATCH"`, `"MlbPitchingCore_PATCH"`, `"MlbMainCore_PATCH"` | [C] |
-| Third-party libraries | `0x7001140000`-`0x7001200000`, `0x70013c0000`-`0x7001400000` | libwebp image codec and the mini-XML parser, compiled in; see the windows table | [C] / [I] |
+| Third-party libraries | `0x7001140000`-`0x7001200000`, `0x70013c0000`-`0x7001400000` | libwebp image codec and the mini-XML parser, compiled in; see the windows table | [C] /<sup>[I]</sup> |
 | Stadium-bake stalls | `0x70012c0000`-`0x7001300000` | The lighting and stadium pieces are the likeliest place for the stadium-bake stalls already documented elsewhere, but only the function names were checked here | [H] |
 
-## State machine slots
+## State slots
 
 | Slot | Role | Detail | Tag |
 |---|---|---|---|
 | Vtable | Table of function pointers (slots) | one per state | |
 | 0, 1 | Destructors | tiny thunks | [I] |
-| 0, 1, 4, 6, 8 | Base-class default stubs | the task said so; also most of the 0x7000eb72xx run | [C] |
+| 0, 1, 4, 6, 8 | Base-class default stubs | reported as stubs; also most of the 0x7000eb72xx run | [C] |
 | 2 | Returns the state name | each function's only string is the state name, for example `GAME_STATE_GAME_INTRO` | [C] |
 | 3 | Logs a sub-state | sub-states are taken from `GAME_STATE_<NAME>: state = <SUB>` log strings unless marked | [C] |
 | 5, 7 | The two main handlers | line counts and indirect calls are in the next table | [I] |
@@ -47,51 +47,51 @@ This page covers 16 windows of 256 KB, about 4 MB, of module `main`, where most 
 | `STADIUM_CREATOR` | `0x70021d7400` | `0x7000eb72b4` | `0x7000eb7088` | `0x7000eb7094` | `0x7000eb717c` |
 | `OPTIONS_ON_RAMP` | `0x70021dbed0` | `0x7000ed20d0` | `0x7000ed0318` | `0x7000ed0350` | `0x7000ed0c04` |
 
-## State hooks and sub-states
+## Hooks and sub-states
 
 | State | Sub-states | Hooks | Note |
 |---|---|---|---|
-| PRE_PLAY | Only `%s` printed (names not enumerated) [C] | 9: `0x700106d1cc`, 10: `0x700106d438`, 24: `0x7001071a44`, 32: `0x7001071048`, 33: `0x70010710a8` | |
-| PRE_GAME | None found [C] | 9: `0x700108ad68`, 10: `0x700108adc4`, 24: `0x700108ae18` | |
-| `BATTER_UP` | NONE, `WALK_UP`, `WALK_UP_PRES`, `PLAYERS_SETUP`, `SELECT_PITCH`, `MANAGER_MODE`, `LAUNCH_PITCH`, IN_PITCH [C] | 9: `0x700108dd48`, 10: `0x700108e1bc`, 24: `0x700108e73c`, 32: `0x700108e9d8`, 33: `0x700108ead0` | slot-5 handler's strings name every sub-state |
-| `GAME_INTRO` | None found [C] | 9: `0x700108945c`, 10: `0x7001089460`, 24: `0x7001089464`, 32: `0x700108f70c` | shared hook addresses |
-| `GAME_OVER` | NONE, `MERCY_RULE`, `POST_GAME_MENU`, `PRES_MOMENTS_OUTRO`, `PRES_GROUP_A`, `PRES_GROUP_B`, `WAIT_FOR_MESSAGE`, `PRES_REEL`, `PRES_COPYRIGHT`, `REPLAY_VAULT`, `PERFORMANCE_EVAL`, `PLAYER_OF_GAME` [C] | 9: `0x700108945c`, 10: `0x7001089460`, 24: `0x7001089464`, 32: `0x700109201c`, 33: `0x70010920f4` | |
-| `INNING_OVER` | `PRESENTATION`, `NORMAL`, `START_INNING_PRES`, `CHECK_SUB`, DONE [C] | 9: `0x700108945c`, 10: `0x7001089460`, 24: `0x7001089464`, 32: `0x7001093558` | |
-| IN_PLAY | NULL, IN_PLAY, IN_PITCH, `POST_PITCH`, `PLAY_OVER`, `ANIM_SEQUENCE` [C] | 9: `0x7001093804`, 10: `0x700109419c`, 24: `0x700109614c` | |
-| `LINEUP_INTRO` | None found [C] | 9: `0x700109659c`, 10: `0x7001096708`, 24: `0x7001097758`, 32: `0x70010974dc`, 33: `0x70010975ec` | |
-| `PLAY_OVER` | `POST_PLAY`, WAIT, EXIT, `PRES_LOAD`, `PRES_GAMEOVER`, `PRES_ENDOFPLAY`, `CHALLENGE_PLAY_PROMPT`, `CHALLENGE_PLAY` [C] | 9: `0x700109d65c`, 10: `0x700109d850`, 24: `0x700109d900`, 32: `0x700109d3d8`, 33: `0x700109d498` | |
-| `WARM_UP` | Only `%s` printed [C] | 9: `0x70010a3250`, 10: `0x70010a3254`, 24: `0x70010a3bb8`, 32: `0x70010a3b24` | |
+| PRE_PLAY | Only `%s` printed (names not enumerated)<sup>[C]</sup> | 9: `0x700106d1cc`, 10: `0x700106d438`, 24: `0x7001071a44`, 32: `0x7001071048`, 33: `0x70010710a8` | |
+| PRE_GAME | None found<sup>[C]</sup> | 9: `0x700108ad68`, 10: `0x700108adc4`, 24: `0x700108ae18` | |
+| `BATTER_UP` | NONE, `WALK_UP`, `WALK_UP_PRES`, `PLAYERS_SETUP`, `SELECT_PITCH`, `MANAGER_MODE`, `LAUNCH_PITCH`, IN_PITCH<sup>[C]</sup> | 9: `0x700108dd48`, 10: `0x700108e1bc`, 24: `0x700108e73c`, 32: `0x700108e9d8`, 33: `0x700108ead0` | slot-5 handler's strings name every sub-state |
+| `GAME_INTRO` | None found<sup>[C]</sup> | 9: `0x700108945c`, 10: `0x7001089460`, 24: `0x7001089464`, 32: `0x700108f70c` | shared hook addresses |
+| `GAME_OVER` | NONE, `MERCY_RULE`, `POST_GAME_MENU`, `PRES_MOMENTS_OUTRO`, `PRES_GROUP_A`, `PRES_GROUP_B`, `WAIT_FOR_MESSAGE`, `PRES_REEL`, `PRES_COPYRIGHT`, `REPLAY_VAULT`, `PERFORMANCE_EVAL`, `PLAYER_OF_GAME`<sup>[C]</sup> | 9: `0x700108945c`, 10: `0x7001089460`, 24: `0x7001089464`, 32: `0x700109201c`, 33: `0x70010920f4` | |
+| `INNING_OVER` | `PRESENTATION`, `NORMAL`, `START_INNING_PRES`, `CHECK_SUB`, DONE<sup>[C]</sup> | 9: `0x700108945c`, 10: `0x7001089460`, 24: `0x7001089464`, 32: `0x7001093558` | |
+| IN_PLAY | NULL, IN_PLAY, IN_PITCH, `POST_PITCH`, `PLAY_OVER`, `ANIM_SEQUENCE`<sup>[C]</sup> | 9: `0x7001093804`, 10: `0x700109419c`, 24: `0x700109614c` | |
+| `LINEUP_INTRO` | None found<sup>[C]</sup> | 9: `0x700109659c`, 10: `0x7001096708`, 24: `0x7001097758`, 32: `0x70010974dc`, 33: `0x70010975ec` | |
+| `PLAY_OVER` | `POST_PLAY`, WAIT, EXIT, `PRES_LOAD`, `PRES_GAMEOVER`, `PRES_ENDOFPLAY`, `CHALLENGE_PLAY_PROMPT`, `CHALLENGE_PLAY`<sup>[C]</sup> | 9: `0x700109d65c`, 10: `0x700109d850`, 24: `0x700109d900`, 32: `0x700109d3d8`, 33: `0x700109d498` | |
+| `WARM_UP` | Only `%s` printed<sup>[C]</sup> | 9: `0x70010a3250`, 10: `0x70010a3254`, 24: `0x70010a3bb8`, 32: `0x70010a3b24` | |
 | `STADIUM_CREATOR` | not examined | outside this region | handlers at `0x7000eb`... |
 | `OPTIONS_ON_RAMP` | not examined | outside this region | handlers at `0x7000ed`... |
 
-## State machine notes
+## State notes
 
 | Note | Detail | Tag |
 |---|---|---|
 | Where the 12 come from | handler addresses and vtable addresses taken from `vtables.jsonl`; the slot numbers are list positions | [C] |
 | Other state machines | Home Run Derby (`HRDERBY_STATE_IN_PLAY`, around `0x700133d964`-`0x700133e344`) and batting practice (`TRAIN_STATE_*`, around `0x700189d4bc`, outside this region) are separate state machines, not in the 12 above | [C] |
-| Crash test line | the `BATTER_UP` slot-5 handler also contains the string "We're trying to crash 1." [C]; what it does is not known [H]: it may be a leftover test message | [C] / [H] |
+| Crash test line | the `BATTER_UP` slot-5 handler also contains the string "We're trying to crash 1."<sup>[C]</sup>; what it does is not known<sup>[H]</sup>: it may be a leftover test message | [C] /<sup>[H]</sup> |
 
 ## Windows
 
 | Window | Functions | Subsystem | Evidence |
 |---|---|---|---|
-| `0x7001000000`-`0x7001040000` | 375 | Play-by-play script and hit results | Strings: "[PxPHitResultFoul: ...]", "StealRunnerGoes", "FinalOut", "Strikeout", "IntentionalWalk", "HitByPitch", `"PXP_SAVE"` [C]. Subsystem [I]. |
-| `0x7001040000`-`0x7001080000` | 779 | Crowd, stadium and music audio; PRE_PLAY state | Strings: "GameCrowdSound", `"Audio\\STADIUMSFX.MRK"`, "YELLS", "CHANTS", `"CROWD_REACTIONS"`, "Music", "QuickManageSimResult" [C]. PRE_PLAY vtable at `0x70021e1798` is here [C]. |
-| `0x7001080000`-`0x70010c0000` | 923 | Core state handlers (PRE_GAME, `BATTER_UP`, `GAME_INTRO`, `GAME_OVER`, `INNING_OVER`, IN_PLAY, `PLAY_OVER`, `WARM_UP`) | State name strings [C] (see the state tables above). |
-| `0x70010c0000`-`0x7001100000` | 1248 | Stats and career screens | Strings: "STATS", "Career", "Season", "Games", "Innings", "Strikeouts", "PITCHING", "COMPARISON", "RANKS" [C]. Role [I]. |
-| `0x7001100000`-`0x7001140000` | 1543 | Batted-ball quality text and stats labels | Strings: "Squared Up", "Flyball", "Grounder", "Liner", "Chopped", "Early", "Under", "Inside", "Perfect" [C]. `"RUNS/GAME"`, `"STREAK_LABEL"` [C]. Role [I]. |
-| `0x7001140000`-`0x7001180000` | 403 | libwebp image codec (third-party) | Strings: "libwebp", `"lossless_enc"`, `"vp8l_dec"`, "WebPUpsamplers" [C]. Build paths in asserts point at the game's build farm "MLB26PATCH" [C]. |
-| `0x7001180000`-`0x70011c0000` | 523 | libwebp bit utils (first half), then Flux reflection | libwebp strings [C]. `"FluxClassBroker_T"`, "ClassBroker", `"DEFINE_CLASSLABEL"` [C]. |
-| `0x70011c0000`-`0x7001200000` | 736 | Flux reflection, lighting classes | `"Method_Broadcaster"`, `"Method_Light"`, "Lighting", `"m_object"` [C]. "Flux" as the reflection system: [I] (names only). |
-| `0x7001200000`-`0x7001240000` | 1007 | Flux reflection (class registration boilerplate) | Many repeated template strings ("YourClassName", `"DEFINE_CLASSLABEL"`, `"s_YourClassName_ClassBroker"`) [C]. Template text, not game names. |
-| `0x7001240000`-`0x7001280000` | 751 | Engine object and event system | "kkObject", "kkListener", "eventEmitter", "updateEvent", "drawEvent", "mouseEvent", "keyCharEvent", "ModelDrawableBVH", "xmlElement", "assetName" [C]. Role [I]. |
-| `0x7001280000`-`0x70012c0000` | 790 | Shaders and Flux object plumbing | "SHADERS", "object", "setState" [C]. Role [I]. |
-| `0x70012c0000`-`0x7001300000` | 439 | Stadium lighting and environment | "LightingProxy", "Stadiums", "HDRIProbes", "LightingEnvironment", `"WORLD_PLATFORM"`, "Generating Baked Night Rig", "UNSET LATITUDE LONGITUDE FOR STADIUM %d" [C]. |
-| `0x7001300000`-`0x7001340000` | 1055 | Home Run Derby | `"HRDERBY_STATE_IN_PLAY"`, "ROUND", "YELLS", `"CROWD_REACTIONS"`, "UITransitionMovie", "MY HRDERBY ROUND IS COMPLETE" [C]. |
-| `0x7001340000`-`0x7001380000` | 1106 | Batter streaming, save-data locks, touch log | "BatterStreamerAlt", "SaveDataLock", "SaveDataSema", "TOUCH: [%d] current=...", "AnimBlock report" [C]. Role [I]. |
-| `0x7001380000`-`0x70013c0000` | 730 | Animation and kinematics core | `"KineCore_MT"`, `"KineCore::CoreAnimationState::SetupNewAnimation"`, "ERROR: In AnimWrap::InitByMem()", `"MlbBattingCore_PATCH"`, `"MlbPitchingCore_PATCH"`, `"MlbMainCore_PATCH"` [C]. |
-| `0x70013c0000`-`0x7001400000` | 485 | XML parser (mini-XML library) | "mxml: %s", "Bad control character 0x%02x not allowed by XML", "Unable to expand string buffer" [C]. Third-party [I]. |
+| `0x7001000000`-`0x7001040000` | 375 | Play-by-play script and hit results | Strings: "[PxPHitResultFoul: ...]", "StealRunnerGoes", "FinalOut", "Strikeout", "IntentionalWalk", "HitByPitch", `"PXP_SAVE"`<sup>[C]</sup>. Subsystem<sup>[I]</sup>. |
+| `0x7001040000`-`0x7001080000` | 779 | Crowd, stadium and music audio; PRE_PLAY state | Strings: "GameCrowdSound", `"Audio\\STADIUMSFX.MRK"`, "YELLS", "CHANTS", `"CROWD_REACTIONS"`, "Music", "QuickManageSimResult"<sup>[C]</sup>. PRE_PLAY vtable at `0x70021e1798` is here<sup>[C]</sup>. |
+| `0x7001080000`-`0x70010c0000` | 923 | Core state handlers (PRE_GAME, `BATTER_UP`, `GAME_INTRO`, `GAME_OVER`, `INNING_OVER`, IN_PLAY, `PLAY_OVER`, `WARM_UP`) | State name strings<sup>[C]</sup> (see the state tables above). |
+| `0x70010c0000`-`0x7001100000` | 1248 | Stats and career screens | Strings: "STATS", "Career", "Season", "Games", "Innings", "Strikeouts", "PITCHING", "COMPARISON", "RANKS"<sup>[C]</sup>. Role<sup>[I]</sup>. |
+| `0x7001100000`-`0x7001140000` | 1543 | Batted-ball quality text and stats labels | Strings: "Squared Up", "Flyball", "Grounder", "Liner", "Chopped", "Early", "Under", "Inside", "Perfect"<sup>[C]</sup>. `"RUNS/GAME"`, `"STREAK_LABEL"`<sup>[C]</sup>. Role<sup>[I]</sup>. |
+| `0x7001140000`-`0x7001180000` | 403 | libwebp image codec (third-party) | Strings: "libwebp", `"lossless_enc"`, `"vp8l_dec"`, "WebPUpsamplers"<sup>[C]</sup>. Build paths in asserts point at the game's build farm "MLB26PATCH"<sup>[C]</sup>. |
+| `0x7001180000`-`0x70011c0000` | 523 | libwebp bit utils (first half), then Flux reflection | libwebp strings<sup>[C]</sup>. `"FluxClassBroker_T"`, "ClassBroker", `"DEFINE_CLASSLABEL"`<sup>[C]</sup>. |
+| `0x70011c0000`-`0x7001200000` | 736 | Flux reflection, lighting classes | `"Method_Broadcaster"`, `"Method_Light"`, "Lighting", `"m_object"`<sup>[C]</sup>. "Flux" as the reflection system:<sup>[I]</sup> (names only). |
+| `0x7001200000`-`0x7001240000` | 1007 | Flux reflection (class registration boilerplate) | Many repeated template strings ("YourClassName", `"DEFINE_CLASSLABEL"`, `"s_YourClassName_ClassBroker"`)<sup>[C]</sup>. Template text, not game names. |
+| `0x7001240000`-`0x7001280000` | 751 | Engine object and event system | "kkObject", "kkListener", "eventEmitter", "updateEvent", "drawEvent", "mouseEvent", "keyCharEvent", "ModelDrawableBVH", "xmlElement", "assetName"<sup>[C]</sup>. Role<sup>[I]</sup>. |
+| `0x7001280000`-`0x70012c0000` | 790 | Shaders and Flux object plumbing | "SHADERS", "object", "setState"<sup>[C]</sup>. Role<sup>[I]</sup>. |
+| `0x70012c0000`-`0x7001300000` | 439 | Stadium lighting and environment | "LightingProxy", "Stadiums", "HDRIProbes", "LightingEnvironment", `"WORLD_PLATFORM"`, "Generating Baked Night Rig", "UNSET LATITUDE LONGITUDE FOR STADIUM %d"<sup>[C]</sup>. |
+| `0x7001300000`-`0x7001340000` | 1055 | Home Run Derby | `"HRDERBY_STATE_IN_PLAY"`, "ROUND", "YELLS", `"CROWD_REACTIONS"`, "UITransitionMovie", "MY HRDERBY ROUND IS COMPLETE"<sup>[C]</sup>. |
+| `0x7001340000`-`0x7001380000` | 1106 | Batter streaming, save-data locks, touch log | "BatterStreamerAlt", "SaveDataLock", "SaveDataSema", "TOUCH: [%d] current=...", "AnimBlock report"<sup>[C]</sup>. Role<sup>[I]</sup>. |
+| `0x7001380000`-`0x70013c0000` | 730 | Animation and kinematics core | `"KineCore_MT"`, `"KineCore::CoreAnimationState::SetupNewAnimation"`, "ERROR: In AnimWrap::InitByMem()", `"MlbBattingCore_PATCH"`, `"MlbPitchingCore_PATCH"`, `"MlbMainCore_PATCH"`<sup>[C]</sup>. |
+| `0x70013c0000`-`0x7001400000` | 485 | XML parser (mini-XML library) | "mxml: %s", "Bad control character 0x%02x not allowed by XML", "Unable to expand string buffer"<sup>[C]</sup>. Third-party<sup>[I]</sup>. |
 
 ## Key functions
 
@@ -119,21 +119,21 @@ This page covers 16 windows of 256 KB, about 4 MB, of module `main`, where most 
 | `0x70010254cc` | Fly-ball catch text (995 lines) | [C] string | "CatchFly". |
 | `0x700102a2b4` | `PxP` audio table loader | [C] strings | `"Audio\\PXP.MRK"`, `"Audio\\PXP.TBL"`. |
 | `0x700102b1d8` | Save-data reload for `PxP` | [C] strings | `"PXP_SAVE.BIN"`, "ReloadSaveData". |
-| `0x70012c54ec` | Stadium lighting manager accessor; 173 callers | [I] | Callers count (173) makes this a central getter. Neighbour string `"kLightingMode_Normal"`. Lighting role [I] from the names in the region. |
+| `0x70012c54ec` | Stadium lighting manager accessor; 173 callers | [I] | Callers count (173) makes this a central getter. Neighbour string `"kLightingMode_Normal"`. Lighting role<sup>[I]</sup> from the names in the region. |
 | `0x70012d0fcc` | Lighting bake request (91 lines), calls `0x70012d1e04` | [I] | 9 callers; neighbouring string "UNSET LATITUDE LONGITUDE FOR STADIUM". |
 | `0x70012d1e04` | Lighting bake or mode switch (187 lines), calls `0x70019fb800` (stadium props) | [I] | 10 callers; callee `0x70019fb800` is a 43-line function outside this region. |
-| `0x70012d20a0` | Background bake start (61 lines) | [H] | 1 caller; no string inside the function. The task said so; not confirmed. |
+| `0x70012d20a0` | Background bake start (61 lines) | [H] | 1 caller; no string inside the function. The role is not confirmed. |
 | `0x70012e0150` | Baked night rig generation (1653 lines) | [C] string; [I] role | String "Generating Baked Night Rig"; also "PS4Lighting", "PerFrameSetup" nearby. |
 | `0x700128d2a0` | Indirect-light probes (270 lines) | [H] | Calls "FluxGroup"-tagged helpers; the probe role is from the task notes, not from the code. |
 | `0x7001341c20` | Pad update: held d-pad and stick input (238 lines) | [H] | Four sub-calls (`0x7001341f74`, `0x7001342070`, `0x7001342140`, `0x700134223c`); neighbours are `HRDERBY` strings. The "repeat" behaviour was not read. |
 | `0x700133da9c` | Home Run Derby in-play state (86 lines) | [C] strings | "HRDERBY_STATE_IN_PLAY: state = NULL", `"IN_PITCH"`, `"POST_PITCH"`, `"IN_PLAY"`. |
 | `0x7001345e08` | Touch input log | [C] string | "TOUCH: [%d] current=%.2f,%.2f start=..." |
-| `0x70013460dc` | Save-data lock and semaphore | [C] strings | "SaveDataLock", "SaveDataSema". Role [I]. |
+| `0x70013460dc` | Save-data lock and semaphore | [C] strings | "SaveDataLock", "SaveDataSema". Role<sup>[I]</sup>. |
 | `0x70013af7fc` | Animation state setup | [C] string | `"KineCore::CoreAnimationState::SetupNewAnimation"`. |
 | `0x70013a8250` | Animation init from memory (error path) | [C] string | "ERROR: In AnimWrap::InitByMem()". |
 | `0x70013e12b0` | XML error report helper (7 callers) | [C] string | "mxml: %s\n". Third-party. |
 
-## Unknown / not examined
+## Open questions
 
 | Topic | Status |
 |---|---|

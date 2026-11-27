@@ -75,7 +75,7 @@ A thunk loads a pointer from the SDK's import table and jumps through it. The SD
 | `nn::rocrt` | 1 | `nn::rocrt::ModuleHeader` const* nn |
 | `nn::http` | 1 | `nn::http::json` |
 
-## Named by namespace
+## Namespaces
 
 Every named SDK function is in the local index with its demangled symbol (`tools/map_find.py name nvnQueue`). The table groups them by namespace, which is what the port's own code uses to see what the game asks of the OS.
 
@@ -255,7 +255,7 @@ Every named SDK function is in the local index with its demangled symbol (`tools
 | `MaximumForPeriodAndPhaseSearch` cos_fitting | 1 | `0x7005144d20` | `0x7005144d20` |
 | void cos_fitting | 1 | `0x70051458d0` | `0x70051458d0` |
 
-## Unnamed functions by shape
+## Unnamed shapes
 
 | Shape | Count | Meaning |
 |---|---|---|

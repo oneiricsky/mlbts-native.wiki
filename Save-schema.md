@@ -13,7 +13,7 @@ A save is zlib-compressed and begins with a self-describing archive: the game wr
 | Container | zlib stream; `SAVEINFO` 168 B, SHA-256 over the compressed payload |
 | Editing | by class and field name; one edit proven to load in game |
 
-## The container
+## Container
 
 `SAVEINFO` is 168 bytes: display name at 0 (96, NUL padded), a Unix time at 128, and at 136 a SHA-256 over the *compressed* `SAVE_000` bytes. Changing the display name does not touch the hash; changing the archive does, and `tools/save_edit.py` recompresses and rehashes it (`recompress --write`), verified by decompressing the result back to the same bytes.
 
@@ -1193,9 +1193,11 @@ Fields are listed per class below. Type is the element width, Dims the element c
 
 </details>
 
-## The five u16
+## Field descriptor
 
-A field descriptor is `[property id, type, dim1, dim2, 0]`. Each registration builder writes a 32-byte record per field, `[name][0][attr0][attr1]`, with `type = attr0.u16[2]`, `dim1 = attr0.u16[3]` and `dim2 = attr1.u16[0]`. Reconstructing the builders from their own code and comparing with the saves gives 18 exact matches in 19 field comparisons across three classes; the one non-match is a name that is not a save field.
+A field descriptor is `[property id, type, dim1, dim2, 0]`. Each registration builder writes a 32-byte record per field, `[name][0][attr0][attr1]`, with `type = attr0.u16[2]`, `dim1 = attr0.u16[3]` and `dim2 = attr1.u16[0]`.
+
+Reconstructing the builders from their own code and comparing with the saves gives 18 exact matches in 19 field comparisons across three classes; the one non-match is a name that is not a save field.
 
 | Field | Builder attrs | Predicted | Save |
 |---|---|---|---|
@@ -1219,7 +1221,7 @@ Value bytes for a class are Σ (type × dim1) over its fields, with `dim2` a cap
 
 The `Values` column in the class tables is that prediction.
 
-## Writer side
+## Writer
 
 `0x7000df270c` writes `[DESC]`, `0x7000df27d4` writes `[DATA]`, and the per-class writer (for the settings classes, `0x70018286f0`) emits one entry per property through `0x7000df1e90`, which builds a type word as `4 | (type << 5)` and passes a 16-byte packet to the archive writer `0x7000df1d30`.
 
@@ -1236,9 +1238,11 @@ python -I tools/save_edit.py set-field --profile <profile> --slot SETT0000000012
 
 On a copy of the settings save it turned `CASUAL` into `TESTNAME` at archive offset `0x1e68`; the archive re-read identical and the hash verified.
 
-The edit loads. Proof, 2026-11-24: the edit was applied to a copy of the whole profile (`work/scratch/load-test`, the real profile untouched), `mlb.exe --profile work/scratch/load-test` started, and the settings preset list showed `TESTNAME` in the row that read `CASUAL`; a memory dump of that run contains `TESTNAME`. A minimal profile with only the save slot failed, because the game created a new user id and never read the edited save; the full copy preserved the user id.
+The edit loads. Proof, 2026-11-24: the edit was applied to a copy of the whole profile (`work/scratch/load-test`, the real profile untouched), `mlb.exe --profile work/scratch/load-test` started, and the settings preset list showed `TESTNAME` in the row that read `CASUAL`; a memory dump of that run contains `TESTNAME`.
 
-## Where the values land
+A minimal profile with only the save slot failed, because the game created a new user id and never read the edited save; the full copy preserved the user id.
+
+## Value destinations
 
 The save classes are not memory structs: the loader dispatches fields into engine structures. Measured by changing a field and diffing two memory dumps (`D_CSTM_SETTINGS`, 2026-11-24):
 

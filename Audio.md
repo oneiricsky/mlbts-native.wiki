@@ -1,6 +1,19 @@
 `_Generated` by `tools/wiki_build.py` from `docs/map/bodies/audio.md` in the repo. The page is rewritten on every build._
 
-Read-only analysis of `main` (base `0x7000000000`), game version 1.0.20: no repo file was edited and the game was not run. Everything below comes from `tools/map_find.py`, the generated C in `work/gen/main/`, `tools/disasm.py` / capstone on the shipped ARM64, the string blobs in `work/build/game/exefs/main`, the `sdk` symbol index, and the existing run log `work/build/logs/mlb.log`. The module carries Sony's **Scream / 989snd** engine statically, with full PS3-era source paths in its strings (`C:/MLBPS3/SRC/TnT_Audio/SCREAM/...`, `.../NCA/trunk/project/external/wws_gattaca/...`), so most `SCREAM` functions can be named from the file and message they embed. Tags: **[C]** string, symbol, or code read; **[I]** strong pattern; **[H]** guess. Two tools serve this: `tools/fnxref.py` (every string a function references, in code order; this is what ties a log line to the state store that follows it) and `tools/strdump.py` (the C string at a guest address).
+Read-only analysis of `main` (base `0x7000000000`), game version 1.0.20: no repo file was edited and the game was not run.
+
+| Source | Detail |
+|---|---|
+| Index | `tools/map_find.py` and the `sdk` symbol index |
+| Code | the generated C in `work/gen/main/`; `tools/disasm.py` / capstone on the shipped ARM64 |
+| Strings | the string blobs in `work/build/game/exefs/main` |
+| Run log | the existing `work/build/logs/mlb.log` |
+| `tools/fnxref.py` | every string a function references, in code order; this ties a log line to the state store that follows it |
+| `tools/strdump.py` | the C string at a guest address |
+
+The module carries Sony's Scream / 989snd engine statically, with full PS3-era source paths in its strings (`C:/MLBPS3/SRC/TnT_Audio/SCREAM/...`, `.../NCA/trunk/project/external/wws_gattaca/...`), so most `SCREAM` functions can be named from the file and message they embed.
+
+Tags: [C] string, symbol, or code read; [I] strong pattern; [H] guess.
 
 ## Summary
 
@@ -13,7 +26,7 @@ Read-only analysis of `main` (base `0x7000000000`), game version 1.0.20: no repo
 | Commentary ("PXP") | A per-pack object with a 129-entry vtable of play-event handlers; a handler copies an **event name string** (`PitchGetsAwayResult`, `PickoffStealResult`, `IntentionalWalk`, …) and calls vtable slot 9 (`+0x48`) with it, and the engine resolves that name to a sound in the pack's bank (`Audio\PXP.TBL/.MRK/.CTL/.SKX`), whose playlist picks a line and rejects ones in the recent history. | [C] |
 | Variants | Three full copies of the PXP engine and five `PlayByPlay*` pack names exist, so the game ships several commentary variants ("TV", "MiLB", "PG", "Griffey", `"RF_RF"`) compiled separately. | [C] |
 
-## 1. The one PCM stream to audout
+## Audio output
 
 Where the mix is submitted (confirmed): one thread opens and feeds the audio device.
 
@@ -26,7 +39,7 @@ Where the mix is submitted (confirmed): one thread opens and feeds the audio dev
 | Ring: copy out | `0x700153b95c` | Copies out of the ring into the audout buffer, vtable slot 7; called `(ring, dataPointer, dataSize)` and then `AppendAudioOutBuffer`. | [C] |
 | SDK clients | `0x7004de73d0`, `0x7004de7c10` | The same two PLT stubs land in the SDK clients: `0x7004de73d0` `nn::audio::OpenAudioOut`, `0x7004de7c10` `nn::audio::AppendAudioOutBuffer`. | [C] |
 
-The port's own log confirms the format and the one-stream claim [C, `work/build/logs/mlb.log`]:
+The port's own log confirms the format and the one-stream claim<sup>[C, `work/build/logs/mlb.log`]</sup>:
 
 | # | Log line (verbatim) | Tag |
 |---|---|---|
@@ -45,7 +58,7 @@ What the numbers say:
 | Which session is the mix | Because there is exactly one `OpenAudioOut` call site in `main` (`0x70018cff0c`) and it is reached once per `DeviceOut` instance, I read the 6-channel instance as the game mix and the 2-channel instance as the headset/voice-chat feed; the code cluster around `0x70018ce000` to `0x70018d2000` is the headset library (`'Headset Thread'`, `'Microphone Thread'`, `LocalTalker`, `RemoteTalker`). | [I] |
 | Mix producer | Not pinned in code. The consumer side is proven (the ring read at `0x700153b95c`), but the producer that writes the summed 5.1 PCM into that ring is not identified; see "What is not mapped". | |
 
-The buffering state machine. `0x70003dde10` is the game's stream state machine, not the audout ring [C].
+The buffering state machine. `0x70003dde10` is the game's stream state machine, not the audout ring<sup>[C]</sup>.
 
 | Step | Address | What it does | Evidence | Tag |
 |---|---|---|---|---|
@@ -62,7 +75,7 @@ The buffering state machine. `0x70003dde10` is the game's stream state machine, 
 | 5 | `CHECK_FOR_IDLE` | `0x70003de138` | `'%010d, Moving to STATE_CHECK_FOR_IDLE\n'` then `mov w8, #5` at `0x70003de6bc` | [C] |
 | 6 | `WAITING_TO_ISSUE_STOP` | `0x70003de184` | `'%010d, Manual stop: Moving to STATE_WAITING_TO_ISSUE_STOP\n'` then `mov w8, #6` at `0x70003de4bc` | [C] |
 
-Full state strings quoted from the binary (`fnxref` on `0x70003dde10`, `0x70003df214`, `0x70003df384`, `0x70003de940`, `0x70003dea10`) [C]:
+Full state strings quoted from the binary (`fnxref` on `0x70003dde10`, `0x70003df214`, `0x70003df384`, `0x70003de940`, `0x70003dea10`)<sup>[C]</sup>:
 
 | # | State log string | Tag |
 |---|---|---|
@@ -95,7 +108,7 @@ Full state strings quoted from the binary (`fnxref` on `0x70003dde10`, `0x70003d
 | 27 | `'%010d, Manual fade: Issuing fade request to audio system.\n'` | [C] |
 | 28 | `'%010d, Manual fade: Moving to STATE_WAITING_TO_ISSUE_STOP\n'` | [C] |
 
-Slot layout read from the code [C]:
+Slot layout read from the code<sup>[C]</sup>:
 
 | Offset | Field | Tag |
 |---|---|---|
@@ -107,9 +120,9 @@ Slot layout read from the code [C]:
 | `+0x4d8` | cleared on fade | [C] |
 | `+0x4e0` | the stop-pending byte on the manager object | [C] |
 
-## 2. Playlist, music selection and the fade path
+## Music and fades
 
-The music path is the same stream engine plus a bank and a catalogue layer [C].
+The music path is the same stream engine plus a bank and a catalogue layer<sup>[C]</sup>.
 
 | Address | Lines / callers | What it does | Strings | Tag |
 |---|---|---|---|---|
@@ -121,7 +134,7 @@ The music path is the same stream engine plus a bank and a catalogue layer [C].
 | `0x70003e70fc` | | Plays a sound by symbolic name, the same name-keyed style the commentary uses. | `'MUS_RTTS_Awards'`, `'QUEST_BB_INTRO'`, `'STOP_ALL_SCENE_MUSIC'` | [C] |
 | `0x70003f4e04` | | A *playlist gate*: it refuses a playlist for camera/logic reasons and logs each reason (12 such strings). | `'Could not play playlist because the batter isn't right-handed'`, `'...because we aren't focused on first base'` | [C] |
 
-Selection itself is inside Scream [C]: a sound is a list of grains (playlist items), `PlaylistProcessor` walks them and `PlaylistSection` picks the next stream, rejecting repeats.
+Selection itself is inside Scream<sup>[C]</sup>: a sound is a list of grains (playlist items), `PlaylistProcessor` walks them and `PlaylistSection` picks the next stream, rejecting repeats.
 
 | Address | Function | Message it logs | Tag |
 |---|---|---|---|
@@ -133,7 +146,7 @@ Selection itself is inside Scream [C]: a sound is a list of grains (playlist ite
 | `0x7001ae0a48` | `TransitionMgr::AddPlaylistItem` | `'TransitionMgr::AddPlaylistItem(): Cannot add %s (grain #%d) in Sound '%s'.'` | [C] |
 | `0x7001ab6110` | `snd_TestStreamPlaylist` | `'snd_TestStreamPlaylist(): More than %d unique active playlists found!'` | [C] |
 
-Grain kinds named by the binary [C]:
+Grain kinds named by the binary<sup>[C]</sup>:
 
 | Grain kind | Tag |
 |---|---|
@@ -149,7 +162,7 @@ Grain kinds named by the binary [C]:
 | `'Goto Playlist Marker'` | [C] |
 | `'Playlist Selector'` | [C] |
 
-Fade. `0x70003df4b8` (95 lines, 48 callers) is the shared "manual fade this slot" entry. It resets the slot (`+0x4cc = -1`, `+0x4bc = +0x4b8`, `+0x4d8 = 0`) and then takes one of two branches [C]:
+Fade. `0x70003df4b8` (95 lines, 48 callers) is the shared "manual fade this slot" entry. It resets the slot (`+0x4cc = -1`, `+0x4bc = +0x4b8`, `+0x4d8 = 0`) and then takes one of two branches<sup>[C]</sup>:
 
 | Branch | Address | What it does | Strings | Tag |
 |---|---|---|---|---|
@@ -158,9 +171,11 @@ Fade. `0x70003df4b8` (95 lines, 48 callers) is the shared "manual fade this slot
 | Hard stop sibling | `0x70003ddcb4`, `0x70003ddaf0` | `0x70003ddcb4` (83 lines, 50 callers) issues the stop request; `0x70003ddaf0` drives the state machine directly. | `'%010d, Manual Stop: Issuing stop request to audio system.\n'` | [C] |
 | Conclusion | | A fade is a gain ramp on the 989snd voice followed by the same stop handshake; there is no separate mix-level fade bus. | | [C] |
 
-## 3. The commentary event path (PXP)
+## Commentary events
 
-Dispatch is by vtable slot, not by string, but the event name is passed as data [C]. The commentary engine is one class with a **129-entry vtable**; each play event is a virtual method.
+The PXP path.
+
+Dispatch is by vtable slot, not by string, but the event name is passed as data<sup>[C]</sup>. The commentary engine is one class with a **129-entry vtable**; each play event is a virtual method.
 
 | Function | Address | Slot | Evidence | Tag |
 |---|---|---|---|---|
@@ -169,7 +184,7 @@ Dispatch is by vtable slot, not by string, but the event name is passed as data 
 | `PxPHitResultFoul` | `0x7000f846a8` | 61 of 129, vtable `0x70021e07d8` | `'[PxPHitResultFoul: Cleared Event Buffer]'`, `'[PxPHitResultFoul: Stop]'`. | [C] |
 | Walk handler | `0x7000f76770` | 16 of 129, vtable `0x70021e07d8` | `'[Walk: Clear Script Phrases]'`, `'IntentionalWalk'`. | [C] |
 
-The event name is the selector. In `DoPickoffResultPXP` (`0x7000e37630`) the string order is `'BaseResultHandler'`, `'PitchGetsAwayResult'`, `'[Cleared Conversation Follow Ups]\n'`, `'DoPickoffResultPXP'`, `'PickoffStealResult'` [C]. Immediately after the `PitchGetsAwayResult` reference the code is [C]:
+The event name is the selector. In `DoPickoffResultPXP` (`0x7000e37630`) the string order is `'BaseResultHandler'`, `'PitchGetsAwayResult'`, `'[Cleared Conversation Follow Ups]\n'`, `'DoPickoffResultPXP'`, `'PickoffStealResult'`<sup>[C]</sup>. Immediately after the `PitchGetsAwayResult` reference the code is [C]:
 
 | Address | Instruction | Note |
 |---|---|---|
@@ -194,7 +209,7 @@ The event name is the selector. In `DoPickoffResultPXP` (`0x7000e37630`) the str
 | Pick | The sound's playlist section picks the line, skipping anything in the global history (`0x7001ad69c4`). | [C] |
 | Resolution | The name→bank-entry resolution happens inside the runtime-filled vtable slot, so that one hop is a strong pattern, not a code read. | [I] |
 
-Conversation bookkeeping around the pick [C]:
+Conversation bookkeeping around the pick<sup>[C]</sup>:
 
 | String | Where | What it does | Tag |
 |---|---|---|---|
@@ -204,7 +219,7 @@ Conversation bookkeeping around the pick [C]:
 | `'[KillConversation: '` / `'[KillConversation: Cleared Event Buffer]'` | `0x7000e4ae90` | Kills a commentary conversation. | [C] |
 | `'[<Event>: Cleared Event Buffer]'` / `'[<Event>: Stop]'` / `'[<Event>: Clear Script Phrases]'` | per handler | The phrase set for an event is therefore a *script* of phrases that the handler clears when the event is superseded. | [C] |
 
-Several commentary packs ship side by side [C]:
+Several commentary packs ship side by side<sup>[C]</sup>:
 
 | Item | Pack / string | Address | Tag |
 |---|---|---|---|
@@ -299,7 +314,7 @@ End to end (each hop is [C] at the address given):
 | `0x7000e4ae90` | kills a commentary conversation | `'[KillConversation: '`, `'[KillConversation: Cleared Event Buffer]'` | [C] |
 | `0x7000fad808` | commentary pack `PlayByPlayMiLB` | string `'PlayByPlayMiLB'` | [C] |
 
-## What is not mapped
+## Open questions
 
 | # | Not mapped | What is known | Next step | Tag |
 |---|---|---|---|---|

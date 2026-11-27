@@ -2,7 +2,7 @@
 
 Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 carry their own evidence: 730 are named by a symbol or an import, and the rest quote a string, a file name or a library. The other 11,182 are known only by their shape or their callers; they are counted at the foot of this page and per 256 KB window on [Function census](Function-census).
 
-## Named and string-bearing functions
+## Evidenced functions
 
 3,357 functions, in address order, folded in 256 KB bands.
 
@@ -3483,7 +3483,7 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 
 </details>
 
-## Functions by shape
+## Shapes
 
 These functions have no string and no symbol. The shape is read from the generated C: a getter loads a field and returns it, a forwarder tail-calls another function, an empty stub returns at once. They are counted here; listing them one by one would run to thousands of rows.
 

@@ -33,29 +33,31 @@ This page covers the last part of `main` (`0x7001800000` to `0x7001c22800`, 14,5
 | `sdk` module | | Nintendo's SDK 19.3.11: most named code is the `nn::` system services (audio, file system, input, accounts, network), then the C++ runtime, a C library, image and zlib code, and the `NVIDIA` GPU driver layer | |
 | NVN (graphics API) | small named area near `0x70050b0000` to `0x70050f0bb0` | graphics API implementation | its main entry points have no names, so which game code calls which NVN function is not yet known |
 
-## main `0x7001800000`-end
+## Main module
+
+`main` from `0x7001800000` to its end.
 
 Window = 256 KB slice, as printed by `map_find.py region`; function counts are from that tool.
 
 | Window | Subsystem | Tag | Evidence |
 |---|---|---|---|
-| `0x7001800000` (3,200 fns) | Frontend menus, player stats and rosters | [C] strings, [I] purpose | Strings `"Frontend\\Stats\\stats.bin"`, "Failed to open stats buffer", `"PLR_STATS"`, `"Frontend\\Stats\\rosters.bin"` |
-| `0x7001840000` (2,207 fns) | In-game logic: substitutions, innings, pinch hitters, handedness, score difference | [C] strings, [I] purpose | "SubstitutionLogic" (10 uses), "Inning", "pinch", "handedness", "ScoreDiff", `"HOME_TEAM"` |
-| `0x7001880000` (1,306 fns) | "Halyard" client (a development-service connection), presentation/crowd cues, audio hooks | [C] names, [H] purpose | `"HalyardClientImpl.h"` source path, "PRESENTATION", `"CROWD_REACTIONS"`, `"TRAIN_STATE_IN_PLAY"`, "PerforceChangelist" |
-| `0x70018c0000` (532 fns) | Build metadata, voice chat, and a voice-activity library | [C] strings, [I] library | Paths `"MLB26_PATCH"`, "MLBPS3", "Jenkins", "VoiceChat", "libfvad" (open-source voice-activity detector, by name only) |
+| `0x7001800000` (3,200 fns) | Frontend menus, player stats and rosters | [C] strings,<sup>[I]</sup> purpose | Strings `"Frontend\\Stats\\stats.bin"`, "Failed to open stats buffer", `"PLR_STATS"`, `"Frontend\\Stats\\rosters.bin"` |
+| `0x7001840000` (2,207 fns) | In-game logic: substitutions, innings, pinch hitters, handedness, score difference | [C] strings,<sup>[I]</sup> purpose | "SubstitutionLogic" (10 uses), "Inning", "pinch", "handedness", "ScoreDiff", `"HOME_TEAM"` |
+| `0x7001880000` (1,306 fns) | "Halyard" client (a development-service connection), presentation/crowd cues, audio hooks | [C] names,<sup>[H]</sup> purpose | `"HalyardClientImpl.h"` source path, "PRESENTATION", `"CROWD_REACTIONS"`, `"TRAIN_STATE_IN_PLAY"`, "PerforceChangelist" |
+| `0x70018c0000` (532 fns) | Build metadata, voice chat, and a voice-activity library | [C] strings,<sup>[I]</sup> library | Paths `"MLB26_PATCH"`, "MLBPS3", "Jenkins", "VoiceChat", "libfvad" (open-source voice-activity detector, by name only) |
 | `0x7001900000` (314 fns) | JSON library (nlohmann) plus stadium object names | [C] namespace names | "nlohmann", `"value_t"`, `"iter_impl"`, "CreateAStadium", "OutfieldWall" |
-| `0x7001940000` (347 fns) | More JSON library; crowd textures and stadium flags | [C] names, [I] purpose | "nlohmann" (8), "CrowdTextureResources", "FlagMgr", "Stadiums" |
-| `0x7001980000` (524 fns) | Stadium grass and field surfaces; college stadium table | [C] strings, [I] purpose | "GrassPattern", `"AX_COLLEGE_UCLA"` and about 15 other `"AX_COLLEGE_"` names |
-| `0x70019c0000` (596 fns) | "Flux" class registry (reflection/broker for game objects) | [C] names, [I] purpose | `"FluxClassBroker_T"` (10), "ClassBroker", `"DEFINE_CLASSLABEL"`, "PropInstance", `"Method_Broadcaster"`. "YourClassName" is placeholder text from a template |
-| `0x7001a00000` (688 fns) | Flux registry continued; world, stadium, camera and lighting objects | [C] strings, [I] purpose | `"WORLD_PLATFORM"` (12), "stadiums" (16), "Camera", "lighting", "scratchBakeTexture" |
+| `0x7001940000` (347 fns) | More JSON library; crowd textures and stadium flags | [C] names,<sup>[I]</sup> purpose | "nlohmann" (8), "CrowdTextureResources", "FlagMgr", "Stadiums" |
+| `0x7001980000` (524 fns) | Stadium grass and field surfaces; college stadium table | [C] strings,<sup>[I]</sup> purpose | "GrassPattern", `"AX_COLLEGE_UCLA"` and about 15 other `"AX_COLLEGE_"` names |
+| `0x70019c0000` (596 fns) | "Flux" class registry (reflection/broker for game objects) | [C] names,<sup>[I]</sup> purpose | `"FluxClassBroker_T"` (10), "ClassBroker", `"DEFINE_CLASSLABEL"`, "PropInstance", `"Method_Broadcaster"`. "YourClassName" is placeholder text from a template |
+| `0x7001a00000` (688 fns) | Flux registry continued; world, stadium, camera and lighting objects | [C] strings,<sup>[I]</sup> purpose | `"WORLD_PLATFORM"` (12), "stadiums" (16), "Camera", "lighting", "scratchBakeTexture" |
 | `0x7001a40000` (695 fns) | HTTP client (libcurl) connection and header code | [I] | "Connection", "Proxy", "header", "Couldn" and the libcurl option handler in the next window |
 | `0x7001a80000` (829 fns) | Sony audio starts: `SCREAM` middleware, sound handles, libcurl option handler | [C] paths and strings | `"C:/MLBPS3/SRC/TnT_Audio/SCREAM/trunk/project/..."` (67 uses of "scream"), "sndhand", "AUDIO (Scream)"; "CURLOPT_SSL_VERIFYHOST no longer supports 1 as value!" |
 | `0x7001ac0000` (540 fns) | `SCREAM` synth interface and voices | [C] strings | `"nca_synth_interface"`, "snd_midiProcessEventQueue(): WARNING", `"sndhand.cpp"` |
 | `0x7001b00000` (398 fns) | `SCREAM` master buses (standard and personal speaker outputs) | [C] strings | `"SND_SYNTH_MASTER_PERSONAL_PAD_SPEAKER"`, `"SND_SYNTH_MASTER_STANDARD_COUNT"`, `"snd_SynthQueueVoiceBuffer"` |
-| `0x7001b40000` (738 fns) | `SCREAM` stream threading and DSP parameter/event tables | [C] strings, [I] purpose | `"snd_stream_threading"`, `"kParam_OutputGain"`, `"kEvent_Connect_PSubmix"`, `"kConstructorParam_DelayModXFadeThreshold"` |
-| `0x7001b80000` (330 fns) | Sony `"wws_gattaca"` DSP effects graph (processors, heap, frames) | [C] paths, [I] purpose | `"dsp_processors.h"`, `"dsp_heap.h"`, "channelConfig", "numBussFrames" |
+| `0x7001b40000` (738 fns) | `SCREAM` stream threading and DSP parameter/event tables | [C] strings,<sup>[I]</sup> purpose | `"snd_stream_threading"`, `"kParam_OutputGain"`, `"kEvent_Connect_PSubmix"`, `"kConstructorParam_DelayModXFadeThreshold"` |
+| `0x7001b80000` (330 fns) | Sony `"wws_gattaca"` DSP effects graph (processors, heap, frames) | [C] paths,<sup>[I]</sup> purpose | `"dsp_processors.h"`, `"dsp_heap.h"`, "channelConfig", "numBussFrames" |
 | `0x7001bc0000` (359 fns) | DSP graph continued; Bink video file check | [C] strings | `"dsp_frame.h"`, "sampleStep <= arp.samplesPerStep", "Not a Bink file." |
-| `0x7001c00000` (936 fns) | Bink video asynchronous decoding threads; end of text: C library, allocator, import thunks | [C] strings, [I] purpose | "BinkAsy0", "HBINK", "Out of range thread number.", "CreateSemaphore", "Broken async queue."; malloc/free at 0x7001c1f9xx |
+| `0x7001c00000` (936 fns) | Bink video asynchronous decoding threads; end of text: C library, allocator, import thunks | [C] strings,<sup>[I]</sup> purpose | "BinkAsy0", "HBINK", "Out of range thread number.", "CreateSemaphore", "Broken async queue."; malloc/free at 0x7001c1f9xx |
 
 ### Range totals
 
@@ -65,7 +67,9 @@ Window = 256 KB slice, as printed by `map_find.py region`; function counts are f
 | Import thunks | 733 | see below |
 | Rest | about 13,800 | game code, library code and Sony audio code |
 
-### Import thunks (the most-called small functions)
+### Import thunks
+
+The most-called small functions.
 
 | Aspect | Detail | Tag |
 |---|---|---|
@@ -78,13 +82,15 @@ Window = 256 KB slice, as printed by `map_find.py region`; function counts are f
 | Role | these thunks are how game code calls the SDK and C library | |
 | Direct calls into `sdk` | none from this range: only direct calls show in the call lists, and the call lists here show no direct call from this range into `sdk` | [C] |
 
-## sdk module (`0x7004c00000` to about `0x7005227cb0`)
+## SDK module
+
+`sdk`, `0x7004c00000` to about `0x7005227cb0`.
 
 | Rule | Detail |
 |---|---|
 | Grouping | by demangled name, matched in order (first match wins), so each name counts once |
 | Range column | the lowest and highest matched address; the libraries are interleaved, so a range is not a solid block |
-| Sum of groups | 19,260 (all named sdk functions) [C] |
+| Sum of groups | 19,260 (all named sdk functions)<sup>[C]</sup> |
 
 | Group | Range | Count | Evidence |
 |---|---|---|---|
@@ -105,7 +111,9 @@ Window = 256 KB slice, as printed by `map_find.py region`; function counts are f
 | Android-derived shims (android::Parcel and similar) | `0x7004d71e0c` to `0x7004da8ee0` | 824 | `android::Parcel::checkInterface(...)`, `android_atomic_inc` |
 | Other (math, misc, unnamed-namespace leftovers) | spread | 2,205 | `log10`, `exp10f`, `nn::Result`, plus about 400 names starting "nn" that did not match a group |
 
-### NVN (graphics API) implementation
+### NVN implementation
+
+NVN is the graphics API.
 
 | Item | Detail | Tag |
 |---|---|---|
@@ -113,30 +121,30 @@ Window = 256 KB slice, as printed by `map_find.py region`; function counts are f
 | Name lookup | `name nvnQueue` returns no match | [C] |
 | SDK build tag | the string "SDK MW+Nintendo+NintendoSDK_NVN-19_3_11-Release" sits at `0x70050f0ba0` | [C] |
 | Device strings | "DeviceInitialize" and "DeviceGetProcAddress" are in `0x70050c0000` to `0x7005100000` | [C] |
-| NVN code extent | about `0x70050b0000` to `0x70050f0bb0`, next to the `NVIDIA` driver layer (`0x7005043cf0` to `0x70050f0b60`, which holds `"libnvrm_gpu"`, "NvOsMutexCreate" and "CommandBuffer" strings) | [I] extent, [C] driver-layer strings |
+| NVN code extent | about `0x70050b0000` to `0x70050f0bb0`, next to the `NVIDIA` driver layer (`0x7005043cf0` to `0x70050f0b60`, which holds `"libnvrm_gpu"`, "NvOsMutexCreate" and "CommandBuffer" strings) | [I] extent,<sup>[C]</sup> driver-layer strings |
 | Which main code it serves | unresolved: main reaches the SDK through the import thunks above, and the table they read from is not in the index | [H] |
-| Useful lead in `main` | function `0x700059a690` (in the window `0x7000580000`, just before this region, 3,750 generated lines, 534 indirect jumps) holds the names of NVN entry points, "nvnDeviceBuilderSetDefaults", "nvnDeviceBuilderSetFlags" and others, which suggests the game looks NVN functions up by name at start-up | [C] names, [I] suggestion |
+| Useful lead in `main` | function `0x700059a690` (in the window `0x7000580000`, just before this region, 3,750 generated lines, 534 indirect jumps) holds the names of NVN entry points, "nvnDeviceBuilderSetDefaults", "nvnDeviceBuilderSetFlags" and others, which suggests the game looks NVN functions up by name at start-up | [C] names,<sup>[I]</sup> suggestion |
 
 ## Key functions
 
 | Address | Role | Tag | Evidence |
 |---|---|---|---|
-| `0x7001c1f920` | `malloc` (memory allocation) | [C] name, [C] size 76 | Name from `binary_names.jsonl`; calls `0x7001c22490` and `0x7001c20310` |
+| `0x7001c1f920` | `malloc` (memory allocation) | [C] name,<sup>[C]</sup> size 76 | Name from `binary_names.jsonl`; calls `0x7001c22490` and `0x7001c20310` |
 | `0x7001c1f990` / `0x7001c1f970` / `0x7001c1fa00` / `0x7001c1fa50` | `calloc`, `free`, `realloc`, `aligned_alloc` | [C] names | Names from `binary_names.jsonl` |
-| `0x70018ce638` to `0x7001c227e0` (733 thunks, sample `0x7001c1fb50`) | Import thunks: jump through a table at `0x70022ab000` to the real target | [C] code shape; [H] targets | Generated C; callers in the thousands |
+| `0x70018ce638` to `0x7001c227e0` (733 thunks, sample `0x7001c1fb50`) | Import thunks: jump through a table at `0x70022ab000` to the real target | [C] code shape;<sup>[H]</sup> targets | Generated C; callers in the thousands |
 | `0x7001ad9090` | Engine print/log function; used with the message strings the game prints | [C] per project notes | 420 callers; neighbours print "AUDIO (Scream): %s(%d) %s: Invalid parameter." |
-| `0x7001b13890` | `SCREAM` audio synth start-up: registers players, sets up buses and outputs. Called once | [C] strings, [I] purpose | 8,159 generated lines; "snd_SynthStart(): Failed to register local player", "Master Standard", "3D PassThru" |
-| `0x7001bec3d0` | Audio DSP frame renderer (channel loop over the effects graph) | [C] strings, [I] purpose | 5,383 lines; `"dsp_frame.h"`, "chanIndex < frame.channelConfig.numChannels" |
-| `0x7001a81854` | libcurl option handler (sets HTTP/SSL options) | [C] strings, [I] purpose | 4,849 lines; "CURLOPT_SSL_VERIFYHOST no longer supports 1 as value!", `"Set-Cookie:"` |
-| `0x70018c1360` | Halyard / Perforce development-tool link | [C] strings, [H] purpose | 454 callers; `"PerforceInterface_CreateChangelist"`, "getDevkitFileServingDirectoryRequest", `"HalyardClientImpl.h"` |
-| `0x7001824b74` | Small shared helper called from 2,265 places in the frontend and database code | [H] | Calls nothing direct; neighbours use `"D_USER_SETTINGS"`, "HOMETEAM" [C] |
-| `0x70018450e8` | Small shared helper called from 2,849 places in the player-database code | [H] | 33 lines; neighbours use `"D_PLYR_CONTRACT"`, `"D_PLYR_ANIMS"` [C] |
-| `0x700181c83c` | Stats and ranks recalculation (its neighbours handle the stats files and "RecalcAllRanks") | [I] | Vtable slot 12 of 24 at `0x700224c6e0` [C]; "Running RecalcAllRanks logic over %d players" [C] |
-| `0x700183fc98` | Player record field table (fields such as contract, animations, audio, team) | [I] | 4,500 lines, 233 indirect jumps; strings `"m_anims"`, `"m_contract"`, `"m_firstName"`, `"m_nTeam"` [C] |
-| `0x7001c0cc50` | Bink video decoding core (largest function in the range) | [H] | 7,639 lines, 42 indirect jumps; neighbours use "Out of range thread number." and "BinkAsy0" [C] |
-| `0x700059a690` (outside this region, noticed) | Table of NVN entry-point names and their dispatch | [I] | 3,750 lines, 534 indirect jumps; holds "nvnDeviceBuilderSetDefaults" [C] |
+| `0x7001b13890` | `SCREAM` audio synth start-up: registers players, sets up buses and outputs. Called once | [C] strings,<sup>[I]</sup> purpose | 8,159 generated lines; "snd_SynthStart(): Failed to register local player", "Master Standard", "3D PassThru" |
+| `0x7001bec3d0` | Audio DSP frame renderer (channel loop over the effects graph) | [C] strings,<sup>[I]</sup> purpose | 5,383 lines; `"dsp_frame.h"`, "chanIndex < frame.channelConfig.numChannels" |
+| `0x7001a81854` | libcurl option handler (sets HTTP/SSL options) | [C] strings,<sup>[I]</sup> purpose | 4,849 lines; "CURLOPT_SSL_VERIFYHOST no longer supports 1 as value!", `"Set-Cookie:"` |
+| `0x70018c1360` | Halyard / Perforce development-tool link | [C] strings,<sup>[H]</sup> purpose | 454 callers; `"PerforceInterface_CreateChangelist"`, "getDevkitFileServingDirectoryRequest", `"HalyardClientImpl.h"` |
+| `0x7001824b74` | Small shared helper called from 2,265 places in the frontend and database code | [H] | Calls nothing direct; neighbours use `"D_USER_SETTINGS"`, "HOMETEAM"<sup>[C]</sup> |
+| `0x70018450e8` | Small shared helper called from 2,849 places in the player-database code | [H] | 33 lines; neighbours use `"D_PLYR_CONTRACT"`, `"D_PLYR_ANIMS"`<sup>[C]</sup> |
+| `0x700181c83c` | Stats and ranks recalculation (its neighbours handle the stats files and "RecalcAllRanks") | [I] | Vtable slot 12 of 24 at `0x700224c6e0`<sup>[C]</sup>; "Running RecalcAllRanks logic over %d players"<sup>[C]</sup> |
+| `0x700183fc98` | Player record field table (fields such as contract, animations, audio, team) | [I] | 4,500 lines, 233 indirect jumps; strings `"m_anims"`, `"m_contract"`, `"m_firstName"`, `"m_nTeam"`<sup>[C]</sup> |
+| `0x7001c0cc50` | Bink video decoding core (largest function in the range) | [H] | 7,639 lines, 42 indirect jumps; neighbours use "Out of range thread number." and "BinkAsy0"<sup>[C]</sup> |
+| `0x700059a690` (outside this region, noticed) | Table of NVN entry-point names and their dispatch | [I] | 3,750 lines, 534 indirect jumps; holds "nvnDeviceBuilderSetDefaults"<sup>[C]</sup> |
 
-## Unknown / not examined
+## Open questions
 
 | Topic | Detail |
 |---|---|

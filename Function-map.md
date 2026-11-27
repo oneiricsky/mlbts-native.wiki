@@ -4,7 +4,7 @@ This is the complete function map of MLB The Show 26 for Switch, version 1.0.20.
 
 A function's name *is* its address: `f_70012c54ec` is `main + 0x12c54ec`. Addresses here are 1.0.20; 1.0.15 code sits `0x20` to `0x1500` lower (`tools/addrmap.py` maps one to the other).
 
-## How much is known
+## Coverage
 
 | Module | Functions | C | I | H | Read | Named | Strings | In a vtable |
 |---|---|---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@ A function's name *is* its address: `f_70012c54ec` is `main + 0x12c54ec`. Addres
 | I | inferred via shape of code or call graph |
 | H | inferred via neighbours |
 
-## What each function got
+## Function kinds
 
 | Kind | Functions | What it means |
 |---|---|---|
@@ -30,13 +30,15 @@ A function's name *is* its address: `f_70012c54ec` is `main + 0x12c54ec`. Addres
 
 An import thunk is nine lines of generated C that load a pointer from the import table and jump through it. Its row names the function it reaches, so the 724 thunks of `main` and the 7,961 of `sdk` are named exactly.
 
-Every function with no string, symbol or shape was then read from its own code: the generated C was normalised to its meaningful operations and read in batches (82,108 functions). Those rows are on [Read roles](Read-roles); their tag says which evidence stands behind the role: C a string, symbol or import, I the shape of the code or the call graph, H the neighbours. The audit on that page says how often they were right.
+Every function with no string, symbol or shape was then read from its own code: the generated C was normalised to its meaningful operations and read in batches (82,108 functions).
+
+Those rows are on [Read roles](Read-roles); their tag says which evidence stands behind the role: C a string, symbol or import, I the shape of the code or the call graph, H the neighbours. The audit on that page says how often they were right.
 
 Those roles also label the per-class field index on [Class fields](Class-fields): every field of a class, with the functions that read and write it, in plain words.
 
 The game's saves carry their own class and field names; [Save schema](Save-schema) lists them (35 classes, 903 field entries from the saves on this machine). The names come from the save files, so searching one in the code finds the code that reads or writes it.
 
-## What the bodies look like
+## Body shapes
 
 | Shape | Main | SDK | Meaning |
 |---|---|---|---|
@@ -50,7 +52,7 @@ The game's saves carry their own class and field names; [Save schema](Save-schem
 | const | 2,042 | 395 | returns a constant |
 | unknown | 72,073 | 22,537 | no simple shape; counted with its caller only |
 
-## How to look one up
+## Lookup
 
 ```
 python -I tools/map_find.py fn 0x700108b628         # size, callers, callees, strings, vtable slot
@@ -59,11 +61,11 @@ python -I tools/map_find.py callers 0x70005a1a90     # who calls it
 python -I tools/map_find.py role 0x700108b628        # this page's row (tools/map_find.py)
 ```
 
-## What is not known
+## Open questions
 
 333 of the 94,991 `main` functions have no string and no simple shape. Their row says who calls them or which vtable slot they fill, and nothing about what they compute. Reading their bodies is the remaining work; the region notes list the biggest unknowns.
 
-## How to rebuild
+## Rebuild
 
 ```
 python -I tools/map_all.py        # index every function, its strings and its vtable slots

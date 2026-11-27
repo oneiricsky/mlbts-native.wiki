@@ -4,7 +4,9 @@ These are the functions of `main` whose role was read from their own code, in ad
 
 A page holds up to 3,500 rows: `GitHub` stops rendering a wiki page past roughly a megabyte, and a whole region in one page came back cut off in testing. A region that fits is one page.
 
-These roles are unverified. They were written by a model reading each function's normalised body in batches. In a 10-function audit, 6 were right, 1 was incomplete and 3 carried a wrong specific detail (a count, a polarity or an offset, sometimes borrowed from a callee). The tag records what the reader relied on (C a string or a named callee, I the operations, H a guess), not whether the row was checked. Read the body before relying on a detail: `python -I tools/map_find.py fn 0xADDR`.
+These roles are unverified. They were written by a model reading each function's normalised body in batches. In a 10-function audit, 6 were right, 1 was incomplete and 3 carried a wrong specific detail (a count, a polarity or an offset, sometimes borrowed from a callee).
+
+The tag records what the reader relied on (C a string or a named callee, I the operations, H a guess), not whether the row was checked. Read the body before relying on a detail: `python -I tools/map_find.py fn 0xADDR`.
 
 | Page | Functions | Range |
 |---|---|---|

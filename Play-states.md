@@ -1,8 +1,10 @@
 `_Generated` by `tools/wiki_build.py` from `docs/map/bodies/pre-play-in-play.md` in the repo. The page is rewritten on every build._
 
-`_Tags`: C string, symbol or import; I inferred via shape of code or call graph; H inferred via neighbours._
+This page covers the PRE_PLAY and IN_PLAY handler bodies in game 1.0.20, module `main`: the vtable slots, the sub-state machines and the events that move them. All line numbers are in `work/gen/main/`.
 
-This page covers the PRE_PLAY and IN_PLAY handler bodies in game 1.0.20, module `main`, from the vtable slots through the sub-state machines and the events that move them. All line numbers are in `work/gen/main/`. Tags say how sure each row is: [C] the body or data I read shows it, [I] inferred from what I read, [H] guess. Names of states and sub-states come from the game's own strings, and names of functions and fields are mine.
+Names of states and sub-states come from the game's own strings, and names of functions and fields are mine.
+
+Tags: [C] the body or data I read shows it, [I] inferred from what I read, [H] guess.
 
 ## Summary
 
@@ -12,9 +14,9 @@ This page covers the PRE_PLAY and IN_PLAY handler bodies in game 1.0.20, module 
 | PRE_PLAY handlers | Every step has up to three handler functions, picked by a second counter at `+0x1c`. | [C] |
 | IN_PLAY shape | Much smaller: its sub-state sits at `+0xc`, it has five steps, and incoming events (numbered messages on an event bus) move it from step to step. | [C] |
 | `PLAY_OVER` hand-off | When IN_PLAY reaches its last sub-state, `PLAY_OVER`, it asks the state manager every frame for a state change; which game state that request names is not settled. | [C] for the request, [H] for the target |
-| Correction | The earlier note that the 558-line `f_70010939dc` is an IN_PLAY vtable slot was wrong. That function is the event handler and sits outside the vtable, and IN_PLAY slot 7 is the 176-line `f_700109448c`. | [C] |
+| Event handler | The 558-line `f_70010939dc` is the event handler and sits outside the vtable; IN_PLAY slot 7 is the 176-line `f_700109448c`. | [C] |
 
-## What was read
+## Coverage
 
 | Part | Extent | Tag |
 |---|---|---|
@@ -39,10 +41,12 @@ This page covers the PRE_PLAY and IN_PLAY handler bodies in game 1.0.20, module 
 | 7 | IN_PLAY | `f_700109448c` | update with the sub-state machine | 8735 to 8910 | [C] |
 | 9 | PRE_PLAY | `f_700106d1cc` | subscribes the object to 7 event ids | 15530 to 15577 | [C] |
 | 9 | IN_PLAY | `f_7001093804` | subscribes to 22 event ids | 7832 to 7954 | [C] |
-| 10 | PRE_PLAY | `f_700106d438` | the same 7 ids with `f_70005e69d0` (unsubscribe, [I]) | 15705 to 15744 | [C] |
+| 10 | PRE_PLAY | `f_700106d438` | the same 7 ids with `f_70005e69d0` (unsubscribe,<sup>[I]</sup>) | 15705 to 15744 | [C] |
 | 10 | IN_PLAY | `f_700109419c` | not read | | |
 
-## Event subscriptions (`f_70005e6830(id, bus, this, mode)`)
+## Event subscriptions
+
+Through `f_70005e6830(id, bus, this, mode)`.
 
 | State | Count | Ids | Bus | Tag |
 |---|---|---|---|---|
@@ -111,13 +115,13 @@ This page covers the PRE_PLAY and IN_PLAY handler bodies in game 1.0.20, module 
 
 | Offset | Seen | Meaning | Tag |
 |---|---|---|---|
-| all below | | all [C] as accesses and [H] as meanings | [C] access, [H] meaning |
-| `+0x8` | float, `[+0x8] = [+0x8] - dt` every update (15769 to 15772) | time counter | [C] access, [H] meaning |
+| all below | | all<sup>[C]</sup> as accesses and [H] as meanings | [C] access,<sup>[H]</sup> meaning |
+| `+0x8` | float, `[+0x8] = [+0x8] - dt` every update (15769 to 15772) | time counter | [C] access,<sup>[H]</sup> meaning |
 | `+0x18` | 32-bit sub-state, -1 at start | sub-state | [C] |
-| `+0x1c` | 0, 3, 4, 6 | phase | [C] values, [I] meaning |
-| `+0x20` | pointer from `f_7000d81dd8` | game session object ([H]) | [C] access |
-| `+0x28` | byte, set 0 on exit | "needs reset" flag ([H]) | [C] access |
-| `+0x2a` to `+0x2e` | bytes set to 1 or computed in slot 3 | flags ([H]) | [C] access |
+| `+0x1c` | 0, 3, 4, 6 | phase | [C] values,<sup>[I]</sup> meaning |
+| `+0x20` | pointer from `f_7000d81dd8` | game session object (<sup>[H]</sup>) | [C] access |
+| `+0x28` | byte, set 0 on exit | "needs reset" flag (<sup>[H]</sup>) | [C] access |
+| `+0x2a` to `+0x2e` | bytes set to 1 or computed in slot 3 | flags (<sup>[H]</sup>) | [C] access |
 
 ## IN_PLAY sub-state values
 
@@ -163,7 +167,7 @@ This page covers the PRE_PLAY and IN_PLAY handler bodies in game 1.0.20, module 
 | `0x83` | none in the first block | writes a float, no sub-state write seen | 8029 to 8073 | [C] |
 | all other ids | no change | all other ids in the table at `0x7001d9c96a` (events `0x20a` to `0x21f`) | | [C] |
 
-## From pitch to end of play
+## Pitch to play end
 
 | Step | What happens | Tag |
 |---|---|---|
@@ -185,7 +189,7 @@ This page covers the PRE_PLAY and IN_PLAY handler bodies in game 1.0.20, module 
 | first argument | both requests | I take it as the id of the state to go to | [I] |
 | id 7 names `PLAY_OVER`? | | [H]: nothing I read maps ids to the 12 state classes | [H] |
 
-## Event-free path to `POST_PITCH`
+## `POST_PITCH` without events
 
 | Aspect | Detail | Tag |
 |---|---|---|
@@ -205,12 +209,12 @@ This page covers the PRE_PLAY and IN_PLAY handler bodies in game 1.0.20, module 
 | `f_7000e23cec` | posts event `0x13d` with the sub-state number and a flag through `f_70005e6b40` | [C] |
 | `f_70005e6830`, `f_70005e69d0` | called with an event id, the bus object, the state object and a mode; subscribe and unsubscribe by use | [I] |
 | `f_70005e6b40` | posts an event (964 callers) | [I] |
-| `f_7000e02b98`, `f_7000e03780` | 811 and 489 lines, strings `"game_mode"`, `"arena_submode"` | [C] strings, [I] purpose |
+| `f_7000e02b98`, `f_7000e03780` | 811 and 489 lines, strings `"game_mode"`, `"arena_submode"` | [C] strings,<sup>[I]</sup> purpose |
 | `f_70000a7360` | true when the field `+0x18c` of the object at global `0x7003abfa98` equals 1 (403 callers); that global is the one `runtime/mlb/tutorials.c` calls the universal profile | [C] |
 | `f_70002803f0` | returns an options object; bytes `+0x121` and `+0x122` choose the `ANIM_SEQUENCE` path | [C] for use |
 | `f_7000d81dd8` | returns an object stored at `+0x20` of the PRE_PLAY state | [C] |
 
-## Not determined
+## Open questions
 
 | Item | Why |
 |---|---|

@@ -1,6 +1,10 @@
 `_Generated` by `tools/wiki_build.py` from `docs/map/regions/A-0x7000000000-0x70005fffff.md` in the repo. The page is rewritten on every build._
 
-This 6 MB block holds about 15,200 of the game's functions and is the most mixed region in `main`, running from the core match simulation and AI at the bottom to debug UI, memory, graphics and audio machinery at the top. This page maps its subsystems more than its single functions. It was written from the local index only (`tools/map_find.py region`, `near`, `fn`, `str`; `work/map/index/*.jsonl`): no generated C was read and the game was not run. Tags: [C] confirmed by a string, SDK symbol or documented fact; [I] inferred from a strong pattern of neighbouring strings and callers; [H] guess. Most individual function meanings below are [I].
+This 6 MB block holds about 15,200 of the game's functions and is the most mixed region in `main`. It runs from the core match simulation and AI at the bottom to debug UI, memory, graphics and audio machinery at the top. This page maps its subsystems more than its single functions.
+
+It was written from the local index only (`tools/map_find.py region`, `near`, `fn`, `str`; `work/map/index/*.jsonl`): no generated C was read and the game was not run. Most individual function meanings below are [I].
+
+Tags: [C] confirmed by a string, SDK symbol or documented fact; [I] inferred from a strong pattern of neighbouring strings and callers; [H] guess.
 
 ## Region layout
 
@@ -9,7 +13,7 @@ This 6 MB block holds about 15,200 of the game's functions and is the most mixed
 | `0x7000000000` to about `0x7000300000` | Lower half: core match simulation and AI: fielders chasing and throwing the ball, runners leading off and advancing, pitch timing, the batter's contact model, and the catcher and umpire state machines | [I] |
 | `0x7000300000` to `0x7000400000` | Middle: more fielding and runner behaviour, then the audio stream system | [I] |
 | `0x7000400000` to `0x70004fffff` | Upper part: Road To The Show and franchise UI, stats, player and stadium data fields, and save handling | [I] |
-| `0x7000500000` to `0x70005fffff` | Top: Dear `ImGui` debug UI, the memory allocator, the NVN graphics driver and kick wait, the Scream audio synth, and a class-registration framework | [C] names, [I] roles |
+| `0x7000500000` to `0x70005fffff` | Top: Dear `ImGui` debug UI, the memory allocator, the NVN graphics driver and kick wait, the Scream audio synth, and a class-registration framework | [C] names,<sup>[I]</sup> roles |
 | Scattered through the block | Third-party libraries: an ASTC texture decoder, tinyexr, nlohmann JSON, stb_image, the msdfgen/mesh-repair code for the field distance texture, and Dear `ImGui` | [C] |
 
 ## Windows
@@ -18,10 +22,10 @@ Each row is one 256 KB window (start address). Subsystem and tag describe the wi
 
 | Window | Subsystem | Tag | Evidence |
 |---|---|---|---|
-| `0x7000000000` | Texture decoding: ASTC codec (trits/quints tables), with a frontend loop near `0x70000008f0` | [C] ASTC, [I] rest | "astc-codec" path; "trits != nullptr"; "Frontend Active"; "Outer FE-Game Loop" |
+| `0x7000000000` | Texture decoding: ASTC codec (trits/quints tables), with a frontend loop near `0x70000008f0` | [C] ASTC,<sup>[I]</sup> rest | "astc-codec" path; "trits != nullptr"; "Frontend Active"; "Outer FE-Game Loop" |
 | `0x7000040000` | JSON parsing (nlohmann), image loading (stb_image), texture helpers | [C] nlohmann, stb_image | `"nlohmann/detail"`; `"stb_image"`; "GraphicsUtils" |
-| `0x7000060000` | `OpenEXR` image writer/reader (tinyexr) plus JSON number formatting | [C] tinyexr, [C] nlohmann | "Invalid argument for ParseEXRHeaderFromFile"; `"to_chars.hpp"` |
-| `0x7000080000` | Scene/mesh loading and field-distance (MSDF) generation, with mesh repair | [C] msdfgen, [C] mesh repair; [I] stadium field use | "MSDF took %.4fms"; "smesh is%s not manifold"; "edge coloring = %.4fms"; "msdfgen (SDF)" |
+| `0x7000060000` | `OpenEXR` image writer/reader (tinyexr) plus JSON number formatting | [C] tinyexr,<sup>[C]</sup> nlohmann | "Invalid argument for ParseEXRHeaderFromFile"; `"to_chars.hpp"` |
+| `0x7000080000` | Scene/mesh loading and field-distance (MSDF) generation, with mesh repair | [C] msdfgen,<sup>[C]</sup> mesh repair;<sup>[I]</sup> stadium field use | "MSDF took %.4fms"; "smesh is%s not manifold"; "edge coloring = %.4fms"; "msdfgen (SDF)" |
 | `0x70000a0000` | Scene instances and mesh warnings | [I] | "instance of %s has non-uniform scale"; "WARNING: mesh contains duplicate triangles" |
 | `0x70000c0000` | Pitch and play analysis helpers ("analyzer" objects, weighted random choice) | [I] | "BounceAnalyzer: Pos %d"; "Weight2Chance() was given weights"; "pBest" |
 | `0x7000100000` | Fielding: choosing fly-ball intervals, catch rings | [I] | "Selecting flyball intervals"; "Rejecting interval"; "Puppet catch ring" |
@@ -37,14 +41,14 @@ Each row is one 256 KB window (start address). Subsystem and tag describe the wi
 | `0x7000340000` | Runner leadoff, timing frames, pitcher-to-catcher timing | [I] | "Runner Leadoff Ring"; "TIMING FRAMES"; "Leadoff" |
 | `0x7000360000` | Hit and contact model (hit chance, broken bat) | [I] | "HIT CHANCE HERE???"; "Broken Bat Chance"; "TIMING FRAMES A" |
 | `0x7000380000` | Fielder catch and throw decisions, predictive catches | [I] | "Canned catch"; "Deflection catch"; "predictive idle"; "throw re-direct" |
-| `0x70003c0000` | Audio system: music, playlists, announcer lines, umpire voice | [C] names; [I] function roles | `"Jukebox_%02d"`; `"PA_BEN"`; "UMPIRE"; "playlist" |
+| `0x70003c0000` | Audio system: music, playlists, announcer lines, umpire voice | [C] names;<sup>[I]</sup> function roles | `"Jukebox_%02d"`; `"PA_BEN"`; "UMPIRE"; "playlist" |
 | `0x7000400000` | Road To The Show (RTTS) frontend data and calendar | [C] | `"frontend//rtts//Goals.xml"`; "College"; "Draft" |
-| `0x7000440000` | Stats, training, player-card data, attributes | [C] names; [I] roles | `"D_PITCHER_STATS"`; `"TRAINING_LEVELS"`; `"years_played"` |
+| `0x7000440000` | Stats, training, player-card data, attributes | [C] names;<sup>[I]</sup> roles | `"D_PITCHER_STATS"`; `"TRAINING_LEVELS"`; `"years_played"` |
 | `0x7000480000` | Player, team and stadium database fields | [C] | `"FULL_NAME"`; "CAPACITY"; "Grass"; `"HOME_RUNS"` |
 | `0x7000500000` | Dear `ImGui` debug UI (windows, docking) | [C] | `"imgui_widgets"`; "[docking] DockNodeAddWindow" |
 | `0x7000540000` | nlohmann JSON and exceptions, `DataStream` threads | [C] | "DataStream Process Thread"; `"regex_error"`; `"nlohmann/detail"` |
 | `0x7000580000` | NVN graphics device, kick wait, display, Scream audio synth | [C] | "hang in kick %u"; "Display Engine"; "ScreamSynthParams" |
-| `0x70005c0000` | Class registration framework (Flux), ABS challenge, JSON iterators | [C] Flux names; [I] roles | `"FluxClassBroker_T"`; `"Method_Broadcaster"`; "ABSChallengeStart"; `"object_iterator"` |
+| `0x70005c0000` | Class registration framework (Flux), ABS challenge, JSON iterators | [C] Flux names;<sup>[I]</sup> roles | `"FluxClassBroker_T"`; `"Method_Broadcaster"`; "ABSChallengeStart"; `"object_iterator"` |
 
 Windows `0x7000540000` and `0x7000580000` also hold the memory allocator (`0x700055a820`, `MemAlign`) and the NVN kick code (`0x70005a1a90`), both listed under Key functions.
 
@@ -113,7 +117,7 @@ Inside that 119-slot family:
 | Role strings | "ONLINE AI BATTER", "ONLINE RUNNER DECISION", "GRIFFEY REANALYZE PITCH", "SUPPORT", "PUPPET", "CUTOFF", "COVER" sit in the client code that calls the trampolines | [C] |
 | Class roles | Inferred only from those slot clusters; the build has no RTTI, so the class names are not in the binary | [I] |
 
-The Flux framework sits in the `0x70005c0000` window: the names are [C], the system they form is a class-registration and method-dependency one [I].
+The Flux framework sits in the `0x70005c0000` window: the names are [C], the system they form is a class-registration and method-dependency one<sup>[I]</sup>.
 
 | Name | Evidence | Tag |
 |---|---|---|
@@ -135,11 +139,11 @@ Vtable density by window, counting tables with at least three functions in the w
 | `0x7000540000` | 57 | JSON, `DataStream` and allocator block | [I] |
 | `0x70003c0000` | 56 | Audio stream block | [I] |
 
-## Unknown / not examined
+## Open questions
 
 | Item | Address | Note | Tag |
 |---|---|---|---|
-| Generated C | - | I did not read any generated C; every role above rests on strings, callers and neighbours, so the [I] items need a read of the code before they are relied on | - |
+| Generated C | - | I did not read any generated C; every role above rests on strings, callers and neighbours, so the<sup>[I]</sup> items need a read of the code before they are relied on | - |
 | Large unnamed function | `0x700032fd94` | 129 direct callees, with the string "POOPY PANTS" and "FOUL"; large and its role is unknown | [H] |
 | Large unnamed function | `0x70001cfb64` | 142 callees, no strings; not examined | [H] |
 | Large unnamed function | `0x70001431e0` | 81 callees, no strings; not examined | [H] |

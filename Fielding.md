@@ -1,10 +1,14 @@
 `_Generated` by `tools/wiki_build.py` from `docs/map/bodies/fielding.md` in the repo. The page is rewritten on every build._
 
-Module `main`, game 1.0.20, base `0x7000000000`. Read-only: the game was not run and no repo file was edited. Evidence
-was read from `work/map/index/*.jsonl` (`tools/map_find.py`) and from the generated C in `work/gen/main/*.c`, with
-`tools/disasm.py work/build/game/exefs/main <off>` to confirm immediate constants (it takes module-relative offsets,
-so `0x700026b5e0` is `0x26b5e0`). Tags: [C] string, symbol or code read; [I] strong pattern in strings, callers and
-callees; [H] guess.
+Module `main`, game 1.0.20, base `0x7000000000`. Read-only: the game was not run and no repo file was edited.
+
+| Evidence | Source |
+|---|---|
+| Index | `work/map/index/*.jsonl` (`tools/map_find.py`) |
+| Code | the generated C in `work/gen/main/*.c` |
+| Constants | `tools/disasm.py work/build/game/exefs/main <off>` confirms immediates; it takes module-relative offsets, so `0x700026b5e0` is `0x26b5e0` |
+
+Tags: [C] string, symbol or code read; [I] strong pattern in strings, callers and callees; [H] guess.
 
 ## Summary
 
@@ -18,18 +22,20 @@ callees; [H] guess.
 | Umpire rings | State their names outright: `"WATCH PLAY STAND/TURN/IDLE"`, `"SAFE CALL"`, `"OUT CALL"`, `"FAIR CALL"` | [C] |
 | Tag basis | The quoted strings and call edges are [C] (see §1-§3 for the code line or the exact string); the role wording (`"decides"`, `"pumps"`, `"owns"`) is [I] | [C] |
 
-## 1. The catch / throw / run decision pipeline
+## Decision pipeline
 
-### Step 1: interval selection (`0x7000100000` block)
+### Interval selection
+
+Step 1, in the `0x7000100000` block.
 
 | Step | Function | Evidence | What it does | Tag |
 |---|---|---|---|---|
 | 1 | `0x700010b5c0` | `"Selecting flyball intervals for %d"` (`main_0008.c:42315`); first act `f_70000f3750`, then reads a velocity-like triple (`ldr w9,[x8,#0x114]`, `[x8,#0x104]`) | Selects flyball intervals for a fielder: ball-flight prediction is expressed as intervals over time, and this is the per-fielder selection pass | [I] |
 | 2 | `0x7000117700` | `"Rejecting interval: %d [%.2f-%.2f]"`; 1,521 lines | Removes candidate intervals as unreachable | [C] |
-| 3 | `0x7000101090` | `"Player=%d Sorting: nIntervals = %d"`, `"No intervals to sort"`, `"bFoundBetter = %d"` | Ranks the intervals; the spot a fielder runs to is therefore chosen as the time window he can reach the ball in, not as a raw point [I], and the interval type itself is not recovered | [C] |
+| 3 | `0x7000101090` | `"Player=%d Sorting: nIntervals = %d"`, `"No intervals to sort"`, `"bFoundBetter = %d"` | Ranks the intervals; the spot a fielder runs to is therefore chosen as the time window he can reach the ball in, not as a raw point<sup>[I]</sup>, and the interval type itself is not recovered | [C] |
 | 4 | `0x70001065e8` | `"ClearIntervals() %s"`; 15 callers | Clears a player's fly-ball interval list | [C] |
 
-### Step 2: target and avoidance
+### Target and avoidance
 
 | Step | Function | Evidence | What it does | Tag |
 |---|---|---|---|---|
@@ -39,7 +45,7 @@ callees; [H] guess.
 | 4 | `0x70001993c8` | strings `"working avoid ring"`, `"Moving avoid"` | Working avoid ring: fielder avoidance, named next door to the target ring | [C] |
 | 5 | `0x700019a094` | strings `"AVOID BREAKDOWN"`, `"POST AVOID IDLE"` | Avoid-breakdown / post-avoid-idle neighbour of the avoidance ring | [C] |
 
-### Step 3: the catch decision
+### Catch decision
 
 | Step | Function | Evidence | What it does | Tag |
 |---|---|---|---|---|
@@ -49,7 +55,7 @@ callees; [H] guess.
 | 4 | `f_7000389da4`, `f_700038a6e0`, `f_700038a97c`, `f_700038f844` | the result is masked to 16 bits and compared with `0x100`; `"Working catch ring"` | Fall-through path: calls `0x7000389da4`, then `0x700038a6e0`, then the working catch ring `0x700038a97c` and `0x700038f844` | [C] |
 | 5 | `0x70003915c8` (callers) | 7 callers include `0x7000391000`, `0x700038b57c` and `0x7000392fbc` | The shared catch-attempt entry for canned, deflection and redirect throws | [I] |
 
-### Step 3b: catch flavours
+### Catch variants
 
 | Function | Flavour | Strings | Counts | Tag |
 |---|---|---|---|---|
@@ -66,7 +72,7 @@ callees; [H] guess.
 | `0x70003a1df8` | Predictive hub: target ring, predicted catch and idle in one body | calls `0x70003a0410`, `0x700039fb90`, `0x70003a2360` | 9 callers | [I] |
 | `0x7000391000` | Hub that calls the predictive catch and the throw | calls `0x700037db00` and `0x7000384a60` | caller `0x70003915c8` | [I] |
 
-### Step 4: the throw
+### Throw
 
 | Step | Function | Evidence | What it does | Tag |
 |---|---|---|---|---|
@@ -81,7 +87,7 @@ callees; [H] guess.
 | 8 | `0x700015d400` | `"User cutoff ring"`; calls `0x700140e908` and `0x7000d97cbc` (`"ACT_CUTOFF_END"`) | User-controlled cutoff (relay) ring | [C] |
 | 9 | `0x70002bf884` | `"RoleCutoff working ring"`; calls `0x70002c14ec` (`"Fake cutoff catch"`) and `0x70002c1864` (`"OLE catch"`) | `RoleCutoff` working ring: the relay man (the relay, or "cutoff", layer) | [C] |
 
-### Step 5: the runner's advance
+### Runner advance
 
 | Step | Function | Evidence | What it does | Tag |
 |---|---|---|---|---|
@@ -98,15 +104,15 @@ callees; [H] guess.
 | 11 | `0x7000344134` | `"Runner Leadoff Ring"`, `"Leadoff lean forward Idle"`, `"Increase Leadoff"`, `"Return to base"` | Runner leadoff ring (12 named states), reached from `0x7000304604` (`"Runner reaction ring"`) | [C] |
 | 12 | `0x700032dc54` | `"  Runner (original base %s) now %s is %sFORCEABLE%s"` | Prints the forced-runner bookkeeping | [C] |
 
-## 2. The state machines (anchors)
+## State machine anchors
 
 | Function | Lines | Callees | Code evidence | Role | Tag |
 |---|---|---|---|---|---|
 | `0x70002696a0` | | | callers include `0x7000266ad0` (`"SIT 2 STAND"`), `0x700027b420` (`"SIGNAL_TURN"`), `0x70002d6b30` (`"WATCH PLAY TURN"`) | Common "Working ring" state entry: each per-state function names its own state strings and then calls this shared base; 22 callers, all of them such state functions | [C] |
-| `0x700026b5e0` | 5,520 | 126 (66 indirect) | a state at `[x0,#0x170]` and a second at `[x27,#0x174]` are each compared with 5 and the result short-circuits (`main_0019.c:159-178`), so two co-equal 5-valued enums gate the body; the dispatch is 66 indirect branches, so this is a ring pump, not an enumerated switch [I] | Catch / "working" ring update for a fielder going for the ball | [C] |
+| `0x700026b5e0` | 5,520 | 126 (66 indirect) | a state at `[x0,#0x170]` and a second at `[x27,#0x174]` are each compared with 5 and the result short-circuits (`main_0019.c:159-178`), so two co-equal 5-valued enums gate the body; the dispatch is 66 indirect branches, so this is a ring pump, not an enumerated switch<sup>[I]</sup> | Catch / "working" ring update for a fielder going for the ball | [C] |
 | `0x70002af6c0` | 4,787 | 102 (30 indirect) | | Fielder reaction / role ring for cover and tag plays: the "cover the base / back up" behaviour of a non-catcher fielder | [I] |
 | `0x70002b8260` | 3,339 | 48 (22 indirect) | its 48 callees are stringless animation helpers | Catcher ring: force-to-stand, force-to-tag-setup and catch-ready states | [I] |
-| `0x70002dd390` | 385 | 13 (4 indirect) | the "watch play" ring: three-iteration loop (`x21` starts at 0, compared with 2 at `main_0023.c:46976`, incremented at 46979); per iteration a virtual call through `vtable+0xa8` with `c->x[1]=ring, c->x[2]=ring+0x190, c->x[3]=0, c->x[4]=0` (`main_0023.c:46983-46990`), so three slots or three players are pumped per update [C loop and dispatch, I for "three slots"] | "Watch play" ring | [C] |
+| `0x70002dd390` | 385 | 13 (4 indirect) | the "watch play" ring: three-iteration loop (`x21` starts at 0, compared with 2 at `main_0023.c:46976`, incremented at 46979); per iteration a virtual call through `vtable+0xa8` with `c->x[1]=ring, c->x[2]=ring+0x190, c->x[3]=0, c->x[4]=0` (`main_0023.c:46983-46990`), so three slots or three players are pumped per update<sup>[C loop and dispatch, I for "three slots"]</sup> | "Watch play" ring | [C] |
 | `0x700032fd94` | 8,427 | 129 (1 indirect) | not a string-named ring: its strings are the decisions and their tuning prints; read by strings and callee list, not line by line | Runner decision "machine", the fair/foul advance and pickoff return-or-go | [C] strings, [I] role |
 
 ### Anchor strings
@@ -147,7 +153,7 @@ callees; [H] guess.
 | `0x70002ddd00` | `WARMUP`, `CLEAN` `PLATE`, PRE_SET, `WALKUP` | named only by its state strings | [C] |
 | `0x70002d9cc4` | BALL `STAND`, BALL IDLE | named only by its state strings | [C] |
 
-## 3. Functions mapped here
+## Mapped functions
 
 | Scope | Detail |
 |---|---|
@@ -222,7 +228,7 @@ callees; [H] guess.
 | `0x70002d6b30` | Watch-play turn/crouch/duck ring (12 states) | [C] | strings `"WATCH PLAY TURN"`, `"WATCH PLAY CROUCH->STAND"`, `"WATCH PLAY DUCK TO STAND"` |
 | `0x70002d0a40` | Safe/out call ring (60 callees) | [C] | strings `"SAFE TURN"`, `"OUT CALL"`, `"POST SAFE IDLE"`, `"BREAKDOWN"` |
 
-## What is not mapped
+## Open questions
 
 | Subject | Limit | Tag |
 |---|---|---|
@@ -231,10 +237,10 @@ callees; [H] guess.
 | Runner wrappers | `0x70003387f0`, `0x70003378ec` and `0x7000336378` are stringless and were followed one call edge only; what invokes `0x70003387f0` is not mapped | [H] |
 | Runner decision depth | `0x700032fd94` was read by its strings and its callee list, not line by line (8,427 generated lines); its 129 callees include ~60 small 0x7000329xxx accessors with no strings, and their fields and predicates are not named | [H] |
 | `"three slots"` | The meaning of "three slots" in the watch-play loop (`vtable+0xa8`, three iterations) is a guess: it may be three players, three rings, or three bases | [H] |
-| Debug labels | "ARB" in `"ARB Working ring"` is not expanded; `"inkerflyball"` in `0x700026b5e0` is unexplained (looks like "inker fly ball" with a typo) [H]; `"POOPY PANTS"`, `"Prehistoric Flood"` and `"mpt3rd"` in `0x700032fd94` are debug labels, sitting beside real strings in the same body [C strings, H meaning] | [H] |
+| Debug labels | "ARB" in `"ARB Working ring"` is not expanded; `"inkerflyball"` in `0x700026b5e0` is unexplained (looks like "inker fly ball" with a typo)<sup>[H]</sup>; `"POOPY PANTS"`, `"Prehistoric Flood"` and `"mpt3rd"` in `0x700032fd94` are debug labels, sitting beside real strings in the same body<sup>[C strings, H meaning]</sup> | [H] |
 | Predictive block | The `0x70003a0000` predictive block is named by strings but not traced end to end: which of `0x70003a0410`, `0x700039fb90` and `0x70003a2360` owns the final catch target is not settled | [H] |
 | Catcher handlers | The catcher ring `0x70002b8260` has 48 callees, none string-bearing, so its state handlers are unnamed animation drivers (`0x70002b7a68`, `0x7001473030`, `0x7001473070`) whose behaviour was not read | [H] |
 | Shared leaf | `0x700033a5f0` has 105 callers and **zero** callees, so it looks like a shared leaf (timer or random), not verified | [H] |
-| Version and evidence | Everything here is 1.0.20: no row was checked against 1.0.15 (`tools/addrmap.py` was not run), and no game run or runtime trace was used, so every role above rests on static evidence only | [C] version, [I] roles |
+| Version and evidence | Everything here is 1.0.20: no row was checked against 1.0.15 (`tools/addrmap.py` was not run), and no game run or runtime trace was used, so every role above rests on static evidence only | [C] version,<sup>[I]</sup> roles |
 
 <!-- `table_check.py` reads raw text, so the two strings the original wrapped across lines also leave the fragments it sees: "`, `" (from "RUNNER COMMAND SET TO FOUL / BALL!!!!") and "), 0x7000377230 (" (from the "Canned catch" caller list). Both are artifacts, not game strings; every real string above is quoted in full on one line. -->

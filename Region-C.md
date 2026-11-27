@@ -2,7 +2,9 @@
 
 `_Tags`: C string, symbol or import; I inferred via shape of code or call graph; H inferred via neighbours._
 
-This page covers `0x7000c00000` to `0x7000ffffff`: 4 MB of code in module `main`, 13,145 functions in 16 windows of 256 KB each that tile the region exactly, about 14 % of `main`'s 94,991 functions. It was built from the local index (`work/map/index`) with `tools/map_find.py region`, `near`, `fn`, `str` and `callers`, plus the raw `function_strings.jsonl` and `vtables.jsonl`. Generated C was not read for these functions, so every behaviour claim rests on strings, callers, callees and neighbours. Addresses are 1.0.20.
+Region C is `0x7000c00000` to `0x7000ffffff`: 4 MB of code in module `main`, 13,145 functions in 16 windows of 256 KB each that tile the region exactly, about 14 % of `main`'s 94,991 functions. Addresses are 1.0.20.
+
+It was built from the local index (`work/map/index`) with `tools/map_find.py region`, `near`, `fn`, `str` and `callers`, plus the raw `function_strings.jsonl` and `vtables.jsonl`. Generated C was not read for these functions, so every behaviour claim rests on strings, callers, callees and neighbours.
 
 ## Facts
 
@@ -12,9 +14,9 @@ This page covers `0x7000c00000` to `0x7000ffffff`: 4 MB of code in module `main`
 | Functions | 13,145 in 16 windows of 256 KB each, tiling the region exactly |
 | Share of `main` | about 14 % of the 94,991 functions |
 | Read with | `work/map/index`; `tools/map_find.py region`, `near`, `fn`, `str`, `callers`; raw `function_strings.jsonl` and `vtables.jsonl` |
-| Tag [C] | confirmed by a string, SDK symbol or documented fact |
-| Tag [I] | inferred from a strong pattern |
-| Tag [H] | guess |
+| Tag<sup>[C]</sup> | confirmed by a string, SDK symbol or documented fact |
+| Tag<sup>[I]</sup> | inferred from a strong pattern |
+| Tag<sup>[H]</sup> | guess |
 | Generated C | not read for these functions, so behaviour claims rest on strings, callers, callees and neighbours |
 | Vtable source | `vtables.jsonl` |
 | Vtable "In region" | the method is in `0x7000c00000` to `0x7001000000` |
@@ -41,7 +43,7 @@ This page covers `0x7000c00000` to `0x7000ffffff`: 4 MB of code in module `main`
 | `0x7000d40000` | 1157 | Replay system and replay vault, catalog, camera editor, stadium-creator snapshots | [C] strings, [I] role | `ReplayD`, `Vault`, `Catalog`, `editor_snapshot`, `CRAS_TEMP.BIN`, `camera` |
 | `0x7000d80000` | 914 | In-game play HUD: action groups, pause and HR Derby screens, dialogs | [C] strings, [I] role | `ACT_EXIT` (7), `BallGroup`, `FielderGroup`, `PickoffRunner`, `ACT_CALLOUT_OFF`, `HRDerby`, `Keyboard` |
 | `0x7000dc0000` | 1081 | Game session identity and telemetry; pause and stadium ambience | [C] strings, [I] role | `GAME_UUID` (12), `TELEMETRY_SUBMIT` (7), `NULL_UUID`, `GAME_MODE`, `Pause_Root`, `Ballpark_Ambiances_CC`, `MLBAudio_STFU` |
-| `0x7000e00000` | 265 | Game-mode table and play-by-play event buffer clearing | [C] strings, [I] role | `Cleared` (17), `Event` (13), `Buffer` (12), `arena_submode`, `plate_appearance_id`, `Conversation` |
+| `0x7000e00000` | 265 | End-of-game telemetry and play-by-play event buffer clearing | [C] strings, [I] role | `Cleared` (17), `Event` (13), `Buffer` (12), `arena_submode`, `plate_appearance_id`, `Conversation` |
 | `0x7000e40000` | 506 | Records and milestones text (career, season, single-game, streaks), `PITCHCOM` audio | [C] strings | `Record` (35), `Single`, `Season`, `Career`, `Streak`, `PITCHCOM`, `clinch` |
 | `0x7000e80000` | 463 | Awards and record-holder text (MVP, Cy Young, Player of the Month, All-Star) | [C] strings | `%s MVP`, `Cy Young Award Winner`, `Player of the Month`, `Single-Season HR Record Holder`, `Voting` |
 | `0x7000ec0000` | 556 | In-game state: lineup, current batter and pitcher, manager, transitions, theme | [C] strings, [I] role | `CURRENT_PITCHER`, `CURRENT_BATTER`, `Lineup`, `Manager`, `Transitions`, `Theme` |
@@ -54,7 +56,7 @@ This page covers `0x7000c00000` to `0x7000ffffff`: 4 MB of code in module `main`
 
 | Address | Role | Tag | Evidence |
 |---|---|---|---|
-| `0x7000e0fb10` | Builds the end-of-game telemetry record; its mode-name ladder (HR Derby, Retro, Demo, Spring Training, Moments, Playoffs, Season, Franchise, RTTS, Challenge of the Week, Non-DD Co-op) produces `game_mode_description` | [C] ladder and fields, [I] purpose | 21,030 generated lines; one caller (`0x7000df7fc0`); 334 record fields; the mode is read from option 0 and option `0x13` (2026-11-23) |
+| `0x7000e0fb10` | Builds the end-of-game telemetry record; its mode-name ladder (HR Derby, Retro, Demo, Spring Training, Moments, Playoffs, Season, Franchise, RTTS, Challenge of the Week, Non-DD Co-op) produces `game_mode_description` | [C] ladder and fields,<sup>[I]</sup> purpose | 21,030 generated lines; one caller (`0x7000df7fc0`); 334 record fields; the mode is read from option 0 and option `0x13` (2026-11-23) |
 | `0x7000e07820` | Builds the end-of-plate-appearance summary (play mode, event type, zone types such as "Fixed Zone", "Big Zone") | [I] | 8,700 lines; strings `MblEndPlateAppearanceSummary`, `EndPlateAppearanceSummary`, `batter_interface` |
 | `0x7000e03ea0` | Builds the end-of-game summary, including player counts, ping and home/away control fields | [I] | strings `MblEndOfGameSummary`, `average_ping`, `local_player_count`, `online_players`, `home_control` |
 | `0x7000e59c50` | Play-by-play ("PXP") driver: the largest function here by callees (124 direct, 16 indirect dispatch sites); calls the leaders refresh (`0x7000e5640c`) | [I] | string `<PXP>`; 5,856 lines; no direct callers (entered by dispatch) |
@@ -84,13 +86,13 @@ This page covers `0x7000c00000` to `0x7000ffffff`: 4 MB of code in module `main`
 | `0x7000de7c28` | Road to the Show career autosave after a played game (per earlier notes) | [H] | earlier notes; neighbours `Exit`, `Return to Clubhouse`, `RTTSCombine_PM` (strings only) |
 | `0x7000d52680` | Advances the in-game time-of-day clock about 17.5 s per pitch (per earlier notes) | [H] | earlier notes, not re-verified here; neighbours are pitch-camera and input debug strings (`PAD %d:`, `Pitch Location Widget On`) |
 
-## Not checked
+## Unchecked
 
 | Address | Index entry | Status |
 |---|---|---|
-| `0x7000d514e0` | none | Named in the brief; probably inside another function; not examined here |
-| `0x7000d197fc` | none | Named in the brief; probably inside another function; not examined here |
-| `0x7000d199bc` | none | Named in the brief; probably inside another function; not examined here |
+| `0x7000d514e0` | none | Probably inside another function; not examined here |
+| `0x7000d197fc` | none | Probably inside another function; not examined here |
+| `0x7000d199bc` | none | Probably inside another function; not examined here |
 
 ## Vtables
 
@@ -110,7 +112,7 @@ This page covers `0x7000c00000` to `0x7000ffffff`: 4 MB of code in module `main`
 | `0x70021d33e8` and about 15 others | 18 each | 18 each | `ACT_*` names, `Pitch_History`, `Swing_Analysis`, `PitchMeter`, `Bullet_Time`, `Field_Analysis` | [I] one class per in-game HUD element (batting, fielding and pitch-analysis panels) |
 | `0x700215c000` | 1025 | 202 | 1,263 distinct strings (`1P_AAA_INX`, `100_WINS`, ...) | [H] very large shared table; role not known |
 
-## Unknown or unexamined
+## Open questions
 
 | Topic | Finding |
 |---|---|

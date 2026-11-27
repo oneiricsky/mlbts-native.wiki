@@ -327,13 +327,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000b31a28` | equality compare of the `+0x8` word and the 16-byte field at `+0x10` | I |
 | `0x7000b31a68` | deleting-destructor stub: tail-calls free(`x0`) for vtable `0x70021ae6a8` slot 1 | C |
 | `0x7000b31a6c` | member-function thunk over `+0x10`/`+0x20` with two unreachable trap sites | I |
-| `0x7000b31a90` | forwarding stub: tail-calls the TAB_LINEUP_SELECT row builder `f_7000b31aa0` | I |
+| `0x7000b31a90` | forwarding stub: tail-calls the `TAB_LINEUP_SELECT` row builder `f_7000b31aa0` | I |
 | `0x7000b31aa0` | builds the lineup-select tab row at `+0xd98`: `CUR_LINEUP_TAB`, `SLOT_COLORNAME`,... | C |
 | `0x7000b31d44` | reads the `arena_cards` "`arena_card`" block's `roster_player_id`/`position` (`SELL_CARD` handler) | C |
 | `0x7000b31f44` | copies the int at `+0xa8` into `+0xb0` after `f_70008bb110` | I |
 | `0x7000b31f94` | when `+0xbc` >= 1 calls `f_7000a96738` | I |
 | `0x7000b31fbc` | arena-card navigation: matches "`RIGHT`"/"`DOWN`" with strcasecmp to pick the next `arena_card` | C |
-| `0x7000b320f0` | atoi-parses option 1, loads DD_LINEUP_DATA from `DiamondDynasty` | C |
+| `0x7000b320f0` | atoi-parses option 1, loads `DD_LINEUP_DATA` from `DiamondDynasty` | C |
 | `0x7000b321a0` | reads the "`SELL_CARD`" key through `f_70007dbf20`/`f_7000a64520` and returns the 16-bit result | C |
 | `0x7000b3221c` | initialises -2 sentinel pairs at `+0xa4`..`+0xb4` | I |
 | `0x7000b32238` | validates the -2 sentinels at `+0xa4`..`+0xb4` | I |
@@ -389,13 +389,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000b34498` | member-function thunk: base at `+0x8`, offset at `+0x18`, dispatch through `x4` | I |
 | `0x7000b344b4` | allocates a `0x20`-byte object and installs the vtable pointer from `+0xae8+0x10` | I |
 | `0x7000b344f8` | equality compare of the `+0x8` word and the 16-byte field at `+0x10` | I |
-| `0x7000b34540` | forwarding stub: tail-calls the draft TAB_LINEUP_SELECT row builder `f_7000b34550` | I |
+| `0x7000b34540` | forwarding stub: tail-calls the draft `TAB_LINEUP_SELECT` row builder `f_7000b34550` | I |
 | `0x7000b34550` | builds the draft tab row at `+0xfe8` with `ACTIVE_TAB`/`DRAFT_TAB`, `SLOT_COLORNAME` and... | C |
 | `0x7000b34810` | reads the `arena_cards` "`arena_card`" row's `roster_player_id`/`position`; longer 190-line varia... | C |
 | `0x7000b34ac0` | polls `f_70008bb110`, copies `+0xa8` into `+0xb0` on success | I |
 | `0x7000b34b10` | when `+0xbc` below 1, calls `f_7000a96738` with 0 | I |
 | `0x7000b34b38` | arena-card navigation on the draft screen: "`RIGHT`"/"`DOWN`" matched with strcasecmp before read... | C |
-| `0x7000b34c70` | atoi setter then DD_LINEUP_DATA lookups via `f_7000b36284`/`f_7000911538` | C |
+| `0x7000b34c70` | atoi setter then `DD_LINEUP_DATA` lookups via `f_7000b36284`/`f_7000911538` | C |
 | `0x7000b34d20` | reads the "`SELL_CARD`" key and returns the 16-bit result; draft-screen copy of the sell query | C |
 | `0x7000b34d9c` | stores argument at `+0xb4`, fills `+0xa4`/`+0xac` with -2 words | I |
 | `0x7000b34db8` | reads float fields `+0xb4` and `+0xac`, compares sums, stores `+0xac` | I |
@@ -958,7 +958,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000b534e0` | constant stub of vtable `0x70021b0f60` slot 5: returns 1 | I |
 | `0x7000b534e8` | first half of a destructor: calls `f_700088feb8` to drop the members, then tail-calls `f_70008b8530`... | I |
 | `0x7000b5350c` | adjustor thunk for vtable `0x70021b0fa0`: this = *(`x0+0x10`) + (*(`x0+0x20`) >> 1) then a vtable dispa... | I |
-| `0x7000b53530` | wrapper: tail-calls `f_7000b53540`, the routine annotated as reader of the NUM_GUARANTEED_CARDS key | I |
+| `0x7000b53530` | wrapper: tail-calls `f_7000b53540`, the routine annotated as reader of the `NUM_GUARANTEED_CARDS` key | I |
 | `0x7000b53540` | fills a HUD block at `x0+0x5d8` with encoded float immediates and the `PERK_HASH`/`YIP_HASH`/... | C |
 | `0x7000b537e4` | reads the `challenge` data `drop_rate_mods` table (`ENEMY_TYPE`, `moment_id`, `type` keys) into t... | C |
 | `0x7000b53960` | debug-score path: reads the `DEBUG_SCORE_POST` flag through `f_70007df6f8`/`f_70007dbf20` and calls f... | C |
@@ -1152,7 +1152,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000b5c850` | compares each `challenge[%d].seconds_played` against the "`Under a min`" threshold and updates th... | C |
 | `0x7000b5caf8` | setter: reads `squad_type` via `f_7000a14360` and stores the `mini_run_id` from `+0xfac` into the mod... | C |
 | `0x7000b5cb48` | mini_run_id setter variant holding two trap sites: same `squad_type` read via `f_7000a14360` and th... | C |
-| `0x7000b5cba0` | wrapper: tail-calls `f_7000b5cbb0`, the panel builder annotated with CUR_CHALLENGE | I |
+| `0x7000b5cba0` | wrapper: tail-calls `f_7000b5cbb0`, the panel builder annotated with `CUR_CHALLENGE` | I |
 | `0x7000b5cbb0` | fills the current-challenge panel at `+0xf88` with `REWARD_CARD`/`CUR_CHALLENGE`/`GAME_LENGTH`/... | C |
 | `0x7000b5cdc8` | constructor: sets vtable `+0xe98`, clears `+0x98`/`+0xb0`, stores `+0xc8` | I |
 | `0x7000b5ce68` | destructor: releases members `+0xc0` and global`+0x958` | I |
@@ -1370,7 +1370,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000b64fb0` | clears `+0x98`, compares `+0xc0` with 4, calls `f_7000b73c10` | I |
 | `0x7000b65008` | parses int argument then calls `f_7000a5aa60` | C |
 | `0x7000b65110` | parses int argument then calls `f_7000a5aa30` | C |
-| `0x7000b65210` | wrapper that tail-jumps into the DEF_ROTATION_STATE panel builder at `0x7000b65220` | C |
+| `0x7000b65210` | wrapper that tail-jumps into the `DEF_ROTATION_STATE` panel builder at `0x7000b65220` | C |
 | `0x7000b65220` | slot 377: fills the rotation panel at `+0xb28` with `DEF_ROTATION_STATE`, `DEF_ROTATION`,... | C |
 | `0x7000b65470` | fills the challenge-goal table at `+0x90` from the `Homerun Or Inning` / `Plate Appearance` /... | C |
 | `0x7000b6567c` | slot 6 of Co_Op_FindOpponents: clears the `+0x98` flag and rebuilds the list when the index is 1 or... | C |
@@ -1388,7 +1388,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000b65f98` | slot 5 of vtable `0x70021b2748`: constant tag 1 | I |
 | `0x7000b65fa0` | slot 1 of 3: calls `f_700088feb8` then tail-calls `f_70008b8530` | I |
 | `0x7000b65fc4` | adjustor thunk for the `+0x10` base with the tag at `+0x20` | I |
-| `0x7000b65fe0` | wrapper that tail-jumps into the NUM_CAN_COLLECT panel builder at `0x7000b65ff0` | C |
+| `0x7000b65fe0` | wrapper that tail-jumps into the `NUM_CAN_COLLECT` panel builder at `0x7000b65ff0` | C |
 | `0x7000b65ff0` | slot 378: writes `CARD_TOTAL`/`CARD_INDEX`/`NUM_CAN_COLLECT`/`REWARD_ITEM` into the reward panel... | C |
 | `0x7000b66100` | requests a `collection` `page`: sends `collection_id`, `page` and `per_page` and stores `DATA_C`... | C |
 | `0x7000b662d0` | walks the collection "`items`" array and marks each "`available`" entry while copying the... | C |
@@ -2314,7 +2314,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000b8cad0` | virtual-call thunk in vtable `0x70021b55d8` slot 2: `x0` = `LD64[x0 + 0x8]` biased by `LD64[x0 + 0x18]` | I |
 | `0x7000b8caec` | allocates `0x20` bytes holding the address `x8+0x5c8+0x10` and two words from `x19` (slot 3 of vtable 0... | I |
 | `0x7000b8cb30` | equality compare slot 4 of vtable `0x70021b55d8`: `+0x8` pointers and the `+0x10` pair, returns 1 or 0 | I |
-| `0x7000b8cb70` | thunk that tail-calls `f_7000b8cb80`, the event poster for SET_COMPLETED_REWARD_INDEX | C |
+| `0x7000b8cb70` | thunk that tail-calls `f_7000b8cb80`, the event poster for `SET_COMPLETED_REWARD_INDEX` | C |
 | `0x7000b8cb80` | fills the `SET_COMPLETED_REWARD_INDEX` event with `SELECTED_SET`, `SET_REWARDHASH` and... | C |
 | `0x7000b8cca0` | reads 'use_bar' and 'throw_hand' fields behind manager `+0xfd0` | C |
 | `0x7000b8cd20` | compares `+0x48` of `f_7000a6f894` result with 1 | I |
@@ -2498,8 +2498,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000b98c2c` | virtual-call thunk in vtable `0x70021b6148` slot 2: `x0` = `LD64[x0 + 0x8]` biased by `LD64[x0 + 0x18]` | I |
 | `0x7000b98c48` | allocates `0x20` bytes holding the address `x8+0x138+0x10` and two words from `x19` (slot 3 of vtable 0... | I |
 | `0x7000b98c8c` | equality compare slot 4 of vtable `0x70021b6148`: `+0x8` pointers and the `+0x10` pair, returns 1 or 0 | I |
-| `0x7000b98cd0` | thunk that tail-calls `f_7000b98ce0`, the PG_REWARD_UPCOMING_XP_TAB panel filler | C |
-| `0x7000b98ce0` | fills the PG_REWARD_UPCOMING_XP_TAB panel: `PROGRAM_LEVEL`, `PROGRAM_NEXT_LEVEL`,... | C |
+| `0x7000b98cd0` | thunk that tail-calls `f_7000b98ce0`, the `PG_REWARD_UPCOMING_XP_TAB` panel filler | C |
+| `0x7000b98ce0` | fills the `PG_REWARD_UPCOMING_XP_TAB` panel: `PROGRAM_LEVEL`, `PROGRAM_NEXT_LEVEL`,... | C |
 | `0x7000b99064` | constant getter: returns 1 | I |
 | `0x7000b9906c` | loads `DATA_PG_CURRENT_MISSION` out of the `DATA_PG` `missions` array and walks to the `mission`... | C |
 | `0x7000b99144` | reads `rewards.reward.vcount` from `DATA_PG` and branches on the pointer at `+0xf58` | C |
@@ -2700,7 +2700,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000ba4bc0` | deleting destructor: calls `f_7000ba45cc` then frees object | C |
 | `0x7000ba4be4` | deleting destructor for `-0x98` subobject: `f_7000ba45cc` then free | C |
 | `0x7000ba4c0c` | slot 6 `SaveUtil` handler: frees `+0x21d0` payload, calls `f_70004dda60` | C |
-| `0x7000ba4d00` | builds the vault filter/sort option tables ("`Name, Online ID`", the ALL/NONE lists, "... | C |
+| `0x7000ba4d00` | builds the vault filter/sort option tables ("`Name, Online ID`", the ALL/`NONE` lists, "... | C |
 | `0x7000ba54d4` | slot 7: resets keyboard state and frees `+0x21d0` buffer | C |
 | `0x7000ba59ec` | ol_Vault slot 8: writes `player_creation[%d].position`/.role/.favor and... | C |
 | `0x7000ba61f8` | calls `f_70018a38a0` then `f_70007df500` with stack temp | I |
@@ -3466,7 +3466,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000bcde08` | equality predicate: compares the `+0x8` pointer and then the `+0x10` pair of `x0` and `x1`, returning 1 o... | I |
 | `0x7000bcde48` | clears byte behind the pointer at `+0x820` | I |
 | `0x7000bcde5c` | looks up a UI `item`, reads its `type_id` field and dispatches to `f_70007dbf20`/`f_7000a65a70`; retu... | C |
-| `0x7000bcdf40` | thin wrapper that tail-calls `f_7000bcdf50`, the binder that publishes the CAN_SHOW_STANDARD_PACKAG... | C |
+| `0x7000bcdf40` | thin wrapper that tail-calls `f_7000bcdf50`, the binder that publishes the `CAN_SHOW_STANDARD_PACKAG`... | C |
 | `0x7000bcdf50` | fills the `0x60`-byte package row at `x0+0x968` from the focused-package fields and tail-calls f_7000... | C |
 | `0x7000bcdff0` | constructor installing vtable loaded from `+0x928` | I |
 | `0x7000bce020` | Rtts_Packages_Main widget, vtable `0x70021b9938` slot 6: 4-byte thunk to the shared widget method f... | I |

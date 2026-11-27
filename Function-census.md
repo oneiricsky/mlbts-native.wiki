@@ -26,14 +26,14 @@ Every recompiled function belongs to exactly one 256 KB window of its module. Th
 | `0x7000300000` | 771 | 162 | 609 | 0 | 771 | 0 | 45 | Working ring; Working Ring |
 | `0x7000340000` | 411 | 74 | 337 | 0 | 411 | 0 | 38 | OFF IDFF RATE %f; Broken Bat Chance: %.3f, Speed %.2f, Location %.2f, Timing %.2f |
 | `0x7000380000` | 508 | 60 | 447 | 1 | 508 | 0 | 26 | Working catch ring; predictive idle |
-| `0x70003c0000` | 1019 | 208 | 807 | 4 | 1019 | 0 | 95 | SL_EXIT_STOP_ALL; Audio\`%s`.bnk |
+| `0x70003c0000` | 1019 | 208 | 807 | 4 | 1019 | 0 | 95 | `SL_EXIT_STOP_ALL`; Audio\`%s`.bnk |
 | `0x7000400000` | 582 | 62 | 520 | 0 | 582 | 0 | 31 | calendar_date; evaluation_duration |
-| `0x7000440000` | 968 | 203 | 765 | 0 | 968 | 0 | 135 | D_PITCHER_STATS; calendar_date |
+| `0x7000440000` | 968 | 203 | 765 | 0 | 968 | 0 | 135 | `D_PITCHER_STATS`; calendar_date |
 | `0x7000480000` | 619 | 258 | 359 | 2 | 619 | 0 | 158 | `HOME_RUNS`; `RUNS_BATTED_IN` |
 | `0x70004c0000` | 973 | 280 | 693 | 0 | 973 | 0 | 167 | Leave_Tutorial; PlayerCard_Old |
 | `0x7000500000` | 559 | 197 | 359 | 3 | 559 | 0 | 191 | (size_t)(fmt_end - fmt_in + 1) < fmt_out_size; pop_back |
 | `0x7000540000` | 856 | 134 | 714 | 8 | 856 | 0 | 79 | regex_error was thrown in -fno-exceptions mode; Attempting to Free memory from a read-only `DataAl`... |
-| `0x7000580000` | 639 | 182 | 445 | 12 | 639 | 0 | 81 | hang in kick `%u`; .$(EXT_TEX) |
+| `0x7000580000` | 639 | 182 | 445 | 12 | 639 | 0 | 81 | hang in kick `%u`; .$(`EXT_TEX`) |
 | `0x70005c0000` | 717 | 177 | 539 | 1 | 717 | 0 | 88 | Method_Broadcaster; Method_RecurseGroup |
 | `0x7000600000` | 780 | 341 | 433 | 6 | 780 | 0 | 207 | no `FluxAttributeConversion` for type `%s`; function or expression needs too many registers |
 | `0x7000640000` | 700 | 214 | 484 | 2 | 700 | 0 | 146 | attempt to use a closed file; calendar_date |
@@ -45,7 +45,7 @@ Every recompiled function belongs to exactly one 256 KB window of its module. Th
 | `0x70007c0000` | 1012 | 106 | 906 | 0 | 1012 | 0 | 33 | `CURRENT_ROW_TEMPLATE_INSTANCE_NZ`; `UpdateContracts` looping over `%d` players |
 | `0x7000800000` | 432 | 37 | 395 | 0 | 432 | 0 | 17 | `CURRENT_INDEX_NZ`; `CURRENT_INDEX` |
 | `0x7000840000` | 548 | 35 | 513 | 0 | 548 | 0 | 14 | basic_string; `CURRENT_ROW` |
-| `0x7000880000` | 1075 | 194 | 869 | 12 | 1075 | 0 | 88 | option index out of range; .$(EXT_TEX) |
+| `0x7000880000` | 1075 | 194 | 869 | 12 | 1075 | 0 | 88 | option index out of range; .$(`EXT_TEX`) |
 | `0x70008c0000` | 806 | 236 | 570 | 0 | 806 | 0 | 176 | arena_player; roster_player_id |
 | `0x7000900000` | 1158 | 404 | 752 | 2 | 1158 | 0 | 265 | mini_season; league_id |
 | `0x7000940000` | 603 | 204 | 398 | 1 | 603 | 0 | 150 | CRosterCache: data transform failed for `%d`; CRosterCache: Received roster player id `%d` |
@@ -55,30 +55,30 @@ Every recompiled function belongs to exactly one 256 KB window of its module. Th
 | `0x7000a40000` | 567 | 187 | 380 | 0 | 567 | 0 | 93 | arena_submode; rarity_id |
 | `0x7000a80000` | 1360 | 438 | 920 | 2 | 1360 | 0 | 257 | Focus `FAILED` to Change to '`%s`'; `UNIVERSAL_PROFILE` |
 | `0x7000ac0000` | 1540 | 440 | 1092 | 8 | 1540 | 0 | 286 | league_id; `CURRENT_PLAYER` |
-| `0x7000b00000` | 1371 | 574 | 795 | 2 | 1371 | 0 | 354 | squad_type; DD_LINEUP_DATA |
+| `0x7000b00000` | 1371 | 574 | 795 | 2 | 1371 | 0 | 354 | squad_type; `DD_LINEUP_DATA` |
 | `0x7000b40000` | 1478 | 520 | 946 | 12 | 1478 | 0 | 333 | `DATA_CC_CURRENT`; collection_id |
-| `0x7000b80000` | 1103 | 415 | 686 | 2 | 1103 | 0 | 259 | CV_PLATFORM_DATA; `VAULT_SEARCH_OPTIONS` |
-| `0x7000bc0000` | 1077 | 314 | 761 | 2 | 1077 | 0 | 135 | calendar_date; INV_DATA |
+| `0x7000b80000` | 1103 | 415 | 686 | 2 | 1103 | 0 | 259 | `CV_PLATFORM_DATA`; `VAULT_SEARCH_OPTIONS` |
+| `0x7000bc0000` | 1077 | 314 | 761 | 2 | 1077 | 0 | 135 | calendar_date; `INV_DATA` |
 | `0x7000c00000` | 1377 | 569 | 808 | 0 | 1377 | 0 | 337 | league_id; mlb_team_id |
 | `0x7000c40000` | 1163 | 418 | 745 | 0 | 1163 | 0 | 252 | Challenge_Failed; `CURRENT_GAME_DATA` |
 | `0x7000c80000` | 1378 | 410 | 966 | 2 | 1378 | 0 | 262 | storyline_id; Games_List |
-| `0x7000cc0000` | 888 | 291 | 597 | 0 | 888 | 0 | 175 | No players; NUM_PLAYERS |
+| `0x7000cc0000` | 888 | 291 | 597 | 0 | 888 | 0 | 175 | No players; `NUM_PLAYERS` |
 | `0x7000d00000` | 867 | 204 | 662 | 1 | 867 | 0 | 96 | texture_name; `StandardMale`/BodyMeta_StandardMale_LowLod |
 | `0x7000d40000` | 1157 | 119 | 1038 | 0 | 1157 | 0 | 50 | `CRAS_TEMP`.BIN; editor_snapshot |
-| `0x7000d80000` | 914 | 247 | 663 | 4 | 914 | 0 | 140 | ACT_EXIT; ACT_FLASH_RESET |
+| `0x7000d80000` | 914 | 247 | 663 | 4 | 914 | 0 | 140 | `ACT_EXIT`; `ACT_FLASH_RESET` |
 | `0x7000dc0000` | 1081 | 179 | 888 | 14 | 1081 | 0 | 103 | Options_Table; `NULL_UUID` |
 | `0x7000e00000` | 265 | 65 | 200 | 0 | 265 | 0 | 63 | [Cleared Conversation Follow Ups]; plate_appearance_id |
 | `0x7000e40000` | 506 | 82 | 424 | 0 | 506 | 0 | 51 | #`%d` MLB Prospect, #`%d` `%s`, #`%d` `%s`; #`%d` MLB Prospect, #`%d` `%s` |
 | `0x7000e80000` | 463 | 168 | 293 | 2 | 463 | 0 | 93 | `TURN_OFF`; `TEXT_OFF` |
-| `0x7000ec0000` | 556 | 138 | 418 | 0 | 556 | 0 | 72 | AB_OFFSET; Do you still want to bring `%s` `%s` into the game? |
-| `0x7000f00000` | 891 | 243 | 640 | 8 | 891 | 0 | 159 | ACT_DEF_POS_EXIT_MENU; ACT_SET_PITCH_TYPES_BP |
-| `0x7000f40000` | 516 | 164 | 349 | 3 | 516 | 0 | 112 | LineUp_Table; ACT_PITCHER_BAR_OUT |
-| `0x7000f80000` | 556 | 29 | 527 | 0 | 556 | 0 | 22 | PXP_RF_SAVE.BIN; [Pitcher Intro: Cleared Event Buffer] |
-| `0x7000fc0000` | 567 | 29 | 532 | 6 | 567 | 0 | 25 | PXP_MILB_SAVE.BIN; PXP_MILB |
-| `0x7001000000` | 375 | 28 | 347 | 0 | 375 | 0 | 23 | PXP_SAVE.BIN; [Pitcher Intro: Cleared Event Buffer] |
+| `0x7000ec0000` | 556 | 138 | 418 | 0 | 556 | 0 | 72 | `AB_OFFSET`; Do you still want to bring `%s` `%s` into the game? |
+| `0x7000f00000` | 891 | 243 | 640 | 8 | 891 | 0 | 159 | `ACT_DEF_POS_EXIT_MENU`; `ACT_SET_PITCH_TYPES_BP` |
+| `0x7000f40000` | 516 | 164 | 349 | 3 | 516 | 0 | 112 | LineUp_Table; `ACT_PITCHER_BAR_OUT` |
+| `0x7000f80000` | 556 | 29 | 527 | 0 | 556 | 0 | 22 | `PXP_RF_SAVE`.BIN; [Pitcher Intro: Cleared Event Buffer] |
+| `0x7000fc0000` | 567 | 29 | 532 | 6 | 567 | 0 | 25 | `PXP_MILB_SAVE`.BIN; `PXP_MILB` |
+| `0x7001000000` | 375 | 28 | 347 | 0 | 375 | 0 | 23 | `PXP_SAVE`.BIN; [Pitcher Intro: Cleared Event Buffer] |
 | `0x7001040000` | 779 | 142 | 637 | 0 | 779 | 0 | 107 | `GAME_STATE_PRE_PLAY`: state = `%s`; [HALF `INNING`] |
-| `0x7001080000` | 923 | 172 | 751 | 0 | 802 | 0 | 111 | `GAME_STATE_GAME_OVER`: state = NONE; `GAME_STATE_GAME_OVER`: state = `POST_GAME_MENU` |
-| `0x70010c0000` | 1248 | 104 | 1138 | 6 | 956 | 0 | 81 | Runs/Game; ACT_UPDATE_PERCENTILE_BARS |
+| `0x7001080000` | 923 | 172 | 751 | 0 | 802 | 0 | 111 | `GAME_STATE_GAME_OVER`: state = `NONE`; `GAME_STATE_GAME_OVER`: state = `POST_GAME_MENU` |
+| `0x70010c0000` | 1248 | 104 | 1138 | 6 | 956 | 0 | 81 | Runs/Game; `ACT_UPDATE_PERCENTILE_BARS` |
 | `0x7001100000` | 1543 | 22 | 1521 | 0 | 1370 | 0 | 3 | Perfect Grounder; Perfect Flyball |
 | `0x7001140000` | 403 | 135 | 256 | 12 | 196 | 0 | 132 | .\`src/utils/bit_reader_inl_utils.h`; total_size <= (size_t)`0x7fffffff` |
 | `0x7001180000` | 523 | 148 | 367 | 8 | 305 | 0 | 112 | `DEFINE_CLASSLABEL`(`YourClassName`);; Method_Broadcaster |
@@ -97,17 +97,17 @@ Every recompiled function belongs to exactly one 256 KB window of its module. Th
 | `0x70014c0000` | 1542 | 17 | 1525 | 0 | 501 | 0 | 11 | New Message |
 | `0x7001500000` | 1599 | 175 | 1423 | 1 | 673 | 0 | 97 | [olPlatform] Error: The network is not available.; HIGH:TLSv1.3:TLSv1.2:!aNULL:@`STRENGTH` |
 | `0x7001540000` | 972 | 334 | 638 | 0 | 336 | 0 | 327 | [RDP] Failed to set socket receive buffer size to `%d`; [RDP] Failed to set socket send buffer size... |
-| `0x7001580000` | 1002 | 244 | 754 | 4 | 554 | 0 | 236 | assertion failed: ctx->digest->md_size <= EVP_MAX_MD_SIZE; assertion failed: b <= sizeof(ctx->final) |
+| `0x7001580000` | 1002 | 244 | 754 | 4 | 554 | 0 | 236 | assertion failed: ctx->digest->md_size <= `EVP_MAX_MD_SIZE`; assertion failed: b <= sizeof(ctx->final) |
 | `0x70015c0000` | 802 | 301 | 499 | 2 | 328 | 0 | 265 | `OpenSSL` NIST SP 800-90A DRBG; Enter PEM pass phrase: |
 | `0x7001600000` | 847 | 509 | 338 | 0 | 231 | 0 | 403 | No ciphers enabled for max supported SSL/TLS version; SSL alert number |
 | `0x7001640000` | 561 | 169 | 390 | 2 | 371 | 0 | 106 | NO `CONTACT`; Passwords do not match. |
 | `0x7001680000` | 456 | 113 | 343 | 0 | 337 | 0 | 57 | $(`PLATFORM`)/`CreatePlayer`; `CROSS`/`CreatePlayer` |
-| `0x70016c0000` | 507 | 132 | 375 | 0 | 283 | 0 | 105 | $(`PLATFORM`)/Characters/`MasterFiles`/Cloth/; .$(EXT_TEX) |
+| `0x70016c0000` | 507 | 132 | 375 | 0 | 283 | 0 | 105 | $(`PLATFORM`)/Characters/`MasterFiles`/Cloth/; .$(`EXT_TEX`) |
 | `0x7001700000` | 521 | 150 | 368 | 3 | 266 | 0 | 114 | future `%s`: `%d` mlb `%d`; $(`PLATFORM`)/Characters/`MasterFiles`/ |
 | `0x7001740000` | 679 | 158 | 519 | 2 | 377 | 0 | 100 | $(`PLATFORM`)/Characters/Heads; Arm_D0-color |
 | `0x7001780000` | 901 | 93 | 808 | 0 | 480 | 0 | 57 | first base; `ERROR`: Why are there no pres. items in |
-| `0x70017c0000` | 4710 | 127 | 4583 | 0 | 1003 | 0 | 117 | `PINSTRIPES_STYLE`; D_PLR_PROFILE |
-| `0x7001800000` | 3200 | 200 | 3000 | 0 | 940 | 0 | 117 | D_AWARD_STRUCT; D_PLR_PROFILE |
+| `0x70017c0000` | 4710 | 127 | 4583 | 0 | 1003 | 0 | 117 | `PINSTRIPES_STYLE`; `D_PLR_PROFILE` |
+| `0x7001800000` | 3200 | 200 | 3000 | 0 | 940 | 0 | 117 | `D_AWARD_STRUCT`; `D_PLR_PROFILE` |
 | `0x7001840000` | 2207 | 138 | 2067 | 2 | 812 | 0 | 98 | `VIRTUAL` `ASSERT`: The same inning was ended twice.; `PACKED_DATA` |
 | `0x7001880000` | 1306 | 170 | 1135 | 1 | 479 | 0 | 145 | ..\`Utility/Halyard/HalyardClientImpl.h`; Method_Broadcaster |
 | `0x70018c0000` | 532 | 53 | 477 | 2 | 416 | 0 | 25 | attempted to make duplicate UDP connection:; -*-*-*-Sitch Tree Param values-*-*-*- |
@@ -146,7 +146,7 @@ Every recompiled function belongs to exactly one 256 KB window of its module. Th
 | `0x7004f80000` | 946 | 483 | 261 | 202 | 0 | 0 | 81 | NS3_19ProcessModifierImplINS2_21DefaultProxyFilterTagEEEvEE; , save_data_size_max: `%ld`, save_data... |
 | `0x7004fc0000` | 2361 | 1384 | 716 | 261 | 0 | 0 | 33 | rocessModifierImplINS4_21DefaultProxyFilterTagEEEvEESL_E6ObjectE; , name_space: nfp |
 | `0x7005000000` | 2440 | 1415 | 764 | 261 | 0 | 0 | 35 | rocessModifierImplINS4_21DefaultProxyFilterTagEEEvEESL_E6ObjectE |
-| `0x7005040000` | 1052 | 689 | 144 | 219 | 0 | 0 | 129 | NN_ABORT; persist.tegra.gpu_mapping_cache |
+| `0x7005040000` | 1052 | 689 | 144 | 219 | 0 | 0 | 129 | `NN_ABORT`; persist.tegra.gpu_mapping_cache |
 | `0x7005080000` | 2407 | 426 | 1382 | 599 | 0 | 0 | 165 | NVRM_GPU_; `NvOsMutexUnlockEx`() failed |
 | `0x70050c0000` | 993 | 294 | 367 | 332 | 0 | 0 | 14 | exceeded a pre-set level.; ression exceeded a pre-set level. |
 | `0x7005100000` | 1917 | 1040 | 724 | 153 | 0 | 0 | 53 | <Function Unknown> |

@@ -6,13 +6,13 @@ The game's top-level flow is a set of 12 state classes that share one interface.
 |---|---|---|
 | `STADIUM_CREATOR` | `0x70021d7400` | `0x7000eb72b4` |
 | `OPTIONS_ON_RAMP` | `0x70021dbed0` | `0x7000ed20d0` |
-| PRE_PLAY | `0x70021e1798` | `0x700106d054` to `0x700106f0d0`, `0x7001071a64` |
-| PRE_GAME | `0x70021e22c8` | `0x700108ae04` |
+| `PRE_PLAY` | `0x70021e1798` | `0x700106d054` to `0x700106f0d0`, `0x7001071a64` |
+| `PRE_GAME` | `0x70021e22c8` | `0x700108ae04` |
 | `BATTER_UP` | `0x70021e2708` | `0x700108b418` to `0x700108e610`, `0x700108ed0c` |
 | `GAME_INTRO` | `0x70021e2998` | `0x700108f7a4` |
 | `GAME_OVER` | `0x70021e2b00` | `0x700108f7c4` to `0x70010920f4`, `0x70010924e0` |
 | `INNING_OVER` | `0x70021e2d38` | `0x7001092518`, `0x700109276c`, `0x70010936d4` |
-| IN_PLAY | `0x70021e2ea0` | `0x70010936ec` to `0x7001094afc`, `0x70010961b8` |
+| `IN_PLAY` | `0x70021e2ea0` | `0x70010936ec` to `0x7001094afc`, `0x70010961b8` |
 | `LINEUP_INTRO` | `0x70021e2fb0` | `0x700109773c` |
 | `PLAY_OVER` | `0x70021e3258` | `0x700109a680` to `0x700109d510`, `0x700109d8c4` |
 | `WARM_UP` | `0x70021e3538` | `0x70010a2e78` to `0x70010a3908`, `0x70010a3b5c` |
@@ -36,18 +36,18 @@ Events subscribed through slots 9 and 10:
 | State | Events subscribed |
 |---|---|
 | `BATTER_UP` | 17 events |
-| PRE_PLAY | 7 events |
-| IN_PLAY | 22 events |
+| `PRE_PLAY` | 7 events |
+| `IN_PLAY` | 22 events |
 
 ## Sub-state fields
 
 | State | Sub-state | Phase or step |
 |---|---|---|
 | `BATTER_UP` | `[this+0x18]` | `[this+0x1c]` |
-| PRE_PLAY | `[this+0x18]` | |
-| IN_PLAY | `[this+0xc]` | `[this+0x10]` |
+| `PRE_PLAY` | `[this+0x18]` | |
+| `IN_PLAY` | `[this+0xc]` | `[this+0x10]` |
 | `GAME_OVER` | `[this+0x18]` | `[this+0x1c]` |
-| PRE_GAME, `GAME_INTRO` and other intro states | `+0xc` or `+0x18`, by state | |
+| `PRE_GAME`, `GAME_INTRO` and other intro states | `+0xc` or `+0x18`, by state | |
 
 The one function every phase change passes through:
 
@@ -59,14 +59,14 @@ The one function every phase change passes through:
 
 | Value | Name | Set by |
 |---|---|---|
-| 0 | NONE | event `0x151` |
+| 0 | `NONE` | event `0x151` |
 | 1 | `WALK_UP` | writer not found |
 | 2 | `WALK_UP_PRES` | `0x700108c030`, `0x700108cc58` |
 | 3 | `PLAYERS_SETUP` | `0x700108c904`, `0x700108cd24`, `0x700108d9d0` |
 | 5 | `SELECT_PITCH` | `0x700108cf34` |
 | 7 | `LAUNCH_PITCH` | `0x700108d4ec` (6 if the global at `0x70022b65b0` is `0x12`) |
 | 8 | `CAREER_PREPITCH` | writer not found |
-| 9 | IN_PITCH | `0x700108e610`, which also posts event `0x133` |
+| 9 | `IN_PITCH` | `0x700108e610`, which also posts event `0x133` |
 | 10 | `MANAGER_MODE` | `0x700108d4ec` with flag 0, which posts `0x16b` |
 
 What the table adds up to:
@@ -74,17 +74,17 @@ What the table adds up to:
 | Point | Detail | Tag |
 |---|---|---|
 | Decoding | from the jump table in the setter `0x700108b500`, with each case's log string matched | [C] |
-| Path | NONE, `WALK_UP` or `WALK_UP_PRES`, `PLAYERS_SETUP`, `SELECT_PITCH`, `LAUNCH_PITCH`, IN_PITCH, with `MANAGER_MODE` reachable from `SELECT_PITCH` | |
+| Path | `NONE`, `WALK_UP` or `WALK_UP_PRES`, `PLAYERS_SETUP`, `SELECT_PITCH`, `LAUNCH_PITCH`, `IN_PITCH`, with `MANAGER_MODE` reachable from `SELECT_PITCH` | |
 | Values 4, 6, 11 | used but never logged | |
 | Handover | how `BATTER_UP` hands over to the next state is not found: slot 7 has no block for sub-states 8 or 9 | |
 
-## IN_PLAY sub-states
+## `IN_PLAY` sub-states
 
 | Value | Name | Note |
 |---|---|---|
-| 0 | NULL | slot 3 clears it and logs `state = NULL` |
-| 1 | IN_PITCH | event `0x13f` moves here unless already 1 |
-| 2 | IN_PLAY | |
+| 0 | `NULL` | slot 3 clears it and logs `state = NULL` |
+| 1 | `IN_PITCH` | event `0x13f` moves here unless already 1 |
+| 2 | `IN_PLAY` | |
 | 3 | `POST_PITCH` | |
 | 4 | `ANIM_SEQUENCE` | entry posts (4, 0), waits 2.5 s if a flag is set |
 | 5 | `PLAY_OVER` | in this sub-state `0x700109448c` (slot 7) posts request (7, 0, 0) every update to hand over |
@@ -93,15 +93,15 @@ Its event handler:
 
 | Function | Role | Note |
 |---|---|---|
-| `0x70010939dc` | IN_PLAY's event handler: a function the state calls, not a vtable slot | event `0x13f` moves it to IN_PITCH, and the `0x213` rules were checked |
+| `0x70010939dc` | `IN_PLAY`'s event handler: a function the state calls, not a vtable slot | event `0x13f` moves it to `IN_PITCH`, and the `0x213` rules were checked |
 | `0x70010939dc` | the same handler also reacts to `0x38`, `0x61`, `0x20a`, `0x5b` and `0x21a` | those were read but not re-checked |
 
 ## Sub-state names
 
 | State | Names | Table | Note | Tag |
 |---|---|---|---|---|
-| PRE_PLAY | 22 sub-state names, 0 `ONLINE_SYNC_META` to 21 EXIT | pointer table at `0x70022d19a8` that slot 5 addresses literally | | [C] |
-| `GAME_OVER` | sub-states 0 to 14 (NONE, `MERCY_RULE`, `PRES_GROUP_A` and so on) and five phases (`ENTER`, LOAD, `UPDATE`, `UPDATE_PRES`, EXIT) | sub-states at `0x70021e2c90`, phases at `0x70021e2d00` | slot 5 picks the first sub-state, and nearly every presentation ends in `POST_GAME_MENU` | [C] |
+| `PRE_PLAY` | 22 sub-state names, 0 `ONLINE_SYNC_META` to 21 `EXIT` | pointer table at `0x70022d19a8` that slot 5 addresses literally | | [C] |
+| `GAME_OVER` | sub-states 0 to 14 (`NONE`, `MERCY_RULE`, `PRES_GROUP_A` and so on) and five phases (`ENTER`, LOAD, `UPDATE`, `UPDATE_PRES`, `EXIT`) | sub-states at `0x70021e2c90`, phases at `0x70021e2d00` | slot 5 picks the first sub-state, and nearly every presentation ends in `POST_GAME_MENU` | [C] |
 
 The mercy-rule message depends on a byte at `[[0x700227e6b8]+0x137]`:
 

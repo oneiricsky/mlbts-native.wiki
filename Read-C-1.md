@@ -89,7 +89,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000c069bc` | stores `f_70008bb110` result as byte at `+0x61a4` | I |
 | `0x7000c06a10` | rebuilds the `+0x2f7a` table after memset via `f_7000c08b10` | I |
 | `0x7000c06c00` | atoi sets entry at `+0x61a1`, calls `f_7000c07ec0` | I |
-| `0x7000c06c80` | forwarder to the draft-page command builder that uses IS_USER_TEAM_INX | C |
+| `0x7000c06c80` | forwarder to the draft-page command builder that uses `IS_USER_TEAM_INX` | C |
 | `0x7000c06c90` | fills the `0x3e0`-byte draft-page block at `+0x388` with `IS_IN_QUEUE`/`IS_DRAFTING`/`IS_ON_CLOCK`/... | C |
 | `0x7000c07064` | constructor zeroing `+0x5e78` and `+0x60`, memsets `+0x5f8c` | I |
 | `0x7000c07160` | vtable method rebuilding the `+0x5f8c` block via `f_700076c680` | I |
@@ -263,7 +263,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000c0e598` | looks up a rating via `f_70007cf940` then `f_70007cfa98` key 4 | I |
 | `0x7000c0e6c8` | formats the value from `f_7000c9d404` with snprintf | C |
 | `0x7000c0e75c` | renders progress text with `f_7000c9dde0` and snprintf | C |
-| `0x7000c0e7d0` | builds the GM_DATA owner-expectations record from `rating`, `rating_delta`, `security`,... | C |
+| `0x7000c0e7d0` | builds the `GM_DATA` owner-expectations record from `rating`, `rating_delta`, `security`,... | C |
 | `0x7000c0eed4` | formats a string via snprintf after `f_7000c9dde0` | C |
 | `0x7000c0ef88` | returns the byte flag at `+0x98` | I |
 | `0x7000c0ef90` | calls `f_7001824c18` with codes `0x15` and 1 | I |
@@ -278,7 +278,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000c0f0b4` | destructor: `f_7000c0f0b0` then operator delete | I |
 | `0x7000c0f0d8` | `LaunchPad` slot 6 init: queries modes 1 and 2 via `f_7001824b74`, wires the launch-pad entries and t... | C |
 | `0x7000c0f238` | `LaunchPad` slot 7: forwarder to `f_70007df4d0` | C |
-| `0x7000c0f240` | forwarder to the page builder that uses IS_ALL_STAR_GAME | C |
+| `0x7000c0f240` | forwarder to the page builder that uses `IS_ALL_STAR_GAME` | C |
 | `0x7000c0f250` | fills the `0x60`-byte block at `+0xcf0` with `PITCHER`, `IS_ALL_STAR_GAME` and `VIEWED_TEAM`, then ta... | C |
 | `0x7000c0f2f0` | `LaunchPad` slot 8 draw: resets via `f_7000df0e34` then fills the launch-pad tiles from `f_700181c7f8`... | C |
 | `0x7000c0f45c` | returns &object[`0x7a1`], the `LaunchPad` widget's accessor | C |
@@ -538,7 +538,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000c18ca8` | 3-slot table slot 1: calls `f_700088feb8` then tail-calls `f_70008b8530` | I |
 | `0x7000c18ccc` | adjustor thunk over `+0x10`/`+0x20` with two trap sites, dispatching through `x4` | I |
 | `0x7000c18cf0` | rebuilds the `league_teams_left` / league_teams_right split for a `league_id` from the... | C |
-| `0x7000c19068` | reads the LG_NEWS_CHAT_DATA chat log from `from_index` for a `league_id` | C |
+| `0x7000c19068` | reads the `LG_NEWS_CHAT_DATA` chat log from `from_index` for a `league_id` | C |
 | `0x7000c190f0` | sets the league `special` option `ADV_AI_ON` to the value passed in | C |
 | `0x7000c1916c` | sends the `new_commissioner_id` from `+0x9c` to the league service for a `league_id` | C |
 | `0x7000c191d0` | small request builder: forwards `league_id` to `f_7000a15228` and returns 0 | C |
@@ -838,7 +838,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000c29220` | writes the `slot_from`, `slot_to`, `type1` and `type2` fields of a lineup swap message | C |
 | `0x7000c29310` | writes `item_mlb_player_id`, `slot` and `type` for one lineup entry and refreshes the... | C |
 | `0x7000c2942c` | two-slot lineup message: writes only `slot_from` and `slot_to`, no player ids; 3 trap sites | C |
-| `0x7000c294f0` | nine-line forwarder: tail-calls `f_7000c29500`, the TOK_LEAGUE_ID token handler | C |
+| `0x7000c294f0` | nine-line forwarder: tail-calls `f_7000c29500`, the `TOK_LEAGUE_ID` token handler | C |
 | `0x7000c29500` | fills the UI packet at `+0x4c0` with the `TOK_LEAGUE_ID` and `TOK_TEAM_ID` values, then tail-calls... | C |
 | `0x7000c296e8` | lg_Squad slot 8: loops over the requested count building squad rows and formats ids with `f_700153`... | C |
 | `0x7000c29848` | constructor: vtable base`+0x9b8`, then tail-calls the base constructor | I |
@@ -893,7 +893,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000c2aa6c` | returns the constant 1 for slot 5 | I |
 | `0x7000c2aa74` | calls `f_700088feb8` and tail-calls `f_70008b8530`; slot-1 teardown pair of a 3-slot vtable | I |
 | `0x7000c2aa98` | adjustor thunk on the `+0x10`/`+0x20` subobject; 3 trap sites sit in the body | I |
-| `0x7000c2aac0` | forwarder to `f_7000c2aad0`, the VIS_INDEX bar-row builder | C |
+| `0x7000c2aac0` | forwarder to `f_7000c2aad0`, the `VIS_INDEX` bar-row builder | C |
 | `0x7000c2aad0` | fills the standings bar widget at `+0xe50` with the `VIS_INDEX`, `NODATA`, `MY_COL`, `BAR_INFO`,... | C |
 | `0x7000c2ac30` | player-statistics query: writes `league_id`, `CC_FILTER`, `mlb_team_id`, `position`, `page` and... | C |
 | `0x7000c2aeec` | increments index `+0xa8` modulo 13 and clears `+0xb8`/`+0xc8` | I |
@@ -1243,12 +1243,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000c39dc8` | slot-1 forwarder that tail-calls `f_70008b8530` (member release) | I |
 | `0x7000c39dcc` | virtual-call thunk over `+0x8`/`+0x18` dispatching through `x1` | I |
 | `0x7000c39de8` | equality comparison with the operands swapped: `+0x8` then `+0x10`; two trap sites | I |
-| `0x7000c39e30` | forwarder to the TAB_ACTIVE_COLOR accessor | C |
+| `0x7000c39e30` | forwarder to the `TAB_ACTIVE_COLOR` accessor | C |
 | `0x7000c39e40` | writes the lineup/draft tab bindings (`ACTIVE_TAB`, `TAB_ACTIVE_COLOR`, `SLOT_COLORNAME`) then ca... | C |
 | `0x7000c3a0e4` | arena-card lookup for `SELL_CARD`: matches `roster_player_id`/`type_id` inside `DD_MS_DATA`... | C |
 | `0x7000c3a2fc` | reads the `SELL_CARD` record and returns its 16-bit value from the stack buffer | C |
 | `0x7000c3a378` | handles the `LEFT`/`RIGHT`/`DOWN` directions over the `DD_MS_DATA` `arena_cards` list | C |
-| `0x7000c3a4e0` | parses a lineup index with atoi then loads DD_LINEUP_DATA | C |
+| `0x7000c3a4e0` | parses a lineup index with atoi then loads `DD_LINEUP_DATA` | C |
 | `0x7000c3a590` | compares the two 32-bit fields at `+0xc4` and returns 1 when the first is below the second | I |
 | `0x7000c3a5a0` | `VIEW_PLAYER` handler: reads `position` from `DD_LINEUP_DATA` and the `SELL_CARD` flag | C |
 | `0x7000c3a6c4` | derives byte `+0xcc` (one or two) from flags `+0xcc`/`+0xcd` | I |
@@ -2254,7 +2254,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000c72210` | copies a `0x58`-stride element with memmove | I |
 | `0x7000c723b0` | one-line forwarder into `f_7000c723c0` | I |
 | `0x7000c723c0` | one-line forwarder into `f_7000c723d0` | I |
-| `0x7000c723d0` | forwarder into the NUM_PLAYERS_SEL_LIST vtable method `f_7000c723e0` | C |
+| `0x7000c723d0` | forwarder into the `NUM_PLAYERS_SEL_LIST` vtable method `f_7000c723e0` | C |
 | `0x7000c723e0` | builds the home-run-derby player list: `HRD_PLR`/`NUM_DERBY_PLRS`/`TEAM_INX` rows, ending in a ta... | C |
 | `0x7000c72620` | initialises the `SCREAM` audio nodes and branches on argument `x2` | I |
 | `0x7000c727d8` | counts non-null entries at `+0xa80` then tail-calls `f_70007e10f0` | I |
@@ -2325,7 +2325,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000c75824` | loads the selected player's data and copies it in | I |
 | `0x7000c75a30` | returns 2 when the object at `+0x140` has `+0x58c0` set | I |
 | `0x7000c75a8c` | starts a movie from the `CROSS` Movies path with a formatted name | C |
-| `0x7000c75b80` | forwarder into the CAN_CYCLE_LOADING_SCREENS vtable method `f_7000c75b90` | C |
+| `0x7000c75b80` | forwarder into the `CAN_CYCLE_LOADING_SCREENS` vtable method `f_7000c75b90` | C |
 | `0x7000c75b90` | initialises the loading-screen widget at `+0xf64` and registers `CAN_CYCLE_LOADING_SCREENS`/... | C |
 | `0x7000c75e6c` | draws up to `x2` `LoadingScreens` rows, returning immediately when the count is zero or less | C |
 | `0x7000c76160` | reads the pitching-matchup mode and two values | I |
@@ -3120,7 +3120,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000c9c3f0` | returns true when `f_7001825c20`'s result equals zero | I |
 | `0x7000c9c410` | selects word from `+0x29e4`/`+0x29e6` by flag `+0x29e0`, stores `+0x29f2` | I |
 | `0x7000c9c4ec` | ORs two state queries; clears `+0x68` when both are false | I |
-| `0x7000c9c530` | wrapper tail-calling `f_7000c9c540`, the routine that fills the IS_SELECTED_TEAM_AVAIL row | C |
+| `0x7000c9c530` | wrapper tail-calling `f_7000c9c540`, the routine that fills the `IS_SELECTED_TEAM_AVAIL` row | C |
 | `0x7000c9c540` | fills the `TEAM`/`IS_SELECTED_TEAM_AVAIL` row: zeroes `+0x28` and the `+0x68` pair, sets `x0+0xde0`, ca... | C |
 | `0x7000c9c658` | resets animation state: clears flag `+0x40` and zeroes `+0x28` pair | I |
 | `0x7000c9c75c` | forwards dword at `+0x3c` to `f_700185c420` | I |
@@ -3369,7 +3369,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000ca07c8` | returns the object's `+0x498` name pointer; the "`TradeMetrics`" screen label | C |
 | `0x7000ca07d4` | writes a 3-word view struct at `x8` from [`+0xc8`] (dereferenced) and [`+0x718`]`+0x10`, vtable `0x70021c8`... | I |
 | `0x7000ca07f8` | slot-1 free thunk of vtable `0x70021c88b8`: tail-calls free on `x0` and never runs a destructor body | C |
-| `0x7000ca07fc` | keyed-lookup slot 2 (vtable `0x70021c88b8`): `+0x18`-vs-`x3` compare with CC_LS early return, otherwise... | I |
+| `0x7000ca07fc` | keyed-lookup slot 2 (vtable `0x70021c88b8`): `+0x18`-vs-`x3` compare with `CC_LS` early return, otherwise... | I |
 | `0x7000ca0888` | slot 3 (vtable `0x70021c88b8`): three guards on `x1`, the `+0x18` key and [`+0xc0`], then an indirect dis... | I |
 | `0x7000ca08d8` | slot 4 getter (vtable `0x70021c88b8`): returns the qword at `+0x18` | I |
 | `0x7000ca08e0` | slot 5 of vtable `0x70021c88b8`: returns the constant 1 | I |

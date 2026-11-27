@@ -127,29 +127,29 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | `0x7001830460` | `0x40` | 1 | uses "`NUM_GAMES`" | string in the body |
 | `0x70018304a0` | `0x284` | 1 | writes record fields via df1d30 and prints with puts | body read (batch 208) |
 | `0x70018307b0` | `0xf8` | 1 | uses "`D_LS_GAME_DATA`" | string in the body |
-| `0x7001830f30` | `0xb4` | 1 | reads a D_AWARD_WINNERS record via df1590 and df15bc | body read (batch 208) |
-| `0x7001830fe4` | `0x1c` | 5 | null-guards then tail-calls `f_7001831b70` on D_AWARD_WINNERS | body read (batch 208) |
-| `0x7001831000` | `0x30` | 2 | guards `x1` and `x3`, tail-calls `f_7001831030` for D_PLYR_CONTRACT | body read (batch 208) |
+| `0x7001830f30` | `0xb4` | 1 | reads a `D_AWARD_WINNERS` record via df1590 and df15bc | body read (batch 208) |
+| `0x7001830fe4` | `0x1c` | 5 | null-guards then tail-calls `f_7001831b70` on `D_AWARD_WINNERS` | body read (batch 208) |
+| `0x7001831000` | `0x30` | 2 | guards `x1` and `x3`, tail-calls `f_7001831030` for `D_PLYR_CONTRACT` | body read (batch 208) |
 | `0x7001831030` | `0x55c` | 1 | uses `"D_PLYR_CONTRACT"` | string in the body |
-| `0x700183158c` | `0x24` | 2 | guards `x1`, `x3`, `x4`, tail-calls `f_70018315b0` for D_UNIFORM_HEADER | body read (batch 208) |
+| `0x700183158c` | `0x24` | 2 | guards `x1`, `x3`, `x4`, tail-calls `f_70018315b0` for `D_UNIFORM_HEADER` | body read (batch 208) |
 | `0x70018315b0` | `0x584` | 1 | uses `"D_UNIFORM_HEADER"` | string in the body |
 | `0x7001831b70` | `0x18b8` | 2 | uses "`D_AWARD_WINNERS`" | string in the body |
 | `0x70018339f0` | `0x60` | 1 | uses "`TRADING_BLOCKS`" | string in the body |
-| `0x7001833a50` | `0x1b0` | 1 | writes D_TEAM_TRD_BLK record fields via df1d30 and puts | body read (batch 208) |
+| `0x7001833a50` | `0x1b0` | 1 | writes `D_TEAM_TRD_BLK` record fields via df1d30 and puts | body read (batch 208) |
 | `0x7001833c00` | `0xf4` | 1 | uses "`D_TEAM_TRD_BLK`" | string in the body |
 | `0x7001833d30` | `0xa0` | 1 | uses "`NUM_PLAYERS`" | string in the body |
 | `0x7001833dd0` | `0x1c0` | 1 | uses "`s9Amp`" | string in the body |
 | `0x7001834090` | `0x40` | 1 | uses "`NUM_UINT8_DATA`" | string in the body |
-| `0x70018340d0` | `0x260` | 1 | writes D_SERIES_RECAP record fields, prints via puts | body read (batch 208) |
+| `0x70018340d0` | `0x260` | 1 | writes `D_SERIES_RECAP` record fields, prints via puts | body read (batch 208) |
 | `0x7001834330` | `0xf4` | 1 | uses "`D_SERIES_RECAP`" | string in the body |
 | `0x7001834490` | `0x170` | 1 | uses `"LEFT_ON_BASE"` | string in the body |
 | `0x7001834600` | `0x1c0` | 1 | uses "`s9Amp`" | string in the body |
 | `0x7001834c80` | `0x100` | 1 | uses "`RECORD_AMOUNT`" | string in the body |
 | `0x7001834d80` | `0x1c0` | 1 | uses "`s9Amp`" | string in the body |
-| `0x7001835020` | `0x1b0` | 1 | writes D_`MLB_RECORD` record fields, prints via puts | body read (batch 208) |
+| `0x7001835020` | `0x1b0` | 1 | writes `D_MLB_RECORD` record fields, prints via puts | body read (batch 208) |
 | `0x70018351d0` | `0x338` | 1 | uses "`D_MLB_RECORD`" | string in the body |
 | `0x70018357b0` | `0xb0` | 1 | uses "`LAST_TEAM`" | string in the body |
-| `0x7001835bc0` | `0x270` | 1 | reads D_COACH_CT_OFFER fields via df0d00 and df1d30 | body read (batch 208) |
+| `0x7001835bc0` | `0x270` | 1 | reads `D_COACH_CT_OFFER` fields via df0d00 and df1d30 | body read (batch 208) |
 | `0x7001835e30` | `0xf4` | 1 | uses "`D_COACH_CT_OFFER`" | string in the body |
 | `0x70018360b0` | `0x190` | 1 | uses `"RET_REASON"` | string in the body |
 | `0x7001836240` | `0x1c0` | 1 | uses "`s9Amp`" | string in the body |
@@ -199,7 +199,7 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | `0x700183c160` | `0x110` | 5 | uses "`D_PITCHER_ATTS`" | string in the body |
 | `0x700183c620` | `0xf0` | 1 | uses "`PLYR_OF_MNTH`" | string in the body |
 | `0x700183c710` | `0x1c0` | 1 | uses "`s9Amp`" | string in the body |
-| `0x700183cca0` | `0x1b0` | 1 | writes D_POM_STRUCT record fields, prints via puts | body read (batch 208) |
+| `0x700183cca0` | `0x1b0` | 1 | writes `D_POM_STRUCT` record fields, prints via puts | body read (batch 208) |
 | `0x700183ce50` | `0x1a0` | 1 | uses "`D_POM_STRUCT`" | string in the body |
 | `0x700183d000` | `0x2c0` | 1 | uses `"P_BLOWNSAVES"` | string in the body |
 | `0x700183d2c0` | `0x1c0` | 1 | uses "`s9Amp`" | string in the body |
@@ -725,7 +725,7 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | `0x7001953170` | `0xcf0` | 1 | uses "`<Unknown>`" | string in the body |
 | `0x7001954310` | `0x870` | 4 | uses "`Crowd: using deprecated bIsLoadingTextures code path`" | string in the body |
 | `0x7001954d30` | `0x500` | 1 | uses "`<empty>`" | string in the body |
-| `0x7001955a30` | `0x264` | 1 | one-time (`__cxa_guard`) setup of the AX_COLLEGE_CSUF table | body read (batch 219) |
+| `0x7001955a30` | `0x264` | 1 | one-time (`__cxa_guard`) setup of the `AX_COLLEGE_CSUF` table | body read (batch 219) |
 | `0x7001955c94` | `0x328` | 2 | uses "`$(PLATFORM)/Stadiums`" | string in the body |
 | `0x7001955fbc` | `0x170` | 1 | uses "`$(PLATFORM)/Stadiums`" | string in the body |
 | `0x700195612c` | `0x424` | 2 | uses "`$(SHADERS)/Bank_Standard/CrowdShader`" | string in the body |
@@ -891,7 +891,7 @@ Region F holds 14,539 functions from `0x7001800000` to `0x7001c227ff`. 3,357 car
 | `0x70019c4ec0` | `0x8f4` | 0 | uses "`phpreplayerdepthonly`" | string in the body |
 | `0x70019c5818` | `0x318` | 1 | uses "`JT_SIZZLESTAGE`" | string in the body |
 | `0x70019c5b30` | `0x91c` | 2 | uses "`$(PLATFORM)//STADIUMS//COMMON//MOVIES//JT_%s`" | string in the body |
-| `0x70019c65cc` | `0x4c` | 1 | loads the JT_SIZZLESTAGE movie via `f_70019c5818` | body read (batch 221) |
+| `0x70019c65cc` | `0x4c` | 1 | loads the `JT_SIZZLESTAGE` movie via `f_70019c5818` | body read (batch 221) |
 | `0x70019c6618` | `0xb4` | 1 | loads the `STADIUMS`/`COMMON`/`MOVIES` path via `f_70019c5b30`, builds textures | body read (batch 221) |
 | `0x70019c66cc` | `0x224` | 0 | uses "`$(PLATFORM)//STADIUMS//COMMON//MOVIES//`" | string in the body |
 | `0x70019c7ad0` | `0x120` | 1 | uses "FluxClassBroker_T<YourClassName> s_YourClassName_ClassBroker([]\(FluxCl" | string in the body |

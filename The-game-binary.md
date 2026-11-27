@@ -37,7 +37,7 @@ Where the linker placed things. Boundaries are approximate (to the window) unles
 | `0x7000c00000`-`0x7000d3ffff` | league/team/player database screens, challenges, storylines, trades and free agency, inventory, crowd audio data | I | C |
 | `0x7000d40000`-`0x7000e00000` | replay vault and camera editor, in-game HUD action groups, game session/telemetry, ambience; the time-of-day clock (`0x7000d52680`) and game event handler (`main+0xd514e0`) | I/C | C |
 | `0x7000e00000`-`0x7000efffff` | end-of-game telemetry builder (`0x7000e0fb10`, 21,030 generated lines, the largest function: 334 record fields, and the settings-to-mode-name ladder), end-of-game and end-of-plate-appearance summaries, records/awards text, broadcast leaders (`0x7000e54c00`), base game-state stubs (`0x7000eb72c0`) | C/I | C |
-| `0x7000f00000`-`0x7000ffffff` | pitching/bullpen/substitution UI, play-by-play commentary events (PXP_RF, pxp_milb: `PitcherHit`, `RunnerScores`, `CatchFly`) | C | C |
+| `0x7000f00000`-`0x7000ffffff` | pitching/bullpen/substitution UI, play-by-play commentary events (`PXP_RF`, pxp_milb: `PitcherHit`, `RunnerScores`, `CatchFly`) | C | C |
 | `0x7001000000`-`0x70010fffff` | game flow: the 12 game-state classes and their handlers (`0x700106d054`-`0x70010a3b5c`), crowd audio, quick-sim results | C | D |
 | `0x7001100000`-`0x70012fffff` | libwebp (~`0x70011468b0`), mini-XML, Flux class registry, stadium lighting manager (`0x70012c54ec`, `0x70012d....`, `0x70012e0150`), indirect-light probes (`0x700128d2a0`) | C | D |
 | `0x7001300000`-`0x70013fffff` | Home Run Derby state machine (`0x700133da9c`), pad update (`0x7001341c20`), batter streaming, saves, animation core | C | D |

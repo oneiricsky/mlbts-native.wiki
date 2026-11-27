@@ -51,13 +51,13 @@ Nothing calls slots 5 to 7 directly, so enter, exit and update are readings of t
 |---|---|---|
 | `STADIUM_CREATOR` | `0x70021d7400` | `0x7000eb72b4` |
 | `OPTIONS_ON_RAMP` | `0x70021dbed0` | `0x7000ed20d0` |
-| PRE_PLAY | `0x70021e1798` | `0x700106d054`-`0x700106f0d0`, `0x7001071a64` |
-| PRE_GAME | `0x70021e22c8` | `0x700108ae04` |
+| `PRE_PLAY` | `0x70021e1798` | `0x700106d054`-`0x700106f0d0`, `0x7001071a64` |
+| `PRE_GAME` | `0x70021e22c8` | `0x700108ae04` |
 | `BATTER_UP` | `0x70021e2708` | `0x700108b418`-`0x700108e610`, `0x700108ed0c` |
 | `GAME_INTRO` | `0x70021e2998` | `0x700108f7a4` |
 | `GAME_OVER` | `0x70021e2b00` | `0x700108f7c4`-`0x70010920f4`, `0x70010924e0` |
 | `INNING_OVER` | `0x70021e2d38` | `0x7001092518`, `0x700109276c`, `0x70010936d4` |
-| IN_PLAY | `0x70021e2ea0` | `0x70010936ec`-`0x7001094afc`, `0x70010961b8` |
+| `IN_PLAY` | `0x70021e2ea0` | `0x70010936ec`-`0x7001094afc`, `0x70010961b8` |
 | `LINEUP_INTRO` | `0x70021e2fb0` | `0x700109773c` |
 | `PLAY_OVER` | `0x70021e3258` (+`0x70021e3378`) | `0x700109a680`-`0x700109d510`, `0x700109d8c4` |
 | `WARM_UP` | `0x70021e3538` | `0x70010a2e78`-`0x70010a3908`, `0x70010a3b5c` |
@@ -66,18 +66,18 @@ Sub-states named in strings<sup>[C]</sup>:
 
 | State | Sub-states |
 |---|---|
-| `BATTER_UP` | NONE, `WALK_UP`, `WALK_UP_PRES`, `PLAYERS_SETUP`, `SELECT_PITCH`, `MANAGER_MODE`, `LAUNCH_PITCH`, IN_PITCH |
-| IN_PLAY | NULL, IN_PLAY, IN_PITCH, `POST_PITCH`, `ANIM_SEQUENCE`, `PLAY_OVER` |
-| `PLAY_OVER` | `POST_PLAY`, WAIT, EXIT, `PRES_LOAD`, `PRES_GAMEOVER`, `CHALLENGE_PLAY` |
+| `BATTER_UP` | `NONE`, `WALK_UP`, `WALK_UP_PRES`, `PLAYERS_SETUP`, `SELECT_PITCH`, `MANAGER_MODE`, `LAUNCH_PITCH`, `IN_PITCH` |
+| `IN_PLAY` | `NULL`, `IN_PLAY`, `IN_PITCH`, `POST_PITCH`, `ANIM_SEQUENCE`, `PLAY_OVER` |
+| `PLAY_OVER` | `POST_PLAY`, `WAIT`, `EXIT`, `PRES_LOAD`, `PRES_GAMEOVER`, `CHALLENGE_PLAY` |
 | `INNING_OVER` | `NORMAL`, `PRESENTATION`, `START_INNING_PRES`, `CHECK_SUB` |
-| `GAME_OVER` | NONE, `MERCY_RULE`, `POST_GAME_MENU`, `PRES_GROUP_A`, `PRES_GROUP_B`, `PRES_REEL`, `PRES_COPYRIGHT`, `REPLAY_VAULT`, `WAIT_FOR_MESSAGE` |
+| `GAME_OVER` | `NONE`, `MERCY_RULE`, `POST_GAME_MENU`, `PRES_GROUP_A`, `PRES_GROUP_B`, `PRES_REEL`, `PRES_COPYRIGHT`, `REPLAY_VAULT`, `WAIT_FOR_MESSAGE` |
 
 Home Run Derby has its own `HRDERBY_STATE_IN_PLAY` near `0x7001300000`.
 
 | Address | What | Tag | Source |
 |---|---|---|---|
 | `0x700108b628` (1.0.15: use `tools/addrmap.py`) | `BATTER_UP` slot-5 handler (587 lines). At `main+0x108bbb4` it requested stadium lighting with force=1: the walk-up freeze | C | `walkup-freeze.md` |
-| `0x700109a6a8` | `PLAY_OVER` WAIT handler; starts the background lighting bake after each play (calls `0x70012d20a0`) | C | `walkup-freeze.md` |
+| `0x700109a6a8` | `PLAY_OVER` `WAIT` handler; starts the background lighting bake after each play (calls `0x70012d20a0`) | C | `walkup-freeze.md` |
 | `0x7000d52680` | advances the in-game time-of-day clock (about 17.5 s of game time per pitch, more per batter/inning) | C | `walkup-freeze.md` |
 | `main+0xd514e0` (inside a function, not its entry) | game event handler code; event `0x220` turns frame-time averaging off, `0x61`/`0x11c`/`0x213` on | C | `framerate.c` |
 | `main+0xd4f6e0` | copies the averaging byte right before the frame timer runs | C | `framerate.c` |
@@ -311,7 +311,7 @@ Found 2026-11-24; used to hide the offline panel.
 
 - `f_7000c0da4c` (vtable `0x70021bd438` slot 6) sets obj`+0x129` (online) and obj`+0x128` (server allows panels).<sup>[C, read, logged 0/0 offline]</sup>
 - `f_7000c0dc6c` (slot 8) hands field values to the menu script; `SHOW_DYNAMIC_PANELS` = obj`+0x129` && obj`+0x128`.<sup>[C]</sup>
-- Fields of the class "GameModesMain" (slot 4 `f_7000c0df84`): HAS_ANNOUNCEMENTS, `ANNOUNCMENT_NUMBER`, `SHOW_DYNAMIC_PANELS`, `STUBS_CAP` (`f_7000c0d970`).<sup>[C]</sup>
+- Fields of the class "GameModesMain" (slot 4 `f_7000c0df84`): `HAS_ANNOUNCEMENTS`, `ANNOUNCMENT_NUMBER`, `SHOW_DYNAMIC_PANELS`, `STUBS_CAP` (`f_7000c0d970`).<sup>[C]</sup>
 - See `docs/menu-offline-panel.md` and `runtime/mlb/menu_offline.c.`
 
 ## Trainer targets

@@ -794,9 +794,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d86cac` | vtable slot 1: with the core mutex held serves the call on `x1`, passing `x2` on and adjusting refcounts | C |
 | `0x7004d86d84` | disconnect: marks the core at `+0x30`, clears the vector, frees all buffers, broadcasts and signals | C |
 | `0x7004d86e50` | vtable slot 5: walks the core's buffer array under the mutex to serve the request on `x1` | C |
-| `0x7004d86fa8` | vtable slot 6: under the core mutex returns early on a NULL argument pair, otherwise stores them | I |
+| `0x7004d86fa8` | vtable slot 6: under the core mutex returns early on a `NULL` argument pair, otherwise stores them | I |
 | `0x7004d87008` | vtable slot 7: passes the argument to `f_7004d884f4` with the core mutex held | I |
-| `0x7004d8705c` | vtable slot 8: reads the field at core`+0x40` under the mutex and returns early when it is NULL | I |
+| `0x7004d8705c` | vtable slot 8: reads the field at core`+0x40` under the mutex and returns early when it is `NULL` | I |
 | `0x7004d870c8` | vtable slot 9: range-checks `x1` (`x1 - 0x3f` then `+0x3e`) before the mutex-protected store | I |
 | `0x7004d8714c` | vtable slot 10: sets the core field at `+0x128c` under the mutex and broadcasts | C |
 | `0x7004d871a4` | vtable slot 11: copies the name into the String8 at core`+0x38` under the mutex | C |
@@ -1465,11 +1465,11 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004da2d14` | empty function, 5 lines: prologue and return only; the second `RefBase`::renameRefId overload, also... | C |
 | `0x7004da2d18` | forwards to `NvOsAlloc` (tail call, 5 lines) | C |
 | `0x7004da2d1c` | `SharedBuffer`::alloc: allocates size`+0x18` bytes with `NvOsAlloc` in a retry loop, asserting on size... | C |
-| `0x7004da2d84` | `SharedBuffer`::dealloc: frees the buffer payload with `NvOsFree` and returns NULL | C |
+| `0x7004da2d84` | `SharedBuffer`::dealloc: frees the buffer payload with `NvOsFree` and returns `NULL` | C |
 | `0x7004da2dac` | `SharedBuffer`::edit: returns the buffer when uniquely owned, else allocates a copy, memcpy's the p... | C |
 | `0x7004da2e88` | `SharedBuffer`::release: decrements the reference count and frees the buffer with `NvOsFree` when it... | C |
 | `0x7004da2ed8` | `SharedBuffer`::editResize: resizes the unique buffer to the new size with `NvOsRealloc`, or copies i... | C |
-| `0x7004da3020` | `SharedBuffer`::attemptEdit: returns `x0` only when the reference count at `+0x0` is 1, else NULL | C |
+| `0x7004da3020` | `SharedBuffer`::attemptEdit: returns `x0` only when the reference count at `+0x0` is 1, else `NULL` | C |
 | `0x7004da3030` | `SharedBuffer`::reset: allocates a fresh size`+0x18` buffer with `NvOsAlloc`, drops the old reference a... | C |
 | `0x7004da30d8` | forwards to android_atomic_inc (tail call, 5 lines) | C |
 | `0x7004da30dc` | tears down the process-wide string globals: android::terminate_string16 then android::terminate_s... | C |
@@ -1573,7 +1573,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004da65c4` | Thread::exitPending: locks the mutex, returns the exit-pending byte at `+0x44` and unlocks | C |
 | `0x7004da6600` | systemTime: calls `NvOsGetTimeUS` and multiplies by `0x3e8` to return nanoseconds | C |
 | `0x7004da6620` | counts UTF-32 code units at `x0` until the zero terminator and returns the count times four | I |
-| `0x7004da6640` | decodes one UTF-8 code point at byte index `x2` and, when `x3` is non-NULL, stores the next index there | I |
+| `0x7004da6640` | decodes one UTF-8 code point at byte index `x2` and, when `x3` is non-`NULL`, stores the next index there | I |
 | `0x7004da66f0` | measures the UTF-8 byte length of the `x1` UTF-32 code units at `x0`, returning 0 on a truncated tail | I |
 | `0x7004da6780` | converts UTF-32 to UTF-8 into a bounded buffer, asserting "`dst_len < len`" and "... | C |
 | `0x7004da6920` | strcmp16: walks two char16 strings until the units differ and returns the difference | C |
@@ -1615,7 +1615,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004da8108` | `VectorImpl`::add, at-index form: `_grow`'s by one at index `x19` and copies the item from `x20` | C |
 | `0x7004da81b0` | `VectorImpl`::replaceAt: bounds-checks the index, editArrayImpl's the array and stores the single item | C |
 | `0x7004da8270` | `VectorImpl`::replaceAt array form: bounds-checks `x1`+`x2`, then editArrayImpl's and memcpy's the new... | C |
-| `0x7004da83b8` | `VectorImpl`::editItemLocation: returns the address of item `x1`, or NULL when `x1` is past the capacity | C |
+| `0x7004da83b8` | `VectorImpl`::editItemLocation: returns the address of item `x1`, or `NULL` when `x1` is past the capacity | C |
 | `0x7004da8418` | `VectorImpl`::`_shrink`: asserts "`!safe_sub(&new_size, mCount, amount)`", then reallocates and memcp... | C |
 | `0x7004da8644` | `VectorImpl`::finish_vector: releases the `SharedBuffer` at `+0x8`, deallocating it, and clears the sto... | C |
 | `0x7004da86a8` | `VectorImpl`::clear: tail-calls `_shrink` with the new size 0 and the count it reads from `x0+0x10` | C |
@@ -1882,7 +1882,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004daf8bc` | `nn::account::NetworkServiceAccountManager:` returns the pointer stored at `+0x18` | C |
 | `0x7004daf8c4` | queries the service through the object at `+0x18` (virtual `+0x20`) and reports failures with f_70052... | C |
 | `0x7004daf968` | tail-forwards to the manager service virtual at vtable`+0x20` via the object at `+0x18` | I |
-| `0x7004daf978` | calls the manager service virtual `+0x20` with error translation through the bit-mask test at L_700... | I |
+| `0x7004daf978` | calls the manager service virtual `+0x20` with error translation through the bit-mask test at `L_700`... | I |
 | `0x7004daf9d8` | tail-forwards to the manager service virtual at vtable`+0x28` | I |
 | `0x7004daf9e8` | tail-forwards to the manager service virtual at vtable`+0x70` | I |
 | `0x7004daf9f8` | calls the manager virtual at vtable`+0xb0` with the range starting at `x1+0x8` as an argument | I |

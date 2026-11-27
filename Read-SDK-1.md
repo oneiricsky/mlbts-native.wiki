@@ -252,7 +252,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c0a470` | allocates `x2` bytes with `f_700522fa60` and fills the object using `f_700522f9d0`, `f_700522fa30` and f_... | I |
 | `0x7004c0a5b8` | calls `f_700522fb50` and, on a non-zero result, zeroes three 16-byte locals and calls `f_7004c0a470`... | I |
 | `0x7004c0a648` | object assembly: zeroes the temporaries at `x29-0x10` and `x29-0x20` then calls `f_700522f660`, f_70052... | I |
-| `0x7004c0a88c` | object assembly that ends in 0 or the constant 3 (`x8` = 0x3 unless the final compare is CC_EQ); ca... | I |
+| `0x7004c0a88c` | object assembly that ends in 0 or the constant 3 (`x8` = 0x3 unless the final compare is `CC_EQ`); ca... | I |
 | `0x7004c0ab38` | returns 1 when `f_700522fb60` returns non-zero and 0 otherwise | I |
 | `0x7004c0ab58` | passes the pointers at `x3+0x9e8` and `x3+0x9e0` to `f_700522fad0` and to a tail call of `f_7004c0abb0` | I |
 | `0x7004c0abb0` | allocates `x2` bytes with `f_700522fa60` and fills the object using `f_700522f9d0`, `f_700522fa30` and f_... | I |
@@ -1022,7 +1022,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c56da0` | libpng png_get_x_offset_inches: requires the unit byte at `+0xdc` to be 1, then scales the stored x... | C |
 | `0x7004c56df0` | libpng png_get_y_offset_inches: the y counterpart, gated on the same `+0xdc` unit byte == 1 test an... | C |
 | `0x7004c56e40` | libpng png_get_pHYs_dpi: tests the pHYs flag bit 7 of `+0x8` and writes the dpi resolution values a... | C |
-| `0x7004c56f10` | libpng png_get_channels: returns the channel-count byte at info `+0x29`, or 0 for a NULL argument | C |
+| `0x7004c56f10` | libpng png_get_channels: returns the channel-count byte at info `+0x29`, or 0 for a `NULL` argument | C |
 | `0x7004c56f30` | libpng png_get_signature: returns a pointer to the 8-byte PNG signature at info `+0x2c` when the ar... | C |
 | `0x7004c56f50` | libpng png_get_bKGD: hands back a pointer to the background struct at info `+0xca` and returns its... | C |
 | `0x7004c56f80` | libpng png_get_cHRM: gates on the cHRM flag bit 1 of `+0x7e`, copies the chromaticities to the call... | C |
@@ -1057,19 +1057,19 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c57aa0` | libpng png_get_user_height_max: returns the height limit at png_ptr `+0x498` | C |
 | `0x7004c57ab0` | libpng png_get_chunk_cache_max: returns the chunk cache limit at png_ptr `+0x49c` | C |
 | `0x7004c57ac0` | libpng png_get_chunk_malloc_max: returns the 64-bit chunk allocation limit at png_ptr `+0x4a0` | C |
-| `0x7004c57ad0` | libpng png_get_io_state: returns the io state word at png_ptr `+0x4e4` with no NULL check | C |
-| `0x7004c57ae0` | libpng png_get_io_chunk_type: returns the current chunk type word at png_ptr `+0x288` with no NULL... | C |
+| `0x7004c57ad0` | libpng png_get_io_state: returns the io state word at png_ptr `+0x4e4` with no `NULL` check | C |
+| `0x7004c57ae0` | libpng png_get_io_chunk_type: returns the current chunk type word at png_ptr `+0x288` with no `NULL`... | C |
 | `0x7004c57af0` | libpng png_get_palette_max: returns the largest palette index seen, at info `+0x2cc` | C |
 | `0x7004c57b10` | libpng png_destroy_png_struct: copies the `0x560`-byte struct to the stack, clears it, then frees i... | C |
 | `0x7004c57b90` | libpng png_free: dispatches through the free callback at `+0x468`, or tail-calls free when none is... | C |
 | `0x7004c57bb0` | libpng png_calloc: allocates through the `+0x460` callback or malloc, zeroes the block, else png_er... | C |
 | `0x7004c57c50` | libpng png_malloc: allocates through the malloc callback at `+0x460` or malloc, and raises png_erro... | C |
-| `0x7004c57cb0` | libpng png_malloc_base: returns NULL for a zero size, else uses the `+0x460` callback or tail-calls... | C |
+| `0x7004c57cb0` | libpng png_malloc_base: returns `NULL` for a zero size, else uses the `+0x460` callback or tail-calls... | C |
 | `0x7004c57ce0` | libpng png_malloc_array: multiplies the count by the element size with an overflow check, then ta... | C |
 | `0x7004c57d40` | libpng png_realloc_array: validates the element count, allocates a new array, copies the old one... | C |
 | `0x7004c57e70` | libpng png_malloc_default: mallocs without the callback and reports "`Out of Memory`" through png... | C |
 | `0x7004c57eb0` | libpng png_malloc_warn: tries the `+0x460` callback then malloc, warning "`Out of memory`" instead... | C |
-| `0x7004c57f10` | libpng free hook: returns at once for a NULL pointer, otherwise tail-calls the C library free | C |
+| `0x7004c57f10` | libpng free hook: returns at once for a `NULL` pointer, otherwise tail-calls the C library free | C |
 | `0x7004c57f30` | libpng png_set_mem_fn: stores the memory pointer and the malloc and free callbacks at `+0x458`, +0x... | C |
 | `0x7004c57f50` | libpng png_get_mem_ptr: returns the memory pointer at png_ptr `+0x458` | C |
 | `0x7004c57f60` | libpng png_create_read_struct: builds the struct with png_create_png_struct, writes `0x8000` to +0x... | C |
@@ -1103,7 +1103,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c5d270` | 8-bit output row driver: compares the requested transforms with the channels actually delivered a... | C |
 | `0x7004c5da20` | libpng png_read_data: dispatches through the read callback at `+0x170`, or errors "... | C |
 | `0x7004c5da40` | libpng png_default_read_data: fread()s the bytes from the FILE at `+0x178` and raises "`Read Error`... | C |
-| `0x7004c5da90` | libpng png_set_read_fn: stores the read callback (the default when `x2` is NULL) at `+0x170` and the... | C |
+| `0x7004c5da90` | libpng png_set_read_fn: stores the read callback (the default when `x2` is `NULL`) at `+0x170` and the... | C |
 | `0x7004c5daf0` | libpng png_set_crc_action: range-checks the critical and ancillary CRC actions and warns when a c... | C |
 | `0x7004c5dbd0` | libpng png_set_background_fixed: marks the transforms started with bit `0x4000` at `+0x1a0` and recor... | C |
 | `0x7004c5dc60` | libpng `png_set_background`: converts the gamma and samples with png_fixed and forwards to the fi... | C |
@@ -1419,7 +1419,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c7b060` | resets an inflate stream and applies a new window-bits setting | C |
 | `0x7004c7b140` | initialises an inflate stream for a given window size and wrapper type | C |
 | `0x7004c7b310` | nnutilZlib_inflateInit2_ wrapper for zlib format: sets window bits 0xf and `x3` = `x2`, then tail-cal... | C |
-| `0x7004c7b320` | nnutilZlib_inflatePrime: NULL-checks the state words at `+0x40`/`+0x48`/`+0x38`, then shifts new bits i... | C |
+| `0x7004c7b320` | nnutilZlib_inflatePrime: `NULL`-checks the state words at `+0x40`/`+0x48`/`+0x38`, then shifts new bits i... | C |
 | `0x7004c7b3d0` | nnutilZlib_inflate: the inflate state machine, driving inflate_table and inflate_fast over a 7872... | C |
 | `0x7004c7d290` | nnutilZlib_inflateEnd: frees the inflate state after checking `+0x40`/`+0x48`/`+0x38`, bailing out when... | C |
 | `0x7004c7d330` | nnutilZlib_inflateGetDictionary: copies the current window out of the state at `+0x38` with memcpy | C |
@@ -1481,18 +1481,18 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c80f08` | `nn::util::BinaryFileHeader:` returns the 32-bit word at `+0x1c` | C |
 | `0x7004c80f10` | `nn::util::BinaryFileHeader:` stores `x1` into the 32-bit word at `+0x1c` | C |
 | `0x7004c80f18` | `nn::util::BinaryFileHeader:` derives the alignment exponent from `x1` (rbit then clz) and writes it... | C |
-| `0x7004c80f28` | `nn::util::BinaryFileHeader:` returns strlen of the name at `x0` + the offset in `+0x10`, or NULL when... | C |
+| `0x7004c80f28` | `nn::util::BinaryFileHeader:` returns strlen of the name at `x0` + the offset in `+0x10`, or `NULL` when... | C |
 | `0x7004c80f74` | `nn::util::BinaryFileHeader:` stores `x1` - `x0` as the 32-bit name offset at `+0x10`, or 0 when `x1`'s poi... | C |
-| `0x7004c80f90` | `nn::util::BinaryFileHeader:` resolves the 32-bit offset at `+0x18` against `x0`, returning NULL when i... | C |
-| `0x7004c80fa4` | `nn::util::BinaryFileHeader:` stores `x1` - `x0` into the 32-bit offset at `+0x18`, writing 0 for a NULL... | C |
-| `0x7004c80fb8` | `nn::util::BinaryFileHeader:` resolves the 16-bit offset at `+0x16` against `x0`, returning NULL when i... | C |
+| `0x7004c80f90` | `nn::util::BinaryFileHeader:` resolves the 32-bit offset at `+0x18` against `x0`, returning `NULL` when i... | C |
+| `0x7004c80fa4` | `nn::util::BinaryFileHeader:` stores `x1` - `x0` into the 32-bit offset at `+0x18`, writing 0 for a `NULL`... | C |
+| `0x7004c80fb8` | `nn::util::BinaryFileHeader:` resolves the 16-bit offset at `+0x16` against `x0`, returning `NULL` when i... | C |
 | `0x7004c80fcc` | `nn::util::BinaryFileHeader:` second getter resolving the 16-bit offset at `+0x16` against `x0` | C |
 | `0x7004c80fe0` | `nn::util::BinaryFileHeader` block search: walks the chain starting at the `+0x16` offset looking for... | C |
 | `0x7004c81030` | `nn::util::BinaryBlockHeader` chain walk: steps by the size at `+0x4` and returns the block whose tag... | C |
 | `0x7004c81060` | `nn::util::BinaryFileHeader:` const form of the `+0x16` block search, returning the block tagged `x1` o... | C |
 | `0x7004c810b0` | `nn::util::BinaryBlockHeader:` second instance of the `+0x4` chain walk matching the block tag agains... | C |
 | `0x7004c810e0` | `nn::util::BinaryFileHeader:` writes `x1` - `x0` into the 16-bit block offset at `+0x16` | C |
-| `0x7004c810f4` | `nn::util::BinaryBlockHeader:` returns the next block `x0` + the size at `+0x4`, or NULL when that size... | C |
+| `0x7004c810f4` | `nn::util::BinaryBlockHeader:` returns the next block `x0` + the size at `+0x4`, or `NULL` when that size... | C |
 | `0x7004c81108` | `nn::util::BinaryBlockHeader:` second next-block getter, adding the size at `+0x4` to `x0` | C |
 | `0x7004c8111c` | `nn::util::BinaryBlockHeader:` returns the 32-bit size field at `+0x8` | C |
 | `0x7004c81124` | `nn::util::BinaryBlockHeader:` stores `x1` - `x0` into the 32-bit size field at `+0x4` | C |
@@ -1762,7 +1762,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004c8ac20` | `nn::util::ConvertStringUtf32ToUtf8:` 64-byte shim shuffling `x3`/`x5` and calling `f_7004c8ac60` | C |
 | `0x7004c8ac60` | the UTF-32 to UTF-8 worker: converts while `x5` units remain, writing consumed to `[x0]` and emitted... | C |
 | `0x7004c8ae00` | second `ConvertStringUtf32ToUtf8` shim: identical argument shuffle into `f_7004c8ac60` | C |
-| `0x7004c8ae40` | `ConvertStringUtf32ToUtf8` length walk bounded by `x2`: counts in `x5` from `LD32[x4]`, adding 3 at L_700... | C |
+| `0x7004c8ae40` | `ConvertStringUtf32ToUtf8` length walk bounded by `x2`: counts in `x5` from `LD32[x4]`, adding 3 at `L_700`... | C |
 | `0x7004c8af00` | the second `x2`-bounded UTF-32 to UTF-8 length walk, with its own labels L_7004c8af30 and L_7004c8afb4 | C |
 | `0x7004c8afc0` | `nn::util::GetLengthOfConvertedStringUtf8ToUtf32:` `x2` >= 1 guard then accumulation via `f_7004c8a8d0` | C |
 | `0x7004c8b060` | the strlen overload of `GetLengthOfConvertedStringUtf8ToUtf32`: strlen then the same `f_7004c8a8d0` a... | C |

@@ -34,13 +34,13 @@ This page covers 16 windows of 256 KB, about 4 MB, of module `main`, where most 
 
 | State | Vtable | Slot 2 | Slot 3 | Slot 5 | Slot 7 |
 |---|---|---|---|---|---|
-| PRE_PLAY | `0x70021e1798` | `0x7001071a64` | `0x700106cfc4` | `0x700106d0c8` (41) | `0x700106d4c4` (1270, 36 indirect calls) |
-| PRE_GAME | `0x70021e22c8` | `0x700108ae04` | `0x700108944c` | `0x700108a7d4` (123) | `0x700108a99c` (122) |
+| `PRE_PLAY` | `0x70021e1798` | `0x7001071a64` | `0x700106cfc4` | `0x700106d0c8` (41) | `0x700106d4c4` (1270, 36 indirect calls) |
+| `PRE_GAME` | `0x70021e22c8` | `0x700108ae04` | `0x700108944c` | `0x700108a7d4` (123) | `0x700108a99c` (122) |
 | `BATTER_UP` | `0x70021e2708` | `0x700108ed0c` | `0x700108b418` | `0x700108b628` (587) | `0x700108c1a0` (546, 21 indirect calls) |
 | `GAME_INTRO` | `0x70021e2998` | `0x700108f7a4` | `0x700108f4f8` | `0x700108f504` (31) | `0x700108f564` (124) |
 | `GAME_OVER` | `0x70021e2b00` | `0x70010924e0` | `0x700108f7c4` | `0x700108f904` (414) | `0x700108ff50` (549) |
 | `INNING_OVER` | `0x70021e2d38` | `0x70010936d4` | `0x700108944c` | `0x7001092518` (163) | `0x700109276c` (789, 24 indirect calls) |
-| IN_PLAY | `0x70021e2ea0` | `0x70010961b8` | `0x70010936ec` | `0x7001093730` (36) | `0x700109448c` (176) |
+| `IN_PLAY` | `0x70021e2ea0` | `0x70010961b8` | `0x70010936ec` | `0x7001093730` (36) | `0x700109448c` (176) |
 | `LINEUP_INTRO` | `0x70021e2fb0` | `0x700109773c` | `0x7001096220` | `0x7001096270` (187) | `0x7001096744` (711, 37 indirect calls) |
 | `PLAY_OVER` | `0x70021e3258` | `0x700109d8c4` | `0x700109a680` | `0x700109a6a8` (197) | `0x700109af70` (1255, 36 indirect calls) |
 | `WARM_UP` | `0x70021e3538` | `0x70010a3b5c` (string `"GAME_STATE_WARMUP"`) | `0x70010a2e78` | `0x70010a2ea4` (108) | `0x70010a3258` (412) |
@@ -51,15 +51,15 @@ This page covers 16 windows of 256 KB, about 4 MB, of module `main`, where most 
 
 | State | Sub-states | Hooks | Note |
 |---|---|---|---|
-| PRE_PLAY | Only `%s` printed (names not enumerated)<sup>[C]</sup> | 9: `0x700106d1cc`, 10: `0x700106d438`, 24: `0x7001071a44`, 32: `0x7001071048`, 33: `0x70010710a8` | |
-| PRE_GAME | None found<sup>[C]</sup> | 9: `0x700108ad68`, 10: `0x700108adc4`, 24: `0x700108ae18` | |
-| `BATTER_UP` | NONE, `WALK_UP`, `WALK_UP_PRES`, `PLAYERS_SETUP`, `SELECT_PITCH`, `MANAGER_MODE`, `LAUNCH_PITCH`, IN_PITCH<sup>[C]</sup> | 9: `0x700108dd48`, 10: `0x700108e1bc`, 24: `0x700108e73c`, 32: `0x700108e9d8`, 33: `0x700108ead0` | slot-5 handler's strings name every sub-state |
+| `PRE_PLAY` | Only `%s` printed (names not enumerated)<sup>[C]</sup> | 9: `0x700106d1cc`, 10: `0x700106d438`, 24: `0x7001071a44`, 32: `0x7001071048`, 33: `0x70010710a8` | |
+| `PRE_GAME` | None found<sup>[C]</sup> | 9: `0x700108ad68`, 10: `0x700108adc4`, 24: `0x700108ae18` | |
+| `BATTER_UP` | `NONE`, `WALK_UP`, `WALK_UP_PRES`, `PLAYERS_SETUP`, `SELECT_PITCH`, `MANAGER_MODE`, `LAUNCH_PITCH`, `IN_PITCH`<sup>[C]</sup> | 9: `0x700108dd48`, 10: `0x700108e1bc`, 24: `0x700108e73c`, 32: `0x700108e9d8`, 33: `0x700108ead0` | slot-5 handler's strings name every sub-state |
 | `GAME_INTRO` | None found<sup>[C]</sup> | 9: `0x700108945c`, 10: `0x7001089460`, 24: `0x7001089464`, 32: `0x700108f70c` | shared hook addresses |
-| `GAME_OVER` | NONE, `MERCY_RULE`, `POST_GAME_MENU`, `PRES_MOMENTS_OUTRO`, `PRES_GROUP_A`, `PRES_GROUP_B`, `WAIT_FOR_MESSAGE`, `PRES_REEL`, `PRES_COPYRIGHT`, `REPLAY_VAULT`, `PERFORMANCE_EVAL`, `PLAYER_OF_GAME`<sup>[C]</sup> | 9: `0x700108945c`, 10: `0x7001089460`, 24: `0x7001089464`, 32: `0x700109201c`, 33: `0x70010920f4` | |
-| `INNING_OVER` | `PRESENTATION`, `NORMAL`, `START_INNING_PRES`, `CHECK_SUB`, DONE<sup>[C]</sup> | 9: `0x700108945c`, 10: `0x7001089460`, 24: `0x7001089464`, 32: `0x7001093558` | |
-| IN_PLAY | NULL, IN_PLAY, IN_PITCH, `POST_PITCH`, `PLAY_OVER`, `ANIM_SEQUENCE`<sup>[C]</sup> | 9: `0x7001093804`, 10: `0x700109419c`, 24: `0x700109614c` | |
+| `GAME_OVER` | `NONE`, `MERCY_RULE`, `POST_GAME_MENU`, `PRES_MOMENTS_OUTRO`, `PRES_GROUP_A`, `PRES_GROUP_B`, `WAIT_FOR_MESSAGE`, `PRES_REEL`, `PRES_COPYRIGHT`, `REPLAY_VAULT`, `PERFORMANCE_EVAL`, `PLAYER_OF_GAME`<sup>[C]</sup> | 9: `0x700108945c`, 10: `0x7001089460`, 24: `0x7001089464`, 32: `0x700109201c`, 33: `0x70010920f4` | |
+| `INNING_OVER` | `PRESENTATION`, `NORMAL`, `START_INNING_PRES`, `CHECK_SUB`, `DONE`<sup>[C]</sup> | 9: `0x700108945c`, 10: `0x7001089460`, 24: `0x7001089464`, 32: `0x7001093558` | |
+| `IN_PLAY` | `NULL`, `IN_PLAY`, `IN_PITCH`, `POST_PITCH`, `PLAY_OVER`, `ANIM_SEQUENCE`<sup>[C]</sup> | 9: `0x7001093804`, 10: `0x700109419c`, 24: `0x700109614c` | |
 | `LINEUP_INTRO` | None found<sup>[C]</sup> | 9: `0x700109659c`, 10: `0x7001096708`, 24: `0x7001097758`, 32: `0x70010974dc`, 33: `0x70010975ec` | |
-| `PLAY_OVER` | `POST_PLAY`, WAIT, EXIT, `PRES_LOAD`, `PRES_GAMEOVER`, `PRES_ENDOFPLAY`, `CHALLENGE_PLAY_PROMPT`, `CHALLENGE_PLAY`<sup>[C]</sup> | 9: `0x700109d65c`, 10: `0x700109d850`, 24: `0x700109d900`, 32: `0x700109d3d8`, 33: `0x700109d498` | |
+| `PLAY_OVER` | `POST_PLAY`, `WAIT`, `EXIT`, `PRES_LOAD`, `PRES_GAMEOVER`, `PRES_ENDOFPLAY`, `CHALLENGE_PLAY_PROMPT`, `CHALLENGE_PLAY`<sup>[C]</sup> | 9: `0x700109d65c`, 10: `0x700109d850`, 24: `0x700109d900`, 32: `0x700109d3d8`, 33: `0x700109d498` | |
 | `WARM_UP` | Only `%s` printed<sup>[C]</sup> | 9: `0x70010a3250`, 10: `0x70010a3254`, 24: `0x70010a3bb8`, 32: `0x70010a3b24` | |
 | `STADIUM_CREATOR` | not examined | outside this region | handlers at `0x7000eb`... |
 | `OPTIONS_ON_RAMP` | not examined | outside this region | handlers at `0x7000ed`... |
@@ -77,8 +77,8 @@ This page covers 16 windows of 256 KB, about 4 MB, of module `main`, where most 
 | Window | Functions | Subsystem | Evidence |
 |---|---|---|---|
 | `0x7001000000`-`0x7001040000` | 375 | Play-by-play script and hit results | Strings: "[PxPHitResultFoul: ...]", "StealRunnerGoes", "FinalOut", "Strikeout", "IntentionalWalk", "HitByPitch", `"PXP_SAVE"`<sup>[C]</sup>. Subsystem<sup>[I]</sup>. |
-| `0x7001040000`-`0x7001080000` | 779 | Crowd, stadium and music audio; PRE_PLAY state | Strings: "GameCrowdSound", `"Audio\\STADIUMSFX.MRK"`, "YELLS", "CHANTS", `"CROWD_REACTIONS"`, "Music", "QuickManageSimResult"<sup>[C]</sup>. PRE_PLAY vtable at `0x70021e1798` is here<sup>[C]</sup>. |
-| `0x7001080000`-`0x70010c0000` | 923 | Core state handlers (PRE_GAME, `BATTER_UP`, `GAME_INTRO`, `GAME_OVER`, `INNING_OVER`, IN_PLAY, `PLAY_OVER`, `WARM_UP`) | State name strings<sup>[C]</sup> (see the state tables above). |
+| `0x7001040000`-`0x7001080000` | 779 | Crowd, stadium and music audio; `PRE_PLAY` state | Strings: "GameCrowdSound", `"Audio\\STADIUMSFX.MRK"`, "YELLS", "CHANTS", `"CROWD_REACTIONS"`, "Music", "QuickManageSimResult"<sup>[C]</sup>. `PRE_PLAY` vtable at `0x70021e1798` is here<sup>[C]</sup>. |
+| `0x7001080000`-`0x70010c0000` | 923 | Core state handlers (`PRE_GAME`, `BATTER_UP`, `GAME_INTRO`, `GAME_OVER`, `INNING_OVER`, `IN_PLAY`, `PLAY_OVER`, `WARM_UP`) | State name strings<sup>[C]</sup> (see the state tables above). |
 | `0x70010c0000`-`0x7001100000` | 1248 | Stats and career screens | Strings: "STATS", "Career", "Season", "Games", "Innings", "Strikeouts", "PITCHING", "COMPARISON", "RANKS"<sup>[C]</sup>. Role<sup>[I]</sup>. |
 | `0x7001100000`-`0x7001140000` | 1543 | Batted-ball quality text and stats labels | Strings: "Squared Up", "Flyball", "Grounder", "Liner", "Chopped", "Early", "Under", "Inside", "Perfect"<sup>[C]</sup>. `"RUNS/GAME"`, `"STREAK_LABEL"`<sup>[C]</sup>. Role<sup>[I]</sup>. |
 | `0x7001140000`-`0x7001180000` | 403 | libwebp image codec (third-party) | Strings: "libwebp", `"lossless_enc"`, `"vp8l_dec"`, "WebPUpsamplers"<sup>[C]</sup>. Build paths in asserts point at the game's build farm "MLB26PATCH"<sup>[C]</sup>. |
@@ -99,20 +99,20 @@ This page covers 16 windows of 256 KB, about 4 MB, of module `main`, where most 
 |---|---|---|---|
 | `0x700108b628` | `BATTER_UP` slot-5 handler; logs the batting sub-states and a "crash" test line | [C] for strings; [I] for role | Strings "GAME_STATE_BATTER_UP: state = SELECT_PITCH" and "We're trying to crash 1." in the function itself; vtable slot 5 of `BATTER_UP`. The task notes say it once forced a lighting rebake (not re-checked). |
 | `0x700108c1a0` | `BATTER_UP` slot-7 handler, the second large handler (546 lines) | [I] | vtable slot 7 of `BATTER_UP`; 21 indirect calls. Neighbours carry `PLAYERS_SETUP` and `WALK_UP` strings. |
-| `0x700106d4c4` | PRE_PLAY slot-7 handler (1270 lines, largest in the state set) | [I] | Vtable slot 7; 36 indirect calls; log string "GAME_STATE_PRE_PLAY: state = %s". Sub-state names not enumerated. |
+| `0x700106d4c4` | `PRE_PLAY` slot-7 handler (1270 lines, largest in the state set) | [I] | Vtable slot 7; 36 indirect calls; log string "GAME_STATE_PRE_PLAY: state = %s". Sub-state names not enumerated. |
 | `0x700108f904` | `GAME_OVER` slot-5 handler (414 lines) | [C] strings; [I] role | Strings `MERCY_RULE`, `POST_GAME_MENU`, `PRES_MOMENTS_OUTRO`, `PRES_GROUP_A` in the function. |
 | `0x700108ff50` | `GAME_OVER` slot-7 handler (549 lines) | [C] strings; [I] role | Strings `POST_GAME_MENU`, `PRES_GROUP_A`; 34 callees. |
 | `0x70010920f4` | `GAME_OVER` helper (slot 33) | [C] strings | Strings `PERFORMANCE_EVAL`, `PLAYER_OF_GAME`. |
-| `0x700109276c` | `INNING_OVER` slot-7 handler (789 lines) | [C] strings; [I] role | Strings `START_INNING_PRES`, `CHECK_SUB`, DONE; 24 indirect calls. |
+| `0x700109276c` | `INNING_OVER` slot-7 handler (789 lines) | [C] strings; [I] role | Strings `START_INNING_PRES`, `CHECK_SUB`, `DONE`; 24 indirect calls. |
 | `0x7001092518` | `INNING_OVER` slot-5 handler (163 lines) | [I] | Strings `PRESENTATION` and `NORMAL`. |
-| `0x700109448c` | IN_PLAY slot-7 handler (176 lines) | [I] | Strings `PLAY_OVER` and IN_PLAY (sub-state). |
-| `0x7001093730` | IN_PLAY slot-5 handler (36 lines) | [I] | Vtable slot 5; the "state = NULL" log is near. |
-| `0x700109af70` | `PLAY_OVER` slot-7 handler (1255 lines) | [C] strings; [I] role | Strings `CHALLENGE_PLAY`, `PRES_LOAD`, `PRES_ENDOFPLAY`, EXIT, `POST_PLAY`, WAIT. |
+| `0x700109448c` | `IN_PLAY` slot-7 handler (176 lines) | [I] | Strings `PLAY_OVER` and `IN_PLAY` (sub-state). |
+| `0x7001093730` | `IN_PLAY` slot-5 handler (36 lines) | [I] | Vtable slot 5; the "state = NULL" log is near. |
+| `0x700109af70` | `PLAY_OVER` slot-7 handler (1255 lines) | [C] strings; [I] role | Strings `CHALLENGE_PLAY`, `PRES_LOAD`, `PRES_ENDOFPLAY`, `EXIT`, `POST_PLAY`, `WAIT`. |
 | `0x700109a6a8` | `PLAY_OVER` slot-5 handler (197 lines) | [C] strings | Log "GAME_STATE_PLAY_OVER: state = WAIT". |
 | `0x7001096744` | `LINEUP_INTRO` slot-7 handler (711 lines) | [I] | Vtable slot 7; 37 indirect calls; name string `"GAME_STATE_LINEUP_INTRO"` at `0x700109773c`. |
 | `0x70010a3258` | `WARM_UP` slot-7 handler (412 lines) | [I] | Vtable slot 7; log "GAME_STATE_WARM_UP: state = %s". |
-| `0x700106d0c8` | PRE_PLAY slot-5 handler (41 lines) | [I] | Vtable slot 5; log string "GAME_STATE_PRE_PLAY: state = %s". |
-| `0x700108a99c` | PRE_GAME slot-7 handler (122 lines) | [I] | Vtable slot 7 of PRE_GAME. |
+| `0x700106d0c8` | `PRE_PLAY` slot-5 handler (41 lines) | [I] | Vtable slot 5; log string "GAME_STATE_PRE_PLAY: state = %s". |
+| `0x700108a99c` | `PRE_GAME` slot-7 handler (122 lines) | [I] | Vtable slot 7 of `PRE_GAME`. |
 | `0x7001052970` | Play-by-play sim result handler (317 lines) | [C] strings; [I] role | "[QuickManageSimResult: Hit]", "Weak Hit", "Unknown". |
 | `0x700104dba0` | Game crowd sound (23 lines) | [C] string | "GameCrowdSound". Single caller. |
 | `0x7001022090` | Run-scoring play text (1155 lines) | [C] strings | "RunnerScores", "RunnerScoresWinning". |
@@ -137,7 +137,7 @@ This page covers 16 windows of 256 KB, about 4 MB, of module `main`, where most 
 
 | Topic | Status |
 |---|---|
-| Sub-state names for PRE_PLAY, PRE_GAME, `GAME_INTRO`, `LINEUP_INTRO` and `WARM_UP` | not found in strings (PRE_PLAY and `WARM_UP` print `%s`; the others have only the state name); the handlers for those states were not read |
+| Sub-state names for `PRE_PLAY`, `PRE_GAME`, `GAME_INTRO`, `LINEUP_INTRO` and `WARM_UP` | not found in strings (`PRE_PLAY` and `WARM_UP` print `%s`; the others have only the state name); the handlers for those states were not read |
 | Shared hook slots | slots 9, 10, 24, 32 and 33 of every state were not examined; the shared addresses `0x700108945c`, `0x7001089460`, `0x7001089464`, `0x7001071a70` and `0x700108944c` are used across several states and were not read; they may be a common base |
 | `STADIUM_CREATOR` and `OPTIONS_ON_RAMP` | handlers are at `0x7000eb`... and `0x7000ed`... (outside this region); not examined |
 | Probe, bake and pad-repeat roles | the indirect-light probe, background-bake and pad-repeat roles are the task's labels; the code was not read to confirm |

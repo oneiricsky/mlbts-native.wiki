@@ -376,7 +376,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700033f3ac` | calls `f_7000329ebc` on the `+0x10` child; returns 0 on true, else 0/1 from a float compare | I |
 | `0x700033f410` | tests the int at `+0x700` against `0x18` with a 1<<n mask and returns 0 or 1 | I |
 | `0x700033f454` | runs the `+0x700` bit`-0x18` mask test, calls `f_700023103c` with the result and returns 0 | I |
-| `0x700033f4d0` | passes the int at `+0x700` to `f_70001c6ae4`; returns 1 when that reports false, else a CC_EQ result | I |
+| `0x700033f4d0` | passes the int at `+0x700` to `f_70001c6ae4`; returns 1 when that reports false, else a `CC_EQ` result | I |
 | `0x700033f520` | slot 9 worker: gates on `f_700032acd0`/`f_7000329fc8` over the `+0x10` object, then calls `f_700032a3ac`... | I |
 | `0x700033f6d8` | indexes the `+0x3420` table by `f_7000329fc8`'s result and compares the entry with the `+0x10` pointer | I |
 | `0x700033f71c` | compares the `+0x3458` entry behind the `+0xa60` pointer with the object's `+0x10` word | I |
@@ -388,7 +388,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700033faa0` | slot 17: vtable `+0x70` dispatch then `+0x660` read, calling `f_7000329c54`, `f_7000329fc8` and `f_70000c1230` | I |
 | `0x700033fb84` | forwards the child pointer at `x0+0x10` to `f_700032a7e4` (tail call) | I |
 | `0x700033fb8c` | forwards the child pointer at `x0+0x10` to `f_700032b640` (tail call) | I |
-| `0x700033fb94` | returns 0 when `f_700032b640` is true, else 0/1 from a CC_LE compare on the same child | I |
+| `0x700033fb94` | returns 0 when `f_700032b640` is true, else 0/1 from a `CC_LE` compare on the same child | I |
 | `0x700033fbdc` | getter: returns the int at `+0x1c` of the object at `x0+0x8` | I |
 | `0x700033fbe8` | forwards the child pointer at `x0+0x10` to `f_7000329c4c` (tail call) | I |
 | `0x700033fbf0` | getter: returns the int at `+0x10` of the object at `x0+0x8` | I |
@@ -443,7 +443,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000341cbc` | slot 18: returns early when `f_70000a7f40` or `f_70000a8190` is true, else reads `+0x818`/`+0xe6d` and ta... | I |
 | `0x7000341e00` | slot 19: compares `f_7000303a60`'s result with 1 and calls `f_7000318db8` then `f_70000c38a0` | I |
 | `0x7000341e78` | slot 20: builds the `0x448`/`0x2080000` mask, shifts it by the int at `+0x700` against `0x1a` and returns... | I |
-| `0x7000341ea0` | returns whether the int at `+0x158` of the `+0x818` object is <= 0 (CC_LE test) | I |
+| `0x7000341ea0` | returns whether the int at `+0x158` of the `+0x818` object is <= 0 (`CC_LE` test) | I |
 | `0x7000341ebc` | slot 8: loads the `+0x148` child of `x0+0x8` and switches on its kind (int `+0x8` == 1) through f_70014... | I |
 | `0x7000341fd0` | slot 17: calls `f_7000303a60` and `f_7000318db8`, then `f_70000c2edc`/`f_70000c1230` work (108 lines) | I |
 | `0x700034213c` | slot 3: calls `f_70002e2348`, dispatches vtable `+0x60` with `x1`=1, and on the false path calls f_7001... | I |
@@ -847,7 +847,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000383fa8` | computes a distance and returns 1 when it exceeds the threshold | I |
 | `0x7000384120` | reads byte `+0x2f` and a 16-bit field, calls `f_7001385abc` | I |
 | `0x70003841c4` | positions the throw target via `f_70014421f0` and `f_7001442a34` | I |
-| `0x7000384614` | fielder catch dispatch: loads `+0xa8` then `+0x148` and divides two floats (FOP_DIV) for the catch de... | I |
+| `0x7000384614` | fielder catch dispatch: loads `+0xa8` then `+0x148` and divides two floats (`FOP_DIV`) for the catch de... | I |
 | `0x7000384a60` | throw decision routine: calls `f_700135027c` and `f_700037f3d4`, then sets bit `0x10000000000` in a fla... | C |
 | `0x7000385320` | dispatches virtual slot `+0x30` and calls `f_7001469620` | I |
 | `0x70003858d4` | interpolates values from the `+0xb80` table using `f_700055a810` | I |
@@ -2017,7 +2017,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70003ed5f8` | virtual call slot 1 on the object at `+0x268` | I |
 | `0x70003ed630` | vtable slot 3: clears `ST32[this+0x53a]` and points `+0x540` at that address | I |
 | `0x70003ed644` | vtable slot 2: tail-calls `f_70005e6830` with `0x1c`, `x1`, 3 | I |
-| `0x70003ed690` | loads the PA_ADRI.MRK marker file and stores the flag at `+0x538` | C |
+| `0x70003ed690` | loads the `PA_ADRI`.MRK marker file and stores the flag at `+0x538` | C |
 | `0x70003ed7a8` | loads the PA voice banks ("`PA_BEN`.MRK" through "`PA_ADRI`.MRK") unless `f_70000a7fa0` reports the... | C |
 | `0x70003eda10` | message handler for ids `0x10e`/`0x170` issuing stops and fades | I |
 | `0x70003edb60` | large PA music update gated on the byte at `+0x9dc` | I |
@@ -2529,7 +2529,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000412624` | delegates to `f_700044e3c0` for index at most 0xf, else `0x26` | I |
 | `0x7000412650` | delegates to `f_700044e398` for index at most 0xf | I |
 | `0x7000412680` | rebuilds list at `+0xa0` via `f_70009b6920` and `f_70009b8ef4` | I |
-| `0x7000412800` | compares list at `+0x730` against INV_ANON, calls `f_7000d254e0` | C |
+| `0x7000412800` | compares list at `+0x730` against `INV_ANON`, calls `f_7000d254e0` | C |
 | `0x70004128ac` | logs item boost via `f_70004128f0` then calls `f_7000412800` | C |
 | `0x70004128f0` | loads `frontend//rtts//EquipmentDescriptions.xml`, logging itemID, percentBoost and attributesAff... | C |
 | `0x700041375c` | zeroes the `0x28`-byte record at `x0`: `+0x0`, `+0x10` (16 bytes each) and the int at `+0x20` | I |
@@ -3095,7 +3095,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700044c0bc` | reads 16-bit at `+0x1b1e`+index*2 for index ≤ 18 | I |
 | `0x700044c0dc` | writes address of 16-bit array element to out, returns 1 | I |
 | `0x700044c128` | reads byte `+0x1b44` then formats three fields via writer | I |
-| `0x700044c160` | reads the `D_AMATEUR_GAMES` record via `f_700044bc40`, then the D_SCHEDULE_DATA table via `f_700044c800` | C |
+| `0x700044c160` | reads the `D_AMATEUR_GAMES` record via `f_700044bc40`, then the `D_SCHEDULE_DATA` table via `f_700044c800` | C |
 | `0x700044c450` | thunk: tail-calls `f_700044c460`, the `COLLEGE_BRACKET` field writer | I |
 | `0x700044c460` | vtable slot 58: registers `COLLEGE_BRACKET`, `OPP_RUNS` and `US_RUNS` at this`+0x238` | C |
 | `0x700044c4c0` | large schedule record routine writing fields and calling puts | C |
@@ -3118,7 +3118,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700044cd20` | vtable slot 60: registers the `COOL_DOWN` and `PLAYER_ID` fields at this`+0x2b0` | C |
 | `0x700044cd80` | serialises fields then formats `0x20` bytes at `+0x2e0` | C |
 | `0x700044d054` | thunk: tail-calls `f_700044cd80`, a 12-byte body with 2 trap sites | I |
-| `0x700044d060` | thunk: tail-calls `f_700044d070`, the NUM_OFF_CNTRCTS field writer | I |
+| `0x700044d060` | thunk: tail-calls `f_700044d070`, the `NUM_OFF_CNTRCTS` field writer | I |
 | `0x700044d070` | vtable slot 61: registers the `NUM_OFF_CNTRCTS` field at this`+0x2e0` | C |
 | `0x700044d0b0` | contract-offer record routine with puts and field helpers | C |
 | `0x700044d340` | reads the `D_CR_CNTRCT_OFFR` record through `f_700044d0b0` and then the BAS table through `f_700044b0c0` | C |
@@ -3130,7 +3130,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700044d550` | sets kind byte `+0x30` and clears word at `+0x0` | I |
 | `0x700044d564` | zeroes the 32-bit field at `+0x0`; 8-byte body with no calls | I |
 | `0x700044d56c` | zeroes the 32-bit field at `+0x0` (second copy, 3 trap sites) | I |
-| `0x700044d580` | thunk: tail-calls `f_700044d590`, the ABS_RESOLVED field writer | I |
+| `0x700044d580` | thunk: tail-calls `f_700044d590`, the `ABS_RESOLVED` field writer | I |
 | `0x700044d590` | vtable slot 62: registers the `HTIS`, `RBIS` and `ABS_RESOLVED` fields at this`+0x368` | C |
 | `0x700044d600` | reads a "`s9Amp`" counter-stats element through `f_700044d7c0` and logs it | C |
 | `0x700044d7c0` | writes fields `+0x10`/`+0x30`/`+0x38` then flushes | I |
@@ -3164,7 +3164,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700044e7a0` | loads `+0x3e8` field into out pointer, returns flag | I |
 | `0x700044e7d0` | zeroes record then copies at most `0x27` bytes | C |
 | `0x700044e7ec` | copies `0x20` bytes into field at `+0x10` after clearing | C |
-| `0x700044e810` | thunk: tail-calls `f_700044e820`, the NUM_GOAL_SLOTS field writer | I |
+| `0x700044e810` | thunk: tail-calls `f_700044e820`, the `NUM_GOAL_SLOTS` field writer | I |
 | `0x700044e820` | vtable slot 66: registers the goal and score block (`HOF_SCORE`, `SEASON_GOALS`, `NUM_GOAL_SLOTS`... | C |
 | `0x700044eb80` | reads a "`s9Amp`" goal-data element through `f_700044ed40` and logs it | C |
 | `0x700044ed40` | very large field reader over five `f_7000df0`* helpers | I |
@@ -3206,7 +3206,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000452d50` | reads a "`s9Amp`" highlight element through `f_7000452f10` and logs it | C |
 | `0x7000452f10` | reads fields via `f_7000df0`* and tags value at `+0x30` | I |
 | `0x7000453044` | thunk: tail-calls `f_7000452d50`, the "s9Amp" highlight reader | I |
-| `0x7000453050` | thunk: tail-calls `f_7000453060`, the NUM_HIGHLIGHTS field writer | I |
+| `0x7000453050` | thunk: tail-calls `f_7000453060`, the `NUM_HIGHLIGHTS` field writer | I |
 | `0x7000453060` | vtable slot 69: registers the `NUM_HIGHLIGHTS` and `NUM_TOKENS` fields at this`+0x998` | C |
 | `0x70004530c0` | highlight-data record routine with puts and field writers | C |
 | `0x70004533a0` | loops constructing `0x10`-byte elements, clears word at `+0xffa` | I |
@@ -3214,7 +3214,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000453408` | second copy of 16-byte element address for index < 255 | I |
 | `0x7000453430` | loops over `0x10`-byte elements calling `f_7000452c54` | I |
 | `0x7000453480` | reads the `D_HIGHLIGHT_DATA` table through `f_7000453044`, then the `D_MILESTONES` table through f_... | C |
-| `0x70004535e0` | thunk: tail-calls `f_70004535f0`, the CR_PLYR_OWNS_REC field writer | I |
+| `0x70004535e0` | thunk: tail-calls `f_70004535f0`, the `CR_PLYR_OWNS_REC` field writer | I |
 | `0x70004535f0` | vtable slot 70: registers the player-state block (`CR_PLYR_OWNS_REC`, `RETIRED`,... | C |
 | `0x70004537e0` | reads a "`s9Amp`" pitcher-stat element through `f_70004539a0` and logs it | C |
 | `0x70004539a0` | reads fields with six `f_7000df0`* helpers, `x2`=`0x14` | I |
@@ -3263,7 +3263,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000456050` | vtable slot 74: registers the `SCENE_ID` and `DAYS_REMAINING` fields at this`+0x390` | C |
 | `0x70004560b0` | large record routine with puts and five field writers | C |
 | `0x7000456384` | thunk: tail-calls `f_70004560b0`, a 12-byte body with 2 trap sites | I |
-| `0x7000456390` | thunk: tail-calls `f_70004563a0`, the TOK_PLYR_CNT field writer | I |
+| `0x7000456390` | thunk: tail-calls `f_70004563a0`, the `TOK_PLYR_CNT` field writer | I |
 | `0x70004563a0` | vtable slot 75: registers the message and contact block (`MESSAGE_CNT`, `MESSAGES`, `CONTACTS`) a... | C |
 | `0x7000456470` | `SCREAM` audio: writes the "`1Sync`"/"`v1Sync`" sync fields of a record and logs the write | C |
 | `0x70004567b0` | reads the `D_MESSAGE_DATA` and `D_CONTACT_DATA` tables, delegating the row write to `f_7000456470` | C |
@@ -3321,7 +3321,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70004585c4` | initialises four sub-records at 4-byte strides up to `+0x10` | I |
 | `0x7000458600` | returns pointer to element in 4-entry table | I |
 | `0x7000458644` | second 4-entry table lookup then long body | I |
-| `0x7000458690` | thunk: tail-calls `f_70004586a0`, the NUM_GAMES field writer | I |
+| `0x7000458690` | thunk: tail-calls `f_70004586a0`, the `NUM_GAMES` field writer | I |
 | `0x70004586a0` | vtable slot 80: registers the schedule block (`NUM_GAMES`, `OPPONENTS`, `DATES`, `GRADES`) at thi... | C |
 | `0x7000458740` | reads a "`s9Amp`" pitcher-stat element through `f_7000458900` and logs it | C |
 | `0x7000458900` | reads fields via five `f_7000df0`* helpers and stores | I |
@@ -3397,7 +3397,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700045af68` | `0x148`-stride record accessor with large `%d`-`%d` body | I |
 | `0x700045afa0` | 16-byte thunk with no callers: tail-calls `f_700045afb0`, the middle link of the `STATS` field-writer... | I |
 | `0x700045afb0` | middle link of the three-thunk chain: tail-calls `f_700045afc0` and is reached only from `0x700045afa0` | I |
-| `0x700045afc0` | last link of the chain: tail-calls `f_700045afd0`, the writer that emits the VAL_OR_RESULT conditio... | I |
+| `0x700045afc0` | last link of the chain: tail-calls `f_700045afd0`, the writer that emits the `VAL_OR_RESULT` conditio... | I |
 | `0x700045afd0` | vtable slot 86: writes the six condition fields (`TYPE`, `STAT_OR_TYPE`, `TAGET_VAL`, `CONDITION`... | C |
 | `0x700045b1e0` | amp condition test #1: evaluates `fsub32`(`x3`, 1) and the `x4` low bit, then reports through `f_7000df1`... | C |
 | `0x700045b3a0` | reads fields through six f_7000df0xxx stream helpers | I |
@@ -3418,14 +3418,14 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700045c8b0` | thunk with no callers: tail-calls `f_700045c8c0`, the `PACKED_DATA` field writer | I |
 | `0x700045c8c0` | vtable slot 87: writes the `PACKED_DATA` entry into the record at `x1+0x390` (source `x0+0xcc8`, size... | C |
 | `0x700045c900` | recursive walk emitting fields via `f_7000df1d00`/1b00 and puts | C |
-| `0x700045cb54` | 4-byte tail stub: jumps to `f_700045c900`, reached only from the D_USER_P_DATA writer | I |
+| `0x700045cb54` | 4-byte tail stub: jumps to `f_700045c900`, reached only from the `D_USER_P_DATA` writer | I |
 | `0x700045cb58` | zeroes struct from `+0x0` through `+0x70` | I |
 | `0x700045cb7c` | clears fields `+0x0`..`+0x70` then continues nested cleanup | I |
 | `0x700045cba0` | thunk with no callers: tail-calls `f_700045cbb0`, the batting-line field writer | I |
 | `0x700045cbb0` | vtable slot 88: writes the multi-row batting line (`PITCHES`, `AT_BATS`, `STRIKES`, `BALLS`,... | C |
 | `0x700045cd80` | amp condition test #4: `fsub32`(`x3`, 1) and `x4` low-bit branch, reporting through `f_700045cf40` and f_... | C |
 | `0x700045cf40` | deserialises `0x16` fields via f_7000df0xxx, tails `f_700045cd80` | I |
-| `0x700045d0a0` | 8-line stub: tail-calls the s9Amp condition test `f_700045cd80` from the D_USER_P_DATA writer | I |
+| `0x700045d0a0` | 8-line stub: tail-calls the s9Amp condition test `f_700045cd80` from the `D_USER_P_DATA` writer | I |
 | `0x700045d0b0` | resets sub-objects at `+0x5ebc` and `+0x6670`, tails `f_700045da08` | I |
 | `0x700045da08` | clears sub-objects at `+0x6670` and `+0x5ebc` then memset | C |
 | `0x700045dcf4` | getter: loads pointer at `+0xf98` into out slot | I |
@@ -3443,9 +3443,9 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700045dfc8` | zeroes count and flag then tails `f_700045dff0` | I |
 | `0x700045dfe0` | thunk with no callers: tail-calls `f_700045dff0`, the `SHOW_POINTS` field writer | I |
 | `0x700045dff0` | vtable slot 89: writes the `SHOW_POINTS` / `POINTS` / `INNING` entries into the record at `x1+0xa2`... | C |
-| `0x700045e060` | thunk with no callers: tail-calls `f_700045e070`, the N_PITCHER_STATS table writer | I |
+| `0x700045e060` | thunk with no callers: tail-calls `f_700045e070`, the `N_PITCHER_STATS` table writer | I |
 | `0x700045e070` | vtable slot 90: fills the four slots of the table at `x1+0x380` (stride `0x10`, total `0x40`) with... | C |
-| `0x700045e0c0` | serialises D_USER_P_DATA fields via `f_7000df1d00` and puts | C |
+| `0x700045e0c0` | serialises `D_USER_P_DATA` fields via `f_7000df1d00` and puts | C |
 | `0x700045e3a0` | writes `D_USER_P_DATA` and `D_USER_SPLIT`, then calls the two sub-builders `f_700045cb54` and f_700... | C |
 | `0x700045e560` | loops `0x2ee0` bytes clearing sub-objects via memset and `f_700045cb58` | C |
 | `0x700045e60c` | memsets `0x5dc8` bytes at `+0x5dc8` then clears sub-objects | C |
@@ -3455,7 +3455,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700045e710` | thunk with no callers: tail-calls `f_700045e720`, the training-levels table writer | I |
 | `0x700045e720` | vtable slot 92: writes `TRAINING_LEVELS`, `TRAINING_STATUS` and `TRAINING_MEDALS` (`0x24` rows, str... | C |
 | `0x700045e790` | recursive field emitter using `f_7000df1d00`/1b00 and puts | C |
-| `0x700045eaa8` | 4-byte tail stub: jumps to `f_700045e790`, called from the D_CR_CNTRCT_OFFR writer | I |
+| `0x700045eaa8` | 4-byte tail stub: jumps to `f_700045e790`, called from the `D_CR_CNTRCT_OFFR` writer | I |
 | `0x700045eaac` | zeroes struct fields from `+0x24` through `+0xb0` | I |
 | `0x700045eb30` | zeroes struct fields from `+0x24` through `+0xb0`, second variant | I |
 | `0x700045ebb4` | getter: loads pointer at `+0x118` into out slot | I |

@@ -28,7 +28,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70013373c0` | resets state `+0x4634` and rebuilds sub-objects via `f_700133724c` | I |
 | `0x7001338e74` | constructor: initialises `+0x548`/`+0x558` with the (none) default | C |
 | `0x7001338ed4` | constructor: sets vtable and initialises the `+0x558` member | I |
-| `0x7001338fc8` | reloads save data via `ReloadSaveData` and PA_SAVE.BIN | C |
+| `0x7001338fc8` | reloads save data via `ReloadSaveData` and `PA_SAVE`.BIN | C |
 | `0x70013391a0` | SKAT parameter setup switching on type `+0x8`, warns if unset | C |
 | `0x70013392c4` | saves registers, calls `f_70003dfc0c` on `x1`+8, dispatches via `+0x30` | I |
 | `0x70013393b8` | calls `f_70003d3e5c` on field `+0x560` then resets child objects | I |

@@ -348,7 +348,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70000142a0` | JSON value assign: allocates and copies with `f_7000013438` | C |
 | `0x70000143cc` | recursively frees both children then the node | I |
 | `0x7000014424` | getter: returns the pointer stored at `x0` plus 0x4, the field just after the first pointer | I |
-| `0x7000014430` | parses a .dds container, uses BC1_UNORM_NO_ALPHA | C |
+| `0x7000014430` | parses a .dds container, uses `BC1_UNORM_NO_ALPHA` | C |
 | `0x7000014590` | frees the owned buffer at `+0x0` when `+0x8` is set | I |
 | `0x70000145d0` | walks container entries after `f_700008f518` | I |
 | `0x70000147b4` | walks the .dds header comparing the four-CC at `+0x54` | I |

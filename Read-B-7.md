@@ -262,7 +262,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000be2528` | virtual thunk of vtable `0x70021ba908` slot 2: call the `x0+0x10` pointer biased by (`x0+0x20`)>>1, the... | I |
 | `0x7000be2550` | wrapper that tail-calls `f_7000be2560`, the table-header row publisher | C |
 | `0x7000be2560` | fills the `0x40`-byte table-header row at `x0+0xe28` with the header-tab label and goal level, then t... | C |
-| `0x7000be25f8` | calls the GM_DATA handler `f_7000be27ec` with null | C |
+| `0x7000be25f8` | calls the `GM_DATA` handler `f_7000be27ec` with null | C |
 | `0x7000be2614` | Goals tab handler: atoi's the argument, writes the result into the `+0x98` slot group and refreshes... | C |
 | `0x7000be26ec` | advances the Goals sub-tab: increments the byte at `+0x9c` with wraparound at 2, then rebuilds the... | C |
 | `0x7000be2788` | calls `f_7000be29d0` with the `f_700076c680` context | I |
@@ -277,7 +277,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000be2d28` | returns the embedded `GmGoals` sub-object at `x0+0x7cc` (vtable slot 4 accessor) | C |
 | `0x7000be2d34` | writes a `0x18`-byte descriptor {string pointer, length, `+0x738` pointer} into `x8` (slot 10) | I |
 | `0x7000be2d58` | deleting destructor (vtable `0x70021ba9f8` slot 1): tail-calls free(`x0`) | C |
-| `0x7000be2d5c` | type-checked cast helper: bails with CC_LS on the `+0x18` id compare, else calls `f_700089b3c0` with... | I |
+| `0x7000be2d5c` | type-checked cast helper: bails with `CC_LS` on the `+0x18` id compare, else calls `f_700089b3c0` with... | I |
 | `0x7000be2de8` | checked indirect forwarder: rejects a null `x1` or null `x1+0xc0`, then tail-dispatches through the v... | I |
 | `0x7000be2e38` | getter for the `+0x18` 64-bit id (vtable `0x70021ba9f8` slot 4) | I |
 | `0x7000be2e40` | constant getter returning 1 (vtable `0x70021ba9f8` slot 5) | I |

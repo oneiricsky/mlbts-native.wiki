@@ -1207,12 +1207,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001a96aa0` | creates or resets a stream entry after PING or `GOAWAY` | I |
 | `0x7001a96f6c` | handles a PING ack and updates the timer at `+0x920` | I |
 | `0x7001a97100` | applies a `GOAWAY` to all open streams | I |
-| `0x7001a97330` | applies a RST_STREAM-style reset to one stream | I |
+| `0x7001a97330` | applies a `RST_STREAM`-style reset to one stream | I |
 | `0x7001a973f8` | handles a `HEADERS` frame, creating or reusing the stream | I |
 | `0x7001a98de4` | sums `+0x908` and `+0x910` unless the `+0x9ab` bit is set | I |
 | `0x7001a98e3c` | formats an error via vsnprintf and records code at `+0x1d8` | C |
 | `0x7001a99204` | decodes a `HEADERS` payload then processes it | I |
-| `0x7001a99238` | decodes RST_STREAM and `PUSH_PROMISE` payloads | I |
+| `0x7001a99238` | decodes `RST_STREAM` and `PUSH_PROMISE` payloads | I |
 | `0x7001a992c4` | decodes a PING frame and validates its stream id | I |
 | `0x7001a992f8` | decodes a `WINDOW_UPDATE` frame and applies it | I |
 | `0x7001a9932c` | queues a `WINDOW_UPDATE` when the window at `+0x950` runs out | I |
@@ -1300,7 +1300,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001a9da44` | initialises a `HEADERS` frame (type 1) with flags `x1` and stream `x2` | I |
 | `0x7001a9da8c` | frees the buffer at `+0x28` via `f_7001a9a6c4` | I |
 | `0x7001a9daac` | initialises a `PRIORITY` frame (type 2) copying `x2` into `+0x10` | I |
-| `0x7001a9dadc` | initialises a RST_STREAM frame (type 3) with error code `x2` | I |
+| `0x7001a9dadc` | initialises a `RST_STREAM` frame (type 3) with error code `x2` | I |
 | `0x7001a9db00` | initialises a `SETTINGS` frame (type 4) of length 3*`x3` | I |
 | `0x7001a9db28` | frees the payload buffer at `+0x18` via `f_7001a9a6c4` | I |
 | `0x7001a9db38` | frees the buffer at `+0x18` through `f_7001a9a6c4` | I |

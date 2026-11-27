@@ -71,7 +71,7 @@ Each row was read from the instructions, the strings and the callees the functio
 | `0x7000463250` | builds the offered training-focus list | Fills the fields of the offer event and emits it | `"num_focuses"`, `"calendar_date"`, `"years_played"`, event `"RTTSTrainingFocusesOffered"` | C |
 | `0x7000464ed0` | applies the chosen training focus | Records the choice under the season and pitcher-role fields, then emits the selected event | `"choice_category"`, `"calendar_date"`, `"regular_season"`, `"part_season"`, `"pitcher_role"`, event `"RTTSTrainingFocusSelected"` | C |
 | `0x7000462570` | detects a training attribute cap | Emits the cap-met event when the attribute has reached its limit; 3 callers | `"attribute"`, `"years_played"`, event `"RTTSTrainingFocusAttrCAPMet"` | C |
-| `0x700044ef90` | D_GOALS_DATA block | The goal save/load record set, keyed by its block name; the save-side counterpart of the `Goals.xml` load | 7056 lines keyed by `"D_GOALS_DATA"` | C |
+| `0x700044ef90` | `D_GOALS_DATA` block | The goal save/load record set, keyed by its block name; the save-side counterpart of the `Goals.xml` load | 7056 lines keyed by `"D_GOALS_DATA"` | C |
 
 ## Hub up-grade grid
 
@@ -101,7 +101,7 @@ Each row was read from the instructions, the strings and the callees the functio
 | `0x700181b070` | database index lookup by player id | Walks the record array and returns -1 when the id is absent | logs `"GetDatabaseIndex looping over %d players\n"`, loops i < this`+0x38`, compares record`+0x9a` with the wanted id | C |
 | `0x700181bef0` | recalculates every player's rank | Recalculates ranks player by player, with a special case near the end of the index range | logs `"Running RecalcAllRanks logic over %d players\n"`, calls `f_70018444f0`(player,-1,-1,0) per player; for indices `0xcee`..`0xd06` it first calls `f_70018450e8` and skips when byte `+0x50` is 0 | C |
 | `0x70018286f0` | user/franchise saved-settings block | Stores the settings block names | stores `"D_CSTM_SETTINGS"`, `"D_USER_SETTINGS"`, `"D_FRANOPTIONS"`, `"D_ORTCOUNTERS"`, `"D_INBOX"` | C |
-| `0x700183af10` | loads/copies a player profile (D_PLR_PROFILE) | Fills the stack records, then hands the block name to the loader | passes `"D_PLR_PROFILE"` to `f_7000df2818` after a fill loop that writes `0x80000000` at offsets `+0x1f5c`/`+0x1f7c` of each `0x40`-byte stack record | C |
+| `0x700183af10` | loads/copies a player profile (`D_PLR_PROFILE`) | Fills the stack records, then hands the block name to the loader | passes `"D_PLR_PROFILE"` to `f_7000df2818` after a fill loop that writes `0x80000000` at offsets `+0x1f5c`/`+0x1f7c` of each `0x40`-byte stack record | C |
 
 ## Substitution
 

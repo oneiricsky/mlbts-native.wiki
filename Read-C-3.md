@@ -618,10 +618,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000db6254` | slot-6 update that, when the state at `+0x10` is 2, walks the `+0x688` object and tail-calls `f_700149`... | I |
 | `0x7000db6368` | shows the swing-analysis element at owner`+0xad8` by playing "`Show`" and clearing its `+0x28` byte | C |
 | `0x7000db6394` | hides the swing-analysis element at owner`+0xad8` by playing "`Hide`" and setting its `+0x28` byte to 1 | C |
-| `0x7000db63c4` | registers UI element ids `0x59` and `0x6e` via `f_70005e6830` with `x3`=3; vtable slot 16 of the ACT_EXIT... | I |
+| `0x7000db63c4` | registers UI element ids `0x59` and `0x6e` via `f_70005e6830` with `x3`=3; vtable slot 16 of the `ACT_EXIT`... | I |
 | `0x7000db6448` | routes event ids `0xa4`/`0xa5`/`0x11a` to Perfect handling | C |
 | `0x7000db66f0` | unregisters element ids `0x59`, `0x6e` and `0x13f` with a zero argument through `f_70005e69d0` | I |
-| `0x7000db675c` | free thunk: tails the free import on the pointer in `x0`; 4-byte vtable slot 1 of the ACT_EXIT help... | C |
+| `0x7000db675c` | free thunk: tails the free import on the pointer in `x0`; 4-byte vtable slot 1 of the `ACT_EXIT` help... | C |
 | `0x7000db6760` | returns the constant 7; 8-byte vtable slot 2 accessor | I |
 | `0x7000db6768` | returns the address of the "`Swing_Analysis`" name buffer at `+0xd81` | C |
 | `0x7000db6774` | setter storing the `x0` argument into the 64-bit field at `+0xad8` | I |
@@ -3527,7 +3527,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000ee79a8` | one-line forwarder: tail-calls `f_7000ee79ac` | I |
 | `0x7000ee79ac` | stops sound ids `0x43`, `0x55`, `0x1bd` via `f_70005e69d0` | I |
 | `0x7000ee7ae8` | large state update calling `f_7000d1f624` and `f_7000d9b924` | I |
-| `0x7000ee7eb4` | after `f_7000d1fdec` test fires ACT_SHOW_BASERUNNING_MSG | C |
+| `0x7000ee7eb4` | after `f_7000d1fdec` test fires `ACT_SHOW_BASERUNNING_MSG` | C |
 | `0x7000ee7f8c` | plays an action via `f_7000d9b8b8` built from `f_70016703f0` | I |
 | `0x7000ee8220` | guarded on byte `+0x8` then calls `f_70002e2348` and `f_70001b080c` | I |
 | `0x7000ee82d8` | state dispatcher calling `f_7000ee866c` and `f_7000ee883c` | I |

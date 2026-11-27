@@ -120,7 +120,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 | `0x70000140a0` | `0xe8` | 1 | JSON array copy: new, `f_7000014188`, `f_7000013438` | body read (batch salvage) |
 | `0x7000014188` | `0x118` | 18 | nlohmann value copy: copies the type byte at `+0x0` and the pointer at `+0x8` from `x1` to `x0`, then re-... | body read (batch main-001) |
 | `0x70000142a0` | `0x12c` | 9 | JSON value assign: allocates and copies with `f_7000013438` | body read (batch salvage) |
-| `0x7000014430` | `0x160` | 4 | parses a .dds container, uses BC1_UNORM_NO_ALPHA | body read (batch salvage) |
+| `0x7000014430` | `0x160` | 4 | parses a .dds container, uses `BC1_UNORM_NO_ALPHA` | body read (batch salvage) |
 | `0x7000015af8` | `0xa8` | 1 | name dispatch for the "`.dds`" extension: resolves the name with `f_70018c7600`, compares with strc... | body read (batch main-001) |
 | `0x7000015ba0` | `0x53c` | 1 | texture file loader body (362 lines): tests the .hdr/.exr case with `f_7000068830`, then calls f_70... | body read (batch main-001) |
 | `0x70000160dc` | `0x8c` | 1 | destroys a `std::iostream:` basic_iostream plus basic_ios | body read (batch salvage) |
@@ -1124,7 +1124,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 | `0x70002e0444` | `0x22c` | 1 | plays the `foul reaction` ring on the fielder at `+0x148`, keyed by the `+0x258` animation id | body read (batch main-011) |
 | `0x70002e0a8c` | `0x12c` | 4 | plays the `Hit reaction` ring when both ring ids are non-null; guards `x1`/`x2` then reads the kind a... | body read (batch main-011) |
 | `0x70002e1888` | `0x708` | 1 | `StartWindup` handler: prints "`StartWindup - %s (#%d)`" and drives the pitcher's windup ring (408... | body read (batch main-011) |
-| `0x70002e2330` | `0x18` | 1 | sqrt wrapper: computes FOP_SQRT and returns 1.0 for negative input, otherwise tail-calls sqrtf | body read (batch main-011) |
+| `0x70002e2330` | `0x18` | 1 | sqrt wrapper: computes `FOP_SQRT` and returns 1.0 for negative input, otherwise tail-calls sqrtf | body read (batch main-011) |
 | `0x70002e235c` | `0xa88` | 1 | builds the pitcher prepitch state graph: `Pitcher Loop` / `Pitcher Signs` / `Pitcher Prepitch` /... | body read (batch main-011) |
 | `0x70002e2fb4` | `0x12d4` | 2 | memsets `0x1254` bytes and clears `+0xa0` of a state block | body read (batch 016) |
 | `0x70002e436c` | `0x24` | 0 | destructor: calls `f_70002e4288` then frees the object | body read (batch 016) |
@@ -1157,7 +1157,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 | `0x70002fb688` | `0x2bc` | 1 | constructor of the `Prepitch Ring`: zeroes `+0x10`/`+0x18`, allocates with operator new and builds th... | body read (batch main-011) |
 | `0x70002fb944` | `0x2cc` | 1 | loads `+0x1a0` and `+0xdc8`, calls TLS init `f_7001c1fb80` | body read (batch 016) |
 | `0x70002fbc10` | `0x24` | 0 | destructor calling `f_70002fb944` then freeing | body read (batch 016) |
-| `0x70002fbc34` | `0x654` | 0 | `PREPITCH` WAIT emotion state: initialises the `EMO_PRE_WAIT` ring via `f_70002fc288` and hands the p... | body read (batch main-011) |
+| `0x70002fbc34` | `0x654` | 0 | `PREPITCH` `WAIT` emotion state: initialises the `EMO_PRE_WAIT` ring via `f_70002fc288` and hands the p... | body read (batch main-011) |
 | `0x70002fda5c` | `0x48c` | 1 | the `PREPITCH WAIT` work loop (304 lines, 11 indirect calls) that samples the input/pose state ea... | body read (batch main-011) |
 | `0x70002fecf8` | `0x60c` | 1 | Working Ring evaluation after the prepitch wait (402 lines): `f_7000184dc8` and `f_7000de7ec8` drive... | body read (batch main-011) |
 | `0x70002ff960` | `0xf4` | 1 | reads `+0x8f0` and `+0xd08`, allocates with operator new | body read (batch 016) |
@@ -1628,7 +1628,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 | `0x70003ed380` | `0xa4` | 0 | vtable slot 8: loads the umpire marker set ("`UMPIRE`.MRK", .TBL, .CTL, .SKX) through the marker... | body read (batch main-006) |
 | `0x70003ed500` | `0x24` | 0 | vtable slot 1 destructor: `f_70003d4e8c` then frees this | body read (batch 023) |
 | `0x70003ed5a0` | `0x48` | 1 | allocates the "`PA_Announcer`" object (`0x558` bytes) with `f_70003d3d50` and initialises it via f_70... | body read (batch main-006) |
-| `0x70003ed690` | `0x118` | 0 | loads the PA_ADRI.MRK marker file and stores the flag at `+0x538` | body read (batch 023) |
+| `0x70003ed690` | `0x118` | 0 | loads the `PA_ADRI`.MRK marker file and stores the flag at `+0x538` | body read (batch 023) |
 | `0x70003ed7a8` | `0x268` | 1 | loads the PA voice banks ("`PA_BEN`.MRK" through "`PA_ADRI`.MRK") unless `f_70000a7fa0` reports the... | body read (batch main-006) |
 | `0x70003ee2ec` | `0x34` | 0 | fades the sub-object at `+0x8` to 1.0 via `f_70003df4b8` | body read (batch 023) |
 | `0x70003ee550` | `0x48` | 0 | stops the cue at `+0x8` when the `+0x538` flag is set | body read (batch 023) |
@@ -1718,7 +1718,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 | `0x70004102c0` | `0x628` | 5 | creates player options via `f_70004121a0` then `f_7000412680` | body read (batch 025-b) |
 | `0x7000410950` | `0xdb4` | 3 | reads and updates the RTTS draft save fields (`user_selected_team`, `draft_grade`, `draft_round`,... | body read (batch main-007) |
 | `0x70004121a0` | `0x484` | 2 | builds the "`createplayeroptions`" request string from "$(PLATFORM)" with snprintf and operator n... | body read (batch main-007) |
-| `0x7000412800` | `0xac` | 1 | compares list at `+0x730` against INV_ANON, calls `f_7000d254e0` | body read (batch 025-b) |
+| `0x7000412800` | `0xac` | 1 | compares list at `+0x730` against `INV_ANON`, calls `f_7000d254e0` | body read (batch 025-b) |
 | `0x70004128ac` | `0x44` | 2 | logs item boost via `f_70004128f0` then calls `f_7000412800` | body read (batch 025-b) |
 | `0x70004128f0` | `0xe6c` | 1 | loads `frontend//rtts//EquipmentDescriptions.xml`, logging itemID, percentBoost and attributesAff... | body read (batch main-007) |
 | `0x70004137f4` | `0x50` | 2 | loads `Perks.xml` and clears the perk table with memset | body read (batch 025-b) |
@@ -1792,7 +1792,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 | `0x700044b6a0` | `0x284` | 1 | large self-recursive record routine calling puts and field helpers | body read (batch 028) |
 | `0x700044baf0` | `0x150` | 1 | vtable slot 57: registers the college-interest block (`PREF_ORG` through `MLB_INTEREST`) at this+... | body read (batch main-007) |
 | `0x700044bc40` | `0x1c0` | 1 | reads a "`s9Amp`" amateur-games element through `f_700044be00` and logs each field | body read (batch main-007) |
-| `0x700044c160` | `0x2f0` | 1 | reads the `D_AMATEUR_GAMES` record via `f_700044bc40`, then the D_SCHEDULE_DATA table via `f_700044c800` | body read (batch main-007) |
+| `0x700044c160` | `0x2f0` | 1 | reads the `D_AMATEUR_GAMES` record via `f_700044bc40`, then the `D_SCHEDULE_DATA` table via `f_700044c800` | body read (batch main-007) |
 | `0x700044c460` | `0x60` | 1 | vtable slot 58: registers `COLLEGE_BRACKET`, `OPP_RUNS` and `US_RUNS` at this`+0x238` | body read (batch main-007) |
 | `0x700044c4c0` | `0x340` | 1 | large schedule record routine writing fields and calling puts | body read (batch 028) |
 | `0x700044c800` | `0x154` | 1 | reads the `D_SCHEDULE_DATA` record through `f_700044c4c0` and pulls `D_SEAS_PIT_INFO` for each row | body read (batch main-007) |
@@ -1888,7 +1888,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 | `0x700045dd54` | `0x38` | 1 | memsets `0x384` bytes at `+0x8784`, zeroes `+0x5eb4` | body read (batch 029) |
 | `0x700045dff0` | `0x70` | 1 | vtable slot 89: writes the `SHOW_POINTS` / `POINTS` / `INNING` entries into the record at `x1+0xa2`... | body read (batch main-008) |
 | `0x700045e070` | `0x50` | 1 | vtable slot 90: fills the four slots of the table at `x1+0x380` (stride `0x10`, total `0x40`) with... | body read (batch main-008) |
-| `0x700045e0c0` | `0x2e0` | 1 | serialises D_USER_P_DATA fields via `f_7000df1d00` and puts | body read (batch 029) |
+| `0x700045e0c0` | `0x2e0` | 1 | serialises `D_USER_P_DATA` fields via `f_7000df1d00` and puts | body read (batch 029) |
 | `0x700045e3a0` | `0x1c0` | 1 | writes `D_USER_P_DATA` and `D_USER_SPLIT`, then calls the two sub-builders `f_700045cb54` and f_700... | body read (batch main-008) |
 | `0x700045e560` | `0xac` | 1 | loops `0x2ee0` bytes clearing sub-objects via memset and `f_700045cb58` | body read (batch 029) |
 | `0x700045e60c` | `0x3c` | 1 | memsets `0x5dc8` bytes at `+0x5dc8` then clears sub-objects | body read (batch 029) |
@@ -1905,7 +1905,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 | `0x7000467bd8` | `0x114` | 0 | default switch arm: prints "`Not handled in switch statement`" and returns 0 after looking up the... | body read (batch main-008) |
 | `0x70004682b0` | `0x54c` | 3 | formats and logs the game grade with the "`Game Grade %.2f (B %.2f/%d, F %.2f/%d P %.2f/%d)`" format | body read (batch main-008) |
 | `0x7000468f58` | `0x28` | 0 | destructor: calls `f_7000468f54` then tail free | body read (batch 029) |
-| `0x7000468f80` | `0x118` | 3 | loads `+0x730` object then builds INV_ANON item | body read (batch 029) |
+| `0x7000468f80` | `0x118` | 3 | loads `+0x730` object then builds `INV_ANON` item | body read (batch 029) |
 | `0x70004690e8` | `0x74` | 0 | disables recording and screenshots then runs RTTS startup | body read (batch 029) |
 | `0x700046bee0` | `0xc8` | 0 | type`-0x16` handler producing Game Grade text via `f_70004682b0` | body read (batch 030) |
 | `0x700046c290` | `0x98` | 0 | disables recording and screenshots, then runs `f_700044ca04` path | body read (batch 030) |
@@ -2387,7 +2387,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 | `0x70004ddffc` | `0x1dc` | 2 | maps a mode name (`SEASON`, `ROAD TO THE SHOW`, `FRANCHISE`, `POSTSEASON`, `ROSTER`, `AI_SLIDERS`... | body read (batch main-011) |
 | `0x70004de1d8` | `0x60` | 0 | `SaveUtil` slot 11: gates on `f_7000d74ba4` and returns 1 on its fast path after `f_7000d76790` | body read (batch main-011) |
 | `0x70004de238` | `0x58` | 0 | slot 12: same `f_7000d74ba4` check, then runs `f_7000d76790` with selector 2 and `x1` = 0 | body read (batch main-011) |
-| `0x70004de5e0` | `0x10` | 0 | tail-call thunk into `f_70004de5f0`, the IS_DELETE_MODE file-entry writer | body read (batch main-011) |
+| `0x70004de5e0` | `0x10` | 0 | tail-call thunk into `f_70004de5f0`, the `IS_DELETE_MODE` file-entry writer | body read (batch main-011) |
 | `0x70004de5f0` | `0x150` | 1 | file entry slot 160: writes the `MODE_INX`/`IS_DELETE_MODE`/`FILE_`* descriptor, zeroes `+0x118`/+0... | body read (batch main-011) |
 | `0x70004de740` | `0x24` | 0 | vtable `0x700217f490` slot 6 wrapper that calls `f_70004de764`, the strcmp name lookup | body read (batch main-011) |
 | `0x70004deda8` | 0xc | 0 | vtable slot 4 of `SaveUtil` (`0x700217f3f8`): returns the label pointer at this`+0x7a6` | body read (batch main-011) |
@@ -2406,7 +2406,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 | `0x70004e20c0` | `0x484` | 0 | in-game management menu: builds `Pinch Hitter`/`Pitching Change`/`Simulate to End of Game` entrie... | body read (batch main-011) |
 | `0x70004e2808` | `0x134` | 1 | resolves a lineup slot by strcmp (`BATTER`/`PITCHER`/`BENCH`/`BULLPEN`/`LINEUP`) and returns the... | body read (batch main-011) |
 | `0x70004e293c` | `0x1bc` | 0 | defensive-substitution validation: strcmp `DefensiveSub`, then reports the cannot-be-replaced tex... | body read (batch main-011) |
-| `0x70004e2af8` | `0xc8` | 0 | resolves position name via `f_70004e712c`, default NONE | body read (batch 033) |
+| `0x70004e2af8` | `0xc8` | 0 | resolves position name via `f_70004e712c`, default `NONE` | body read (batch 033) |
 | `0x70004e2bd0` | `0xe4` | 0 | selects `PlayerCard` widget by kind 2, calls `f_70004d7550`/`f_70004d76d0` | body read (batch 033) |
 | `0x70004e2cb4` | `0x4c` | 0 | opens `BoxScore` panel, reads `LD32[+0xc]` of handle `+0xda0` | body read (batch 033) |
 | `0x70004e2d50` | `0x10` | 0 | tail-call thunk into `f_70004e2d60`, the `PLAYER_IN_ORDER` lineup table writer | body read (batch main-011) |
@@ -2488,7 +2488,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 | `0x70004f5c3c` | 0x4 | 0 | operator-delete thunk (vtable `0x7002180860` slot 1): tails `f_70005b19d0` | body read (batch main-012) |
 | `0x70004f5d6c` | 0x4 | 0 | operator-delete thunk for the basic_string helper (vtable `0x70021808c8` slot 1): tails `f_70005b19d0` | body read (batch main-012) |
 | `0x70004f5d70` | `0x248` | 0 | basic_string slot 2: bounds check on `+0x18` then a strlen/memmove copy of the string through f_700... | body read (batch main-012) |
-| `0x70004fcc30` | `0x10` | 0 | trampoline to `f_70004fcc40`, the NUM_PERK_OPTIONS reward row builder | body read (batch main-012) |
+| `0x70004fcc30` | `0x10` | 0 | trampoline to `f_70004fcc40`, the `NUM_PERK_OPTIONS` reward row builder | body read (batch main-012) |
 | `0x70004fcc40` | `0x1f0` | 1 | fills the reward/perk option rows (`x10` = 7, `0x1a0` bytes at `+0x250`) with `REWARD_NAME`/`REWARD_DESC` | body read (batch main-012) |
 | `0x70004fce30` | `0x2a0` | 0 | second `missions_progress` writer: snprintfs `mission` ids and `is_complete` flags, same 186-line... | body read (batch main-012) |
 | `0x70004fd0d0` | `0x1a4` | 0 | serialises one `missions_reward_info` record ("`Missions_Reward_Info`") with snprintf/memcpy, ski... | body read (batch main-012) |
@@ -2524,7 +2524,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 | `0x70004ffc1c` | `0x154` | 1 | clears the four 16-byte header strings at `x0+0x22c` and snprintf's the "`%s %s`" stat text into them | body read (batch main-012) |
 | `0x70004ffd94` | 0xc | 0 | returns the widget name pointer `x0+0x71e` (`GameInProgressView` slot 4) | body read (batch main-012) |
 | `0x70004ffdc4` | 0x4 | 0 | operator-delete thunk (vtable `0x7002180f60` slot 1): tails `f_70005b19d0` | body read (batch main-012) |
-| `0x70004fff50` | `0x10` | 1 | trampoline to `f_70004fff60`, the NUM_FILES_DEVICE/NUM_FILES_HOST file-list builder | body read (batch main-012) |
+| `0x70004fff50` | `0x10` | 1 | trampoline to `f_70004fff60`, the `NUM_FILES_DEVICE`/`NUM_FILES_HOST` file-list builder | body read (batch main-012) |
 | `0x70004fff60` | `0x190` | 1 | fills the save-transfer file list rows (`TITLE`/`TIME`/`SIZE`/`TYPE` columns, slot 172) and tails... | body read (batch main-012) |
 
 </details>
@@ -2764,7 +2764,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 | `0x7000547524` | `0x5c` | 1 | forwards a length, the literal `user` and two stack fields into `f_7000546d60` (name/path request s... | body read (batch main-015) |
 | `0x7000548478` | 0x4 | 0 | free stub for vtable `0x7002181b78` slot 1: tail to operator delete | body read (batch main-015) |
 | `0x70005485d0` | `0x158` | 434 | allocates object and builds path with `f_70005702a0` | body read (batch 035) |
-| `0x70005493d0` | `0x250` | 8 | archive stream reader: checks the `1.2.12` header tag and drives the inflate helpers (PA_SAVE.BIN... | body read (batch main-015) |
+| `0x70005493d0` | `0x250` | 8 | archive stream reader: checks the `1.2.12` header tag and drives the inflate helpers (`PA_SAVE`.BIN... | body read (batch main-015) |
 | `0x7000549770` | `0x300` | 1 | inflate into a `Zip Heap Pool` buffer: allocates the output, reads the `1.2.12` stream and copies... | body read (batch main-015) |
 | `0x7000549a74` | 0x4 | 0 | free stub: vtable `0x7002181c00` slot 1 tail-calls operator delete | body read (batch main-015) |
 | `0x7000549db4` | `0x1c` | 7 | throws the libc++ length_error for the `vector` whose header is at `x0+0x4c0` (7 callers) | body read (batch main-015) |
@@ -3085,7 +3085,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 | `0x70005c1800` | `0xf4` | 0 | vtable slot 2: takes the lazy "`Texture`" instance and refreshes the `+0xa8` handle through f_70005... | body read (batch main-018) |
 | `0x70005c1c70` | `0x1c0` | 1 | registers the class label produced by `DEFINE_CLASSLABEL` for "`Texture`" and prints it with puts | body read (batch main-018) |
 | `0x70005c22bc` | `0x88c` | 3 | copies one texture surface into another with swizzling, logging source and destination names | body read (batch main-018) |
-| `0x70005c2ce8` | `0x320` | 2 | maps a pixel format to BC1_UNORM_NO_ALPHA and creates the texture | body read (batch 039) |
+| `0x70005c2ce8` | `0x320` | 2 | maps a pixel format to `BC1_UNORM_NO_ALPHA` and creates the texture | body read (batch 039) |
 | `0x70005c3270` | `0x1dc` | 1 | uploads a BC1 texture: creates it then commits via `f_7000595460` | body read (batch 039) |
 | `0x70005c344c` | `0x174` | 1 | allocates a texture object and initialises its header | body read (batch 039) |
 | `0x70005c3958` | `0x28` | 0 | deleting destructor: `f_70005c3690` then free | body read (batch 039) |
@@ -3122,7 +3122,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 | `0x70005cf960` | `0xf00` | 1 | loads stadium textures by building "`/Stadiums/`" paths and calling `f_700058c368` with the .$(EXT_... | body read (batch main-018) |
 | `0x70005d0a2c` | `0x24` | 1 | constructs a `std::string` from the given string view | body read (batch 040) |
 | `0x70005d0a50` | `0xf8` | 1 | upper-cases a string in place with toupper | body read (batch 040) |
-| `0x70005d0b48` | `0x1e8` | 1 | allocates a `0x70`-byte asset named with .$(EXT_TEX) | body read (batch 040) |
+| `0x70005d0b48` | `0x1e8` | 1 | allocates a `0x70`-byte asset named with .$(`EXT_TEX`) | body read (batch 040) |
 | `0x70005d14d0` | `0x1f0` | 1 | composes a texture-set name with sprintf "`%s%s`" and activates it through `TextureSet`::s_pActiveT... | body read (batch main-018) |
 | `0x70005d16c0` | `0x184` | 1 | allocates and memsets an array from the memory pool | body read (batch 040) |
 | `0x70005d1844` | `0x14` | 1 | vector length_error throw at `+0x4c0` chaining into `f_70005d1858`, single caller | body read (batch main-018) |

@@ -63,11 +63,11 @@ Read from the game's own tables.
 | Source | `GAME_OVER` prints names from two arrays in the data; I read them straight from the image | [C] |
 | "Name only" | the name is in the table and I found no handler that stores that value or prints it by itself; values 3 and 5 are printed as names by slot 33, so they exist as sub-states even though I did not see where they are set | |
 | Value table | at `0x70021e2c90` (entry n is value n+1) | |
-| Phase table | at `0x70021e2d00`, holds five names: 0 `ENTER`, 1 LOAD, 2 `UPDATE`, 3 `UPDATE_PRES`, 4 EXIT, stored at `[state+0x1c]` | [C] |
+| Phase table | at `0x70021e2d00`, holds five names: 0 `ENTER`, 1 LOAD, 2 `UPDATE`, 3 `UPDATE_PRES`, 4 `EXIT`, stored at `[state+0x1c]` | [C] |
 
 | Value | Name | Seen set at |
 |---|---|---|
-| 0 | NONE | slot 3 (3040) |
+| 0 | `NONE` | slot 3 (3040) |
 | 1 | `MERCY_RULE` | slot 5 (3281) |
 | 2 | `WAIT_FOR_MESSAGE` | `f_70010907f8` (4288) |
 | 3 | `PERFORMANCE_EVAL` | name only; printed in slot 33 (6294) |
@@ -153,7 +153,7 @@ Read from the game's own tables.
 
 | Value | Name | Evidence |
 |---|---|---|
-| 0 | WAIT | printed at 16228 and 18025, set at 16229 and 18021 |
+| 0 | `WAIT` | printed at 16228 and 18025, set at 16229 and 18021 |
 | 1 | no name | stored by slot 5 at 16220; its update handler `f_700109c0b8` hands over to 0 |
 | 2 | `POST_PLAY` | slot 3 (16047); 16896 and 18088 |
 | 3 | `PRES_LOAD` | 17670, 18041, 18450, 18476 |
@@ -163,7 +163,7 @@ Read from the game's own tables.
 | 7 | no name | stored at 17564 and 19674; no string |
 | 8 | `CHALLENGE_PLAY_PROMPT` | 17853 |
 | 9 | `CHALLENGE_PLAY` | 19027-19028, 19425-19426 |
-| 10 | EXIT | 16853, 16932, 16977, 17020, 17061, 17584, 19314-19315 |
+| 10 | `EXIT` | 16853, 16932, 16977, 17020, 17061, 17584, 19314-19315 |
 
 ## `PLAY_OVER` handlers
 
@@ -175,7 +175,7 @@ Read from the game's own tables.
 | 2 | `f_70005e6b40` | 16104 | posts event `0x11c` | [C] |
 | 3 | `f_70012c54ec`, `f_70012d20a0` | 16110 | calls `f_70012c54ec` (the lighting manager) and then `f_70012d20a0`: this starts the background lighting bake after each play, the one the walk-up freeze notes describe | [C] |
 | 4 | `f_700109aa1c`, `f_70002e2348`, `f_700109ab58` | | calls `f_700109aa1c` (next table) and then loops over a few checks on `f_70002e2348` (play data) that end in `f_700109ab58` when a base-running or ball-state condition holds | [C] |
-| 5 | `f_70000a7360`, `f_7000a8325c` | 16220, 16228-16229 | sets `[state+0x24]` to 1 when `f_70000a7360` or `f_7000a8325c` is true; otherwise sets it to 0 and prints WAIT | [C] |
+| 5 | `f_70000a7360`, `f_7000a8325c` | 16220, 16228-16229 | sets `[state+0x24]` to 1 when `f_70000a7360` or `f_7000a8325c` is true; otherwise sets it to 0 and prints `WAIT` | [C] |
 
 **How the play will be presented: `f_700109aa1c` (16299-16388)**
 
@@ -190,18 +190,18 @@ Read from the game's own tables.
 
 | Sub-state | Begin | Update | Next |
 |---|---|---|---|
-| 1 | `f_7000e23cec`, then waits for `f_7000a8325c` (16820-16845) | `f_700109c0b8` | 0 WAIT (18021) |
-| 0 WAIT | enter code at 16755-16830: posts event `0x11b` once, sets a wait time at `[state+0x2c]` | loop at 17312-17493 | 3, 7 or 8 (17564, 17670, 17853) |
+| 1 | `f_7000e23cec`, then waits for `f_7000a8325c` (16820-16845) | `f_700109c0b8` | 0 `WAIT` (18021) |
+| 0 `WAIT` | enter code at 16755-16830: posts event `0x11b` once, sets a wait time at `[state+0x2c]` | loop at 17312-17493 | 3, 7 or 8 (17564, 17670, 17853) |
 | 3 `PRES_LOAD` | `f_700109c1b4` (18030) | `f_700109c414` (18200) | by `[state+0x20]`: 0xb gives 5, 0xa gives 10, else 4 or 2 (16853-16898) |
-| 4 `PRES_ENDOFPLAY` | `f_700109c534` (18283) | `f_700109c608` (18345) | 10 EXIT (16932); `f_700109c608` can also set 3 (18450, 18476) |
-| 5 `PRES_GAMEOVER` | `f_700109c800` (18488) | virtual calls on the presentation controller | 10 EXIT (16977) |
-| 6 | `f_7000e23cec(this,6)` | virtual calls on the presentation controller | 10 EXIT (17020) |
-| 2 `POST_PLAY` | `f_7000e23cec(this,2)`, event `0x11b` once | `f_700109c8bc` (18542) | 10 EXIT (17061) |
-| 7 | `f_700109cbe8` (18773) | virtual calls | 10 EXIT (17584) |
+| 4 `PRES_ENDOFPLAY` | `f_700109c534` (18283) | `f_700109c608` (18345) | 10 `EXIT` (16932); `f_700109c608` can also set 3 (18450, 18476) |
+| 5 `PRES_GAMEOVER` | `f_700109c800` (18488) | virtual calls on the presentation controller | 10 `EXIT` (16977) |
+| 6 | `f_7000e23cec(this,6)` | virtual calls on the presentation controller | 10 `EXIT` (17020) |
+| 2 `POST_PLAY` | `f_7000e23cec(this,2)`, event `0x11b` once | `f_700109c8bc` (18542) | 10 `EXIT` (17061) |
+| 7 | `f_700109cbe8` (18773) | virtual calls | 10 `EXIT` (17584) |
 | 8 `CHALLENGE_PLAY_PROMPT` | `f_700109cd28` (18864) | `f_700109ce30` (18937) | 9 (19028) |
 | 9 `CHALLENGE_PLAY` | inline at 17626-17700 | `f_700109d498` (19394) | not read |
 
-**The WAIT sub-state: how long it holds**
+**The `WAIT` sub-state: how long it holds**
 
 | Phase | Detail | Tag |
 |---|---|---|
@@ -209,13 +209,13 @@ Read from the game's own tables.
 | 0 to 2 | the update loop at 17312-17493 waits until `[state+8]` (elapsed) reaches that value, with early-out tests on `f_7001824b74(0x13)` and a flag at `[global 0x700227e6b8 + 0x128]`, then sets phase 3 (17493) | |
 | 3 | the phase 3 handling at 17519-17575 calls `f_700109ade4` (16585, post-play work), reads `[game+0x308]` and `[game+0x310]` (compared with 2, 6 and 8), asks the presentation controller, and then picks 7 (if the byte `[global 0x700227e6b8 + 0x3d]` is set), 3 or 8; the three exits are at 17564, 17670 and 17853 | |
 
-**The EXIT handler**
+**The `EXIT` handler**
 
 | Item | Detail | Tag |
 |---|---|---|
-| Handler | `f_700109cf7c` (19034-19330, 292 lines) sets sub-state 10 and prints EXIT (19314-19315) | [C] |
+| Handler | `f_700109cf7c` (19034-19330, 292 lines) sets sub-state 10 and prints `EXIT` (19314-19315) | [C] |
 | Play description text | it calls `f_700107e208` (`main_0120.c`:36295, 447 lines), which holds the strings "The batter", "The pitcher" and "A runner", and calls `f_70001e8834` (`main_0014.c`:28526, 2,158 lines), a play-result text builder with strings such as " stole home. " and " stole 3rd. " | [C] |
-| Reading | so EXIT builds the written description of the play | [I] |
+| Reading | so `EXIT` builds the written description of the play | [I] |
 
 **`PLAY_OVER` state fields**
 
@@ -229,7 +229,7 @@ Read from the game's own tables.
 | `[state+0x20]` | the chosen presentation kind: 6, 0xa or 0xb | [C] |
 | `[state+0x24]` | sub-state | [C] |
 | `[state+0x28]` | phase: 0, 2, 3 | [C] |
-| `[state+0x2c]` | float: how many seconds WAIT holds | [C] |
+| `[state+0x2c]` | float: how many seconds `WAIT` holds | [C] |
 
 ## `INNING_OVER`
 
@@ -245,7 +245,7 @@ Read from the game's own tables.
 | 2 | `START_INNING_PRES` | 6984-6985, 7158-7159 |
 | 3 | `CHECK_SUB` | 7048-7049 |
 | 4 | no name | 6875 |
-| 5 | DONE | 7125-7126, 7300-7301 |
+| 5 | `DONE` | 7125-7126, 7300-7301 |
 
 **Slot 5 `f_7001092518` (6441-6603)**
 
@@ -263,10 +263,10 @@ Read from the game's own tables.
 |---|---|---|---|
 | 0 `NORMAL` | per-frame call through the object at `0x700227e128` (virtual slot `0x38`, with the time step), then phases 0 to 5: waits `[state+8]` against 2.0 s or 10.0 s (picked by `f_7000d7412c`; constants `0x40000000` and `0x41200000` at 6657-6658), posts event 0 to the object at `0x7002291000+0x5d8`, then a short hold and event `0x29a` (6755) | 4 (6875) | [C] |
 | 1 `PRESENTATION` | same phase ladder as 0, through `f_70003aaf00` for the time step | 4 (6875) | [C] |
-| 4 | begin posts event `0x121` again and calls `f_7001093390` (7469) and `f_7001093278` (7393); update waits on the presentation controller | 2 `START_INNING_PRES` (7158) or 5 DONE (7125) | [C] |
+| 4 | begin posts event `0x121` again and calls `f_7001093390` (7469) and `f_7001093278` (7393); update waits on the presentation controller | 2 `START_INNING_PRES` (7158) or 5 `DONE` (7125) | [C] |
 | 2 `START_INNING_PRES` | posts event `0xcc`, runs the presentation controller | 3 `CHECK_SUB` (7048) | [C] |
-| 3 `CHECK_SUB` | reads bytes `[ctx+0x784]`, `[ctx+0x125]` and the value `[ctx+0x12c]` (7173-7180), clears bit 22 of `[global 0x700227e708 + 0x34]` (7199), calls `f_70013400e0`, `f_700133fcc0(1,0xff,1)`, `f_7000ed2780` and `f_7000ed562c` (7208; the function is `main_0105.c`:33822) | 5 DONE (7300) | [C] |
-| 5 DONE | posts an event and tests the phase; the rest of the block was not read | not read | [C] |
+| 3 `CHECK_SUB` | reads bytes `[ctx+0x784]`, `[ctx+0x125]` and the value `[ctx+0x12c]` (7173-7180), clears bit 22 of `[global 0x700227e708 + 0x34]` (7199), calls `f_70013400e0`, `f_700133fcc0(1,0xff,1)`, `f_7000ed2780` and `f_7000ed562c` (7208; the function is `main_0105.c`:33822) | 5 `DONE` (7300) | [C] |
+| 5 `DONE` | posts an event and tests the phase; the rest of the block was not read | not read | [C] |
 
 **The pitching-change prompt and the last slots**
 
@@ -292,18 +292,18 @@ Read from the game's own tables.
 
 | Step | Evidence | Tag |
 |---|---|---|
-| `BATTER_UP` to IN_PLAY to `PLAY_OVER` | the earlier handler read (`f_700108b628`); `PLAY_OVER` slot 5 is entered after a play and starts the lighting bake | [I] |
+| `BATTER_UP` to `IN_PLAY` to `PLAY_OVER` | the earlier handler read (`f_700108b628`); `PLAY_OVER` slot 5 is entered after a play and starts the lighting bake | [I] |
 | `PLAY_OVER` decides how the play is shown | `f_700109aa1c` picks kind 0xb (game over), 0xa or 6 | [C] |
-| `PLAY_OVER` after the wait | sub-state 5 `PRES_GAMEOVER` if the kind is 0xb, EXIT if 0xa, otherwise `PRES_ENDOFPLAY` or `POST_PLAY` | [C] |
-| `PLAY_OVER` finishes | sub-state 10 EXIT in every path; the number 10 is printed as the name | [C] |
-| `INNING_OVER` runs | `NORMAL` or `PRESENTATION`, then `START_INNING_PRES`, `CHECK_SUB` (pitching change prompt), DONE | [C] |
+| `PLAY_OVER` after the wait | sub-state 5 `PRES_GAMEOVER` if the kind is 0xb, `EXIT` if 0xa, otherwise `PRES_ENDOFPLAY` or `POST_PLAY` | [C] |
+| `PLAY_OVER` finishes | sub-state 10 `EXIT` in every path; the number 10 is printed as the name | [C] |
+| `INNING_OVER` runs | `NORMAL` or `PRESENTATION`, then `START_INNING_PRES`, `CHECK_SUB` (pitching change prompt), `DONE` | [C] |
 | `GAME_OVER` runs | `MERCY_RULE`, `POST_GAME_MENU`, `PRES_MOMENTS_OUTRO` or `PRES_GROUP_A` first, then presentations, ending at `POST_GAME_MENU` | [C] |
 
 **What leaves each state**
 
 | Item | Detail | Tag |
 |---|---|---|
-| Final sub-states | nothing I read stores a different game-state class: EXIT, DONE and `POST_GAME_MENU` are the final sub-states, and the code that sees them lives in whatever calls slots 5 and 7 | |
+| Final sub-states | nothing I read stores a different game-state class: `EXIT`, `DONE` and `POST_GAME_MENU` are the final sub-states, and the code that sees them lives in whatever calls slots 5 and 7 | |
 | What leaves each state | not in these bodies: it lives in whatever calls slots 5 and 7 | |
 | Outs, score and inning tests | outs, score and inning tests, and the choice between `INNING_OVER` and `GAME_OVER`, are not in these handlers; they are in the caller or in the play data | [H] |
 
@@ -318,7 +318,7 @@ Read from the game's own tables.
 | `f_70016703f0` | return the game context; `+8` points at the play data | `PLAY_OVER` |
 | `f_7000574c40`, `f_7001c1fb40`, `f_7001c1fc90` | print a string, print a string through a thunk, print a newline | all three states |
 | `f_7000ed562c` | confirm a pitching change or substitution | `INNING_OVER` `CHECK_SUB` |
-| `f_700107e208`, `f_70001e8834` | build the play description text | `PLAY_OVER` EXIT |
+| `f_700107e208`, `f_70001e8834` | build the play description text | `PLAY_OVER` `EXIT` |
 | `f_70010906bc` | enter `MERCY_RULE` and build its message | `GAME_OVER` |
 | `f_70003aaf00` | per-frame call that takes the time step | `INNING_OVER`, `GAME_OVER` |
 
@@ -331,7 +331,7 @@ Read from the game's own tables.
 | `PLAY_OVER` sub-states 1, 6, 7 | handled but never printed |
 | the meaning of presentation kinds 0xa and 6 and the predicates `f_70000aa6c0`, `f_70000a8220`, `f_70000a82e0` | their bodies were not read |
 | `PLAY_OVER` slots 6, 9, 10, 22, 32 and the 8-slot table at `0x70021e3378` | only slot 33 and table slot 3 were seen, both set `CHALLENGE_PLAY` |
-| what follows `CHALLENGE_PLAY` and what handles phase 3 of EXIT | not read |
+| what follows `CHALLENGE_PLAY` and what handles phase 3 of `EXIT` | not read |
 | `GAME_OVER` values 3, 5, 9, 12, 14 | names exist, no store found |
-| `INNING_OVER` sub-state 4 and the DONE tail | partly read |
+| `INNING_OVER` sub-state 4 and the `DONE` tail | partly read |
 | the helper object `GAME_OVER` slot 3 builds at `[state+0x38]` and the callback address it holds | not read |

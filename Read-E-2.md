@@ -249,7 +249,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70015c9b30` | copies up to `x2`-1 characters, returns the end pointer | I |
 | `0x70015c9bc0` | counts characters up to a NUL or the limit `x2` | I |
 | `0x70015c9ef0` | wraps strerror_r and reports success as 1 | C |
-| `0x70015c9f10` | wraps gmtime_r and returns NULL on failure | C |
+| `0x70015c9f10` | wraps gmtime_r and returns `NULL` on failure | C |
 | `0x70015ca200` | scales the hour and minute fields at `x2` by `0xe10` and `0x3c` | I |
 | `0x70015ca450` | reserves slot 3, allocates via `f_70015ed550`, stores at `+0x0` | I |
 | `0x70015ca4f0` | guards a null context, adjusts `x22` by `0xff8`, calls four helpers | I |
@@ -404,7 +404,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70015ed450` | sorts with qsort only when the `+0x10` marker is clear | C |
 | `0x70015ed4a0` | returns the count at `+0x10`, else 1 | I |
 | `0x70015ed4c0` | calls `f_7001593b00` and `f_7001593260` with code `0x2c081000` | I |
-| `0x70015ed510` | sets errno to `0x16` (`EINVAL`) and returns NULL | C |
+| `0x70015ed510` | sets errno to `0x16` (`EINVAL`) and returns `NULL` | C |
 | `0x70015ed530` | sets errno to `0x16` then returns 0 | C |
 | `0x70015ed5b0` | read-locks the rwlock, returns 1 on success | C |
 | `0x70015ed5d0` | write-locks the rwlock, returns 1 on success | C |
@@ -1798,7 +1798,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700170739c` | deleting destructor: calls `f_70017070fc` then frees the object | I |
 | `0x70017073c0` | if flag `+0xac6` is set, updates the `+0x880` object at `+0x64`/`+0x6c` | I |
 | `0x70017074a4` | zeroes slot `x1` (0..6) of the `+0x4d0` pointer array | I |
-| `0x70017074b8` | rebuilds the model: releases `+0x880`, calls `f_7001706dc0`, uses $(EXT_MOD) | C |
+| `0x70017074b8` | rebuilds the model: releases `+0x880`, calls `f_7001706dc0`, uses $(`EXT_MOD`) | C |
 | `0x70017079b8` | sends the `+0x60` object the id at `+0x4a8` via `f_70012bba50` | I |
 | `0x7001707a38` | copies a 32-byte name into `+0xb00` with strncpy | C |
 | `0x7001707a64` | builds a geometry batch for the `+0x2b0` resource with mode 7 | I |
@@ -1931,7 +1931,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001721bd0` | walks a list while `+0x7e8` pointer and `+0x7f0` count allow | I |
 | `0x7001722b24` | matches the `+0x1680` cache entry via `f_7001697e28` | I |
 | `0x7001722d44` | reads a float at `+0xc` through `+0x10c0`/`+0x60`/`+0x218` | I |
-| `0x7001722fdc` | builds a texture name with .$(EXT_TEX) and loads it | C |
+| `0x7001722fdc` | builds a texture name with .$(`EXT_TEX`) and loads it | C |
 | `0x70017232e0` | formats a `%s`/`%s`/`%s`%s path and loads the asset | C |
 | `0x70017234ec` | sets the `+0x1660` part from a `%s`-normal name and stores it | C |
 | `0x7001723934` | chooses a variant when style `+0xc0` equals 7, reads byte `+0x21` | I |
@@ -2037,8 +2037,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700173ec8c` | lazily creates the shared resource via `f_700173edd8` | I |
 | `0x700173edd8` | allocates a GPU resource defaulting to the empty name | I |
 | `0x700173efe0` | frees a GPU resource then calls `f_70017403c0` | I |
-| `0x700173f390` | loads a model asset by key with the .$(EXT_TEX) variant | C |
-| `0x700173f970` | copies a name with strncpy and loads its .$(EXT_TEX) variant | C |
+| `0x700173f390` | loads a model asset by key with the .$(`EXT_TEX`) variant | C |
+| `0x700173f970` | copies a name with strncpy and loads its .$(`EXT_TEX`) variant | C |
 
 </details>
 <details>
@@ -2055,7 +2055,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001741dc0` | compares two flag bytes and combines the outcome into a bool | I |
 | `0x7001741e90` | reads manager flag at `+0xda0` and builds the texture set | I |
 | `0x70017421a0` | returns whether the counter at `+0x898` reached 1 | I |
-| `0x7001742220` | when state `0x894`==2 loads a .$(EXT_TEX) texture | C |
+| `0x7001742220` | when state `0x894`==2 loads a .$(`EXT_TEX`) texture | C |
 | `0x7001742350` | drives head and face model setup from the `+0xda0` state | C |
 | `0x7001742580` | generates a cached head asset named %08X_%08X | C |
 | `0x70017428dc` | allocates and fills the MLBPlayerManager object on first use | C |
@@ -2374,12 +2374,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70017772ec` | reads a `0x20`-stride table at `+0x790`, stores a float compare | I |
 | `0x7001777324` | clamps a float into -1..1 with mul/fma, stores at `+0x20` | I |
 | `0x7001777398` | matches names with strcasecmp and negates the float at `+0x20` | I |
-| `0x70017778e0` | builds a NULL%d-named node via `f_70013839d0` | C |
+| `0x70017778e0` | builds a `NULL`%d-named node via `f_70013839d0` | C |
 | `0x7001777a70` | installs three sub-object vtables taken from `+0x440` | I |
 | `0x7001777b10` | deleting destructor: `f_7001777a70` then free | I |
 | `0x7001777b34` | adjusting deleting destructor at `-0x60`, then free | I |
 | `0x7001777b5c` | adjusting deleting destructor at `-0x2f8`, then free | I |
-| `0x7001778160` | builds a NULL%d-named node under the `+0x60` owner | C |
+| `0x7001778160` | builds a `NULL`%d-named node under the `+0x60` owner | C |
 | `0x70017782f4` | deleting destructor: `f_7001777a70` then free | I |
 | `0x7001778318` | adjusting deleting destructor at `-0x60`, then free | I |
 | `0x7001778340` | adjusting deleting destructor at `-0x2f8`, then free | I |

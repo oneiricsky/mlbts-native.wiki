@@ -28,7 +28,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000c06170` | `0x1c8` | 0 | dispatches the `DraftQueue` / `AmateurList` / `RoundPick` table actions for the amateur draft screen | body read (batch main-072) |
 | `0x7000c06338` | `0x13c` | 0 | handles `DraftQueue`/`AmateurList`/`RoundPick` commands and refreshes the `ResultsTableLeft` /... | body read (batch main-072) |
 | `0x7000c06474` | `0x1dc` | 0 | handles the `PlayerCardPrev`/`NextPickedPlayer` and `PlayerCardPrevQueuePlayer` commands of the draft... | body read (batch main-072) |
-| `0x7000c06c80` | `0x10` | 0 | forwarder to the draft-page command builder that uses IS_USER_TEAM_INX | body read (batch main-072) |
+| `0x7000c06c80` | `0x10` | 0 | forwarder to the draft-page command builder that uses `IS_USER_TEAM_INX` | body read (batch main-072) |
 | `0x7000c06c90` | `0x3d4` | 1 | fills the `0x3e0`-byte draft-page block at `+0x388` with `IS_IN_QUEUE`/`IS_DRAFTING`/`IS_ON_CLOCK`/... | body read (batch main-072) |
 | `0x7000c07424` | 0x4 | 0 | `AmateurDraftBoard` slot 7: forwarder to `f_70007df4d0` | body read (batch main-072) |
 | `0x7000c07428` | `0x774` | 0 | `AmateurDraftBoard` slot 8 draw: resets via `f_7000df0e34`, then builds the rows through `f_7000c07b9c`... | body read (batch main-072) |
@@ -93,12 +93,12 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000c0e490` | 0x8 | 1 | vtable `0x70021bd508` slot 4: returns the `+0x18` pointer (basic_string data accessor) | body read (batch main-072) |
 | `0x7000c0e6c8` | `0x94` | 1 | formats the value from `f_7000c9d404` with snprintf | body read (batch 098) |
 | `0x7000c0e75c` | `0x74` | 1 | renders progress text with `f_7000c9dde0` and snprintf | body read (batch 098) |
-| `0x7000c0e7d0` | `0x704` | 5 | builds the GM_DATA owner-expectations record from `rating`, `rating_delta`, `security`,... | body read (batch main-072) |
+| `0x7000c0e7d0` | `0x704` | 5 | builds the `GM_DATA` owner-expectations record from `rating`, `rating_delta`, `security`,... | body read (batch main-072) |
 | `0x7000c0eed4` | `0xb4` | 2 | formats a string via snprintf after `f_7000c9dde0` | body read (batch 098) |
 | `0x7000c0f0b0` | 0x4 | 1 | `LaunchPad` destructor slot: tail-calls the widget destructor `f_70007e10f0` | body read (batch main-072) |
 | `0x7000c0f0d8` | `0x160` | 0 | `LaunchPad` slot 6 init: queries modes 1 and 2 via `f_7001824b74`, wires the launch-pad entries and t... | body read (batch main-072) |
 | `0x7000c0f238` | 0x8 | 0 | `LaunchPad` slot 7: forwarder to `f_70007df4d0` | body read (batch main-072) |
-| `0x7000c0f240` | `0x10` | 0 | forwarder to the page builder that uses IS_ALL_STAR_GAME | body read (batch main-072) |
+| `0x7000c0f240` | `0x10` | 0 | forwarder to the page builder that uses `IS_ALL_STAR_GAME` | body read (batch main-072) |
 | `0x7000c0f250` | `0xa0` | 1 | fills the `0x60`-byte block at `+0xcf0` with `PITCHER`, `IS_ALL_STAR_GAME` and `VIEWED_TEAM`, then ta... | body read (batch main-072) |
 | `0x7000c0f2f0` | `0x16c` | 0 | `LaunchPad` slot 8 draw: resets via `f_7000df0e34` then fills the launch-pad tiles from `f_700181c7f8`... | body read (batch main-072) |
 | `0x7000c0f45c` | 0xc | 0 | returns &object[`0x7a1`], the `LaunchPad` widget's accessor | body read (batch main-072) |
@@ -185,7 +185,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000c1873c` | `0x248` | 0 | string-holder virtual slot 2: `+0x18` length check, then strlen/memmove grow-and-copy | body read (batch main-073) |
 | `0x7000c18984` | `0x160` | 1 | string-holder virtual slot 3: `+0x18` length check then the copy path, called from slot 2 | body read (batch main-073) |
 | `0x7000c18cf0` | `0x378` | 0 | rebuilds the `league_teams_left` / league_teams_right split for a `league_id` from the... | body read (batch main-073) |
-| `0x7000c19068` | `0x88` | 0 | reads the LG_NEWS_CHAT_DATA chat log from `from_index` for a `league_id` | body read (batch main-073) |
+| `0x7000c19068` | `0x88` | 0 | reads the `LG_NEWS_CHAT_DATA` chat log from `from_index` for a `league_id` | body read (batch main-073) |
 | `0x7000c190f0` | `0x7c` | 0 | sets the league `special` option `ADV_AI_ON` to the value passed in | body read (batch main-073) |
 | `0x7000c1916c` | `0x64` | 0 | sends the `new_commissioner_id` from `+0x9c` to the league service for a `league_id` | body read (batch main-073) |
 | `0x7000c191d0` | `0x4c` | 0 | small request builder: forwards `league_id` to `f_7000a15228` and returns 0 | body read (batch main-073) |
@@ -322,7 +322,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000c29220` | `0xf0` | 0 | writes the `slot_from`, `slot_to`, `type1` and `type2` fields of a lineup swap message | body read (batch main-075) |
 | `0x7000c29310` | `0x11c` | 0 | writes `item_mlb_player_id`, `slot` and `type` for one lineup entry and refreshes the... | body read (batch main-075) |
 | `0x7000c2942c` | `0xc4` | 0 | two-slot lineup message: writes only `slot_from` and `slot_to`, no player ids; 3 trap sites | body read (batch main-075) |
-| `0x7000c294f0` | `0x10` | 0 | nine-line forwarder: tail-calls `f_7000c29500`, the TOK_LEAGUE_ID token handler | body read (batch main-075) |
+| `0x7000c294f0` | `0x10` | 0 | nine-line forwarder: tail-calls `f_7000c29500`, the `TOK_LEAGUE_ID` token handler | body read (batch main-075) |
 | `0x7000c29500` | `0x1e8` | 1 | fills the UI packet at `+0x4c0` with the `TOK_LEAGUE_ID` and `TOK_TEAM_ID` values, then tail-calls... | body read (batch main-075) |
 | `0x7000c296e8` | `0x160` | 0 | lg_Squad slot 8: loops over the requested count building squad rows and formats ids with `f_700153`... | body read (batch main-075) |
 | `0x7000c29880` | `0x24` | 0 | deleting destructor: runs `f_7000b17014` then frees the object | body read (batch 099) |
@@ -341,7 +341,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000c2a4d4` | 0xc | 0 | returns the `lg_Standings` class name by adding `0x898` to the string base | body read (batch main-075) |
 | `0x7000c2a504` | 0x4 | 0 | slot-1 deleting destructor: tail-calls free | body read (batch main-075) |
 | `0x7000c2a984` | 0x4 | 0 | delete thunk tail-calling free for the lg_Standings container | body read (batch main-075) |
-| `0x7000c2aac0` | `0x10` | 0 | forwarder to `f_7000c2aad0`, the VIS_INDEX bar-row builder | body read (batch main-075) |
+| `0x7000c2aac0` | `0x10` | 0 | forwarder to `f_7000c2aad0`, the `VIS_INDEX` bar-row builder | body read (batch main-075) |
 | `0x7000c2aad0` | `0x160` | 1 | fills the standings bar widget at `+0xe50` with the `VIS_INDEX`, `NODATA`, `MY_COL`, `BAR_INFO`,... | body read (batch main-075) |
 | `0x7000c2ac30` | `0x2bc` | 0 | player-statistics query: writes `league_id`, `CC_FILTER`, `mlb_team_id`, `position`, `page` and... | body read (batch main-075) |
 | `0x7000c2afb0` | `0x1ac` | 0 | reads `leaderboard_columns.column[%d].name` from `LG_STATS_DATA` and memcmp-matches it to pick th... | body read (batch main-075) |
@@ -502,12 +502,12 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000c39be4` | 0x4 | 0 | tail-calls free on `x0`; deleting-destructor stub (vtable `0x70021c11e8`) | body read (batch main-076) |
 | `0x7000c39cdc` | 0x4 | 0 | tail-calls free on `x0`; deleting-destructor stub (vtable `0x70021c1228`) | body read (batch main-076) |
 | `0x7000c39cfc` | 0x4 | 0 | tail-calls free on `x0`; deleting-destructor stub (vtable `0x70021c1250`) | body read (batch main-076) |
-| `0x7000c39e30` | `0x10` | 0 | forwarder to the TAB_ACTIVE_COLOR accessor | body read (batch main-076) |
+| `0x7000c39e30` | `0x10` | 0 | forwarder to the `TAB_ACTIVE_COLOR` accessor | body read (batch main-076) |
 | `0x7000c39e40` | `0x2a4` | 1 | writes the lineup/draft tab bindings (`ACTIVE_TAB`, `TAB_ACTIVE_COLOR`, `SLOT_COLORNAME`) then ca... | body read (batch main-076) |
 | `0x7000c3a0e4` | `0x218` | 0 | arena-card lookup for `SELL_CARD`: matches `roster_player_id`/`type_id` inside `DD_MS_DATA`... | body read (batch main-076) |
 | `0x7000c3a2fc` | `0x7c` | 0 | reads the `SELL_CARD` record and returns its 16-bit value from the stack buffer | body read (batch main-076) |
 | `0x7000c3a378` | `0x168` | 0 | handles the `LEFT`/`RIGHT`/`DOWN` directions over the `DD_MS_DATA` `arena_cards` list | body read (batch main-076) |
-| `0x7000c3a4e0` | `0xb0` | 0 | parses a lineup index with atoi then loads DD_LINEUP_DATA | body read (batch 099) |
+| `0x7000c3a4e0` | `0xb0` | 0 | parses a lineup index with atoi then loads `DD_LINEUP_DATA` | body read (batch 099) |
 | `0x7000c3a5a0` | `0x124` | 0 | `VIEW_PLAYER` handler: reads `position` from `DD_LINEUP_DATA` and the `SELL_CARD` flag | body read (batch main-076) |
 | `0x7000c3a72c` | `0x54` | 0 | builds three big-endian shorts with htons then calls `f_7000a49db0` | body read (batch 099) |
 | `0x7000c3a780` | `0x34` | 0 | parses an int with atoi and stores it as byte `+0xb8` | body read (batch 099) |
@@ -902,7 +902,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000c712d0` | 0x4 | 0 | deleter stub for vtable `0x70021c4b68`: tail-calls free | body read (batch main-080) |
 | `0x7000c712f0` | 0x4 | 0 | deleter stub for vtable `0x70021c4b90`: tail-calls free | body read (batch main-080) |
 | `0x7000c71770` | 0x4 | 0 | deleter stub for vtable `0x70021c4c08`: tail-calls free | body read (batch main-080) |
-| `0x7000c723d0` | `0x10` | 1 | forwarder into the NUM_PLAYERS_SEL_LIST vtable method `f_7000c723e0` | body read (batch main-080) |
+| `0x7000c723d0` | `0x10` | 1 | forwarder into the `NUM_PLAYERS_SEL_LIST` vtable method `f_7000c723e0` | body read (batch main-080) |
 | `0x7000c723e0` | `0x240` | 1 | builds the home-run-derby player list: `HRD_PLR`/`NUM_DERBY_PLRS`/`TEAM_INX` rows, ending in a ta... | body read (batch main-080) |
 | `0x7000c72834` | 0xc | 4 | `BatterSelect` base cleanup thunk: tail-calls `f_70007e10f0`, reached from four destructor paths | body read (batch main-080) |
 | `0x7000c72ac4` | `0x2cc` | 0 | handles the "`HRD_PLAYERS_SCROLLER_LEFT`" event and scrolls the derby player list | body read (batch main-080) |
@@ -926,7 +926,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000c754f4` | `0x120` | 0 | picks the "`loadscreens_background`" then the `DynamicLoadingScreens` path, clearing the `+0x1e4` flag | body read (batch main-080) |
 | `0x7000c75614` | `0xbc` | 0 | background-free twin of `0x7000c754f4`: clears `+0x1e4` and calls `f_7000c76c00` for... | body read (batch main-080) |
 | `0x7000c75a8c` | `0xf4` | 0 | starts a movie from the `CROSS` Movies path with a formatted name | body read (batch 100) |
-| `0x7000c75b80` | `0x10` | 0 | forwarder into the CAN_CYCLE_LOADING_SCREENS vtable method `f_7000c75b90` | body read (batch main-080) |
+| `0x7000c75b80` | `0x10` | 0 | forwarder into the `CAN_CYCLE_LOADING_SCREENS` vtable method `f_7000c75b90` | body read (batch main-080) |
 | `0x7000c75b90` | `0x2dc` | 1 | initialises the loading-screen widget at `+0xf64` and registers `CAN_CYCLE_LOADING_SCREENS`/... | body read (batch main-080) |
 | `0x7000c75e6c` | `0x2f4` | 0 | draws up to `x2` `LoadingScreens` rows, returning immediately when the count is zero or less | body read (batch main-080) |
 | `0x7000c76350` | `0x104` | 0 | `LoadingScreens` slot 6: raises the `+0xdd8` flag on the screen set returned by `f_7000891edc` | body read (batch main-080) |
@@ -1173,7 +1173,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000c9acec` | `0x6e4` | 5 | rebuilds the playoff team-select scroller rows (home/away, `%d-%d` labels) through the `f_7000c9b3`... | body read (batch main-083) |
 | `0x7000c9c2d4` | `0x5c` | 2 | when `f_7000aac4c4` reports advance, refreshes the `TeamSelect_ToAdvance`/`TeamSelect_Reset` labels... | body read (batch main-083) |
 | `0x7000c9c330` | `0xc0` | 1 | scans the team rows at `+0xda8`/`+0x970` and re-applies the `TeamSelect` advance/reset labels | body read (batch main-083) |
-| `0x7000c9c530` | `0x10` | 0 | wrapper tail-calling `f_7000c9c540`, the routine that fills the IS_SELECTED_TEAM_AVAIL row | body read (batch main-083) |
+| `0x7000c9c530` | `0x10` | 0 | wrapper tail-calling `f_7000c9c540`, the routine that fills the `IS_SELECTED_TEAM_AVAIL` row | body read (batch main-083) |
 | `0x7000c9c540` | `0x118` | 1 | fills the `TEAM`/`IS_SELECTED_TEAM_AVAIL` row: zeroes `+0x28` and the `+0x68` pair, sets `x0+0xde0`, ca... | body read (batch main-083) |
 | `0x7000c9c7b4` | `0x44` | 0 | parses argument with atoi and applies it as dword `+0x38` | body read (batch 102) |
 | `0x7000c9cc00` | `0x150` | 0 | builds display text with snprintf, substituting `EMPTY` for blank fields | body read (batch 102) |
@@ -1569,7 +1569,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000cdd838` | `0x6c` | 0 | reads the `PlayerCardPrevPlayer`/`NextPlayer` action state and compares it with the `+0x5c8` field | body read (batch main-087) |
 | `0x7000cddd20` | `0xa10` | 1 | `SCREAM` audio MP3 wave-file setup; reports "... | body read (batch main-087) |
 | `0x7000cde870` | `0x750` | 1 | builds a "`%s/%s`" path from fields of the object at `x0` and hands it to the string helpers | body read (batch main-087) |
-| `0x7000cdefc0` | `0x10` | 0 | one-line wrapper tail-calling `f_7000cdefd0` (the TOT_ON_ROSTER update) | body read (batch main-087) |
+| `0x7000cdefc0` | `0x10` | 0 | one-line wrapper tail-calling `f_7000cdefd0` (the `TOT_ON_ROSTER` update) | body read (batch main-087) |
 | `0x7000cdefd0` | `0x314` | 1 | vtable slot 538: writes the "`PLAYER`" row set with `ACTIVE_STR`/`INACTIVE_STR`/`MLB_STR`, then t... | body read (batch main-087) |
 | `0x7000cdf8e4` | 0xc | 0 | returns the object's own name string at `+0xdfe` ("`RosterInfo`") | body read (batch main-087) |
 | `0x7000cdf914` | 0x4 | 0 | deleting-destructor thunk: tail-calls free | body read (batch main-087) |
@@ -1669,7 +1669,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000cf71dc` | `0x114` | 1 | copies name with strncpy then calls `f_700089dea0`/`f_700085c454` | body read (batch 105) |
 | `0x7000cf7580` | `0x558` | 0 | appends to a name buffer with strlen/strcat over 373 ops | body read (batch 105) |
 | `0x7000cf7ad8` | `0x48` | 0 | bounds-checks the `+0x6c4` index against `+0x6bc` and reads the `PlayerCard` entry from the `+0x98` array | body read (batch main-087) |
-| `0x7000cf7c20` | `0x10` | 0 | wrapper tail-calling `f_7000cf7c30`, the IS_LEAGUE_STATS update | body read (batch main-087) |
+| `0x7000cf7c20` | `0x10` | 0 | wrapper tail-calling `f_7000cf7c30`, the `IS_LEAGUE_STATS` update | body read (batch main-087) |
 | `0x7000cf7c30` | `0x1bc` | 1 | vtable slot 544: writes the `PLAYER`/`CUR_COLUMN`/`CURR_TAB`/`IS_LEAGUE_STATS` statistics-table e... | body read (batch main-087) |
 | `0x7000cf7e58` | `0xc4` | 0 | vtable slot 6: builds the "`StatView Pool`" from the `TempPoolName` pool via `f_700055b900` and store... | body read (batch main-087) |
 | `0x7000cf7f6c` | `0x204` | 0 | vtable slot 8 of the statistics view: sets up its widgets with `f_7000df0e34`/`f_7000df0aa0`/`f_7000df`... | body read (batch main-087) |
@@ -1730,8 +1730,8 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000d000cc` | `0x484` | 1 | dispatches the `TradeDetails_Exit` action: switches on argument 1..5 and runs the matching row up... | body read (batch main-088) |
 | `0x7000d00550` | `0x440` | 13 | formats a salary amount into "`%.2fM`" text using a `0x423f`-packed float constant; 13 callers | body read (batch main-088) |
 | `0x7000d00990` | `0x370` | 2 | builds one trade suggestion row: money text via `f_7000d00550`, budget check via `f_7000d03260`, "... | body read (batch main-088) |
-| `0x7000d00d00` | `0x10` | 0 | tail-call thunk into the POS_SEEKING_TAB build method at `f_7000d00d10` | body read (batch main-088) |
-| `0x7000d00d10` | `0x6f4` | 1 | POS_SEEKING_TAB build method: fills the `NUM_PLRS_L`/R, `PLAYER_L`/R and `SELECTED_INX` model fie... | body read (batch main-088) |
+| `0x7000d00d00` | `0x10` | 0 | tail-call thunk into the `POS_SEEKING_TAB` build method at `f_7000d00d10` | body read (batch main-088) |
+| `0x7000d00d10` | `0x6f4` | 1 | `POS_SEEKING_TAB` build method: fills the `NUM_PLRS_L`/R, `PLAYER_L`/R and `SELECTED_INX` model fie... | body read (batch main-088) |
 | `0x7000d01404` | `0x123c` | 0 | `MakeTrade` widget render method: writes `Trade[%d].trade_budget_delta` and draws the "`x %.2f`" an... | body read (batch main-088) |
 | `0x7000d02710` | `0x1c0` | 7 | appends label with strcat then calls UI helpers `f_70007807a4` and `f_7000780878` | body read (batch 106) |
 | `0x7000d028d0` | `0x400` | 2 | loads one trade row from the database: prop/dec org, num_offering, num_asking and the offered pla... | body read (batch main-088) |
@@ -1750,8 +1750,8 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000d05820` | 0xc | 0 | returns the name pointer at `+0x48f` of the `MakeTrade` widget | body read (batch main-088) |
 | `0x7000d05850` | 0x4 | 0 | vtable slot 1 of `0x70021cdcc8`: frees the object at `x0` by tail-calling free | body read (batch main-088) |
 | `0x7000d05980` | 0x4 | 0 | vtable slot 1 of `0x70021cdd30`: frees the object at `x0` by tail-calling free | body read (batch main-088) |
-| `0x7000d059c0` | `0x10` | 1 | tail-call link into the HAS_INTERESTED_TEAM tab builder `f_7000d059d0` | body read (batch main-088) |
-| `0x7000d059d0` | `0x2f0` | 1 | HAS_INTERESTED_TEAM build method: sets `VIEWED_POS_STR`, `TEAM_RANK_POS`, `PLYR_OFFR_STATUS` and... | body read (batch main-088) |
+| `0x7000d059c0` | `0x10` | 1 | tail-call link into the `HAS_INTERESTED_TEAM` tab builder `f_7000d059d0` | body read (batch main-088) |
+| `0x7000d059d0` | `0x2f0` | 1 | `HAS_INTERESTED_TEAM` build method: sets `VIEWED_POS_STR`, `TEAM_RANK_POS`, `PLYR_OFFR_STATUS` and... | body read (batch main-088) |
 | `0x7000d05cc4` | `0xbc` | 1 | appends a " `- %s`" line to the trading block, bumping the `+0x2868` counter and writing `+0x28a8` | body read (batch main-088) |
 | `0x7000d05d80` | `0x148` | 0 | case-insensitive compare of argument against string at `+0x896` | body read (batch 106) |
 | `0x7000d05ec8` | `0x114` | 0 | case-insensitive match of the key at `x1+0x896` (strcasecmp) before appending the trading-block "... | body read (batch main-088) |
@@ -1777,8 +1777,8 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000d08b78` | 0x4 | 0 | vtable slot 1 of `0x70021ce028`: frees the object at `x0` by tail-calling free | body read (batch main-088) |
 | `0x7000d08d24` | `0xa0` | 0 | parses index with atoi then sets selection via `f_7000cf43ac` | body read (batch 106) |
 | `0x7000d08dc4` | `0x9c` | 0 | parses index with atoi then refreshes via `f_7000d09880` | body read (batch 106) |
-| `0x7000d08e60` | `0x10` | 0 | tail-call link into the NUM_TRANSACTIONS build method at `f_7000d08e70` | body read (batch main-088) |
-| `0x7000d08e70` | `0x134` | 1 | NUM_TRANSACTIONS build method: sets `DESCRIPTION`, `DATE` and `NUM_LINES` model fields, then tail... | body read (batch main-088) |
+| `0x7000d08e60` | `0x10` | 0 | tail-call link into the `NUM_TRANSACTIONS` build method at `f_7000d08e70` | body read (batch main-088) |
+| `0x7000d08e70` | `0x134` | 1 | `NUM_TRANSACTIONS` build method: sets `DESCRIPTION`, `DATE` and `NUM_LINES` model fields, then tail... | body read (batch main-088) |
 | `0x7000d08fa4` | `0x20c` | 0 | `CompletedTransactions` render method: opens rows with `f_7000df0e34` and shows the `EMPTY` placeholder... | body read (batch main-088) |
 | `0x7000d091b0` | `0x63c` | 3 | lays out completed-transaction rows: clears the `+0xa4` count, walks the `+0xa8` list and formats the... | body read (batch main-088) |
 | `0x7000d09858` | `0x28` | 0 | destructor: calls `f_7000d09854` then frees object | body read (batch 106) |
@@ -1787,8 +1787,8 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000d09cbc` | `0x34` | 0 | opens `PlayerCard` for object `0xd06` via `f_70004d76d0` | body read (batch 106) |
 | `0x7000d09fe8` | `0x8c` | 0 | maps the string at `x1+0x3a0` to the `COLLEGE` or `COMBINE` case with strcasecmp, then calls f_7000... | body read (batch main-088) |
 | `0x7000d0a1dc` | `0x4c` | 0 | tests the `PACKAGE_SHOW` flag via `f_7000aa56c0` and then queries the widget field at `+0x427` | body read (batch main-088) |
-| `0x7000d0a560` | `0x10` | 0 | tail-call link into the NUM_AVAILABLE_BOOST_ATTRIBUTES build method at `f_7000d0a570` | body read (batch main-088) |
-| `0x7000d0a570` | `0x4b4` | 1 | NUM_AVAILABLE_BOOST_ATTRIBUTES build method: writes double constants at `+0x64` and stores `x8` at +0... | body read (batch main-088) |
+| `0x7000d0a560` | `0x10` | 0 | tail-call link into the `NUM_AVAILABLE_BOOST_ATTRIBUTES` build method at `f_7000d0a570` | body read (batch main-088) |
+| `0x7000d0a570` | `0x4b4` | 1 | `NUM_AVAILABLE_BOOST_ATTRIBUTES` build method: writes double constants at `+0x64` and stores `x8` at +0... | body read (batch main-088) |
 | `0x7000d0aa24` | `0x5c` | 0 | saves inventory: logs `SaveUserInventory` `START` and walks `+0x16cf0` | body read (batch 106) |
 | `0x7000d0aa80` | `0x2a0` | 0 | builds the `missions_progress` save string, appending each completed `mission` id with snprintf a... | body read (batch main-088) |
 | `0x7000d0ad20` | `0x824` | 0 | `RttSHomeMain` render method: walks the `PM_DATA` package list and formats `item` values with `",00%d"` | body read (batch main-088) |
@@ -1832,8 +1832,8 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000d0f100` | 0x4 | 0 | vtable slot 1 of `0x70021cea70`: frees the object at `x0` with a tail call to free | body read (batch main-088) |
 | `0x7000d0f230` | 0x4 | 0 | vtable slot 1 of `0x70021cead8`: frees the object at `x0` by tail-calling free | body read (batch main-088) |
 | `0x7000d0f250` | `0x2910` | 1 | large list builder allocating entries with operator new | body read (batch 106) |
-| `0x7000d11b70` | `0x10` | 1 | tail-call link into the CS_STAT_HEADER build method at `f_7000d11b80` | body read (batch main-088) |
-| `0x7000d11b80` | `0x2d4` | 1 | CS_STAT_HEADER build method: writes the `YEAR_STR`/`LEAGUE_STR`/`STAT` header columns into the +0... | body read (batch main-088) |
+| `0x7000d11b70` | `0x10` | 1 | tail-call link into the `CS_STAT_HEADER` build method at `f_7000d11b80` | body read (batch main-088) |
+| `0x7000d11b80` | `0x2d4` | 1 | `CS_STAT_HEADER` build method: writes the `YEAR_STR`/`LEAGUE_STR`/`STAT` header columns into the +0... | body read (batch main-088) |
 | `0x7000d12140` | `0x6d8` | 1 | parses and validates a key with strcmp and `f_70008bb200` | body read (batch 106) |
 | `0x7000d128b8` | `0x98` | 1 | constructor: allocates `0xa6a`-byte buffer and stores at `+0xb4c` | body read (batch 106) |
 | `0x7000d12950` | `0x80` | 1 | destructor-like teardown freeing member and calling `f_70007e10f0` | body read (batch 106) |
@@ -2050,7 +2050,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000d7e2d4` | `0x18` | 0 | formats the `%s`%016X key then yields the thread | body read (batch 110) |
 | `0x7000d7e484` | `0x44` | 0 | second copy of the `+0x890` teardown: releases the `+0x8` member and tail-calls free; no vtable slot... | body read (batch main-093) |
 | `0x7000d7e7a0` | `0xc8` | 4 | returns early without `+0x48`, else reads archive version 1.2.12 | body read (batch 110) |
-| `0x7000d7ea44` | `0x220` | 2 | loads the D_CSTM_SETTINGS custom settings archive and LE%s names | body read (batch 110) |
+| `0x7000d7ea44` | `0x220` | 2 | loads the `D_CSTM_SETTINGS` custom settings archive and LE%s names | body read (batch 110) |
 | `0x7000d7ed40` | `0x44` | 0 | snprintfs the formatted string into the given buffer, returns 1 | body read (batch 110) |
 | `0x7000d7ee30` | `0x3f0` | 0 | texture-class slot 9: libwebp path gated on `+0x58` that memcpy's the image bytes and frees the "... | body read (batch main-093) |
 | `0x7000d7f220` | `0x17c` | 0 | handles command 1 by memmoving one element out of the array | body read (batch 110) |
@@ -2285,7 +2285,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000db6368` | `0x2c` | 2 | shows the swing-analysis element at owner`+0xad8` by playing "`Show`" and clearing its `+0x28` byte | body read (batch main-095) |
 | `0x7000db6394` | `0x30` | 2 | hides the swing-analysis element at owner`+0xad8` by playing "`Hide`" and setting its `+0x28` byte to 1 | body read (batch main-095) |
 | `0x7000db6448` | `0x2a8` | 0 | routes event ids `0xa4`/`0xa5`/`0x11a` to Perfect handling | body read (batch 112) |
-| `0x7000db675c` | 0x4 | 0 | free thunk: tails the free import on the pointer in `x0`; 4-byte vtable slot 1 of the ACT_EXIT help... | body read (batch main-096) |
+| `0x7000db675c` | 0x4 | 0 | free thunk: tails the free import on the pointer in `x0`; 4-byte vtable slot 1 of the `ACT_EXIT` help... | body read (batch main-096) |
 | `0x7000db6768` | 0xc | 0 | returns the address of the "`Swing_Analysis`" name buffer at `+0xd81` | body read (batch main-096) |
 | `0x7000db67e0` | `0x10` | 0 | tail-calls `f_7000db67f0`, the prompt builder whose role is using `"NUM_SELECTIONS"` | body read (batch main-096) |
 | `0x7000db67f0` | `0xc8` | 1 | builds a UI struct from "`TITLE`"/"`SUBTITLE`"/"`BODY_STR`"/"`SELECTION_STR`" then tails `f_7000df`... | body read (batch main-096) |
@@ -2921,7 +2921,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000ee538c` | `0x186c` | 0 | builds the presentation transition names ("`Trans`") for replay and inning cutscenes from the arg... | body read (batch main-102) |
 | `0x7000ee71dc` | `0x34` | 0 | atoi argument forwarded to `f_7000ee7210` | body read (batch 120) |
 | `0x7000ee75ec` | 0x4 | 0 | vtable slot 1 destructor for `0x70021dc038`: tail-calls free | body read (batch main-102) |
-| `0x7000ee7eb4` | `0xd8` | 1 | after `f_7000d1fdec` test fires ACT_SHOW_BASERUNNING_MSG | body read (batch 120) |
+| `0x7000ee7eb4` | `0xd8` | 1 | after `f_7000d1fdec` test fires `ACT_SHOW_BASERUNNING_MSG` | body read (batch 120) |
 | `0x7000ee8960` | `0x10` | 0 | one-line forwarder to the `"OSD_MOVIE_FILE_NAME"` control setup `f_7000ee8970` | body read (batch main-102) |
 | `0x7000ee8970` | `0x352c` | 1 | 13 KB control builder: registers the "`PLAYER`"/"`SCORER`"/"`OSD_MOVIE_FILE_NAME`" keys then tail... | body read (batch main-102) |
 | `0x7000eebef8` | `0x24` | 0 | deleting destructor calling `f_7000eebed8` then free | body read (batch 120) |
@@ -3088,10 +3088,10 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000f1dae4` | `0x1e8` | 0 | destructor: releases pitcher quirks then frees | body read (batch 121) |
 | `0x7000f1dccc` | `0x150` | 1 | compares the module name at `+0x38` against debug command strings (`GetInningsPitched`,... | body read (batch main-103) |
 | `0x7000f1e218` | `0x78` | 0 | handles key codes `0x13f`/`0x47`, moves focus by 0.5 | body read (batch 121) |
-| `0x7000f1e32c` | `0xe4` | 1 | ACT_EXIT predicate: compares the float at `+0xc8` with the `+0xa48` threshold and returns 1/0 for the... | body read (batch main-103) |
+| `0x7000f1e32c` | `0xe4` | 1 | `ACT_EXIT` predicate: compares the float at `+0xc8` with the `+0xa48` threshold and returns 1/0 for the... | body read (batch main-103) |
 | `0x7000f1e410` | `0x150` | 2 | resolves the "`Target`" name for the object at `+0x60` and calls `f_7000dc8bf8` only when the `+0xc4` s... | body read (batch main-103) |
 | `0x7000f1e560` | `0xe4` | 1 | returns 0 while `+0xc0` is set; otherwise starts the pitcher/batter bars out animation via `f_7000f5`... | body read (batch main-103) |
-| `0x7000f1e644` | `0x68` | 2 | checks input `0x5b` then triggers ACT_PITCHER_BATTER_BARS_OUT | body read (batch 121) |
+| `0x7000f1e644` | `0x68` | 2 | checks input `0x5b` then triggers `ACT_PITCHER_BATTER_BARS_OUT` | body read (batch 121) |
 | `0x7000f1e6ac` | `0x64` | 5 | checks input `0x5b` and returns bars-hidden flag | body read (batch 121) |
 | `0x7000f1e9a4` | `0x10` | 1 | forwards subobject `+0x88` to action handler `f_7000f0c108` | body read (batch 121) |
 | `0x7000f1e9b4` | `0x60` | 1 | if `f_7001824b74`(`0x13`)==6, locks mutex and calls `f_7000a1e2a0` | body read (batch 121) |
@@ -3130,7 +3130,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000f25dc4` | `0xb8` | 1 | formats and shows "`Pitcher Pitch Count OSD: %d (%d-%d)`" when `f_70000a8c50` and `f_70000ab0a0` both... | body read (batch main-103) |
 | `0x7000f26270` | `0xe0` | 0 | runs a vtable `+0xf8` call on the object at `+0x798`, then tail-calls the "Exit" handler `f_7000ecfd8c` | body read (batch main-103) |
 | `0x7000f263b0` | `0x50` | 0 | looks up challenge then calls `HideChallenge` | body read (batch 121) |
-| `0x7000f26400` | `0x30` | 0 | forwards the low bit of `x0` to the ACT_EXIT handler `f_7000f1e32c` when `+0xac8` is non-null | body read (batch main-103) |
+| `0x7000f26400` | `0x30` | 0 | forwards the low bit of `x0` to the `ACT_EXIT` handler `f_7000f1e32c` when `+0xac8` is non-null | body read (batch main-103) |
 | `0x7000f26430` | `0x30` | 0 | forwards the float at `+0xac8+0xcd0` to the "Target" query `f_7000f1e410` when `+0xac8` exists | body read (batch main-103) |
 | `0x7000f26824` | `0x690` | 0 | large switch on the pitch result code (`x0` vs `0xe0`, and the `0x71`..`0x94` range) that fills the resul... | body read (batch main-103) |
 | `0x7000f27170` | 0x4 | 0 | vtable `0x70021dd888` slot 1: frees the object | body read (batch main-103) |
@@ -3187,7 +3187,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000f364c4` | `0x48` | 1 | resets the `+0x310` ui object twice, then tail-sends "`ACT_MM_BULLPEN`" | body read (batch main-104) |
 | `0x7000f3650c` | `0x14` | 1 | one-line tail call that sends "`ACT_INJURY_SUB`" to the `+0x310` ui object | body read (batch main-104) |
 | `0x7000f36520` | `0x18` | 1 | clears `+0x398` and tail-sends "`ACT_Set_DoubleSwitch`" to the `+0x310` ui object | body read (batch main-104) |
-| `0x7000f3667c` | `0x284` | 16 | runs ACT_DEF_POS_EXIT_MENU action when flag `+0x1fc8` is set | body read (batch 122) |
+| `0x7000f3667c` | `0x284` | 16 | runs `ACT_DEF_POS_EXIT_MENU` action when flag `+0x1fc8` is set | body read (batch 122) |
 | `0x7000f36900` | `0x12c` | 1 | dispatches ACT_BullpenExitToGame through `f_7000f1201c` when `+0x1fc8` set | body read (batch 122) |
 | `0x7000f36a2c` | `0x74` | 0 | slot 11: unless `+0x398` == 1, fetches the object at `+0xac0` and touches its `+0x58` field | body read (batch main-104) |
 | `0x7000f36aa0` | `0x80` | 0 | `MovieSprite` slot 2: the same `+0xac0` lookup keyed on the `+0x300` state; the body also holds 3 trap... | body read (batch main-104) |
@@ -3200,7 +3200,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000f377d8` | `0x274` | 0 | resolves the `TS_CONTROLLER_BR`/BL widgets for the current team and sprintf's the "... | body read (batch main-104) |
 | `0x7000f37a4c` | `0x2d4` | 0 | resolves the `TS_CONTROLLER_M%d` widget and sprintf's the mid-inning move labels ("... | body read (batch main-104) |
 | `0x7000f38424` | `0x74` | 3 | `TeamSelectGame` destructor: resets the vtables from `+0x318`, frees the `+0x110` buffer and calls f_70... | body read (batch main-104) |
-| `0x7000f38860` | `0x4a8` | 3 | large controller handler driving TS_CONTROLLER slots via `f_70002030d0` | body read (batch 122) |
+| `0x7000f38860` | `0x4a8` | 3 | large controller handler driving `TS_CONTROLLER` slots via `f_70002030d0` | body read (batch 122) |
 | `0x7000f38d08` | 0xc | 0 | returns the address of the "`TeamSelectGame`" name at `+0x6bb` | body read (batch main-104) |
 | `0x7000f396b0` | `0x10` | 0 | one-jump wrapper into `f_7000f396c0`, the `"NUM_INF_SHIFTS"` table builder | body read (batch main-104) |
 | `0x7000f396c0` | `0x118` | 1 | builds UI-table slot 627: writes the `QUICK_SHIFT` / `CURRENT_SHIFT` option rows into the `+0xbb8`... | body read (batch main-104) |
@@ -3244,7 +3244,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000f43460` | `0x108` | 0 | pitcher analysis view: mode `+0xf8` = 2, byte at `+0x30662` = 1, then the "`PITCHERANALYSIS`" label a... | body read (batch main-104) |
 | `0x7000f436a8` | `0x70` | 0 | stores atoi at `+0x134` then updates `BatText` and Zone_%d widgets | body read (batch 122) |
 | `0x7000f43718` | `0xa8` | 0 | stores atoi at `+0x138`, updates Zone_%d text, sets `+0x144` | body read (batch 122) |
-| `0x7000f437dc` | `0x44` | 0 | atoi(argument) then ACT_PB_HANDEDNESS handler `f_7000f448c0` | body read (batch 122) |
+| `0x7000f437dc` | `0x44` | 0 | atoi(argument) then `ACT_PB_HANDEDNESS` handler `f_7000f448c0` | body read (batch 122) |
 | `0x7000f43820` | `0x2ac` | 1 | cycles the stat page on `ACT_BATTER_TO_AVG` / `ACT_AVG_TO_SLUG` / `ACT_SLUG_TO_PLOT` and rebuilds... | body read (batch main-104) |
 | `0x7000f43acc` | `0x34` | 1 | picks "`ACT_EXIT_PB_STATS`" or "`ACT_EXIT_TO_GAME`" from the `+0xf4`/`+0x144` flags and sends it | body read (batch main-104) |
 | `0x7000f43b00` | `0x2b8` | 4 | when the `+0x100` count is non-zero, snprintf's "`Zone_%d`" names for the grid at `+0x18000` and crea... | body read (batch main-104) |
@@ -3417,7 +3417,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000f906cc` | `0x268` | 0 | PXP slot 101: `GreatStop` handler; loads the `+0xda0` object and calls `f_7000e467b8` | body read (batch main-106) |
 | `0x7000f92c08` | `0x148` | 0 | PXP slot 10: audio-bank loader for `PXP_RF` — returns 0 when `f_70000a7fa0` reports already loaded,... | body read (batch main-106) |
 | `0x7000f92d50` | `0xa78` | 0 | `PxP` handler dispatching via `f_7000e488fc` No Doubt Home Run | body read (batch 123) |
-| `0x7000f93834` | `0x20c` | 0 | PXP_RF id mapper: compares the 16-bit id at `+0x8` with `0x22d` / `0x2a7` / `0x35d` and returns a code, 0... | body read (batch main-106) |
+| `0x7000f93834` | `0x20c` | 0 | `PXP_RF` id mapper: compares the 16-bit id at `+0x8` with `0x22d` / `0x2a7` / `0x35d` and returns a code, 0... | body read (batch main-106) |
 | `0x7000f93a94` | `0x214` | 0 | slot 12 `ReloadSaveData`: re-reads `PXP_RF_SAVE.BIN` through `f_70003d5ea0` with a `__cxa_guard_acqu`... | body read (batch main-106) |
 | `0x7000f93ca8` | `0x114` | 0 | slot 13: saves the `pxpSave` block into `PXP_RF_SAVE.BIN` via `f_70003d5aa0`, tagged with the 1.2.1... | body read (batch main-106) |
 | `0x7000f93e80` | `0x38` | 1 | resets `0x2e4`-byte buffer to `0xff` and sets `+0x3844`=19 | body read (batch 123) |
@@ -3429,12 +3429,12 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 | `0x7000fa95b0` | `0x1dc` | 3 | parses text with atoi into two zeroed output ints | body read (batch 125) |
 | `0x7000fab57c` | `0x14` | 3 | `std::vector` length-error path for the `vector` at `+0x4c0`: reports through `f_700000e650`, then f_70... | body read (batch main-106) |
 | `0x7000fad808` | `0x5c` | 1 | lazily registers the `PlayByPlayMiLB` handler in the `+0x228` slot, creating it once | body read (batch main-106) |
-| `0x7000fad928` | `0x9a8` | 0 | PXP_MILB slot 31: the `DoIntroLineupLeadInPXP` variant that branches on `+0x2e4` == `0x3e` and uses r... | body read (batch main-106) |
-| `0x7000fb5d80` | `0x21c` | 0 | PXP_MILB slot 67: `StealRunnerGoes` handler; stores the `0xfb` record and calls `f_7000fee620` / f_70... | body read (batch main-106) |
-| `0x7000fb6154` | `0x265c` | 0 | PXP_MILB slot 72: hit-call path that adds the `NoHitterHitCall` line to the RF twin's prediction... | body read (batch main-106) |
-| `0x7000fb87b0` | `0x1650` | 0 | PXP_MILB slot 71: `BaseResultOut` result handler, 1256 operations and 2 trap sites | body read (batch main-106) |
-| `0x7000fbc764` | `0xdd8` | 0 | PXP_MILB slot 17: `Strikeout` commentary handler, 782 operations with `f_7000dd9448` | body read (batch main-106) |
-| `0x7000fbd684` | `0x760` | 0 | PXP_MILB slot 16: `IntentionalWalk` handler that clears the walk script phrases | body read (batch main-106) |
+| `0x7000fad928` | `0x9a8` | 0 | `PXP_MILB` slot 31: the `DoIntroLineupLeadInPXP` variant that branches on `+0x2e4` == `0x3e` and uses r... | body read (batch main-106) |
+| `0x7000fb5d80` | `0x21c` | 0 | `PXP_MILB` slot 67: `StealRunnerGoes` handler; stores the `0xfb` record and calls `f_7000fee620` / f_70... | body read (batch main-106) |
+| `0x7000fb6154` | `0x265c` | 0 | `PXP_MILB` slot 72: hit-call path that adds the `NoHitterHitCall` line to the RF twin's prediction... | body read (batch main-106) |
+| `0x7000fb87b0` | `0x1650` | 0 | `PXP_MILB` slot 71: `BaseResultOut` result handler, 1256 operations and 2 trap sites | body read (batch main-106) |
+| `0x7000fbc764` | `0xdd8` | 0 | `PXP_MILB` slot 17: `Strikeout` commentary handler, 782 operations with `f_7000dd9448` | body read (batch main-106) |
+| `0x7000fbd684` | `0x760` | 0 | `PXP_MILB` slot 16: `IntentionalWalk` handler that clears the walk script phrases | body read (batch main-106) |
 
 </details>
 <details>
@@ -3442,26 +3442,26 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
-| `0x7000fc061c` | `0x594` | 0 | PXP_MILB slot 95: `TagOutBetweenBases` play-result handler, 300 operations, calls `f_7000dd9448` | body read (batch main-106) |
-| `0x7000fc0d40` | `0x528` | 0 | PXP_MILB slot 91: `PitchGetsAway` handler; reads the `+0x487` byte and calls the fielding-info helpers | body read (batch main-106) |
-| `0x7000fc17f8` | `0x3b4` | 0 | PXP_MILB slot 86: play-by-play handler for the "`HitByPitch`" event; builds the event record then... | body read (batch main-107) |
-| `0x7000fc1bac` | `0xd3c` | 0 | PXP_MILB slot 84: "`SubPitcher`" handler; reads the `+0x320` field into the stack record before the... | body read (batch main-107) |
-| `0x7000fca108` | `0x1f8` | 0 | PXP_MILB slot 21: "`PitcherHit`" handler; gates on the `+0x402` byte and reads the `+0x4fc` float | body read (batch main-107) |
-| `0x7000fca300` | `0x628` | 0 | PXP_MILB slot 61: foul-result handler; gates on `+0x3d8`, clears the event buffer, compares `+0x240`... | body read (batch main-107) |
-| `0x7000fcc354` | `0xfdc` | 0 | PXP_MILB slot 19: "`BaseHitOutfield`" handler; gates on `+0x433` and writes the `+0x3f2` byte | body read (batch main-107) |
-| `0x7000fcf368` | `0xb80` | 0 | PXP_MILB slot 55: "`Misplay`" handler; reads the `+0x4bc` float and writes `+0x240` and `+0x1e0` | body read (batch main-107) |
-| `0x7000fd076c` | `0x70c` | 0 | PXP_MILB slot 39: "`StealResultThrow`" handler; early-outs when `+0x204` is 1 and sets `+0x23c` to 1 | body read (batch main-107) |
-| `0x7000fd1910` | `0x840` | 0 | PXP_MILB slot 105: "`CatchLinerInfielder`" handler; 540 lines with three unreachable trap sites | body read (batch main-107) |
-| `0x7000fd2150` | `0x1080` | 0 | PXP_MILB slot 43: picks between the "`RunnerScores`" and "`RunnerScoresWinning`" lines for a scor... | body read (batch main-107) |
-| `0x7000fd480c` | `0xae8` | 0 | PXP_MILB slot 32: "`CatchFly`" handler; 717 lines of fly-ball commentary with 13 indirect calls | body read (batch main-107) |
-| `0x7000fd6594` | `0x280` | 0 | PXP_MILB slot 101: "`GreatStop`" fielding-highlight handler using the `+0xda0` member | body read (batch main-107) |
-| `0x7000fd85bc` | 0x4 | 0 | PXP_MILB slot 5: 5-line tail call into `f_7000e472cc`, the `FielderMissedCatchHandler` routine | body read (batch main-107) |
-| `0x7000fd85c0` | `0x140` | 0 | PXP_MILB slot 10: loads the `PXP_MILB` audio bank (mrk, tbl, ctl, skx) and returns 0 on both exits | body read (batch main-107) |
-| `0x7000fd9494` | `0x21c` | 0 | PXP_MILB slot 12: `ReloadSaveData_MiLB` - reloads `PXP_MILB_SAVE.BIN` behind the save-code guard | body read (batch main-107) |
-| `0x7000fd96b0` | `0x114` | 0 | PXP_MILB slot 13: `pxp_MiLBSave` - writes the `PXP_MILB` progress block to `PXP_MILB_SAVE.BIN` | body read (batch main-107) |
+| `0x7000fc061c` | `0x594` | 0 | `PXP_MILB` slot 95: `TagOutBetweenBases` play-result handler, 300 operations, calls `f_7000dd9448` | body read (batch main-106) |
+| `0x7000fc0d40` | `0x528` | 0 | `PXP_MILB` slot 91: `PitchGetsAway` handler; reads the `+0x487` byte and calls the fielding-info helpers | body read (batch main-106) |
+| `0x7000fc17f8` | `0x3b4` | 0 | `PXP_MILB` slot 86: play-by-play handler for the "`HitByPitch`" event; builds the event record then... | body read (batch main-107) |
+| `0x7000fc1bac` | `0xd3c` | 0 | `PXP_MILB` slot 84: "`SubPitcher`" handler; reads the `+0x320` field into the stack record before the... | body read (batch main-107) |
+| `0x7000fca108` | `0x1f8` | 0 | `PXP_MILB` slot 21: "`PitcherHit`" handler; gates on the `+0x402` byte and reads the `+0x4fc` float | body read (batch main-107) |
+| `0x7000fca300` | `0x628` | 0 | `PXP_MILB` slot 61: foul-result handler; gates on `+0x3d8`, clears the event buffer, compares `+0x240`... | body read (batch main-107) |
+| `0x7000fcc354` | `0xfdc` | 0 | `PXP_MILB` slot 19: "`BaseHitOutfield`" handler; gates on `+0x433` and writes the `+0x3f2` byte | body read (batch main-107) |
+| `0x7000fcf368` | `0xb80` | 0 | `PXP_MILB` slot 55: "`Misplay`" handler; reads the `+0x4bc` float and writes `+0x240` and `+0x1e0` | body read (batch main-107) |
+| `0x7000fd076c` | `0x70c` | 0 | `PXP_MILB` slot 39: "`StealResultThrow`" handler; early-outs when `+0x204` is 1 and sets `+0x23c` to 1 | body read (batch main-107) |
+| `0x7000fd1910` | `0x840` | 0 | `PXP_MILB` slot 105: "`CatchLinerInfielder`" handler; 540 lines with three unreachable trap sites | body read (batch main-107) |
+| `0x7000fd2150` | `0x1080` | 0 | `PXP_MILB` slot 43: picks between the "`RunnerScores`" and "`RunnerScoresWinning`" lines for a scor... | body read (batch main-107) |
+| `0x7000fd480c` | `0xae8` | 0 | `PXP_MILB` slot 32: "`CatchFly`" handler; 717 lines of fly-ball commentary with 13 indirect calls | body read (batch main-107) |
+| `0x7000fd6594` | `0x280` | 0 | `PXP_MILB` slot 101: "`GreatStop`" fielding-highlight handler using the `+0xda0` member | body read (batch main-107) |
+| `0x7000fd85bc` | 0x4 | 0 | `PXP_MILB` slot 5: 5-line tail call into `f_7000e472cc`, the `FielderMissedCatchHandler` routine | body read (batch main-107) |
+| `0x7000fd85c0` | `0x140` | 0 | `PXP_MILB` slot 10: loads the `PXP_MILB` audio bank (mrk, tbl, ctl, skx) and returns 0 on both exits | body read (batch main-107) |
+| `0x7000fd9494` | `0x21c` | 0 | `PXP_MILB` slot 12: `ReloadSaveData_MiLB` - reloads `PXP_MILB_SAVE.BIN` behind the save-code guard | body read (batch main-107) |
+| `0x7000fd96b0` | `0x114` | 0 | `PXP_MILB` slot 13: `pxp_MiLBSave` - writes the `PXP_MILB` progress block to `PXP_MILB_SAVE.BIN` | body read (batch main-107) |
 | `0x7000fd9a80` | `0x1b4` | 1 | memsets `0x2e4` bytes at object`+0x356c` to `0xff` | body read (batch 126) |
-| `0x7000fd9d44` | `0x6f8c` | 0 | PXP_MILB slot 120: 7517-line chatter dispatcher with 130 indirect calls; logs the Tsunami registr... | body read (batch main-107) |
-| `0x7000fe0cd0` | `0x29a4` | 0 | PXP_MILB slot 123: clears defensive-lineup, pitcher-intro and sub-intro script phrases; emits HAL... | body read (batch main-107) |
+| `0x7000fd9d44` | `0x6f8c` | 0 | `PXP_MILB` slot 120: 7517-line chatter dispatcher with 130 indirect calls; logs the Tsunami registr... | body read (batch main-107) |
+| `0x7000fe0cd0` | `0x29a4` | 0 | `PXP_MILB` slot 123: clears defensive-lineup, pitcher-intro and sub-intro script phrases; emits HAL... | body read (batch main-107) |
 | `0x7000ff6560` | `0x1dc` | 2 | parses text with atoi into two out params and calls `f_700183aa1c` | body read (batch 128) |
 | `0x7000ff98e8` | `0x5c` | 1 | lazy accessor for the "`PlayByPlay_PG`" object: creates it at `+0x228` once and returns the pointer | body read (batch main-107) |
 | `0x7000ff9944` | `0x40` | 1 | constructs object: class ptr at `+0x0`, 0 at `+0x8`, `f_70003ef934` at `+0x20` | body read (batch 128) |

@@ -30,7 +30,7 @@ Pressing Down is the game's own scroll to the focused row, so the result is the 
 
 The picture is one texture, `dynamictile_home_offline` (1740 x 636, entry 898 of `FRONTEND.TEX`). The text is in the picture, not in any text table, which is why searching for it found nothing. The menu script shows it when the variable `[GameModesMain.SHOW_DYNAMIC_PANELS]` is false.
 
-The menu's data object (vtable `0x70021bd438`, 1.0.20) has four fields: HAS_ANNOUNCEMENTS, `ANNOUNCMENT_NUMBER`, `SHOW_DYNAMIC_PANELS` and `STUBS_CAP`.
+The menu's data object (vtable `0x70021bd438`, 1.0.20) has four fields: `HAS_ANNOUNCEMENTS`, `ANNOUNCMENT_NUMBER`, `SHOW_DYNAMIC_PANELS` and `STUBS_CAP`.
 
 | Slot | Function | What it does |
 |---|---|---|

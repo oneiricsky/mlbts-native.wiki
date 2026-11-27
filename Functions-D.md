@@ -135,15 +135,15 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 | `0x7001071aa8` | `0x50` | 1 | `GamePA` constructor: vtable plus task objects at `+0x5d0` | body read (batch 131) |
 | `0x7001071cc0` | `0x24` | 0 | `GamePA` destructor: `f_7001071c78` destroys the `+0x668`/`+0x630` members, then the base teardown f_7000... | body read (batch main-108) |
 | `0x7001071ce4` | `0x48` | 1 | allocates the `0x698`-byte `GamePA` object with `f_70003d3d50` and runs its class init `f_7001071aa8` | body read (batch main-108) |
-| `0x7001071de8` | `0x43c` | 0 | loads PA_SAVE.BIN via `f_70003eec94` and picks the mode from `[MODE: SEASON]`/`[MODE: EXHIBITION]`/... | body read (batch main-108) |
-| `0x7001072224` | `0xb4` | 0 | `GamePA` shutdown: `f_70003ed630`/`f_70003ee694`, saves PA_SAVE.BIN with `f_70003eec94` and issues the st... | body read (batch main-108) |
+| `0x7001071de8` | `0x43c` | 0 | loads `PA_SAVE`.BIN via `f_70003eec94` and picks the mode from `[MODE: SEASON]`/`[MODE: EXHIBITION]`/... | body read (batch main-108) |
+| `0x7001072224` | `0xb4` | 0 | `GamePA` shutdown: `f_70003ed630`/`f_70003ee694`, saves `PA_SAVE`.BIN with `f_70003eec94` and issues the st... | body read (batch main-108) |
 | `0x70010725e4` | `0xec` | 0 | announcer line: copies the "`[HALF INNING]`" tag and prints the half/out count through `f_700181c8`... | body read (batch main-108) |
 | `0x7001072710` | `0xd8` | 0 | for the event id `0xdc`, runs the `+0xc0` virtual and records the value in `+0x5a0` through `f_70003d5970` | body read (batch main-108) |
 | `0x70010727e8` | `0x50` | 0 | when the byte at `+0xc` is set, calls `f_70003d5970` and records the result in `+0x5a0` | body read (batch main-108) |
 | `0x7001072838` | `0x558` | 0 | big switch on the event id at *`x1` (2, 3, up to `0x30`) driving the `f_7000d1f998`/`f_7000d1f9b0` announ... | body read (batch main-108) |
 | `0x70010734e0` | `0x18` | 0 | sets the `+0x554` end-of-game flag and plays the "`[END GAME]`" tag on the string at `x2+0x8` | body read (batch main-108) |
 | `0x70010745fc` | `0x2c` | 0 | for event ids `0x13`..`0x15`, sets the `+0x554` flag and plays the "`[END GAME]`" tag | body read (batch main-108) |
-| `0x7001074628` | `0x350` | 0 | `GamePA` teardown: stops cue `0x1c`, saves PA_SAVE.BIN with `f_70003eec94` when `+0x538` is set, then f_7... | body read (batch main-108) |
+| `0x7001074628` | `0x350` | 0 | `GamePA` teardown: stops cue `0x1c`, saves `PA_SAVE`.BIN with `f_70003eec94` when `+0x538` is set, then f_7... | body read (batch main-108) |
 | `0x7001074978` | `0x418` | 0 | `GamePA` per-frame update: counts down the `+0x574` timer and calls `f_7001074d90` (Player_IN) plus f_7... | body read (batch main-108) |
 | `0x7001074d90` | `0x614` | 1 | plays the "`Player_IN`" announcement: 10 virtual calls plus `f_7000dd68d4` and `f_7001071230` | body read (batch main-108) |
 | `0x7001075948` | `0x460` | 1 | clears the announcement event buffer ("`[Cleared Event Buffer]`") when the id at `+0x5ac` has bit 3... | body read (batch main-108) |
@@ -237,10 +237,10 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 | `0x700108d4ec` | `0xe4` | 2 | batter-up handler for the `MANAGER_MODE` and `LAUNCH_PITCH` states; branches on `f_7000203238` and... | body read (batch main-110) |
 | `0x700108d9d0` | `0xd0` | 1 | `PLAYERS_SETUP` step: calls `f_70010a5544`, then dispatches the virtual `+0x80` method on the object it... | body read (batch main-110) |
 | `0x700108dba4` | `0x100` | 1 | dispatches virtual `+0xe8` on `+0xb40` object, ends putchar | body read (batch 132) |
-| `0x700108dca4` | `0x70` | 0 | batter-up state-NONE enter: clears the `+0x29`/`+0x2b`/`+0x2f` flags and calls `f_7000d81dd8`, `f_7000d827`... | body read (batch main-110) |
-| `0x700108debc` | `0x300` | 0 | state-NONE handler: clears `+0x18`, calls `f_7001080700`, then compares a value against `0x119` | body read (batch main-110) |
+| `0x700108dca4` | `0x70` | 0 | batter-up state-`NONE` enter: clears the `+0x29`/`+0x2b`/`+0x2f` flags and calls `f_7000d81dd8`, `f_7000d827`... | body read (batch main-110) |
+| `0x700108debc` | `0x300` | 0 | state-`NONE` handler: clears `+0x18`, calls `f_7001080700`, then compares a value against `0x119` | body read (batch main-110) |
 | `0x700108e4ec` | `0x124` | 1 | `MANAGER_MODE` handler: branches on the byte at `+0x28` and the Exit menu option before calling f_700... | body read (batch main-110) |
-| `0x700108e610` | `0x12c` | 2 | IN_PITCH handler: gets an object from `f_70002e2348` and dispatches its virtual `+0x60` method with `x1`=1 | body read (batch main-110) |
+| `0x700108e610` | `0x12c` | 2 | `IN_PITCH` handler: gets an object from `f_70002e2348` and dispatches its virtual `+0x60` method with `x1`=1 | body read (batch main-110) |
 | `0x700108ed0c` | 0xc | 0 | name getter: returns this`+0x65`, where the "`GAME_STATE_BATTER_UP`" literal sits | body read (batch main-110) |
 | `0x700108f1e0` | `0xdc` | 1 | counts down float `+0x10`, checks UIOnline score post done | body read (batch 132) |
 | `0x700108f44c` | `0x90` | 2 | online flow: checks `+0x18`, calls `f_7000eb1474` and `f_7000df2bb0` | body read (batch 132) |
@@ -253,7 +253,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 | `0x700108ff50` | `0x76c` | 0 | post-game-menu state machine: branches on `+0x18`/`+0x1c` through the `PRES_GROUP_A` and wait-for-mes... | body read (batch main-110) |
 | `0x70010906bc` | `0x13c` | 1 | builds the game-over message: picks the griefing or mercy-rule text and passes it to the message... | body read (batch main-110) |
 | `0x70010907f8` | `0xdc` | 1 | wait-for-message step: calls `f_70005748ac`, scales a float by 5.0 and tests the `+0x1c` sub-state | body read (batch main-110) |
-| `0x70010908d4` | `0x184` | 4 | state-NONE handler: dispatches `+0x80` on the `+0xb40` manager, logs, and clears the `+0x32` byte | body read (batch main-110) |
+| `0x70010908d4` | `0x184` | 4 | state-`NONE` handler: dispatches `+0x80` on the `+0xb40` manager, logs, and clears the `+0x32` byte | body read (batch main-110) |
 | `0x7001090a58` | `0x198` | 1 | post-game-menu advance: dispatches the virtual `+0xa0` method on the `+0xb40` manager and logs the st... | body read (batch main-110) |
 | `0x7001090bf0` | `0xec` | 1 | game-over helper: dispatches `+0xa0` on the `+0xb40` manager and reads the `+0x18`/`+0x1c` state pair | body read (batch main-110) |
 | `0x7001090d88` | `0x264` | 1 | `PRES_REEL` step: dispatches `+0x1b0` on the `+0xff0` object and drives the switch to the post-game menu | body read (batch main-110) |
@@ -263,16 +263,16 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 | `0x70010915a0` | `0x148` | 1 | tests the `+0x58` dword of the `+0xac0` object, then dispatches on the `+0xff0` object and the `+0x1c` state | body read (batch main-110) |
 | `0x7001091844` | `0xa4` | 1 | calls `f_7000f32490` with `0x64` on the `+0x778` object, then `f_700107f9e0` and `f_700107eca8` | body read (batch main-110) |
 | `0x70010918e8` | `0xa0` | 1 | looks up the id at `+0x698` through `f_700107ef54` and, when found, calls `f_7000ed2780` | body read (batch main-110) |
-| `0x7001091988` | `0x1b8` | 1 | state-NONE handler: dispatches `+0x80` on the `+0xb40` manager and runs the dissolve effect through f... | body read (batch main-110) |
+| `0x7001091988` | `0x1b8` | 1 | state-`NONE` handler: dispatches `+0x80` on the `+0xb40` manager and runs the dissolve effect through f... | body read (batch main-110) |
 | `0x7001091e78` | `0xac` | 1 | `REPLAY_VAULT` state: plays the replay via `f_70002379a0` and then hands off to the `+0xaa8` object | body read (batch main-110) |
 | `0x7001091f24` | `0x7c` | 0 | slot 6: clears `+0x18`, logs the `+0x9b1` name and writes `x20` into the table entry reached from `+0xd00` | body read (batch main-110) |
 | `0x7001091fb4` | `0x68` | 1 | reel start: calls `f_70010a7af0` on the `+0xb40` manager and stores `x1` in the `+0x33` byte | body read (batch main-110) |
 | `0x70010920f4` | `0x38c` | 1 | performance-eval and player-of-the-game presentation machine, 260 lines with 5 indirect calls | body read (batch main-110) |
 | `0x70010924e0` | 0xc | 0 | name getter: returns this`+0xb5a`, the "`GAME_STATE_GAME_OVER`" literal | body read (batch main-110) |
 | `0x7001092518` | `0x254` | 0 | inning-over `PRESENTATION` enter: calls method `0x11` on the `+0x5d8` manager, then the presentation... | body read (batch main-110) |
-| `0x700109276c` | `0xb0c` | 0 | inning-over main update: runs the `START_INNING_PRES` / `CHECK_SUB` / DONE sub-states with 24 ind... | body read (batch main-110) |
+| `0x700109276c` | `0xb0c` | 0 | inning-over main update: runs the `START_INNING_PRES` / `CHECK_SUB` / `DONE` sub-states with 24 ind... | body read (batch main-110) |
 | `0x70010936d4` | 0xc | 0 | name getter: returns this`+0x8c2`, the "`GAME_STATE_INNING_OVER`" literal | body read (batch main-110) |
-| `0x70010936ec` | `0x44` | 0 | in-play NULL enter: prints the `+0xacb` name when `+0xc` was set, then clears `+0xc` through `+0x20` | body read (batch main-110) |
+| `0x70010936ec` | `0x44` | 0 | in-play `NULL` enter: prints the `+0xacb` name when `+0xc` was set, then clears `+0xc` through `+0x20` | body read (batch main-110) |
 | `0x70010939dc` | `0x7c0` | 0 | in-play main update: switches between the `IN_PLAY`, `IN_PITCH` and `POST_PITCH` sub-states, 558... | body read (batch main-110) |
 | `0x700109448c` | `0x250` | 0 | in-play state dispatching: routes to the `POST_PITCH`, `PLAY_OVER` and `ANIM_SEQUENCE` sub-handlers | body read (batch main-110) |
 | `0x70010946dc` | `0xf0` | 1 | `POST_PITCH` timing step: adds the float at `+0x30` to a running total and logs the plate_appearance_id | body read (batch main-110) |
@@ -292,13 +292,13 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 | `0x700109a110` | `0xbc` | 1 | menu option handler: memcpy a copy, then `f_70005e8834` and `f_70005e6b40` | body read (batch 132) |
 | `0x700109a64c` | 0xc | 0 | name getter: returns this`+0x50c`, the "`PAUSE_STATE_PAUSE`" literal | body read (batch main-110) |
 | `0x700109a680` | `0x28` | 0 | play-over `POST_PLAY` enter: clears `+0x8`/`+0x18`/`+0x1d`/`+0x2c`, stores 2 at `+0x24` and prints the stat... | body read (batch main-110) |
-| `0x700109a6a8` | `0x2d0` | 0 | play-over WAIT enter: clears `+0x8`/`+0x1c`, starts the play-over sequence and decodes a `0xf000` field | body read (batch main-110) |
-| `0x700109af70` | `0x1148` | 0 | play-over main state machine for the EXIT, `PRES_GAMEOVER`, `POST_PLAY`, `PRES_ENDOFPLAY`,... | body read (batch main-110) |
-| `0x700109c0b8` | `0xfc` | 1 | WAIT timer: accumulates the float at `+0x8`, resets it and runs the wait check through `f_7000a8325c` | body read (batch main-110) |
+| `0x700109a6a8` | `0x2d0` | 0 | play-over `WAIT` enter: clears `+0x8`/`+0x1c`, starts the play-over sequence and decodes a `0xf000` field | body read (batch main-110) |
+| `0x700109af70` | `0x1148` | 0 | play-over main state machine for the `EXIT`, `PRES_GAMEOVER`, `POST_PLAY`, `PRES_ENDOFPLAY`,... | body read (batch main-110) |
+| `0x700109c0b8` | `0xfc` | 1 | `WAIT` timer: accumulates the float at `+0x8`, resets it and runs the wait check through `f_7000a8325c` | body read (batch main-110) |
 | `0x700109c1b4` | `0x260` | 1 | play-over `PRES_LOAD`: stores 3 at `+0x24`, prints the state name and loads the next sequence | body read (batch main-110) |
 | `0x700109c608` | `0x1f8` | 1 | `PRES_LOAD` step: dispatches `+0xc0` on the `+0xb40` manager and calls `f_70010e672c` with `f_70010a662c` | body read (batch main-110) |
 | `0x700109ce30` | `0x14c` | 1 | `CHALLENGE_PLAY` state: dispatches `+0xc0` on the `+0xb40` manager and sets the `+0x24` stage | body read (batch main-110) |
-| `0x700109cf7c` | `0x45c` | 1 | play-over EXIT: gated on the `+0x1d` flag, runs the exit and teardown sequence on the `+0x6b8` object | body read (batch main-110) |
+| `0x700109cf7c` | `0x45c` | 1 | play-over `EXIT`: gated on the `+0x1d` flag, runs the exit and teardown sequence on the `+0x6b8` object | body read (batch main-110) |
 | `0x700109d498` | `0x78` | 0 | slot 33: after the `+0xb8` dispatch, rewrites the `+0x24` stage when it is 8 | body read (batch main-110) |
 | `0x700109d510` | `0x78` | 0 | eight-entry slot 3: the same `+0xb8` dispatch, then the stage-8 test on `+0x14` | body read (batch main-110) |
 | `0x700109d8c4` | 0xc | 0 | name getter: returns this`+0x8d6`, the "`GAME_STATE_PLAY_OVER`" literal | body read (batch main-110) |
@@ -332,12 +332,12 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 | `0x70010a56a0` | 0x8 | 0 | adjusting destructor thunk: subtracts 8 from this and tail-calls `f_70010a561c` | body read (batch main-111) |
 | `0x70010a56fc` | `0x388` | 0 | presentation-engine initialiser: stores the `+0x98` global at `+0xf40`, allocates via operator new an... | body read (batch main-111) |
 | `0x70010a6208` | `0x26c` | 0 | starts a presentation effect: clears `+0xfa4` and `+0xfa8`, calls six helpers and ends in the SPFX -... | body read (batch main-111) |
-| `0x70010a6654` | `0x54` | 0 | clears the `+0x53` flag and drives the home-run animation through `f_7000f56410` (ACT_HR_ANIM_QUICK_OFF) | body read (batch main-111) |
+| `0x70010a6654` | `0x54` | 0 | clears the `+0x53` flag and drives the home-run animation through `f_7000f56410` (`ACT_HR_ANIM_QUICK_OFF`) | body read (batch main-111) |
 | `0x70010a66a8` | `0x820` | 0 | presentation loader: walks the pres list at `+0xa8` and logs the streaming/loaded pres ids, the for... | body read (batch main-111) |
 | `0x70010a6f5c` | `0x8c` | 0 | reports a missing pres list through `f_700178e798` after checking the `+0xa8` pointer | body read (batch main-111) |
 | `0x70010a812c` | `0xa0` | 0 | formats a three-part name with `f_7000f19140` from the `+0x420` object's `+0x78` field | body read (batch main-111) |
 | `0x70010a8ab8` | `0x14` | 0 | calls `f_70010ad2c0`, then `f_70010af130`, which reports a `PresOSD` element that is missing | body read (batch main-111) |
-| `0x70010a8acc` | `0xd4` | 0 | closes the active OSD: reads `+0x108`/`+0x114`, then plays ACT_OSD_EXIT through `f_70010ae174` | body read (batch main-111) |
+| `0x70010a8acc` | `0xd4` | 0 | closes the active OSD: reads `+0x108`/`+0x114`, then plays `ACT_OSD_EXIT` through `f_70010ae174` | body read (batch main-111) |
 | `0x70010a8cac` | `0x294` | 0 | OSD keyboard path: range-checks the value at `+0x114` (1 to 5) on the `+0x108` object and finishes in... | body read (batch main-111) |
 | `0x70010ab26c` | `0x124` | 1 | validates four int fields, logs the Replay Vault error | body read (batch 133) |
 | `0x70010ab414` | `0xbc` | 0 | validates then qsort's the `+0xf30` replay list | body read (batch 133) |
@@ -1418,8 +1418,8 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 | `0x7001273e60` | `0xd0` | 2 | matches a material with strstr and looks up `RoughnessTexture` | body read (batch 153) |
 | `0x7001274000` | `0x2c0` | 1 | uploads skinning matrices and draws skinned geometry | body read (batch 153) |
 | `0x7001278320` | `0x7bc` | 3 | uses `"UV_LIGHTMAP"` | string in the body |
-| `0x7001279b80` | `0x160` | 1 | builds a UV_LIGHTMAP material mesh via `f_70012756f0` | body read (batch 153) |
-| `0x7001279ce0` | `0x154` | 1 | builds a UV_LIGHTMAP mesh via `f_70012777f0` | body read (batch 153) |
+| `0x7001279b80` | `0x160` | 1 | builds a `UV_LIGHTMAP` material mesh via `f_70012756f0` | body read (batch 153) |
+| `0x7001279ce0` | `0x154` | 1 | builds a `UV_LIGHTMAP` mesh via `f_70012777f0` | body read (batch 153) |
 | `0x700127b43c` | `0x14` | 2 | uses "`vector`" | string in the body |
 | `0x700127b6a4` | `0x1c` | 3 | uses "`vector`" | string in the body |
 | `0x700127b8a4` | `0x1c` | 1 | uses "`vector`" | string in the body |
@@ -1785,7 +1785,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 | `0x70012f4fe0` | `0x110` | 2 | uses "`.dds`" | string in the body |
 | `0x70012f50f0` | `0x730` | 1 | uses "`%s_TEXTURE_COPY_TARGET`" | string in the body |
 | `0x70012f73a0` | `0x120` | 5 | uses "`.tex`" | string in the body |
-| `0x70012f74c0` | `0x300` | 1 | converts a texture to BC1_UNORM_NO_ALPHA using `f_7000074c60` | body read (batch 156) |
+| `0x70012f74c0` | `0x300` | 1 | converts a texture to `BC1_UNORM_NO_ALPHA` using `f_7000074c60` | body read (batch 156) |
 | `0x70012f77c0` | `0xa30` | 6 | libwebp code | strings name the library |
 | `0x70012f9030` | `0x6c0` | 2 | ASTC codec code | strings name the library |
 | `0x70012f96f0` | `0x4e0` | 3 | uses "`.dds`" | string in the body |
@@ -1794,8 +1794,8 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 | `0x70012fa8d8` | `0x14` | 1 | uses "`vector`" | string in the body |
 | `0x70012fa8ec` | `0x14` | 2 | uses "`vector`" | string in the body |
 | `0x70012fa920` | `0x250` | 1 | rebuilds a `TEXTURE_COPY_TARGET` name string with new and memcpy | body read (batch 157) |
-| `0x70012fbc40` | `0x744` | 1 | resolves BC1_UNORM_NO_ALPHA format and allocates object | body read (batch 157) |
-| `0x70012fc3a0` | `0x744` | 1 | same BC1_UNORM format resolution, tail `f_70012fcaf0` | body read (batch 157) |
+| `0x70012fbc40` | `0x744` | 1 | resolves `BC1_UNORM_NO_ALPHA` format and allocates object | body read (batch 157) |
+| `0x70012fc3a0` | `0x744` | 1 | same `BC1_UNORM` format resolution, tail `f_70012fcaf0` | body read (batch 157) |
 | `0x70012fd560` | `0x20` | 1 | computes 1 plus int(log2f(x)) | body read (batch 157) |
 | `0x70012fd580` | `0x288` | 1 | computes powf and builds texture via `f_70012fbc20` | body read (batch 157) |
 | `0x70012fd820` | `0x2d0` | 1 | uses "`$(SHADERS)/bank_standard/TextureUtil`" | string in the body |
@@ -1967,7 +1967,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 | `0x7001338968` | `0x50c` | 0 | uses "`REACT`" | string in the body |
 | `0x7001338e74` | `0x60` | 1 | constructor: initialises `+0x548`/`+0x558` with the (none) default | body read (batch 158) |
 | `0x7001338f30` | `0x48` | 1 | uses "`HRD_PA`" | string in the body |
-| `0x7001338fc8` | `0x188` | 0 | reloads save data via `ReloadSaveData` and PA_SAVE.BIN | body read (batch 158) |
+| `0x7001338fc8` | `0x188` | 0 | reloads save data via `ReloadSaveData` and `PA_SAVE`.BIN | body read (batch 158) |
 | `0x70013391a0` | `0x124` | 0 | SKAT parameter setup switching on type `+0x8`, warns if unset | body read (batch 158) |
 | `0x700133ac0c` | `0x38` | 0 | uses "`Test event`" | string in the body |
 | `0x700133aca0` | `0x5c` | 1 | uses "`HRDerbyMusic`" | string in the body |

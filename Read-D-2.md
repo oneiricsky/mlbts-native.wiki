@@ -2466,7 +2466,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001273e60` | matches a material with strstr and looks up `RoughnessTexture` | C |
 | `0x7001273f30` | walks the shader list at `+0x70` and rebinds via `f_70005d8f88` | I |
 | `0x7001274000` | uploads skinning matrices and draws skinned geometry | C |
-| `0x70012742c0` | walks material slots and sets the UV_LIGHTMAP entry | I |
+| `0x70012742c0` | walks material slots and sets the `UV_LIGHTMAP` entry | I |
 | `0x700127442c` | assigns the name string at `+0xa8` then calls `f_7001273e60` | I |
 | `0x7001274494` | zeroes a field then copies three pairs into `+0x40`..`+0x60` | I |
 | `0x70012744e8` | fills state indices 3,1,2,3,4 at `+0x0` through `+0x20` | I |
@@ -2494,8 +2494,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001278cf0` | dispatches on `+0x20` and builds a mesh via `f_70012756f0` | I |
 | `0x7001279230` | copies a string with strlen and appends points via `f_70012776b0` | I |
 | `0x7001279640` | material build calling `f_70012777f0` then `f_7001279230` | I |
-| `0x7001279b80` | builds a UV_LIGHTMAP material mesh via `f_70012756f0` | C |
-| `0x7001279ce0` | builds a UV_LIGHTMAP mesh via `f_70012777f0` | C |
+| `0x7001279b80` | builds a `UV_LIGHTMAP` material mesh via `f_70012756f0` | C |
+| `0x7001279ce0` | builds a `UV_LIGHTMAP` mesh via `f_70012777f0` | C |
 | `0x7001279e34` | forwards through `f_7001279e60` and returns 1 | I |
 | `0x7001279e60` | clamps an index range from `+0x8`/`+0x14` and accumulates | I |
 | `0x700127a1f0` | samples a triangle: `f_7001279e60` then `f_70012fbc20` and `f_70012fcae4` | I |
@@ -3172,7 +3172,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70012f6ed0` | compresses a texture: dims check then `f_70012fbc20`/`f_70012fcae4` | I |
 | `0x70012f7150` | reads the mip-size table at `+0xec` and kicks off the level copy | I |
 | `0x70012f7290` | mip-level lookup at `+0xec` then calls `f_70012fc384`/`f_70012fcf68` | I |
-| `0x70012f74c0` | converts a texture to BC1_UNORM_NO_ALPHA using `f_7000074c60` | C |
+| `0x70012f74c0` | converts a texture to `BC1_UNORM_NO_ALPHA` using `f_7000074c60` | C |
 | `0x70012f81f0` | opens and parses a stream via `f_7000014430` and `f_70012f89b0` | I |
 | `0x70012f8290` | unpacks a decoded image into the texture, then frees the buffer | I |
 | `0x70012f89b0` | feeds a decoded stream through six helpers, returning status | I |
@@ -3187,8 +3187,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70012fadb0` | copies a large vector with operator new[] and memcpy | I |
 | `0x70012fb720` | copies width*height*4 bytes when strides match | I |
 | `0x70012fba88` | appends elements to a vector, growing its buffer | I |
-| `0x70012fbc40` | resolves BC1_UNORM_NO_ALPHA format and allocates object | C |
-| `0x70012fc3a0` | same BC1_UNORM format resolution, tail `f_70012fcaf0` | C |
+| `0x70012fbc40` | resolves `BC1_UNORM_NO_ALPHA` format and allocates object | C |
+| `0x70012fc3a0` | same `BC1_UNORM` format resolution, tail `f_70012fcaf0` | C |
 | `0x70012fcaf0` | reads handle at `+0x1e0` and its `LD16[+0x8]` | I |
 | `0x70012fcf70` | same `+0x1e0` handle query, variant calling `f_7000087720` | I |
 | `0x70012fd3f8` | releases `+0x1e0` sub-object flagged in `+0xe` bit 2 | I |

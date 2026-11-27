@@ -28,7 +28,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000caa5f4` | sets flags at `+0x59a8+0x78`, `+0x58b8` and `+0x5a18` to 1 | I |
 | `0x7000caa760` | marks the save dirty through `SaveUtil` `f_70004dda60` then `f_70004dde54` | C |
 | `0x7000caa83c` | on index >= 1 calls `f_700076c320`/`f_70007b15dc` and ends with `f_70004dde54` ("`ResetOnlineKeyboardSta`... | C |
-| `0x7000caa880` | builds GM_DATA rows, seeding floats with -1.0 and calling `f_7000cab2e0` | I |
+| `0x7000caa880` | builds `GM_DATA` rows, seeding floats with -1.0 and calling `f_7000cab2e0` | I |
 | `0x7000caadb0` | returns `0x1d` when field `+0x74` equals a computed value | I |
 | `0x7000caaef4` | TeamSelect_Franchise slot 11: compares the `+0x29e2` halfword against the table at `+0x59a8` (and +0x... | C |
 | `0x7000cab15c` | destructor: calls `f_7000c9b6d4` then frees this | I |
@@ -243,7 +243,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000cb639c` | vtable `0x70021ca148` slot 1 delete thunk: tail free(this) | C |
 | `0x7000cb63a0` | pointer-to-member thunk for vtable `0x70021ca148` slot 2, with one unreachable trap site | I |
 | `0x7000cb63c0` | thunk tail-calling `f_7000cb63d0` | I |
-| `0x7000cb63d0` | thunk tail-calling `f_7000cb63e0`, the draft-board table builder using NUM_DRAFTED_PLRS | I |
+| `0x7000cb63d0` | thunk tail-calling `f_7000cb63e0`, the draft-board table builder using `NUM_DRAFTED_PLRS` | I |
 | `0x7000cb63e0` | vtable slot 521 draft board: fills `DRAFT_PLAYER`/`ELIGIBLE_PLR`/`DRAFT_PICK_TEAM` cells from +0x... | C |
 | `0x7000cb67a8` | `Rule5Draft` slot 8: 545-line layout of the draft board rows using the "`^c%d^`" colour prefix and... | C |
 | `0x7000cb6f80` | resets output cursor at `x4` and enumerates via `f_7000def8c8` | I |
@@ -878,7 +878,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000cde7b4` | vtable slot 7 thunk tail-calling `f_70007df4d0` (no own code) | I |
 | `0x7000cde7b8` | stores the `+0x110` path and `+0x108` id, builds a `%s`/`%s` path | I |
 | `0x7000cde870` | builds a "`%s/%s`" path from fields of the object at `x0` and hands it to the string helpers | C |
-| `0x7000cdefc0` | one-line wrapper tail-calling `f_7000cdefd0` (the TOT_ON_ROSTER update) | C |
+| `0x7000cdefc0` | one-line wrapper tail-calling `f_7000cdefd0` (the `TOT_ON_ROSTER` update) | C |
 | `0x7000cdefd0` | vtable slot 538: writes the "`PLAYER`" row set with `ACTIVE_STR`/`INACTIVE_STR`/`MLB_STR`, then t... | C |
 | `0x7000cdf2e4` | virtual refresh: fills the label via `f_7000df0e34` and `f_7000df0aa0` | I |
 | `0x7000cdf8e4` | returns the object's own name string at `+0xdfe` ("`RosterInfo`") | C |
@@ -1232,7 +1232,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000cf7ad8` | bounds-checks the `+0x6c4` index against `+0x6bc` and reads the `PlayerCard` entry from the `+0x98` array | C |
 | `0x7000cf7b20` | if `+0x6b0` set, resolves via `f_7000aac4c4` then `f_7000856760` | I |
 | `0x7000cf7bbc` | checks mode `0x1c` and returns 2 | I |
-| `0x7000cf7c20` | wrapper tail-calling `f_7000cf7c30`, the IS_LEAGUE_STATS update | C |
+| `0x7000cf7c20` | wrapper tail-calling `f_7000cf7c30`, the `IS_LEAGUE_STATS` update | C |
 | `0x7000cf7c30` | vtable slot 544: writes the `PLAYER`/`CUR_COLUMN`/`CURR_TAB`/`IS_LEAGUE_STATS` statistics-table e... | C |
 | `0x7000cf7dec` | inits object: clears bytes `+0xa0`..`+0x5a0` and stores vtable | I |
 | `0x7000cf7e58` | vtable slot 6: builds the "`StatView Pool`" from the `TempPoolName` pool via `f_700055b900` and store... | C |
@@ -1334,8 +1334,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000d000cc` | dispatches the `TradeDetails_Exit` action: switches on argument 1..5 and runs the matching row up... | C |
 | `0x7000d00550` | formats a salary amount into "`%.2fM`" text using a `0x423f`-packed float constant; 13 callers | C |
 | `0x7000d00990` | builds one trade suggestion row: money text via `f_7000d00550`, budget check via `f_7000d03260`, "... | C |
-| `0x7000d00d00` | tail-call thunk into the POS_SEEKING_TAB build method at `f_7000d00d10` | C |
-| `0x7000d00d10` | POS_SEEKING_TAB build method: fills the `NUM_PLRS_L`/R, `PLAYER_L`/R and `SELECTED_INX` model fie... | C |
+| `0x7000d00d00` | tail-call thunk into the `POS_SEEKING_TAB` build method at `f_7000d00d10` | C |
+| `0x7000d00d10` | `POS_SEEKING_TAB` build method: fills the `NUM_PLRS_L`/R, `PLAYER_L`/R and `SELECTED_INX` model fie... | C |
 | `0x7000d01404` | `MakeTrade` widget render method: writes `Trade[%d].trade_budget_delta` and draws the "`x %.2f`" an... | C |
 | `0x7000d02640` | reads byte behind `+0xf00` pointer and tests indices | I |
 | `0x7000d02710` | appends label with strcat then calls UI helpers `f_70007807a4` and `f_7000780878` | C |
@@ -1365,8 +1365,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000d05984` | second adjustor thunk of the same shape: base + (`x9`>>1) then a tail dispatch through vtable`[x4]` | I |
 | `0x7000d059a0` | 16-byte forwarder that tail-calls `f_7000d059b0` with its arguments unchanged | I |
 | `0x7000d059b0` | middle link of the forwarder chain: tail-calls `f_7000d059c0`, called only from `0x7000d059a0` | I |
-| `0x7000d059c0` | tail-call link into the HAS_INTERESTED_TEAM tab builder `f_7000d059d0` | C |
-| `0x7000d059d0` | HAS_INTERESTED_TEAM build method: sets `VIEWED_POS_STR`, `TEAM_RANK_POS`, `PLYR_OFFR_STATUS` and... | C |
+| `0x7000d059c0` | tail-call link into the `HAS_INTERESTED_TEAM` tab builder `f_7000d059d0` | C |
+| `0x7000d059d0` | `HAS_INTERESTED_TEAM` build method: sets `VIEWED_POS_STR`, `TEAM_RANK_POS`, `PLYR_OFFR_STATUS` and... | C |
 | `0x7000d05cc0` | slot 0 of the `UpdateTradingBlock` object: tail-calls `f_7000ccff84`, the shared base teardown | I |
 | `0x7000d05cc4` | appends a " `- %s`" line to the trading block, bumping the `+0x2868` counter and writing `+0x28a8` | C |
 | `0x7000d05d80` | case-insensitive compare of argument against string at `+0x896` | C |
@@ -1422,8 +1422,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000d08ca8` | allocates array sized from count `+0x9a`, stores at `+0xa8` | I |
 | `0x7000d08d24` | parses index with atoi then sets selection via `f_7000cf43ac` | C |
 | `0x7000d08dc4` | parses index with atoi then refreshes via `f_7000d09880` | C |
-| `0x7000d08e60` | tail-call link into the NUM_TRANSACTIONS build method at `f_7000d08e70` | C |
-| `0x7000d08e70` | NUM_TRANSACTIONS build method: sets `DESCRIPTION`, `DATE` and `NUM_LINES` model fields, then tail... | C |
+| `0x7000d08e60` | tail-call link into the `NUM_TRANSACTIONS` build method at `f_7000d08e70` | C |
+| `0x7000d08e70` | `NUM_TRANSACTIONS` build method: sets `DESCRIPTION`, `DATE` and `NUM_LINES` model fields, then tail... | C |
 | `0x7000d08fa4` | `CompletedTransactions` render method: opens rows with `f_7000df0e34` and shows the `EMPTY` placeholder... | C |
 | `0x7000d091b0` | lays out completed-transaction rows: clears the `+0xa4` count, walks the `+0xa8` list and formats the... | C |
 | `0x7000d097ec` | constructor: sets mode byte `+0x98` to 0xf, clears `+0x9c` | I |
@@ -1459,8 +1459,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000d0a258` | returns 3 when `f_70018260f0` holds, else 0 | I |
 | `0x7000d0a370` | iterates container at `+0x16cf8` updating entries via `f_700041dae0` | I |
 | `0x7000d0a540` | clears flag byte behind `+0xdd8` pointer, tails `f_7000d0a570` | I |
-| `0x7000d0a560` | tail-call link into the NUM_AVAILABLE_BOOST_ATTRIBUTES build method at `f_7000d0a570` | C |
-| `0x7000d0a570` | NUM_AVAILABLE_BOOST_ATTRIBUTES build method: writes double constants at `+0x64` and stores `x8` at +0... | C |
+| `0x7000d0a560` | tail-call link into the `NUM_AVAILABLE_BOOST_ATTRIBUTES` build method at `f_7000d0a570` | C |
+| `0x7000d0a570` | `NUM_AVAILABLE_BOOST_ATTRIBUTES` build method: writes double constants at `+0x64` and stores `x8` at +0... | C |
 | `0x7000d0aa24` | saves inventory: logs `SaveUserInventory` `START` and walks `+0x16cf0` | C |
 | `0x7000d0aa80` | builds the `missions_progress` save string, appending each completed `mission` id with snprintf a... | C |
 | `0x7000d0ad20` | `RttSHomeMain` render method: walks the `PM_DATA` package list and formats `item` values with `",00%d"` | C |
@@ -1585,8 +1585,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000d0f234` | adjustor thunk of the `0x70021cead8` vtable: base + (`x9`>>1) then dispatch vtable`[x4]` | I |
 | `0x7000d0f250` | large list builder allocating entries with operator new | C |
 | `0x7000d11b60` | 16-byte forwarder from the `0x7000d0f250` caller into `f_7000d11b70` | I |
-| `0x7000d11b70` | tail-call link into the CS_STAT_HEADER build method at `f_7000d11b80` | C |
-| `0x7000d11b80` | CS_STAT_HEADER build method: writes the `YEAR_STR`/`LEAGUE_STR`/`STAT` header columns into the +0... | C |
+| `0x7000d11b70` | tail-call link into the `CS_STAT_HEADER` build method at `f_7000d11b80` | C |
+| `0x7000d11b80` | `CS_STAT_HEADER` build method: writes the `YEAR_STR`/`LEAGUE_STR`/`STAT` header columns into the +0... | C |
 | `0x7000d11e54` | initialises via `f_7000df0e34` and calls `f_700183dbe0` when arg present | I |
 | `0x7000d11fd0` | tests packed bits at `+0x26` against `0x1d` | I |
 | `0x7000d12140` | parses and validates a key with strcmp and `f_70008bb200` | C |
@@ -2189,7 +2189,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000d3fdc8` | empty function, 5 lines: prologue and return only; slot 52 of the crowd vtable `0x70021cf9d8` | I |
 | `0x7000d3fdcc` | deleting destructor: calls `f_7001383878` then free | I |
 | `0x7000d3fdf0` | returns 0; slot 3 of vtable `0x70021cfbc0`, the Kinematics class whose ids are formatted with `"NULL%d"` | I |
-| `0x7000d3fdf8` | returns 1 (slot 4 of the Kinematics/NULL-id vtable `0x70021cfbc0`) | I |
+| `0x7000d3fdf8` | returns 1 (slot 4 of the Kinematics/`NULL`-id vtable `0x70021cfbc0`) | I |
 | `0x7000d3fe00` | returns 0 (slot 5 of vtable `0x70021cfbc0`) | I |
 | `0x7000d3fe08` | returns 0 (slot 6 of vtable `0x70021cfbc0`) | I |
 | `0x7000d3fe10` | returns 0 (slot 7 of vtable `0x70021cfbc0`) | I |
@@ -3333,7 +3333,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000d7e728` | lazily builds the `+0x680` member while `+0x58`/`+0x59` are clear | I |
 | `0x7000d7e7a0` | returns early without `+0x48`, else reads archive version 1.2.12 | C |
 | `0x7000d7e868` | reads archive entries and memmoves them when `+0x48` is set | I |
-| `0x7000d7ea44` | loads the D_CSTM_SETTINGS custom settings archive and LE%s names | C |
+| `0x7000d7ea44` | loads the `D_CSTM_SETTINGS` custom settings archive and LE%s names | C |
 | `0x7000d7ec64` | empty function, 5 lines / 4 bytes; called from `0x7000d74a80` | I |
 | `0x7000d7ec68` | slot 9: dispatches its `+0x10` method with the fixed tuple (1,3,4,0) and returns the `+0x50` field | I |
 | `0x7000d7ecb4` | slot 10: dispatches the other object's `+0x68` method, tests `f_7000d7e868` then calls the `f_7000d774`... | I |

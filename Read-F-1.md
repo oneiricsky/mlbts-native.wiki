@@ -312,12 +312,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700180f660` | resolves a `0x1d`-indexed record with mask checks into the `x3` out-param | I |
 | `0x700180f6dc` | resolves a `0x1d`-indexed record with mask checks into the `x3` out-param | I |
 | `0x700180f7e0` | parses records with tag lookup, logs failures, builds `0x20`-byte text | I |
-| `0x700180fe30` | parses D_TMP_STBS_INFO records, logging failures with puts | I |
+| `0x700180fe30` | parses `D_TMP_STBS_INFO` records, logging failures with puts | I |
 | `0x7001810104` | initialises a stats record: `0xffff`/0 fills, then loads tables | I |
 | `0x70018102e0` | decodes a 6-field record via `f_7000df0aa0` and `f_7000df0d00` | I |
-| `0x70018103d0` | parses D_SBS_PITCHERS records, logging failures via puts | I |
-| `0x7001810660` | parses D_SBS_PITCHERS records, logging failures via puts | I |
-| `0x70018108f0` | parses D_TMP_STBS_INFO records with `f_7000df0d40`, logs via puts | I |
+| `0x70018103d0` | parses `D_SBS_PITCHERS` records, logging failures via puts | I |
+| `0x7001810660` | parses `D_SBS_PITCHERS` records, logging failures via puts | I |
+| `0x70018108f0` | parses `D_TMP_STBS_INFO` records with `f_7000df0d40`, logs via puts | I |
 | `0x7001810c20` | clears the `0xa750`-byte block at `+0x11000`, then memsets | C |
 | `0x7001810cd8` | destroys sub-objects at `+0x10`..`+0x3dc` via `f_70018103c8` | I |
 | `0x7001810f1c` | zeroes buffers with memset `0x1a08` then `0x7fd4` | C |
@@ -333,7 +333,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700181161c` | writes `x0` + `x1`*`0x3e8` through the `x2` out-arg | I |
 | `0x7001811658` | writes `x0` + `x1`*`0x12` through the `x2` out-arg | I |
 | `0x7001811694` | writes `x0` + `x1`*`0x12` through the `x2` out-arg | I |
-| `0x70018116d0` | parses D_SBS_PITCHERS records, tag lookup, logs failures via puts | I |
+| `0x70018116d0` | parses `D_SBS_PITCHERS` records, tag lookup, logs failures via puts | I |
 | `0x70018118e0` | writes `x0` + `x1`*16 through the `x2` out-arg when `x1`<=`0x27` | I |
 | `0x700181190c` | writes `x0` + `x1`*0xc through `x2` out-arg when `x1`<=`0x1d` | I |
 | `0x70018119b0` | maps index `x0` (<=0xb) through table `+0x604`, adjusts by mask | I |
@@ -763,10 +763,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70018308a8` | iterates fixed-stride records calling `f_70017cee9c` | I |
 | `0x7001830ae8` | clears byte, releases records via `f_70017ceec0` | I |
 | `0x7001830d20` | installs pointers into globals `+0x2c8`, `+0xda8`, `+0x88340` | I |
-| `0x7001830f30` | reads a D_AWARD_WINNERS record via df1590 and df15bc | C |
-| `0x7001830fe4` | null-guards then tail-calls `f_7001831b70` on D_AWARD_WINNERS | C |
-| `0x7001831000` | guards `x1` and `x3`, tail-calls `f_7001831030` for D_PLYR_CONTRACT | C |
-| `0x700183158c` | guards `x1`, `x3`, `x4`, tail-calls `f_70018315b0` for D_UNIFORM_HEADER | C |
+| `0x7001830f30` | reads a `D_AWARD_WINNERS` record via df1590 and df15bc | C |
+| `0x7001830fe4` | null-guards then tail-calls `f_7001831b70` on `D_AWARD_WINNERS` | C |
+| `0x7001831000` | guards `x1` and `x3`, tail-calls `f_7001831030` for `D_PLYR_CONTRACT` | C |
+| `0x700183158c` | guards `x1`, `x3`, `x4`, tail-calls `f_70018315b0` for `D_UNIFORM_HEADER` | C |
 | `0x7001831b34` | clears *`x0`, then copies pointer found at `+0xe58` | I |
 | `0x7001833428` | index under 0xa lookup, writes table entry to *`x2` | I |
 | `0x7001833474` | index under 2 lookup, writes table entry to *`x2` | I |
@@ -787,10 +787,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001833900` | index under `0x50` lookup, writes table entry to *`x2` | I |
 | `0x7001833948` | index under `0x50` lookup used by at-bat event code | I |
 | `0x7001833990` | index under 4 lookup, returns tagged value at `+0x10` and `+0x18` | I |
-| `0x7001833a50` | writes D_TEAM_TRD_BLK record fields via df1d30 and puts | C |
+| `0x7001833a50` | writes `D_TEAM_TRD_BLK` record fields via df1d30 and puts | C |
 | `0x7001833cf4` | zeroes 32-bit +0, byte `+0x34` and eight qwords from `+0x4` | I |
 | `0x7001833f90` | writes one 32-bit field, size 4, then `f_7000df0950` | I |
-| `0x70018340d0` | writes D_SERIES_RECAP record fields, prints via puts | C |
+| `0x70018340d0` | writes `D_SERIES_RECAP` record fields, prints via puts | C |
 | `0x70018347c0` | writes `0x13`-byte field then tail-calls `f_7001834600` | I |
 | `0x70018348f8` | calls `f_700181e910` then tail-calls `f_700181e920` | I |
 | `0x7001834930` | queries id `0x14` via `f_7001824b74`, true when value is 4 | I |
@@ -798,7 +798,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001834ac0` | resolves table entry through `f_70018450e8` into *`x2` | I |
 | `0x7001834c10` | clears four qwords then copies 16 bytes from `x2` | I |
 | `0x7001834f40` | compares field with global `+0x1c` then writes via df0dd4 | I |
-| `0x7001835020` | writes D_`MLB_RECORD` record fields, prints via puts | C |
+| `0x7001835020` | writes `D_MLB_RECORD` record fields, prints via puts | C |
 | `0x7001835508` | loads global pointer `+0x268` into *`x0`, returns non-null | I |
 | `0x700183553c` | loads global pointer `+0x268` into *`x0`, returns non-null | I |
 | `0x7001835570` | computes `0x28`-stride indexed address into *`x2` | I |
@@ -810,8 +810,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70018356d0` | reads 16-bit value from table entry, index under 8 | I |
 | `0x70018356fc` | index under 2 into `+0x298` table, stores pointer to *`x1` | I |
 | `0x7001835740` | index under 2 lookup then formats via `f_7000df0950` | I |
-| `0x7001835860` | writes D_COACH_CT_OFFER fields, stores `0xff` byte at `+0x8` | I |
-| `0x7001835bc0` | reads D_COACH_CT_OFFER fields via df0d00 and df1d30 | C |
+| `0x7001835860` | writes `D_COACH_CT_OFFER` fields, stores `0xff` byte at `+0x8` | I |
+| `0x7001835bc0` | reads `D_COACH_CT_OFFER` fields via df0d00 and df1d30 | C |
 | `0x7001835f24` | constructs three 12-byte records, sets 16-bit `+0x24` | I |
 | `0x7001835f7c` | fills three 12-byte slots with `0xff` sentinels | I |
 | `0x7001835fa8` | index under `0x2cf` into `0x28`-stride table at `+0x118` | I |
@@ -934,7 +934,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700183cbac` | loads pointer from `+0x110` into *`x0`, returns non-null | I |
 | `0x700183cbd4` | two-level index checks 5 and 1, writes element to *`x4` | I |
 | `0x700183cc34` | two-level index checks 5 and 1, writes element to *`x4` | I |
-| `0x700183cca0` | writes D_POM_STRUCT record fields, prints via puts | C |
+| `0x700183cca0` | writes `D_POM_STRUCT` record fields, prints via puts | C |
 | `0x700183da98` | formats attribute with %1.2f via `f_7001859b50` | C |
 | `0x700183dbe0` | formats comparison attribute with %1.2f string | C |
 | `0x700183dd60` | resets `+0x68` then resolves via `f_7001838f3c` | I |
@@ -3017,7 +3017,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001954b80` | resizes the vector at `+0x1178`, guarding zero length | I |
 | `0x7001955230` | builds a stadium path string, copying entries via `f_7001955900` | I |
 | `0x7001955900` | copies a string and upper-cases it, tail `f_70019559ec` | I |
-| `0x7001955a30` | one-time (`__cxa_guard`) setup of the AX_COLLEGE_CSUF table | C |
+| `0x7001955a30` | one-time (`__cxa_guard`) setup of the `AX_COLLEGE_CSUF` table | C |
 | `0x7001956550` | builds the crowd shader resource set from `+0x900`, tails `f_7001957748` | I |
 | `0x7001957748` | frees the buffers at `+0x138` and `+0x120` | I |
 | `0x700195784c` | hash-probes the map at `+0x840` and bumps the `+0x9c8` counter | I |
@@ -3538,7 +3538,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70019c57b4` | builds a descriptor from `x1`/`x2`/`x3` and registers via `f_70005e6b40` | I |
 | `0x70019c644c` | creates two `0x100`-square `0x20`-format textures then `f_70019c64a8` | I |
 | `0x70019c64a8` | registers resource ids `0x267` and `0x264` with type 3 | I |
-| `0x70019c65cc` | loads the JT_SIZZLESTAGE movie via `f_70019c5818` | C |
+| `0x70019c65cc` | loads the `JT_SIZZLESTAGE` movie via `f_70019c5818` | C |
 | `0x70019c6618` | loads the `STADIUMS`/`COMMON`/`MOVIES` path via `f_70019c5b30`, builds textures | C |
 | `0x70019c68f0` | lazily allocates the `0x80`-byte object at `+0xec8` and builds textures | I |
 | `0x70019c6a34` | stores `x0` into the `+0x2f8` object and rebuilds its textures | I |

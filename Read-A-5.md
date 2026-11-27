@@ -596,7 +596,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005c22bc` | copies one texture surface into another with swizzling, logging source and destination names | C |
 | `0x70005c2b48` | resolves a slot via `f_70005bf798` then maps its format | I |
 | `0x70005c2c20` | picks the `+0x48` slot entry and applies `f_70005af2f8` | I |
-| `0x70005c2ce8` | maps a pixel format to BC1_UNORM_NO_ALPHA and creates the texture | C |
+| `0x70005c2ce8` | maps a pixel format to `BC1_UNORM_NO_ALPHA` and creates the texture | C |
 | `0x70005c3008` | copy-constructs a slot-conditional texture record from five arguments | I |
 | `0x70005c3154` | empty function, 5 lines, single caller in the class broker | I |
 | `0x70005c3158` | computes the texture byte size and stores it at `+0x30` | I |
@@ -704,7 +704,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005d0860` | builds a name string and looks up its entry | I |
 | `0x70005d0a2c` | constructs a `std::string` from the given string view | C |
 | `0x70005d0a50` | upper-cases a string in place with toupper | C |
-| `0x70005d0b48` | allocates a `0x70`-byte asset named with .$(EXT_TEX) | C |
+| `0x70005d0b48` | allocates a `0x70`-byte asset named with .$(`EXT_TEX`) | C |
 | `0x70005d0d30` | allocates and loads a named asset, then `f_70005bf000` | I |
 | `0x70005d14d0` | composes a texture-set name with sprintf "`%s%s`" and activates it through `TextureSet`::s_pActiveT... | C |
 | `0x70005d16c0` | allocates and memsets an array from the memory pool | C |
@@ -832,7 +832,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70005db870` | builds a descriptor variant, forwards to `f_70005dbfe0` | I |
 | `0x70005dbfd0` | 8-line thunk to `f_70005dbfe0`, single caller | I |
 | `0x70005dbfe0` | copies descriptor data and forwards to `f_70005dc370` | I |
-| `0x70005dc360` | 8-line thunk to `f_70005dc370`, single caller in the UV_LIGHTMAP path | I |
+| `0x70005dc360` | 8-line thunk to `f_70005dc370`, single caller in the `UV_LIGHTMAP` path | I |
 | `0x70005dc370` | copies descriptor bytes, calling `f_7000575b00` and `f_70013e91ac` | I |
 | `0x70005dc6f0` | allocates a node array from pool `+0xd00` and fills pointers | I |
 | `0x70005dc990` | hash-inserts a component key into the pool | I |

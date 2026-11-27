@@ -387,10 +387,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000f1e1d8` | clears bit 3 of the `+0x4e0` flags on the object at `+0x38` when the global byte at `+0xa34` is set | I |
 | `0x7000f1e218` | handles key codes `0x13f`/`0x47`, moves focus by 0.5 | C |
 | `0x7000f1e290` | resolves player at `+0x530` then tails `f_7000f564b4` | I |
-| `0x7000f1e32c` | ACT_EXIT predicate: compares the float at `+0xc8` with the `+0xa48` threshold and returns 1/0 for the... | C |
+| `0x7000f1e32c` | `ACT_EXIT` predicate: compares the float at `+0xc8` with the `+0xa48` threshold and returns 1/0 for the... | C |
 | `0x7000f1e410` | resolves the "`Target`" name for the object at `+0x60` and calls `f_7000dc8bf8` only when the `+0xc4` s... | C |
 | `0x7000f1e560` | returns 0 while `+0xc0` is set; otherwise starts the pitcher/batter bars out animation via `f_7000f5`... | C |
-| `0x7000f1e644` | checks input `0x5b` then triggers ACT_PITCHER_BATTER_BARS_OUT | C |
+| `0x7000f1e644` | checks input `0x5b` then triggers `ACT_PITCHER_BATTER_BARS_OUT` | C |
 | `0x7000f1e6ac` | checks input `0x5b` and returns bars-hidden flag | C |
 | `0x7000f1e710` | two-level getter: returns the byte at `+0x10` of the object pointed to by `+0x70` | I |
 | `0x7000f1e71c` | sets widget `+0x10` off via `f_7000898620`/`f_700089c720` | I |
@@ -419,7 +419,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000f1ed58` | forwards subobject `+0x70` to `f_7000f5107c` | I |
 | `0x7000f1ed60` | slot 1 of `0x70021dd198`: cleanup call `f_700088feb8` then free via `f_70008b8530` | I |
 | `0x7000f1ed84` | virtual thunk: this-adjust to (`x0` + `x9`>>1) then dispatch through the slot held in `x4` | I |
-| `0x7000f1eda0` | 16-byte trampoline forwarding to `f_7000f1edb0`, which registers the IS_PLAYING node | I |
+| `0x7000f1eda0` | 16-byte trampoline forwarding to `f_7000f1edb0`, which registers the `IS_PLAYING` node | I |
 | `0x7000f1edb0` | registers the "`IS_PLAYING`" text node at `+0xc38` (string `+0x952`) and tail-calls `f_7000df0950` | C |
 | `0x7000f1ede8` | compares id with `+0xc18+0x1c` then calls `f_7000df0dd4` | I |
 | `0x7000f1ee48` | sets vtable from `+0xbb8` and clears `+0x10`/`+0x18` | I |
@@ -590,7 +590,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000f26350` | if the object at `+0xac8` exists, forwards the low bit of `x0` to `f_7000f1e99c`; otherwise returns tha... | I |
 | `0x7000f26380` | forwards the float at `+0xac8+0xcd0` to `f_7000f1e9a4` when `+0xac8` is non-null | I |
 | `0x7000f263b0` | looks up challenge then calls `HideChallenge` | C |
-| `0x7000f26400` | forwards the low bit of `x0` to the ACT_EXIT handler `f_7000f1e32c` when `+0xac8` is non-null | C |
+| `0x7000f26400` | forwards the low bit of `x0` to the `ACT_EXIT` handler `f_7000f1e32c` when `+0xac8` is non-null | C |
 | `0x7000f26430` | forwards the float at `+0xac8+0xcd0` to the "Target" query `f_7000f1e410` when `+0xac8` exists | C |
 | `0x7000f26460` | resolves the object at `+0x128` via `f_7000d1f640`, reads its `+0x10` field, then tail-calls `f_7000ecd940` | I |
 | `0x7000f26570` | indexes the `0x790`-byte record array by the byte at `+0x680` and passes bit 13 of `+0x14` to `f_7000ecdb94` | I |
@@ -867,7 +867,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000f36538` | slot 19: reads the `+0x5a7` flag, then compares the mode from `f_7001824b74` with 9 and calls f_70004... | I |
 | `0x7000f36594` | slot 2 of the `0x70021de818` table: the same mode-9 test, reading its flag byte at `+0x507` instead | I |
 | `0x7000f365f0` | posts event `0x2da`, queries `f_70008898c4`, clears `+0x398` | I |
-| `0x7000f3667c` | runs ACT_DEF_POS_EXIT_MENU action when flag `+0x1fc8` is set | C |
+| `0x7000f3667c` | runs `ACT_DEF_POS_EXIT_MENU` action when flag `+0x1fc8` is set | C |
 | `0x7000f36900` | dispatches ACT_BullpenExitToGame through `f_7000f1201c` when `+0x1fc8` set | C |
 | `0x7000f36a2c` | slot 11: unless `+0x398` == 1, fetches the object at `+0xac0` and touches its `+0x58` field | C |
 | `0x7000f36aa0` | `MovieSprite` slot 2: the same `+0xac0` lookup keyed on the `+0x300` state; the body also holds 3 trap... | C |
@@ -930,7 +930,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000f385f4` | tests `f_70005398c0`, queries object 0xf, clears byte `+0xe0` | I |
 | `0x7000f386b8` | formats text with sprintf and drives `f_70004d28a0` | I |
 | `0x7000f387f4` | queries object `0x38` via `f_7001824b74` and compares with argument | I |
-| `0x7000f38860` | large controller handler driving TS_CONTROLLER slots via `f_70002030d0` | C |
+| `0x7000f38860` | large controller handler driving `TS_CONTROLLER` slots via `f_70002030d0` | C |
 | `0x7000f38d08` | returns the address of the "`TeamSelectGame`" name at `+0x6bb` | C |
 | `0x7000f38d14` | slot 10: fills the `0x18`-byte descriptor with the `+0x718` string pointer and the pointer from `+0x330` | I |
 | `0x7000f38d38` | deleting destructor thunk for the `0x70021dedf0` table: tail-calls free | I |
@@ -1067,7 +1067,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000f43718` | stores atoi at `+0x138`, updates Zone_%d text, sets `+0x144` | C |
 | `0x7000f437c0` | clears the `+0x124` int and returns 0 | I |
 | `0x7000f437cc` | sets the `+0x144` byte flag to 1 and returns 0 | I |
-| `0x7000f437dc` | atoi(argument) then ACT_PB_HANDEDNESS handler `f_7000f448c0` | C |
+| `0x7000f437dc` | atoi(argument) then `ACT_PB_HANDEDNESS` handler `f_7000f448c0` | C |
 | `0x7000f43820` | cycles the stat page on `ACT_BATTER_TO_AVG` / `ACT_AVG_TO_SLUG` / `ACT_SLUG_TO_PLOT` and rebuilds... | C |
 | `0x7000f43acc` | picks "`ACT_EXIT_PB_STATS`" or "`ACT_EXIT_TO_GAME`" from the `+0xf4`/`+0x144` flags and sends it | C |
 | `0x7000f43b00` | when the `+0x100` count is non-zero, snprintf's "`Zone_%d`" names for the grid at `+0x18000` and crea... | C |
@@ -1506,7 +1506,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000f77008` | PXP slot 76: tests `+0x68` and calls `f_7000f98d68` and `f_7000fa0e38` on the `+0x998` sub-object | I |
 | `0x7000f77264` | PXP slot 77: dispatches the `+0x18` object's virtual and stores the result in the `+0x264` field | I |
 | `0x7000f772c0` | PXP slot 81: builds a record tagged `0x72` with argument `0x25` and calls the four `f_7000f9`* PXP helpers | I |
-| `0x7000f77430` | empty slot 85 of the PXP_RF vtable, 5 lines: no operations in the body | I |
+| `0x7000f77430` | empty slot 85 of the `PXP_RF` vtable, 5 lines: no operations in the body | I |
 | `0x7000f77434` | PXP slot 96: passes the `+0x3a8` field with record tag `0x39` and calls the five `f_7000f99`* handlers | I |
 | `0x7000f77610` | PXP slot 95: `TagOutBetweenBases` play-result handler; calls `f_70016703f0` and `f_7001662598` | C |
 | `0x7000f77bc8` | PXP slot 94: calls `f_700181c83c` on `+0x998`, then dispatches the virtual with the `+0x2e70` value | I |
@@ -1519,8 +1519,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000f7904c` | PXP slot 99: sets up the 0xe / `0x39` constants and runs the `f_7000e41810` plus `f_7000f9db28` result... | I |
 | `0x7000f7956c` | PXP slot 118: stashes `x1`..`x4` and calls `f_70002803f0` / `f_7000281480` then `f_7000faa2a8` | I |
 | `0x7000f79674` | thunk: forwards to the `+0x18` object's virtual at vtable`+0x10` with the `+0x3850` buffer and the `+0x2`... | I |
-| `0x7000f7969c` | empty slot 116 of the PXP_RF vtable: 4-byte body, returns immediately | I |
-| `0x7000f796a0` | empty slot 115 of the PXP_RF vtable: no operations in the 4-byte body | I |
+| `0x7000f7969c` | empty slot 116 of the `PXP_RF` vtable: 4-byte body, returns immediately | I |
+| `0x7000f796a0` | empty slot 115 of the `PXP_RF` vtable: no operations in the 4-byte body | I |
 | `0x7000f796a4` | PXP slot 114: loads the `+0x660` object and calls `f_70000c38a0` before the engine context call | I |
 | `0x7000f797bc` | PXP slot 112: calls the virtual at vtable`+0x1c8`, then again the engine context, then `f_7000d16568`... | I |
 | `0x7000f79960` | PXP slot 113: forwards to the `+0x18` object's virtual at vtable`+0x10` with tag `0x84` | I |
@@ -1545,7 +1545,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000f7c938` | PXP slot 79: `+0x68` gate then `f_7000e45140` and `f_700183f6e4` in the long play-result path | I |
 | `0x7000f7d308` | PXP slot 75: tests `+0x68`, calls the virtual at vtable`+0x30`, then `f_7000e4b7b4` | I |
 | `0x7000f7d55c` | PXP slot 74: 479-line sibling handler that calls `f_7000dd2674` and `f_7000f9952c` and saves six vect... | I |
-| `0x7000f7dc7c` | clears the byte flag at `+0x45f` of the PXP_RF object | I |
+| `0x7000f7dc7c` | clears the byte flag at `+0x45f` of the `PXP_RF` object | I |
 | `0x7000f7dc84` | PXP slot 23: the large entry that begins with `f_70003d08b8` / `f_70003de770` and runs 1981 further o... | I |
 
 </details>
@@ -1561,7 +1561,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000f84d10` | PXP slot 33: early-outs when the `+0x433` or `+0x3e6` bytes are set, otherwise runs the `f_7000e45cf8`... | I |
 | `0x7000f84f20` | PXP slot 19: `BaseHitOutfield` handler; gated on `+0x433`/`+0x3e2` and ends storing `x24` into `+0x3f2` | C |
 | `0x7000f85fa8` | PXP slot 38: keys on `+0x68` and the `+0x118` bit-1 test, calling `f_7000e45140` and `f_7000e45764` | I |
-| `0x7000f862ac` | empty slot 27 of the PXP_RF vtable: 4-byte body with no operations | I |
+| `0x7000f862ac` | empty slot 27 of the `PXP_RF` vtable: 4-byte body with no operations | I |
 | `0x7000f862b0` | PXP slot 37: takes the `+0x660` object and runs the six fielding-info calls starting with `f_70000c1230` | I |
 | `0x7000f86e3c` | PXP slot 36: zeroes the 16-bit field at `+0x44e` and calls `f_7000fa2140` and `f_7000fab27c` | I |
 | `0x7000f87020` | PXP slot 34: requires the `+0x3530` pointer and the `+0x3cd` / `+0x10` bytes before running 861 operati... | I |
@@ -1595,12 +1595,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000f92c08` | PXP slot 10: audio-bank loader for `PXP_RF` — returns 0 when `f_70000a7fa0` reports already loaded,... | C |
 | `0x7000f92d50` | `PxP` handler dispatching via `f_7000e488fc` No Doubt Home Run | C |
 | `0x7000f937c8` | switches on 16-bit opcode `0x51`/`0xd2`/`0x284`, tail `f_70003df4b8` | I |
-| `0x7000f93834` | PXP_RF id mapper: compares the 16-bit id at `+0x8` with `0x22d` / `0x2a7` / `0x35d` and returns a code, 0... | C |
+| `0x7000f93834` | `PXP_RF` id mapper: compares the 16-bit id at `+0x8` with `0x22d` / `0x2a7` / `0x35d` and returns a code, 0... | C |
 | `0x7000f93a40` | slot 119: pushes the three fields at `x1+0x10` / `+0x18` / `+0x20` into the `+0x18` object via three f_70... | I |
 | `0x7000f93a94` | slot 12 `ReloadSaveData`: re-reads `PXP_RF_SAVE.BIN` through `f_70003d5ea0` with a `__cxa_guard_acqu`... | C |
 | `0x7000f93ca8` | slot 13: saves the `pxpSave` block into `PXP_RF_SAVE.BIN` via `f_70003d5aa0`, tagged with the 1.2.1... | C |
 | `0x7000f93dbc` | slot 126: when `x1` is `0x170` and the word at `x2`+0 is zero, tails the manual-fade helper `f_70003df4b8` | I |
-| `0x7000f93e7c` | empty slot 127 (last) of the PXP_RF vtable: no operations, 4-byte body | I |
+| `0x7000f93e7c` | empty slot 127 (last) of the `PXP_RF` vtable: no operations, 4-byte body | I |
 | `0x7000f93e80` | resets `0x2e4`-byte buffer to `0xff` and sets `+0x3844`=19 | C |
 | `0x7000f93eb8` | slot 122: with the `x2` flag bit set, calls `f_70003e5560` and then `f_70003dffac` using the `+0x472` byte | I |
 | `0x7000f93f58` | slot 121: divides the low word of `x2` by the `0x623f0000a771` constant and passes the quotient with... | I |
@@ -2082,34 +2082,34 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000fad864` | getter: returns the handler pointer stored at `+0x228` | I |
 | `0x7000fad874` | stores `+0x3850`/`+0x3858` fields then tail `f_7000fd9a80` | I |
 | `0x7000fad8bc` | vtable slot 0 init: stores vtable at `+0x0`, calls `f_70003d4138` | I |
-| `0x7000fad904` | slot 1 destructor of the PXP_MILB table: calls `f_7000fad8bc` then the base destructor `f_70003d3d70` | I |
-| `0x7000fad928` | PXP_MILB slot 31: the `DoIntroLineupLeadInPXP` variant that branches on `+0x2e4` == `0x3e` and uses r... | C |
-| `0x7000fae2d0` | PXP_MILB slot 29: the 1300-operation commentary path twin of the RF slot 29, driving `f_7000e41810` | I |
-| `0x7000fafaf0` | PXP_MILB slot 53: `+0x68` branch, `f_7000d1cd98` and `f_70002059d0`, then the 2003-operation commentary... | I |
-| `0x7000fb1e48` | PXP_MILB slot 54: gated on `f_7000e41840`, ending by storing into `+0x134` of a computed pointer | I |
-| `0x7000fb457c` | PXP_MILB slot 49: early-out on the `+0x42c` byte and 1235 operations with `f_7000ddcc6c` and `f_700032`... | I |
-| `0x7000fb5d80` | PXP_MILB slot 67: `StealRunnerGoes` handler; stores the `0xfb` record and calls `f_7000fee620` / f_70... | C |
-| `0x7000fb5f9c` | PXP_MILB slot 38: tag `0x97`, `+0x68` compare and the `+0x118` bit-1 test before `f_7000e45140` and f_700... | I |
-| `0x7000fb6154` | PXP_MILB slot 72: hit-call path that adds the `NoHitterHitCall` line to the RF twin's prediction... | C |
-| `0x7000fb87b0` | PXP_MILB slot 71: `BaseResultOut` result handler, 1256 operations and 2 trap sites | C |
-| `0x7000fb9e00` | PXP_MILB slot 70: the RF slot 70 twin (1167 operations, one trap) with the same `f_7000d1cd98` / f_... | I |
+| `0x7000fad904` | slot 1 destructor of the `PXP_MILB` table: calls `f_7000fad8bc` then the base destructor `f_70003d3d70` | I |
+| `0x7000fad928` | `PXP_MILB` slot 31: the `DoIntroLineupLeadInPXP` variant that branches on `+0x2e4` == `0x3e` and uses r... | C |
+| `0x7000fae2d0` | `PXP_MILB` slot 29: the 1300-operation commentary path twin of the RF slot 29, driving `f_7000e41810` | I |
+| `0x7000fafaf0` | `PXP_MILB` slot 53: `+0x68` branch, `f_7000d1cd98` and `f_70002059d0`, then the 2003-operation commentary... | I |
+| `0x7000fb1e48` | `PXP_MILB` slot 54: gated on `f_7000e41840`, ending by storing into `+0x134` of a computed pointer | I |
+| `0x7000fb457c` | `PXP_MILB` slot 49: early-out on the `+0x42c` byte and 1235 operations with `f_7000ddcc6c` and `f_700032`... | I |
+| `0x7000fb5d80` | `PXP_MILB` slot 67: `StealRunnerGoes` handler; stores the `0xfb` record and calls `f_7000fee620` / f_70... | C |
+| `0x7000fb5f9c` | `PXP_MILB` slot 38: tag `0x97`, `+0x68` compare and the `+0x118` bit-1 test before `f_7000e45140` and f_700... | I |
+| `0x7000fb6154` | `PXP_MILB` slot 72: hit-call path that adds the `NoHitterHitCall` line to the RF twin's prediction... | C |
+| `0x7000fb87b0` | `PXP_MILB` slot 71: `BaseResultOut` result handler, 1256 operations and 2 trap sites | C |
+| `0x7000fb9e00` | `PXP_MILB` slot 70: the RF slot 70 twin (1167 operations, one trap) with the same `f_7000d1cd98` / f_... | I |
 | `0x7000fbb320` | dispatches on `x0`==4 after `f_7001442e18`, reads `+0x18` byte | I |
-| `0x7000fbb38c` | PXP_MILB slot 69: packs the high word of `x1` (`ROR64`) and calls `f_7000d1cd98` then `f_7000206020` | I |
-| `0x7000fbb8cc` | PXP_MILB slot 68: reads the `+0xa4` counter and runs 612 operations over `f_700183f6e4` and `f_7000dd2674` | I |
-| `0x7000fbc470` | PXP_MILB slot 22: `+0x68` test and 155 operations ending in `f_7000fee404` for the `+0x998` block | I |
-| `0x7000fbc764` | PXP_MILB slot 17: `Strikeout` commentary handler, 782 operations with `f_7000dd9448` | C |
-| `0x7000fbd53c` | PXP_MILB slot 18: record tagged `0xbf` reading `+0x118` and `+0x68`, then the `f_7000ff`* helpers | I |
-| `0x7000fbd684` | PXP_MILB slot 16: `IntentionalWalk` handler that clears the walk script phrases | C |
-| `0x7000fbdde4` | PXP_MILB slot 26: 646 lines; `+0x68` read, stack frame at `x29-0x48`, calls `f_7000d1cd98` | I |
-| `0x7000fbe7b0` | PXP_MILB slot 73: forwards to the `+0x18` object's virtual at vtable`+0x10` with tag `0x67` | I |
-| `0x7000fbe7f0` | PXP_MILB slot 79: `+0x68` gate, 386 operations, ending with a test of the pointer at `x19`+`x8` | I |
-| `0x7000fbef68` | PXP_MILB slot 80: `+0x68` test then `f_7000fe4868` and the `+0x998` helpers | I |
-| `0x7000fbf3ac` | PXP_MILB slot 89: record tagged `0x3f` then the `f_7000febe2c` / `f_7000febe78` helpers | I |
-| `0x7000fbf664` | PXP_MILB slot 92: two flags from `+0x68`, then `f_7000febcc8` and `f_7000fee404` | I |
-| `0x7000fbf860` | PXP_MILB slot 98: virtual at vtable`+0x1c0` then the `f_7000feb`* fielding helpers | I |
-| `0x7000fbfe54` | PXP_MILB slot 97: `+0x68` test, the `+0xda0` object, then `f_7000e4b258` and `f_7000fea49c` | I |
-| `0x7000fbffe8` | empty slot 99 of the PXP_MILB vtable: no operations, 4-byte body | I |
-| `0x7000fbffec` | PXP_MILB slot 96: passes the `+0x3a8` field with tag `0x72` and calls the four `f_7000fe6`* handlers | I |
+| `0x7000fbb38c` | `PXP_MILB` slot 69: packs the high word of `x1` (`ROR64`) and calls `f_7000d1cd98` then `f_7000206020` | I |
+| `0x7000fbb8cc` | `PXP_MILB` slot 68: reads the `+0xa4` counter and runs 612 operations over `f_700183f6e4` and `f_7000dd2674` | I |
+| `0x7000fbc470` | `PXP_MILB` slot 22: `+0x68` test and 155 operations ending in `f_7000fee404` for the `+0x998` block | I |
+| `0x7000fbc764` | `PXP_MILB` slot 17: `Strikeout` commentary handler, 782 operations with `f_7000dd9448` | C |
+| `0x7000fbd53c` | `PXP_MILB` slot 18: record tagged `0xbf` reading `+0x118` and `+0x68`, then the `f_7000ff`* helpers | I |
+| `0x7000fbd684` | `PXP_MILB` slot 16: `IntentionalWalk` handler that clears the walk script phrases | C |
+| `0x7000fbdde4` | `PXP_MILB` slot 26: 646 lines; `+0x68` read, stack frame at `x29-0x48`, calls `f_7000d1cd98` | I |
+| `0x7000fbe7b0` | `PXP_MILB` slot 73: forwards to the `+0x18` object's virtual at vtable`+0x10` with tag `0x67` | I |
+| `0x7000fbe7f0` | `PXP_MILB` slot 79: `+0x68` gate, 386 operations, ending with a test of the pointer at `x19`+`x8` | I |
+| `0x7000fbef68` | `PXP_MILB` slot 80: `+0x68` test then `f_7000fe4868` and the `+0x998` helpers | I |
+| `0x7000fbf3ac` | `PXP_MILB` slot 89: record tagged `0x3f` then the `f_7000febe2c` / `f_7000febe78` helpers | I |
+| `0x7000fbf664` | `PXP_MILB` slot 92: two flags from `+0x68`, then `f_7000febcc8` and `f_7000fee404` | I |
+| `0x7000fbf860` | `PXP_MILB` slot 98: virtual at vtable`+0x1c0` then the `f_7000feb`* fielding helpers | I |
+| `0x7000fbfe54` | `PXP_MILB` slot 97: `+0x68` test, the `+0xda0` object, then `f_7000e4b258` and `f_7000fea49c` | I |
+| `0x7000fbffe8` | empty slot 99 of the `PXP_MILB` vtable: no operations, 4-byte body | I |
+| `0x7000fbffec` | `PXP_MILB` slot 96: passes the `+0x3a8` field with tag `0x72` and calls the four `f_7000fe6`* handlers | I |
 
 </details>
 <details>
@@ -2117,97 +2117,97 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 
 | Address | Role | Tag |
 |---|---|---|
-| `0x7000fc01b0` | PXP_MILB slot 118: stashes `x1`..`x4` and calls `f_70002803f0` / `f_7000281480` then `f_7000ff72c8` | I |
-| `0x7000fc02b8` | PXP_MILB slot 117 thunk: forwards to the `+0x18` object's virtual with the `+0x3850` buffer and the +... | I |
-| `0x7000fc02e0` | PXP_MILB slot 116: tag `0x96` with the `+0x29c` value forwarded to the `+0x18` virtual | I |
-| `0x7000fc032c` | PXP_MILB slot 115: tag `0x21` with the `+0x288` value forwarded to the `+0x18` virtual | I |
-| `0x7000fc0378` | PXP_MILB slot 114: tag `0xf1`, calls `f_7000e44f4c` then dispatches with the `+0x398` value and `x9` = 3 | I |
-| `0x7000fc0404` | PXP_MILB slot 112: the vtable`+0x1c8` virtual then `f_7000d16568` and `f_7000d18070` | I |
-| `0x7000fc05d0` | PXP_MILB slot 113: forwards tag `0x106` to the `+0x18` object's virtual at vtable`+0x10` | I |
-| `0x7000fc061c` | PXP_MILB slot 95: `TagOutBetweenBases` play-result handler, 300 operations, calls `f_7000dd9448` | C |
-| `0x7000fc0bb0` | PXP_MILB slot 94: calls `f_7000fe57e0`, keeps its result on the stack, then `f_7000e4a320` with tag 0x1 | I |
-| `0x7000fc0c1c` | PXP_MILB slot 93: record tagged `0xc9` running `f_700032a130` / `f_7000feae84`; two unreachable trap sites | I |
-| `0x7000fc0d40` | PXP_MILB slot 91: `PitchGetsAway` handler; reads the `+0x487` byte and calls the fielding-info helpers | C |
-| `0x7000fc1268` | PXP_MILB slot 90: takes the `+0x258` value through `f_7000d42e6c` and dispatches tag `0x70` | I |
-| `0x7000fc12ec` | PXP_MILB vtable slot 88: saves a frame, reads the `+0x68` mode word, offsets to `+0x998` and calls si... | I |
-| `0x7000fc1554` | PXP_MILB slot 87: dereferences `+0x6a8` twice to reach the `+0x1730` table and forwards `x1` to f_70016... | I |
-| `0x7000fc17f8` | PXP_MILB slot 86: play-by-play handler for the "`HitByPitch`" event; builds the event record then... | C |
-| `0x7000fc1bac` | PXP_MILB slot 84: "`SubPitcher`" handler; reads the `+0x320` field into the stack record before the... | C |
-| `0x7000fc28e8` | PXP_MILB slot 83: calls `f_7000dcfcd4`, then dispatches slot `+0xe8` of the object it returns | I |
-| `0x7000fc2bc8` | PXP_MILB slot 82: packs the `+0x84` and `+0x174` fields into a stack record and dispatches through a... | I |
-| `0x7000fc2c3c` | PXP_MILB slot 81: tests the `+0x68` mode word against zero, then calls the five commentary sub-helpers | I |
-| `0x7000fc2e58` | PXP_MILB slot 75: compares `+0x68` with zero, then dispatches slot `+0x30` of the object at `x0` | I |
-| `0x7000fc30a8` | PXP_MILB slot 77: calls the `+0x18` object with a `0x35` record and stores the returned id at `+0x264` | I |
-| `0x7000fc3104` | PXP_MILB slot 78: two zero tests on `+0x68`, then the `+0x998` sub-object's check pair | I |
-| `0x7000fc3244` | PXP_MILB slot 76: mode-word test plus a call into `f_7000fedc9c` after touching the `+0x998` sub-object | I |
-| `0x7000fc3490` | PXP_MILB slot 74: 401-line mode-word handler whose equal and not-equal results both feed `f_7000dd`... | I |
-| `0x7000fc3a90` | PXP_MILB slot 25: clears the byte at `+0x45f` and calls `f_7000d1cd98` with `f_70002059d0` | I |
-| `0x7000fc3ce0` | PXP_MILB slot 23: 2361-line scene handler that calls `f_70003d08b8` first, with 29 indirect calls | I |
-| `0x7000fc6054` | PXP_MILB slot 24: 3286-line handler that calls `f_70003d08b8` and bails out when it returns null | I |
-| `0x7000fc91e0` | PXP_MILB slot 28: 1014-line handler reading a 16-bit `+0x34` field of a stack record before its loop | I |
-| `0x7000fca108` | PXP_MILB slot 21: "`PitcherHit`" handler; gates on the `+0x402` byte and reads the `+0x4fc` float | C |
-| `0x7000fca300` | PXP_MILB slot 61: foul-result handler; gates on `+0x3d8`, clears the event buffer, compares `+0x240`... | C |
-| `0x7000fca928` | PXP_MILB slot 33: returns early when `+0x433` or `+0x3e6` is set, otherwise runs the `0x12c` case | I |
-| `0x7000fcab50` | PXP_MILB slot 45: 762-line handler carrying `x3` and `x4`, two extra arguments, through the update | I |
-| `0x7000fcb6c4` | PXP_MILB slot 63: mode-word handler that calls `f_70000c4650` and `f_700032a000` | I |
-| `0x7000fcb944` | PXP_MILB slot 64: 51 lines; calls `f_7000dcfcd4` then dispatches slot 0 with a `0xcd` record | I |
-| `0x7000fcb9fc` | PXP_MILB slot 65: passes the `+0x2f4` field to `f_7000fedc9c`, then dispatches through `+0x68` | I |
-| `0x7000fcba64` | PXP_MILB slot 66: 596-line handler fanning out to the d16568, d19630 and fee404 sub-helpers | I |
-| `0x7000fcc354` | PXP_MILB slot 19: "`BaseHitOutfield`" handler; gates on `+0x433` and writes the `+0x3f2` byte | C |
-| `0x7000fcd330` | PXP_MILB slot 37: reads the `+0x660` object and calls the c1230 and 0329xxx helper set | I |
-| `0x7000fcda74` | PXP_MILB slot 36: clears the `+0x44e` halfword and range-checks (`+0x64` - 10) against `0x2c` | I |
-| `0x7000fcdbc8` | PXP_MILB slot 34: 704-line handler gated on the `+0x3530` pointer and the `+0x3cd` and `+0x10` bytes | I |
-| `0x7000fce658` | PXP_MILB slot 35: 704-line twin of slot 34 with the same `+0x3530` gating and `f_70018450e8` tail | I |
-| `0x7000fcf0e8` | PXP_MILB slot 14: gated on the `+0x416` and `+0x402` bytes, then calls `f_70005e6b40` with a computed flag | I |
-| `0x7000fcf368` | PXP_MILB slot 55: "`Misplay`" handler; reads the `+0x4bc` float and writes `+0x240` and `+0x1e0` | C |
-| `0x7000fcfee8` | PXP_MILB slot 20: runs only when `+0x477` is set; walks the `+0x1dc` and `+0x118` counters and zeroes a... | I |
-| `0x7000fd0470` | PXP_MILB slot 44: mode-word handler taking the `x4` and `x5` pair as an argument on the stack | I |
-| `0x7000fd076c` | PXP_MILB slot 39: "`StealResultThrow`" handler; early-outs when `+0x204` is 1 and sets `+0x23c` to 1 | C |
-| `0x7000fd0e78` | PXP_MILB slot 111: short handler forwarding a `0x113`-keyed record to `f_7000fe6c18` and `f_7000e43c00` | I |
-| `0x7000fd0f6c` | PXP_MILB slot 110: reads the `+0xda0` member and the caller's `+0x1c` field, then tests the mode word | I |
-| `0x7000fd10ac` | PXP_MILB slot 109: saves four arguments `x1`..`x4` and calls `f_70002803f0` with `f_7000281480` | I |
-| `0x7000fd118c` | PXP_MILB slot 124: dispatches a `0x53`-keyed record with a null `x2` into `f_7000e4b978` and `f_7000e4b258` | I |
-| `0x7000fd1210` | PXP_MILB slot 125: reads the `+0x4c0` word and the `+0x4c4` float and forwards both; three trap sites | I |
-| `0x7000fd12e0` | PXP_MILB slot 108: mode-word handler that dispatches the object's slot 0 and calls `f_70000c1230` | I |
-| `0x7000fd165c` | PXP_MILB slot 107: dispatches slot `+0x1c0` on entry, then calls the e43xxx and 8dcxxx helpers | I |
-| `0x7000fd1868` | PXP_MILB slot 106: forwards the `+0x998` sub-object to `f_700181c83c`, then dispatches its slot `+0x50` | I |
-| `0x7000fd1910` | PXP_MILB slot 105: "`CatchLinerInfielder`" handler; 540 lines with three unreachable trap sites | C |
-| `0x7000fd2150` | PXP_MILB slot 43: picks between the "`RunnerScores`" and "`RunnerScoresWinning`" lines for a scor... | C |
-| `0x7000fd31d0` | PXP_MILB slot 42: switches on (`x3` - 4) and ends testing a `+0x130` halfword through `f_7000ddded8` | I |
-| `0x7000fd480c` | PXP_MILB slot 32: "`CatchFly`" handler; 717 lines of fly-ball commentary with 13 indirect calls | C |
-| `0x7000fd52f4` | PXP_MILB slot 46: dispatches slot `+0x1c0` first, then runs the fee404 and fe6bdc sub-helpers | I |
-| `0x7000fd5b70` | PXP_MILB slot 104: mode-word handler that keeps a cleared stack record and calls `f_7000e4b978` | I |
-| `0x7000fd5f94` | PXP_MILB slot 103: calls `f_7000d1cd78` up front, then works through the `+0x998` sub-object | I |
-| `0x7000fd6348` | PXP_MILB slot 102: mode-word handler calling the `f_7000fe6488` and `f_7000e42684` pair | I |
-| `0x7000fd6594` | PXP_MILB slot 101: "`GreatStop`" fielding-highlight handler using the `+0xda0` member | C |
-| `0x7000fd6814` | PXP_MILB slot 100: two-way mode compare, then the `+0x998` sub-object plus `f_7000febdfc` | I |
-| `0x7000fd6a98` | PXP_MILB slot 48: builds a `0x8a`-keyed record and calls the e43xxx and feb350 group | I |
-| `0x7000fd6e74` | PXP_MILB slot 57: dispatches slot `+0x30`, then logs through `f_70003df4b8`, the fade-state printer | I |
-| `0x7000fd72b0` | PXP_MILB slot 58 thunk: loads `+0x3a8` and tail-calls slot `+0x300` of the object it reaches | I |
-| `0x7000fd72d4` | PXP_MILB slot 59: 291-line handler reading the `+0x43e` flag, calling `f_7000dd5544` and `f_7000fe6c18` | I |
-| `0x7000fd7734` | PXP_MILB slot 56: switches on (`x1` - 1) with an upper bound of 7, then runs the `f_7000dd2674` path | I |
-| `0x7000fd7a58` | PXP_MILB slot 60: indexes a pointer by (`x1` & 1) and returns the boolean from `f_7000d199c0` | I |
-| `0x7000fd8070` | PXP_MILB slot 41: runs only when `+0x394` equals 1, then calls `f_70005e6b40` with `0x2e2` | I |
-| `0x7000fd84a0` | PXP_MILB slot 47: copies `x1`'s leading fields into `x0+0x2fe8`..`+0x2ff8`, then calls `f_7000dcd510` | I |
-| `0x7000fd8544` | PXP_MILB slot 15: calls `f_70005e6b40` with the `+0x388` field after the mode-word test | I |
-| `0x7000fd85bc` | PXP_MILB slot 5: 5-line tail call into `f_7000e472cc`, the `FielderMissedCatchHandler` routine | C |
-| `0x7000fd85c0` | PXP_MILB slot 10: loads the `PXP_MILB` audio bank (mrk, tbl, ctl, skx) and returns 0 on both exits | C |
+| `0x7000fc01b0` | `PXP_MILB` slot 118: stashes `x1`..`x4` and calls `f_70002803f0` / `f_7000281480` then `f_7000ff72c8` | I |
+| `0x7000fc02b8` | `PXP_MILB` slot 117 thunk: forwards to the `+0x18` object's virtual with the `+0x3850` buffer and the +... | I |
+| `0x7000fc02e0` | `PXP_MILB` slot 116: tag `0x96` with the `+0x29c` value forwarded to the `+0x18` virtual | I |
+| `0x7000fc032c` | `PXP_MILB` slot 115: tag `0x21` with the `+0x288` value forwarded to the `+0x18` virtual | I |
+| `0x7000fc0378` | `PXP_MILB` slot 114: tag `0xf1`, calls `f_7000e44f4c` then dispatches with the `+0x398` value and `x9` = 3 | I |
+| `0x7000fc0404` | `PXP_MILB` slot 112: the vtable`+0x1c8` virtual then `f_7000d16568` and `f_7000d18070` | I |
+| `0x7000fc05d0` | `PXP_MILB` slot 113: forwards tag `0x106` to the `+0x18` object's virtual at vtable`+0x10` | I |
+| `0x7000fc061c` | `PXP_MILB` slot 95: `TagOutBetweenBases` play-result handler, 300 operations, calls `f_7000dd9448` | C |
+| `0x7000fc0bb0` | `PXP_MILB` slot 94: calls `f_7000fe57e0`, keeps its result on the stack, then `f_7000e4a320` with tag 0x1 | I |
+| `0x7000fc0c1c` | `PXP_MILB` slot 93: record tagged `0xc9` running `f_700032a130` / `f_7000feae84`; two unreachable trap sites | I |
+| `0x7000fc0d40` | `PXP_MILB` slot 91: `PitchGetsAway` handler; reads the `+0x487` byte and calls the fielding-info helpers | C |
+| `0x7000fc1268` | `PXP_MILB` slot 90: takes the `+0x258` value through `f_7000d42e6c` and dispatches tag `0x70` | I |
+| `0x7000fc12ec` | `PXP_MILB` vtable slot 88: saves a frame, reads the `+0x68` mode word, offsets to `+0x998` and calls si... | I |
+| `0x7000fc1554` | `PXP_MILB` slot 87: dereferences `+0x6a8` twice to reach the `+0x1730` table and forwards `x1` to f_70016... | I |
+| `0x7000fc17f8` | `PXP_MILB` slot 86: play-by-play handler for the "`HitByPitch`" event; builds the event record then... | C |
+| `0x7000fc1bac` | `PXP_MILB` slot 84: "`SubPitcher`" handler; reads the `+0x320` field into the stack record before the... | C |
+| `0x7000fc28e8` | `PXP_MILB` slot 83: calls `f_7000dcfcd4`, then dispatches slot `+0xe8` of the object it returns | I |
+| `0x7000fc2bc8` | `PXP_MILB` slot 82: packs the `+0x84` and `+0x174` fields into a stack record and dispatches through a... | I |
+| `0x7000fc2c3c` | `PXP_MILB` slot 81: tests the `+0x68` mode word against zero, then calls the five commentary sub-helpers | I |
+| `0x7000fc2e58` | `PXP_MILB` slot 75: compares `+0x68` with zero, then dispatches slot `+0x30` of the object at `x0` | I |
+| `0x7000fc30a8` | `PXP_MILB` slot 77: calls the `+0x18` object with a `0x35` record and stores the returned id at `+0x264` | I |
+| `0x7000fc3104` | `PXP_MILB` slot 78: two zero tests on `+0x68`, then the `+0x998` sub-object's check pair | I |
+| `0x7000fc3244` | `PXP_MILB` slot 76: mode-word test plus a call into `f_7000fedc9c` after touching the `+0x998` sub-object | I |
+| `0x7000fc3490` | `PXP_MILB` slot 74: 401-line mode-word handler whose equal and not-equal results both feed `f_7000dd`... | I |
+| `0x7000fc3a90` | `PXP_MILB` slot 25: clears the byte at `+0x45f` and calls `f_7000d1cd98` with `f_70002059d0` | I |
+| `0x7000fc3ce0` | `PXP_MILB` slot 23: 2361-line scene handler that calls `f_70003d08b8` first, with 29 indirect calls | I |
+| `0x7000fc6054` | `PXP_MILB` slot 24: 3286-line handler that calls `f_70003d08b8` and bails out when it returns null | I |
+| `0x7000fc91e0` | `PXP_MILB` slot 28: 1014-line handler reading a 16-bit `+0x34` field of a stack record before its loop | I |
+| `0x7000fca108` | `PXP_MILB` slot 21: "`PitcherHit`" handler; gates on the `+0x402` byte and reads the `+0x4fc` float | C |
+| `0x7000fca300` | `PXP_MILB` slot 61: foul-result handler; gates on `+0x3d8`, clears the event buffer, compares `+0x240`... | C |
+| `0x7000fca928` | `PXP_MILB` slot 33: returns early when `+0x433` or `+0x3e6` is set, otherwise runs the `0x12c` case | I |
+| `0x7000fcab50` | `PXP_MILB` slot 45: 762-line handler carrying `x3` and `x4`, two extra arguments, through the update | I |
+| `0x7000fcb6c4` | `PXP_MILB` slot 63: mode-word handler that calls `f_70000c4650` and `f_700032a000` | I |
+| `0x7000fcb944` | `PXP_MILB` slot 64: 51 lines; calls `f_7000dcfcd4` then dispatches slot 0 with a `0xcd` record | I |
+| `0x7000fcb9fc` | `PXP_MILB` slot 65: passes the `+0x2f4` field to `f_7000fedc9c`, then dispatches through `+0x68` | I |
+| `0x7000fcba64` | `PXP_MILB` slot 66: 596-line handler fanning out to the d16568, d19630 and fee404 sub-helpers | I |
+| `0x7000fcc354` | `PXP_MILB` slot 19: "`BaseHitOutfield`" handler; gates on `+0x433` and writes the `+0x3f2` byte | C |
+| `0x7000fcd330` | `PXP_MILB` slot 37: reads the `+0x660` object and calls the c1230 and 0329xxx helper set | I |
+| `0x7000fcda74` | `PXP_MILB` slot 36: clears the `+0x44e` halfword and range-checks (`+0x64` - 10) against `0x2c` | I |
+| `0x7000fcdbc8` | `PXP_MILB` slot 34: 704-line handler gated on the `+0x3530` pointer and the `+0x3cd` and `+0x10` bytes | I |
+| `0x7000fce658` | `PXP_MILB` slot 35: 704-line twin of slot 34 with the same `+0x3530` gating and `f_70018450e8` tail | I |
+| `0x7000fcf0e8` | `PXP_MILB` slot 14: gated on the `+0x416` and `+0x402` bytes, then calls `f_70005e6b40` with a computed flag | I |
+| `0x7000fcf368` | `PXP_MILB` slot 55: "`Misplay`" handler; reads the `+0x4bc` float and writes `+0x240` and `+0x1e0` | C |
+| `0x7000fcfee8` | `PXP_MILB` slot 20: runs only when `+0x477` is set; walks the `+0x1dc` and `+0x118` counters and zeroes a... | I |
+| `0x7000fd0470` | `PXP_MILB` slot 44: mode-word handler taking the `x4` and `x5` pair as an argument on the stack | I |
+| `0x7000fd076c` | `PXP_MILB` slot 39: "`StealResultThrow`" handler; early-outs when `+0x204` is 1 and sets `+0x23c` to 1 | C |
+| `0x7000fd0e78` | `PXP_MILB` slot 111: short handler forwarding a `0x113`-keyed record to `f_7000fe6c18` and `f_7000e43c00` | I |
+| `0x7000fd0f6c` | `PXP_MILB` slot 110: reads the `+0xda0` member and the caller's `+0x1c` field, then tests the mode word | I |
+| `0x7000fd10ac` | `PXP_MILB` slot 109: saves four arguments `x1`..`x4` and calls `f_70002803f0` with `f_7000281480` | I |
+| `0x7000fd118c` | `PXP_MILB` slot 124: dispatches a `0x53`-keyed record with a null `x2` into `f_7000e4b978` and `f_7000e4b258` | I |
+| `0x7000fd1210` | `PXP_MILB` slot 125: reads the `+0x4c0` word and the `+0x4c4` float and forwards both; three trap sites | I |
+| `0x7000fd12e0` | `PXP_MILB` slot 108: mode-word handler that dispatches the object's slot 0 and calls `f_70000c1230` | I |
+| `0x7000fd165c` | `PXP_MILB` slot 107: dispatches slot `+0x1c0` on entry, then calls the e43xxx and 8dcxxx helpers | I |
+| `0x7000fd1868` | `PXP_MILB` slot 106: forwards the `+0x998` sub-object to `f_700181c83c`, then dispatches its slot `+0x50` | I |
+| `0x7000fd1910` | `PXP_MILB` slot 105: "`CatchLinerInfielder`" handler; 540 lines with three unreachable trap sites | C |
+| `0x7000fd2150` | `PXP_MILB` slot 43: picks between the "`RunnerScores`" and "`RunnerScoresWinning`" lines for a scor... | C |
+| `0x7000fd31d0` | `PXP_MILB` slot 42: switches on (`x3` - 4) and ends testing a `+0x130` halfword through `f_7000ddded8` | I |
+| `0x7000fd480c` | `PXP_MILB` slot 32: "`CatchFly`" handler; 717 lines of fly-ball commentary with 13 indirect calls | C |
+| `0x7000fd52f4` | `PXP_MILB` slot 46: dispatches slot `+0x1c0` first, then runs the fee404 and fe6bdc sub-helpers | I |
+| `0x7000fd5b70` | `PXP_MILB` slot 104: mode-word handler that keeps a cleared stack record and calls `f_7000e4b978` | I |
+| `0x7000fd5f94` | `PXP_MILB` slot 103: calls `f_7000d1cd78` up front, then works through the `+0x998` sub-object | I |
+| `0x7000fd6348` | `PXP_MILB` slot 102: mode-word handler calling the `f_7000fe6488` and `f_7000e42684` pair | I |
+| `0x7000fd6594` | `PXP_MILB` slot 101: "`GreatStop`" fielding-highlight handler using the `+0xda0` member | C |
+| `0x7000fd6814` | `PXP_MILB` slot 100: two-way mode compare, then the `+0x998` sub-object plus `f_7000febdfc` | I |
+| `0x7000fd6a98` | `PXP_MILB` slot 48: builds a `0x8a`-keyed record and calls the e43xxx and feb350 group | I |
+| `0x7000fd6e74` | `PXP_MILB` slot 57: dispatches slot `+0x30`, then logs through `f_70003df4b8`, the fade-state printer | I |
+| `0x7000fd72b0` | `PXP_MILB` slot 58 thunk: loads `+0x3a8` and tail-calls slot `+0x300` of the object it reaches | I |
+| `0x7000fd72d4` | `PXP_MILB` slot 59: 291-line handler reading the `+0x43e` flag, calling `f_7000dd5544` and `f_7000fe6c18` | I |
+| `0x7000fd7734` | `PXP_MILB` slot 56: switches on (`x1` - 1) with an upper bound of 7, then runs the `f_7000dd2674` path | I |
+| `0x7000fd7a58` | `PXP_MILB` slot 60: indexes a pointer by (`x1` & 1) and returns the boolean from `f_7000d199c0` | I |
+| `0x7000fd8070` | `PXP_MILB` slot 41: runs only when `+0x394` equals 1, then calls `f_70005e6b40` with `0x2e2` | I |
+| `0x7000fd84a0` | `PXP_MILB` slot 47: copies `x1`'s leading fields into `x0+0x2fe8`..`+0x2ff8`, then calls `f_7000dcd510` | I |
+| `0x7000fd8544` | `PXP_MILB` slot 15: calls `f_70005e6b40` with the `+0x388` field after the mode-word test | I |
+| `0x7000fd85bc` | `PXP_MILB` slot 5: 5-line tail call into `f_7000e472cc`, the `FielderMissedCatchHandler` routine | C |
+| `0x7000fd85c0` | `PXP_MILB` slot 10: loads the `PXP_MILB` audio bank (mrk, tbl, ctl, skx) and returns 0 on both exits | C |
 | `0x7000fd8700` | reads `+0x18` pointer, calls `f_70003e5c44` then 734-op update | I |
 | `0x7000fd91c8` | switches on `LD16[x0+8]` values `0xea`/`0x3f3`/`0x2f7` | I |
-| `0x7000fd9234` | PXP_MILB bank factory: switches on the `+0x8` type over the `0x281`, `0x322` and `0x3ec` ranges | I |
-| `0x7000fd9440` | PXP_MILB slot 119: hands the `+0xfa8`, `+0xfb0` and `+0xfb8` pointers to three audio-subsystem setters | I |
-| `0x7000fd9494` | PXP_MILB slot 12: `ReloadSaveData_MiLB` - reloads `PXP_MILB_SAVE.BIN` behind the save-code guard | C |
-| `0x7000fd96b0` | PXP_MILB slot 13: `pxp_MiLBSave` - writes the `PXP_MILB` progress block to `PXP_MILB_SAVE.BIN` | C |
-| `0x7000fd97c4` | PXP_MILB slot 126: dispatch stub that tail-calls `f_70003df4b8` with `x1` = 1 | I |
-| `0x7000fd9884` | PXP_MILB slot 127: mode-word handler that passes `x1` through and calls `f_7000e4d760` | I |
+| `0x7000fd9234` | `PXP_MILB` bank factory: switches on the `+0x8` type over the `0x281`, `0x322` and `0x3ec` ranges | I |
+| `0x7000fd9440` | `PXP_MILB` slot 119: hands the `+0xfa8`, `+0xfb0` and `+0xfb8` pointers to three audio-subsystem setters | I |
+| `0x7000fd9494` | `PXP_MILB` slot 12: `ReloadSaveData_MiLB` - reloads `PXP_MILB_SAVE.BIN` behind the save-code guard | C |
+| `0x7000fd96b0` | `PXP_MILB` slot 13: `pxp_MiLBSave` - writes the `PXP_MILB` progress block to `PXP_MILB_SAVE.BIN` | C |
+| `0x7000fd97c4` | `PXP_MILB` slot 126: dispatch stub that tail-calls `f_70003df4b8` with `x1` = 1 | I |
+| `0x7000fd9884` | `PXP_MILB` slot 127: mode-word handler that passes `x1` through and calls `f_7000e4d760` | I |
 | `0x7000fd9a80` | memsets `0x2e4` bytes at object`+0x356c` to `0xff` | C |
-| `0x7000fd9c34` | PXP_MILB slot 121: derives a bucket index from `x2` with magic `0x623f0000a771` and calls `f_70003d8e38` | I |
-| `0x7000fd9ca4` | PXP_MILB slot 122: on an odd `x2`, passes the high 32 bits to `f_70003e5560` and inspects `+0x472` | I |
-| `0x7000fd9d44` | PXP_MILB slot 120: 7517-line chatter dispatcher with 130 indirect calls; logs the Tsunami registr... | C |
-| `0x7000fe0cd0` | PXP_MILB slot 123: clears defensive-lineup, pitcher-intro and sub-intro script phrases; emits HAL... | C |
-| `0x7000fe3674` | PXP_MILB slot 51: replay-vault lookup that emits the Replay Vault error line when no entry is found | I |
-| `0x7000fe3b34` | PXP_MILB slot 50: second replay-vault path; dispatches `+0x1c8` then resolves a catalog entry | I |
-| `0x7000fe3ff0` | PXP_MILB slot 30: dispatches slot `+0x1c0` and builds a `0x104`-keyed commentary record | I |
+| `0x7000fd9c34` | `PXP_MILB` slot 121: derives a bucket index from `x2` with magic `0x623f0000a771` and calls `f_70003d8e38` | I |
+| `0x7000fd9ca4` | `PXP_MILB` slot 122: on an odd `x2`, passes the high 32 bits to `f_70003e5560` and inspects `+0x472` | I |
+| `0x7000fd9d44` | `PXP_MILB` slot 120: 7517-line chatter dispatcher with 130 indirect calls; logs the Tsunami registr... | C |
+| `0x7000fe0cd0` | `PXP_MILB` slot 123: clears defensive-lineup, pitcher-intro and sub-intro script phrases; emits HAL... | C |
+| `0x7000fe3674` | `PXP_MILB` slot 51: replay-vault lookup that emits the Replay Vault error line when no entry is found | I |
+| `0x7000fe3b34` | `PXP_MILB` slot 50: second replay-vault path; dispatches `+0x1c8` then resolves a catalog entry | I |
+| `0x7000fe3ff0` | `PXP_MILB` slot 30: dispatches slot `+0x1c0` and builds a `0x104`-keyed commentary record | I |
 | `0x7000fe43e8` | reads 25-bit field at `+0x254`, validates against `0xc35` | I |
 | `0x7000fe4400` | follows `+0x180` pointer chain, calls `f_7001a20af4` | I |
 | `0x7000fe447c` | calls `f_70019c7290` then `f_70019c7c24`(1/2), tests float `+0x4` | I |
@@ -2584,7 +2584,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000ff4170` | converts `f_7000e4a3c0`(...,9) to int against 13.0 | I |
 | `0x7000ff41b8` | compares a float from `f_7000e4a3c0` with 16.0 and converts to int | I |
 | `0x7000ff4200` | zeroes object via `f_7000d16568`/`f_7000d19630` then `ST32[+0x0]`=0 | I |
-| `0x7000ff42c8` | PXP_MILB slot 52: subtracts the `+0x30` and `+0x38` floats of the `+0x718` object and stores the result | I |
+| `0x7000ff42c8` | `PXP_MILB` slot 52: subtracts the `+0x30` and `+0x38` floats of the `+0x718` object and stores the result | I |
 | `0x7000ff43b0` | returns 3 when `+0x574` and `+0x578` are positive | I |
 | `0x7000ff43fc` | when `+0x428` set, calls `f_70006e2b10` then tails `f_7001812590`(`0xffff`) | I |
 | `0x7000ff4430` | guards `+0x428` then formats via `f_700180ef20` and `f_700180f528` | I |
@@ -2649,7 +2649,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000ff7e74` | calls `f_700066cdf0` into slot `+0x18` then `f_700042a7b4` | I |
 | `0x7000ff7fd0` | for var `0x13` == 4 calls `f_70003fdc78`(`0x87`) | I |
 | `0x7000ff8144` | var `0x13` == 4 branch calling `f_70003fdc78`/`f_70003fddc4`/`f_70003e92f4` | I |
-| `0x7000ff84f0` | PXP_MILB slot 11: calls `f_70003de770` with `x1` = 0 and bounds the result by `0x128` | I |
+| `0x7000ff84f0` | `PXP_MILB` slot 11: calls `f_70003de770` with `x1` = 0 and bounds the result by `0x128` | I |
 | `0x7000ff8544` | calls `f_7000edd1b0` on the `f_70006b3c50` result and subtracts 1 | I |
 | `0x7000ff85b0` | calls `f_7000edd6c0` and returns `x0`-5 clamped | I |
 | `0x7000ff8610` | scans list at `+0x900` while `+0x2f4` >= 1, caps at 5 | I |

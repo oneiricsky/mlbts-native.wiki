@@ -316,7 +316,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004ce8580` | `nn::fs::detail` helper: zeroes a local handle, calls `f_7005233b10` and dispatches through the vtabl... | C |
 | `0x7004ce8600` | `nn::fs::ExtendSaveData:` gates on `f_7005234020`, renders the id with `IdString`::`ToString` and issues... | C |
 | `0x7004ce8790` | `nn::fs::ExtendSaveData` alternate: keeps the attribute pointer in `x23` while the `f_7005234020` gate... | C |
-| `0x7004ce8920` | `nn::fs::detail` helper: NULL-checks the handle, clears the out slot at `x29+0x18` and returns the ha... | C |
+| `0x7004ce8920` | `nn::fs::detail` helper: `NULL`-checks the handle, clears the out slot at `x29+0x18` and returns the ha... | C |
 | `0x7004ce89d0` | `nn::fs::QuerySaveDataTotalSize:` asks `nn::fs::detail` for the data and journal sizes and logs both | C |
 | `0x7004ce8b90` | `nn::fs::GetSaveDataOwnerId:` memsets the `0x200`-byte result struct and fills it from `nn::fs::detail` | C |
 | `0x7004ce8d80` | `nn::fs::GetSaveDataOwnerId` form that also takes a namespace id string in `x1` and renders it with I... | C |
@@ -330,11 +330,11 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004ce9c00` | `nn::fs::GetSaveDataAcdIndex:` reads the ACD index for the namespace and id pair into the caller's... | C |
 | `0x7004ce9e20` | `nn::fs::SetSaveDataTimeStamp:` copies the 64-bit timestamp from `x2` and calls the time-stamp setter... | C |
 | `0x7004ce9fc0` | `nn::fs::GetSaveDataTimeStamp` form with the namespace id string in `x1` rendered by `IdString`::`ToString` | C |
-| `0x7004cea1e0` | `nn::fs::detail` helper: NULL-checks `x0`, memsets `0x200` bytes and then fills the record from f_70052... | C |
+| `0x7004cea1e0` | `nn::fs::detail` helper: `NULL`-checks `x0`, memsets `0x200` bytes and then fills the record from f_70052... | C |
 | `0x7004cea290` | `nn::fs::detail` helper: keeps `x1` in `x21` while it memsets `0x200` bytes of the record, then calls f_7... | C |
 | `0x7004cea350` | `nn::fs::GetSaveDataAvailableSize:` memsets the size record and queries the free size for one saved... | C |
 | `0x7004cea540` | `nn::fs::GetSaveDataAvailableSize` form keyed by a namespace id string in `x1` | C |
-| `0x7004cea760` | `nn::fs::detail` helper for the available-size query: zeroes a `0x200`-byte buffer behind a NULL guard | C |
+| `0x7004cea760` | `nn::fs::detail` helper for the available-size query: zeroes a `0x200`-byte buffer behind a `NULL` guard | C |
 | `0x7004cea810` | `nn::fs::detail` helper: keeps both `x1` and the `0x200` length in callee-saved registers before the me... | C |
 | `0x7004cea8d0` | `nn::fs::GetSaveDataJournalSize:` reads the journal size for one savedataid into a memset-cleared r... | C |
 | `0x7004ceaac0` | `nn::fs::GetSaveDataJournalSize` form keyed by the namespace id string in `x1` | C |
@@ -1409,7 +1409,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d22cf0` | printf precision parser: consumes the '.' (`0x2e`) and advances the format cursor at `x9` past it | I |
 | `0x7004d22d90` | printf length-modifier decoder: maps 'h'/'l' and neighbours (`x8-0x68`, range 0x9) to codes `0x68` or... | I |
 | `0x7004d22e70` | format-output character writer: advances the output cursor at `x0` one byte per emitted character a... | I |
-| `0x7004d22fc0` | printf `%s` conversion: substitutes "`(null)`" for a NULL pointer and copies the argument string wi... | C |
+| `0x7004d22fc0` | printf `%s` conversion: substitutes "`(null)`" for a `NULL` pointer and copies the argument string wi... | C |
 | `0x7004d231c0` | wide-conversion copy: measures the argument with wcslen and copies its code units into the output... | I |
 | `0x7004d23410` | floating-point formatter for the printf engine: clamps the precision to `0x12` and writes sign and... | I |
 | `0x7004d238c0` | wide flag scanner: reads 32-bit spec characters from `x8`, ORs them into the result and steps by 4 | I |
@@ -1417,7 +1417,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d239e0` | wide precision parser: consumes the '.' (`0x2e`) and advances the 32-bit format cursor by 4 | I |
 | `0x7004d23a80` | wide length-modifier decoder: maps spec characters to codes `0x68`/`0x6c` using the table at `x13+0xca` | I |
 | `0x7004d23b60` | wide character writer: advances the output cursor at `x0` by 4 bytes per emitted character | I |
-| `0x7004d23cb0` | wide `%s` conversion: substitutes "`(null)`" for a NULL pointer and copies the argument's characters | C |
+| `0x7004d23cb0` | wide `%s` conversion: substitutes "`(null)`" for a `NULL` pointer and copies the argument's characters | C |
 | `0x7004d23f00` | wide string copy conversion: measures the argument with wcslen and memcpy's it to the output | I |
 | `0x7004d24100` | wide floating-point formatter: same `0x12` precision clamp as `f_7004d23410` but stepping 4 bytes per... | I |
 | `0x7004d245b0` | vtable slot 2 thunk that tail-calls at_quick_exit | C |
@@ -1467,8 +1467,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7004d25a50` | nnmem_nlib_thread_priority_min: stores sched_get_priority_min's answer at `x19` and returns 0 | C |
 | `0x7004d25a80` | nnmem_nlib_thread_priority_max: stores sched_get_priority_max's answer at `x19` and returns 0 | C |
 | `0x7004d25ab0` | nnmem_nlib_thread_priority_default: averages the min and max priorities with `fadd32` and stores th... | C |
-| `0x7004d25b00` | nnmem_nlib_thread_exit: calls pthread_exit(NULL) and then tail-enters the C++ exit path | C |
-| `0x7004d25b10` | nnmem_nlib_thread_exit_cpp: pthread_exit(NULL) followed by a tail call into nnmem_nlib_write_stdout | C |
+| `0x7004d25b00` | nnmem_nlib_thread_exit: calls pthread_exit(`NULL`) and then tail-enters the C++ exit path | C |
+| `0x7004d25b10` | nnmem_nlib_thread_exit_cpp: pthread_exit(`NULL`) followed by a tail call into nnmem_nlib_write_stdout | C |
 | `0x7004d25b20` | nnmem_nlib_write_stdout: notifies the pool, clamps the length to `0x400` and selects fd 1 | C |
 | `0x7004d25b70` | nnmem_nlib_write_stderr: the same clamp-to`-0x400` notifying write path, for the stderr descriptor | C |
 | `0x7004d25bc0` | nnmem_nlib_debug_break: trap-only stub, 8 lines with 3 `rt_udf` sites and no operations | C |

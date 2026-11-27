@@ -145,12 +145,12 @@ Step 1, in the `0x7000100000` block.
 | `0x70002d3370` | `WATCH` PLAY IDLE, `BREAKDOWN` | named only by its state strings | [C] |
 | `0x70002d58c0` | `WATCH` PLAY `STAND`, `RETURN` TO POS IDLE, `RETURN` TO POS TURN | named only by its state strings | [C] |
 | `0x70002dca50` | `RETURN` TO POS FACE HOME, `RETURN` TO POS, `RETURN` TO POS EOI, `RETURN` TO POS IDLE | named only by its state strings | [C] |
-| `0x70002cfa40` | `PICKOFF` DUCK, `PICKOFF` TURN, `PICKOFF` PRE_TURN_IDLE, `PICKOFF` DUCK IDLE, `PICKOFF` `CROUCH` IDLE, `PICKOFF` `KNEES` IDLE, `PICKOFF` IDLE | named only by its state strings | [C] |
+| `0x70002cfa40` | `PICKOFF` DUCK, `PICKOFF` TURN, `PICKOFF` `PRE_TURN_IDLE`, `PICKOFF` DUCK IDLE, `PICKOFF` `CROUCH` IDLE, `PICKOFF` `KNEES` IDLE, `PICKOFF` IDLE | named only by its state strings | [C] |
 | `0x70002ce7b0` | PRE FAIR IDLE, FAIR CALL, POST FAIR IDLE, PRE FOUL IDLE, FOUL CALL, POST FOUL IDLE | named only by its state strings | [C] |
 | `0x70002cf420` | PRE `HOMERUN` IDLE, `HOMERUN` CALL, `HOMERUN` TURN, `HOMERUN` `STAND`, `HOMERUN` IDLE | named only by its state strings | [C] |
 | `0x70002cde88` | `APPEAL` `SWING`, `APPEAL` NO `SWING`, POST `APPEAL` `SWING` IDLE, POST `APPEAL` NO `SWING` IDLE | named only by its state strings | [C] |
 | `0x70002db718` | SAFE CALL, SAFE CALL `CLOSE`, OUT CALL, OUT CALL `CLOSE`, NO CALL, MAKE CALL IDLE | named only by its state strings | [C] |
-| `0x70002ddd00` | `WARMUP`, `CLEAN` `PLATE`, PRE_SET, `WALKUP` | named only by its state strings | [C] |
+| `0x70002ddd00` | `WARMUP`, `CLEAN` `PLATE`, `PRE_SET`, `WALKUP` | named only by its state strings | [C] |
 | `0x70002d9cc4` | BALL `STAND`, BALL IDLE | named only by its state strings | [C] |
 
 ## Mapped functions

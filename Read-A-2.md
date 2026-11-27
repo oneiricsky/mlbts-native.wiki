@@ -253,7 +253,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700018949c` | checks field `+0x170` then accumulates a float | I |
 | `0x7000189acc` | if arg `+0xc0` is `0x45`, tests `f_70000a7170` | I |
 | `0x7000189b4c` | tests sign bit of `+0xa8` then tail `f_70013f1090` | I |
-| `0x7000189bc8` | throw-start action step, driven by ACT_THROW_START caller | H |
+| `0x7000189bc8` | throw-start action step, driven by `ACT_THROW_START` caller | H |
 | `0x700018aa04` | throw follow-through step calling `f_7000186c8c` | H |
 | `0x700018af80` | true when handle type 1 holds non-null payload | I |
 | `0x700018aff0` | true when handle type 6, then tail `f_700025a5d0` | I |
@@ -1660,7 +1660,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700022ec5c` | selects entry `0x25` then calls `f_70003488e0` and `f_70005e8594` on the event fetched at `+0x8` | I |
 | `0x700022ecec` | returns the byte at `+0x171` of the object reached through `+0x818` | I |
 | `0x700022ed00` | handler for event type `0xda`: a float threshold test over `f_70003497ac` / `f_7000de8094` that returns... | I |
-| `0x700022ef60` | sibling of the event `0xda` handler: same float test inverted (CC_PL) and merged with `x22` | I |
+| `0x700022ef60` | sibling of the event `0xda` handler: same float test inverted (`CC_PL`) and merged with `x22` | I |
 | `0x700022f1c4` | virtual: tests state id `0x10d`, memsets, calls `f_70002cd76c` | I |
 | `0x700022f25c` | selects entry `0x25`, then calls `f_70000c3780`, `f_700032af00` and `f_700022e15c` on the object at `+0x118` | I |
 | `0x700022f3ec` | virtual: reads `+0x8`, queries id `0x25`, calls `f_700022f5b8` | I |
@@ -2925,7 +2925,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002e1888` | `StartWindup` handler: prints "`StartWindup - %s (#%d)`" and drives the pitcher's windup ring (408... | C |
 | `0x70002e1f90` | calls `f_7000248a78`, `f_700024c560` and `f_7000349a78` | I |
 | `0x70002e2320` | multiplies, square-roots, tails `f_7001c203f0` on negative | I |
-| `0x70002e2330` | sqrt wrapper: computes FOP_SQRT and returns 1.0 for negative input, otherwise tail-calls sqrtf | C |
+| `0x70002e2330` | sqrt wrapper: computes `FOP_SQRT` and returns 1.0 for negative input, otherwise tail-calls sqrtf | C |
 | `0x70002e2348` | calls `f_7000d1cd78` then tails `f_7000206094` | I |
 | `0x70002e235c` | builds the pitcher prepitch state graph: `Pitcher Loop` / `Pitcher Signs` / `Pitcher Prepitch` /... | C |
 | `0x70002e2de4` | calls `f_7001443f10`(0), `f_7001450dc8` and `f_700055a810` | I |
@@ -3130,14 +3130,14 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70002fb688` | constructor of the `Prepitch Ring`: zeroes `+0x10`/`+0x18`, allocates with operator new and builds th... | C |
 | `0x70002fb944` | loads `+0x1a0` and `+0xdc8`, calls TLS init `f_7001c1fb80` | C |
 | `0x70002fbc10` | destructor calling `f_70002fb944` then freeing | C |
-| `0x70002fbc34` | `PREPITCH` WAIT emotion state: initialises the `EMO_PRE_WAIT` ring via `f_70002fc288` and hands the p... | C |
+| `0x70002fbc34` | `PREPITCH` `WAIT` emotion state: initialises the `EMO_PRE_WAIT` ring via `f_70002fc288` and hands the p... | C |
 | `0x70002fc288` | clears `+0x30` and `+0x54` when `+0x30` is set | I |
 | `0x70002fc37c` | calls `f_700027c760` then tails `f_70000b5274` | I |
 | `0x70002fc560` | prepitch-wait sub-step: takes the `+0x60` object of the `f_70000c9f88` context and tail-calls f_70000... | I |
 | `0x70002fc7c8` | when `+0x170`==1 calls `f_70002fc37c` | I |
 | `0x70002fc870` | prepitch routine calling `f_70002fc37c` and `f_70002fe65c` | I |
 | `0x70002fcdcc` | setter: clears the byte at `+0x3e` (7 lines) | I |
-| `0x70002fcdd4` | `PREPITCH` WAIT vtable slot 4: per-frame entry that gathers the batter/pitcher state via `f_70003488`... | I |
+| `0x70002fcdd4` | `PREPITCH` `WAIT` vtable slot 4: per-frame entry that gathers the batter/pitcher state via `f_70003488`... | I |
 | `0x70002fd204` | tests byte `+0x3b`, calls `f_7000178b28` and `f_700018f39c` | I |
 | `0x70002fd33c` | reads dwords `+0x190`/`+0x194`/`+0x198`, calls `f_70002fe7c8` | I |
 | `0x70002fd708` | gated on byte `+0x39`, calls `f_700146b2ac` | I |

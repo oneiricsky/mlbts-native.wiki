@@ -1520,10 +1520,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70009c67bc` | calls `f_7001524860` on the `+0x408` object, returns 0 | I |
 | `0x70009c67e4` | returns whether `f_70009b6920` of the `+0xa0` object exceeds 1 | I |
 | `0x70009c680c` | returns whether `f_70009b6920` of the `+0xa0` object exceeds 3 | I |
-| `0x70009c6834` | calls `f_70008bb1a0` with NULL and returns 0 | I |
+| `0x70009c6834` | calls `f_70008bb1a0` with `NULL` and returns 0 | I |
 | `0x70009c6854` | converts the first argument with atoi and strlen into a saved value | C |
 | `0x70009c6920` | parses a name/value pair with strcmp and atoi into the config object | C |
-| `0x70009c6ae4` | calls `LoadRosterFileFromDisk` on the `+0x290` object with NULL | C |
+| `0x70009c6ae4` | calls `LoadRosterFileFromDisk` on the `+0x290` object with `NULL` | C |
 | `0x70009c6b08` | returns whether `LD32[f_70008dc780()+0x2b8]` plus 1 is nonzero | I |
 | `0x70009c6b28` | `StartCertDownload`: logs the call and kicks the cert downloader object at `+0xd8` | C |
 | `0x70009c6b60` | reads the counter at *(this`+0xd8`)+8 after `f_70009c0c10` | I |
@@ -2345,7 +2345,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000a0a508` | reads `+0x678` table entry index and posts stats | I |
 | `0x7000a0a630` | box-score writer: emits the `%d,%d,%d` stat lines from the game log at `+0x998` | C |
 | `0x7000a0bde0` | copies vector of records via `f_7000a08614` | I |
-| `0x7000a0bf30` | builds score-poster request with INV_ANON and posts it | C |
+| `0x7000a0bf30` | builds score-poster request with `INV_ANON` and posts it | C |
 | `0x7000a0c170` | builds score-record string with strlen and memmove | I |
 | `0x7000a0c620` | builds the pinch-hitter text `%s%s, PH-%s` from the substitution record | C |
 | `0x7000a0cd38` | reads `+0x998` field, calls `f_700181c83c` and `f_700185dcb0` | I |

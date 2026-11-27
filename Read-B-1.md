@@ -710,7 +710,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000636860` | the lexer's main dispatch (llex): scans one token - `string`, long bracket, `comment`, numeral, s... | C |
 | `0x7000638530` | calls `f_7000636860` with `x0+0x28`, stores `+0x20` | I |
 | `0x7000638560` | appends one byte to the lexer buffer, growing it, and errors "`lexical element too long`" at the... | C |
-| `0x7000638600` | counts a newline in the lexer, consuming it, and errors "`chunk has too many lines`" at MAX_INT | C |
+| `0x7000638600` | counts a newline in the lexer, consuming it, and errors "`chunk has too many lines`" at `MAX_INT` | C |
 | `0x70006386f0` | scans a lexer element into ls->buff with a buffer-size check and finishes through `f_70006388a0` | I |
 | `0x70006388a0` | returns 1 and advances the input when the current character equals `x1`, else 0 (check_next1) | I |
 | `0x7000638920` | reads a numeral into the lexer buffer and converts it, raising "`malformed number`" when the conv... | C |
@@ -1561,7 +1561,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700068a054` | switches on mode `0x13` then updates via `f_700068f4dc` | I |
 | `0x700068a440` | indexes table at `+0x570` and reads byte at `+0x3` | I |
 | `0x700068a650` | formats two-value text via `f_700071047c` | H |
-| `0x700068a770` | `rt_dispatch` switch entry: restores registers and runs the 313 elided ops from `0x700068a770` to L_7... | I |
+| `0x700068a770` | `rt_dispatch` switch entry: restores registers and runs the 313 elided ops from `0x700068a770` to `L_7`... | I |
 | `0x700068aa30` | bounds-checks `0x1d` then resolves via `f_700181ac8c` | I |
 | `0x700068ab28` | checks pointer then writes via `f_700185be70` | I |
 | `0x700068ac70` | large update over container at `+0xeb4` | I |
@@ -1671,7 +1671,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700069b838` | rebuilds the container, setting `+0x380`=1 after `f_700069b550` | I |
 | `0x700069ba30` | loads the create-player animation definitions (`CreatePlayerAnimDefns`.xml) and builds the clip list | C |
 | `0x700069cbbc` | allocates from the UI Engine Mem Pool and copies two fields | C |
-| `0x700069cce0` | builds an INV_ANON inventory entry and registers it | C |
+| `0x700069cce0` | builds an `INV_ANON` inventory entry and registers it | C |
 | `0x700069cf34` | releases the member at `+0xe8` then calls `f_7000d25870` | I |
 | `0x700069cfb0` | iterates the list at `+0x4d0` calling `f_7000412650` | I |
 | `0x700069d0d0` | message handler for id `0x26`: works on the block at `+0x2f000` through `f_7000deba10` and `f_700069d234` | I |
@@ -1752,7 +1752,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70006a976c` | returns 0 | I |
 | `0x70006a9774` | gets the child at `+0x18` and calls `f_70006a97f4` | I |
 | `0x70006a97f4` | reads the `+0x110` player value and passes it to `f_70018442f0` | I |
-| `0x70006a9a6c` | same child getter, applying `f_70006a97f4` with CC_GE | I |
+| `0x70006a9a6c` | same child getter, applying `f_70006a97f4` with `CC_GE` | I |
 | `0x70006a9aec` | reads and restores a value on the `+0x110` player | I |
 | `0x70006a9d44` | validates the player then calls `f_700069fe98` | I |
 | `0x70006a9e64` | clears the `0x20`-byte list header at `+0x820` then sorts it | C |

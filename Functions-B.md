@@ -310,7 +310,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000636590` | `0x140` | 8 | raises a lexer or parser error: builds the chunk id and line, appends the near-token suffix, then... | body read (batch main-021) |
 | `0x7000636860` | `0x1cd0` | 2 | the lexer's main dispatch (llex): scans one token - `string`, long bracket, `comment`, numeral, s... | body read (batch main-021) |
 | `0x7000638560` | `0xa0` | 1 | appends one byte to the lexer buffer, growing it, and errors "`lexical element too long`" at the... | body read (batch main-021) |
-| `0x7000638600` | `0xf0` | 1 | counts a newline in the lexer, consuming it, and errors "`chunk has too many lines`" at MAX_INT | body read (batch main-021) |
+| `0x7000638600` | `0xf0` | 1 | counts a newline in the lexer, consuming it, and errors "`chunk has too many lines`" at `MAX_INT` | body read (batch main-021) |
 | `0x7000638920` | `0x3d0` | 1 | reads a numeral into the lexer buffer and converts it, raising "`malformed number`" when the conv... | body read (batch main-021) |
 | `0x7000638cf0` | `0x1a0` | 1 | reads the digits of a hexadecimal escape, raising "`hexadecimal digit expected`" on a non-hex cha... | body read (batch main-021) |
 | `0x7000639010` | `0xb0` | 3 | copies text block with memcpy | body read (batch 043) |
@@ -593,7 +593,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x700069ac00` | `0x290` | 2 | formats the "`Style %d`" label with snprintf, falling back to "`Default`" | body read (batch main-022) |
 | `0x700069ba30` | `0x118c` | 1 | loads the create-player animation definitions (`CreatePlayerAnimDefns`.xml) and builds the clip list | body read (batch main-022) |
 | `0x700069cbbc` | `0x124` | 2 | allocates from the UI Engine Mem Pool and copies two fields | body read (batch 047) |
-| `0x700069cce0` | `0x254` | 1 | builds an INV_ANON inventory entry and registers it | body read (batch 047) |
+| `0x700069cce0` | `0x254` | 1 | builds an `INV_ANON` inventory entry and registers it | body read (batch 047) |
 | `0x700069e180` | `0x3ac` | 1 | extracts the "Use" token from a text line (strstr then memcpy/strcpy) into the caller's buffer | body read (batch main-022) |
 | `0x700069f1b0` | `0x224` | 3 | formats text with snprintf after strlen and strncpy | body read (batch 047) |
 | `0x70006a0480` | `0x24e0` | 0 | vtable slot 3: builds the player card text (2884 lines) with the "`[NONE]`" fallback | body read (batch main-022) |
@@ -816,7 +816,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000761320` | `0x62c` | 1 | builds and sorts a table with qsort, calls `f_700079ed40` | body read (batch 055) |
 | `0x70007626c8` | `0x178` | 1 | computes power-based formula using pow and `f_7000761d60` | body read (batch 056) |
 | `0x7000763388` | `0x188` | 1 | guards `x0` <= `0x1d`, then sorts array with qsort | body read (batch 056) |
-| `0x7000765360` | `0xf84` | 1 | logs the home and away notable players of the game, including the NULL case "... | body read (batch main-025) |
+| `0x7000765360` | `0xf84` | 1 | logs the home and away notable players of the game, including the `NULL` case "... | body read (batch main-025) |
 | `0x700076b434` | `0x388` | 1 | formats a "`%s: %d for %d`" stat line into the caller buffer with strlen and strcat | body read (batch main-025) |
 | `0x700076b7bc` | `0xc0` | 1 | formats a pitcher line "`%s: %s IP, %d BB, %d K`" with strncpy and the %1.2f formatter `f_7001859b50` | body read (batch main-025) |
 | `0x700076cd4c` | `0xdc` | 1 | copies string with strncpy, sets `+0x40` zero and `+0x44` = 6 | body read (batch 056) |
@@ -906,7 +906,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x70007b3b20` | `0x33c` | 0 | adds a Rule 5 draft pick to his new organization, logging "... | body read (batch main-025) |
 | `0x70007b3f6c` | `0x18` | 0 | forwards to `f_700071fad0` with its string table | body read (batch 060) |
 | `0x70007b9b7c` | `0x18` | 0 | forwards to `f_7000765360` logging home notable player | body read (batch 060) |
-| `0x70007ba1b0` | `0x340` | 3 | builds INV_ANON string list at `+0x730` using strlen | body read (batch 060) |
+| `0x70007ba1b0` | `0x340` | 3 | builds `INV_ANON` string list at `+0x730` using strlen | body read (batch 060) |
 | `0x70007ba4f0` | `0x238` | 1 | parses upper-case numeric strings with snprintf, toupper, atof | body read (batch 060) |
 | `0x70007beee0` | `0x4c0` | 1 | clears struct via `f_70007be284` then strncpy a name | body read (batch 061) |
 | `0x70007bfaa0` | `0x110` | 1 | type`-0xd` handler formatting `%s` (`%s`) via `f_70006fa860` | body read (batch 061) |
@@ -955,7 +955,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x70007d0870` | `0xf0` | 1 | logs `ERROR` over-assignment message via `f_7000720980` | body read (batch 061) |
 | `0x70007d0a50` | `0xb4` | 0 | when setting `0x14` is 4 handles budget_remaining field | body read (batch 061) |
 | `0x70007d1bc0` | `0x1cf8` | 0 | franchise season save/load: copies `franchise_id` and `season_year` and the `world_series_winner`... | body read (batch main-025) |
-| `0x70007d3bb8` | `0x1f8` | 0 | handles INV_ANON inventory object at `+0x730` | body read (batch 061) |
+| `0x70007d3bb8` | `0x1f8` | 0 | handles `INV_ANON` inventory object at `+0x730` | body read (batch 061) |
 | `0x70007d4150` | `0x98` | 0 | formats hex digits via `f_7001538a18`, reads table `+0x350` | body read (batch 062) |
 | `0x70007d4c8c` | 0xc | 6 | returns the embedded "`UIScreen`" name pointer at `+0x6a` | body read (batch main-025) |
 | `0x70007d4c98` | 0xc | 6 | returns the embedded "`UITemplate`" name pointer at `+0x2b1` | body read (batch main-025) |
@@ -1045,7 +1045,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000811248` | `0x4d4` | 1 | draws the element through the `UIColorDodge` blend mode onto the `UIOverlay` layer via `f_70007d7c`... | body read (batch main-026) |
 | `0x700081171c` | `0x514` | 1 | runs the horizontal glow/blur row pass: binds "`Camera`", the "`BlurA`" texture and the... | body read (batch main-026) |
 | `0x7000811c30` | `0x4b4` | 1 | drives the UI effect camera's per-frame draw, dispatching the camera virtual method at vtable `+0x70` | body read (batch main-026) |
-| `0x70008121b0` | `0x10` | 0 | zero-caller trampoline to the slot-247 NUM_DATAPOINTS getter `f_70008121c0` | body read (batch main-026) |
+| `0x70008121b0` | `0x10` | 0 | zero-caller trampoline to the slot-247 `NUM_DATAPOINTS` getter `f_70008121c0` | body read (batch main-026) |
 | `0x70008121c0` | `0x70` | 1 | slot-247 registration writing the `DATAPOINT` / `NUM_DATAPOINTS` property table into `[x1+0xf40]` | body read (batch main-026) |
 | `0x7000812230` | `0x3c0` | 1 | large texture-bind build using `f_70008a2370` and `f_7000875370` | body read (batch 066) |
 | `0x7000816170` | `0xdc0` | 1 | 3520-byte layout pass that rotates using cosf | body read (batch 066) |
@@ -1065,7 +1065,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x700083ac94` | `0x148` | 1 | gets texture via `f_70008a2370` when bit0 of `+0x41` set | body read (batch 067) |
 | `0x700083b710` | `0x1f8` | 1 | sorts entries with qsort then calls `f_700083c380` and `f_700083c920` | body read (batch 067) |
 | `0x700083d904` | `0x110` | 4 | reads texture via `f_70008a2370` when `x3` bit0 set | body read (batch 067) |
-| `0x700083f440` | `0x10` | 0 | zero-caller trampoline to the slot-251 CAN_SCROLL_RIGHT getter `f_700083f450` | body read (batch main-026) |
+| `0x700083f440` | `0x10` | 0 | zero-caller trampoline to the slot-251 `CAN_SCROLL_RIGHT` getter `f_700083f450` | body read (batch main-026) |
 | `0x700083f450` | `0x98` | 1 | slot-251 registration exposing `CAN_SCROLL_LEFT`/`RIGHT`/UP/DOWN/VERT/HORZ through the table at [... | body read (batch main-026) |
 
 </details>
@@ -1074,7 +1074,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
-| `0x7000842090` | `0x10` | 0 | zero-caller trampoline to the slot-252 MIN_STR getter `f_70008420a0` | body read (batch main-026) |
+| `0x7000842090` | `0x10` | 0 | zero-caller trampoline to the slot-252 `MIN_STR` getter `f_70008420a0` | body read (batch main-026) |
 | `0x70008420a0` | `0xf4` | 1 | slot-252 registration: writes `MIN_STR` / `MAX_STR` / `POINT` field descriptors for the block at... | body read (batch main-026) |
 | `0x7000844918` | `0x2c` | 1 | formats a float with the %.1f callee `f_7000844968` | body read (batch 067) |
 | `0x7000844944` | `0x24` | 1 | forwards stack argument to the %.1f formatter `f_7000844968` | body read (batch 067) |
@@ -1097,7 +1097,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000869090` | `0x40` | 1 | slot-258 registration of the `ELEMENT` string property: `0x20`-byte descriptor into `[x1+0xc28]`, nam... | body read (batch main-026) |
 | `0x7000869330` | `0x15c` | 4 | parses equipment attribute text, calls `f_7000874130` | body read (batch 068) |
 | `0x700086a644` | `0x1a8` | 1 | handles NEW_UILightingPararms callback via `f_70008b22d0` | body read (batch 068) |
-| `0x700086ba80` | `0x10` | 0 | zero-caller trampoline to the slot-259 CAN_SCROLL_RIGHT getter `f_700086ba90` | body read (batch main-026) |
+| `0x700086ba80` | `0x10` | 0 | zero-caller trampoline to the slot-259 `CAN_SCROLL_RIGHT` getter `f_700086ba90` | body read (batch main-026) |
 | `0x700086ba90` | `0xb8` | 1 | slot-259 registration: `NUM_ROWS`, `CURRENT_ROW` and the six `CAN_SCROLL_`* flags for the widget... | body read (batch main-026) |
 | `0x700086f8f0` | `0x41c` | 1 | draw of the text-box element, comparing bit 19 of `+0x26` against `x1`'s byte; logs "... | body read (batch main-026) |
 | `0x7000870998` | `0xf8` | 1 | opens the on-screen keyboard ("`Enter Text`") for the text box and applies the typed value throug... | body read (batch main-026) |
@@ -1129,7 +1129,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000888980` | 0x4 | 0 | deleting destructor: tail call to operator delete | body read (batch main-027) |
 | `0x70008889d0` | `0x40` | 8 | registers the `UI Engine Mem Pool` allocator with the pool manager (third argument 1) | body read (batch main-027) |
 | `0x7000888ad0` | `0xd0` | 3 | builds the `kUIEventEnter%d` event name for a screen change, indexing the `+0x7e0` table and return... | body read (batch main-027) |
-| `0x7000888bb0` | `0x10` | 0 | one-line forwarder to `f_7000888bc0`, the ALT_SELECTION_STR action descriptor builder | body read (batch main-027) |
+| `0x7000888bb0` | `0x10` | 0 | one-line forwarder to `f_7000888bc0`, the `ALT_SELECTION_STR` action descriptor builder | body read (batch main-027) |
 | `0x7000888bc0` | `0xc8` | 1 | fills a UI action descriptor from the object at `x1+0xcc0` with `TITLE`, `BODY`, `SELECTION_STR` an... | body read (batch main-027) |
 | `0x7000888cb4` | `0x21c` | 0 | layout and paint pass for the selection box: formats the "`^b2^ %s`" label and lays out the rows | body read (batch main-027) |
 | `0x7000888ed0` | `0x84` | 1 | formats a message with vsnprintf and clears byte `+0x43` | body read (batch 070) |
@@ -1590,7 +1590,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000905b70` | `0x18` | 0 | forwards to the No Opponent check and returns 0 | body read (batch 076) |
 | `0x7000905d74` | `0x130` | 0 | stores a string under onboarding_phase using strlen and memmove | body read (batch 076) |
 | `0x7000905ea4` | `0x90` | 1 | parses the `DIFFMOD_OUT` string with atoi and stores the difficulty code (bounded to 5) | body read (batch main-030) |
-| `0x7000905f64` | `0x128` | 0 | maps the `PLAY_TYPE_`* string (NONE/COOP/VS/AI/`VS_COOP`) to the internal play type | body read (batch main-030) |
+| `0x7000905f64` | `0x128` | 0 | maps the `PLAY_TYPE_`* string (`NONE`/COOP/VS/AI/`VS_COOP`) to the internal play type | body read (batch main-030) |
 | `0x70009062fc` | `0xac` | 72 | resolves the `DiamondDynasty` manager chain (`+0x770` then `+0x160` then `+0xc8`) for its 72 callers | body read (batch main-030) |
 | `0x70009063a8` | `0x4a8` | 1 | appends the arena_team_id integer to a CSV string with the `,%zd` format | body read (batch main-030) |
 | `0x7000906850` | `0x4cc` | 1 | appends a size_t list (pitching_positions) to a CSV buffer using the `,%zu` format | body read (batch main-030) |
@@ -2009,7 +2009,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x700094a410` | `0x44` | 1 | `AsyncController` destructor: installs the `+0x30` vtable, destroys the `+0x40` member and tails f_7001... | body read (batch main-034) |
 | `0x700094a480` | 0xc | 0 | name accessor: returns the `AsyncController` literal at `+0xc75` | body read (batch main-034) |
 | `0x700094a494` | `0x38` | 4 | `ForceRefresh`: logs "`ASYNC: ForceRefresh was called!`", clears the `+0x98` timer and tails `f_700094`... | body read (batch main-034) |
-| `0x700094b834` | 0xc | 14 | getter: returns the address of the controller's `+0xb0` field (used by TOK_ASYNC_BREAKDOWN_SIZE) | body read (batch main-034) |
+| `0x700094b834` | 0xc | 14 | getter: returns the address of the controller's `+0xb0` field (used by `TOK_ASYNC_BREAKDOWN_SIZE`) | body read (batch main-034) |
 | `0x700094bd74` | `0x7c` | 0 | match-list timeout: logs "`ASYNC: Gave up waiting for match list.`" and resets the pending request | body read (batch main-034) |
 | `0x700094bdf0` | `0x270` | 0 | `AsyncController` response router: logs the forfeit response and fans out to the forfeit/score/nudg... | body read (batch main-034) |
 | `0x700094c580` | `0x190` | 1 | viewed-score handler: logs whether the match is complete, using the not-complete wording from "... | body read (batch main-034) |
@@ -2401,7 +2401,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x70009c63a8` | `0x3b0` | 0 | `OnlineQueryView`::`CancelReady`: sets the host/peer cancel states to kCancelling and logs the ready-... | body read (batch main-040) |
 | `0x70009c6854` | `0xcc` | 0 | converts the first argument with atoi and strlen into a saved value | body read (batch 080) |
 | `0x70009c6920` | `0x1c4` | 0 | parses a name/value pair with strcmp and atoi into the config object | body read (batch 080) |
-| `0x70009c6ae4` | `0x24` | 1 | calls `LoadRosterFileFromDisk` on the `+0x290` object with NULL | body read (batch 080) |
+| `0x70009c6ae4` | `0x24` | 1 | calls `LoadRosterFileFromDisk` on the `+0x290` object with `NULL` | body read (batch 080) |
 | `0x70009c6b28` | `0x38` | 0 | `StartCertDownload`: logs the call and kicks the cert downloader object at `+0xd8` | body read (batch main-040) |
 | `0x70009c6cd0` | `0xb4` | 0 | stores atoi(argument) at `+0xd50` and reads `+0xd60` | body read (batch 080) |
 | `0x70009c6e18` | `0x15c` | 0 | parses an unsigned 64-bit value with strtoull into the config | body read (batch 080) |
@@ -2664,7 +2664,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000a08600` | `0x14` | 4 | vector range helper at `+0x4c0`, then tail-call `f_7000a08614` | body read (batch main-042) |
 | `0x7000a088d0` | `0x7b0` | 1 | formats names into game-log text via `f_7001844100` | body read (batch 082) |
 | `0x7000a0a630` | `0x17b0` | 1 | box-score writer: emits the `%d,%d,%d` stat lines from the game log at `+0x998` | body read (batch main-042) |
-| `0x7000a0bf30` | `0x240` | 1 | builds score-poster request with INV_ANON and posts it | body read (batch 082) |
+| `0x7000a0bf30` | `0x240` | 1 | builds score-poster request with `INV_ANON` and posts it | body read (batch 082) |
 | `0x7000a0c620` | `0x718` | 1 | builds the pinch-hitter text `%s%s, PH-%s` from the substitution record | body read (batch main-042) |
 | `0x7000a0ce20` | `0x300` | 1 | formats the pinch-hit line `%c - Batted for %s in the %s.` for the play log | body read (batch main-042) |
 | `0x7000a0d120` | `0x300` | 1 | formats the pinch-run line `%d - Ran for %s in the %s.` | body read (batch main-042) |
@@ -3423,7 +3423,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000abea50` | `0x3c` | 0 | parses `x3`[0] with strtoul | body read (batch 088) |
 | `0x7000abea8c` | `0x104` | 0 | atoi's option then calls `f_700069da08` and `f_700069f444` | body read (batch 088) |
 | `0x7000abec3c` | `0x120` | 0 | atoi's option then calls `f_700069b4e0` and `f_700069b320` | body read (batch 088) |
-| `0x7000abf620` | `0x31c` | 0 | guards `+0xdf4`, builds PLR_FE area via `f_7000ac8ed0` | body read (batch 088) |
+| `0x7000abf620` | `0x31c` | 0 | guards `+0xdf4`, builds `PLR_FE` area via `f_7000ac8ed0` | body read (batch 088) |
 | `0x7000abfdcc` | `0x68` | 0 | atoi's option, compares `+0x284` with `0x225` | body read (batch 088) |
 
 </details>
@@ -3433,7 +3433,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
 | `0x7000ac05b0` | `0x4f0` | 0 | walks the "`GENRE`"/"`MUSIC`" tables with `f_70008bb110` and ends in three indirect calls | body read (batch main-048) |
-| `0x7000ac0aa0` | `0x4d4` | 0 | builds PLR_FE card entry via `f_7000ac8ed0` | body read (batch 088) |
+| `0x7000ac0aa0` | `0x4d4` | 0 | builds `PLR_FE` card entry via `f_7000ac8ed0` | body read (batch 088) |
 | `0x7000ac16ac` | `0x70` | 0 | atoi's option then calls `f_7000acad8c` `ClosePopup` | body read (batch 088) |
 | `0x7000ac2264` | `0x26c` | 0 | formats timestamp via snprintf and copies with strncpy | body read (batch 089) |
 | `0x7000ac24d0` | `0x10` | 0 | trampoline into `f_7000ac24e0`, the option-name tab builder | body read (batch main-048) |
@@ -3643,8 +3643,8 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000ae17dc` | 0xc | 0 | returns a pointer `0xff1` bytes into `x0`, the Handbook screen's name field | body read (batch main-050) |
 | `0x7000ae1810` | `0x248` | 0 | string-keyed container accessor: key copy through strlen/memmove then `f_70008dc780` | body read (batch main-050) |
 | `0x7000ae1a58` | `0x160` | 1 | key-lookup companion of slot 2 in the same vtable: copies the key and calls `f_70008dc780` | body read (batch main-050) |
-| `0x7000ae1dc0` | `0x10` | 0 | forwarding stub to `f_7000ae1dd0`, the method that writes the CUR_ROW field | body read (batch main-050) |
-| `0x7000ae1dd0` | `0xa4` | 1 | CUR_ROW row: writes the `+0x4ec` string at the pointer held in `x1+0xcf0` with size `0x20`, then f_7000... | body read (batch main-050) |
+| `0x7000ae1dc0` | `0x10` | 0 | forwarding stub to `f_7000ae1dd0`, the method that writes the `CUR_ROW` field | body read (batch main-050) |
+| `0x7000ae1dd0` | `0xa4` | 1 | `CUR_ROW` row: writes the `+0x4ec` string at the pointer held in `x1+0xcf0` with size `0x20`, then f_7000... | body read (batch main-050) |
 | `0x7000ae1e74` | `0xb8` | 0 | atoi-parses `x3`[0] and branches into `CoOpLobby` helpers | body read (batch 090) |
 | `0x7000ae1f2c` | `0x1d0` | 0 | parses the `gameroom` game options: strcmp against `playnow` and the `Coop_NonDD_Casual` /... | body read (batch main-050) |
 | `0x7000ae2240` | `0x1ac` | 0 | bounds-checks an option index and raises the "option index out of range" error through `f_70008be218` | body read (batch main-050) |
@@ -3923,7 +3923,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000b038f0` | `0x20` | 0 | clears the `DiamondDynasty` field `+0x268` | body read (batch 090) |
 | `0x7000b03918` | `0x68` | 0 | posts an `ARENA_NOTIF` of the requested `type` to the notification list, resolving the `type` thr... | body read (batch main-054) |
 | `0x7000b03980` | `0x170` | 0 | fills the `P_DATA` `program`'s `reward` and `item` rows, reading the `program` id at `+0x1b8` | body read (batch main-054) |
-| `0x7000b03af0` | `0x10` | 0 | tail-call chain step into `f_7000b03b00`, which declares the OP_PLAYER_TOTAL_CARDS property | body read (batch main-054) |
+| `0x7000b03af0` | `0x10` | 0 | tail-call chain step into `f_7000b03b00`, which declares the `OP_PLAYER_TOTAL_CARDS` property | body read (batch main-054) |
 | `0x7000b03b00` | `0x374` | 1 | declares the opponent-team property block at `+0x9b0` (`OP_TEAM_LOGO`/NAME/`RATING`/RANK/AVG/ERA) a... | body read (batch main-054) |
 | `0x7000b03f04` | `0x70` | 1 | dd_NavDiamondDynasty slot 0: sets the vtable at `+0xab0`, frees the `+0x98` sub-object, then construc... | body read (batch main-054) |
 | `0x7000b03f98` | `0x4d0` | 0 | builds the DD nav badge rows: `BADGE%d`/`BEST%d` labels and the `2500+` text from the DD profile;... | body read (batch main-054) |
@@ -4026,8 +4026,8 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000b132b4` | `0xe0` | 0 | reads a 16-bit index with `f_70008bb110` and indexes the `arena_cards` list of `DD_MS_DATA` to set... | body read (batch main-055) |
 | `0x7000b133e4` | `0x58` | 0 | when `+0x274` >= 1 opens the `PlayerCard` panel | body read (batch 091) |
 | `0x7000b1343c` | `0xd4` | 0 | maps the `RIGHT` and `DOWN` navigation strings with strcasecmp and applies the resulting selectio... | body read (batch main-055) |
-| `0x7000b13510` | `0xb0` | 0 | atoi-parses option 1, loads DD_LINEUP_DATA from `DiamondDynasty` | body read (batch 091) |
-| `0x7000b135c0` | `0xc0` | 0 | resolves `SELL_CARD` and stores the selected position into the DD_LINEUP_DATA player entry at +0x... | body read (batch main-055) |
+| `0x7000b13510` | `0xb0` | 0 | atoi-parses option 1, loads `DD_LINEUP_DATA` from `DiamondDynasty` | body read (batch 091) |
+| `0x7000b135c0` | `0xc0` | 0 | resolves `SELL_CARD` and stores the selected position into the `DD_LINEUP_DATA` player entry at +0x... | body read (batch main-055) |
 | `0x7000b136d0` | `0x5c` | 0 | validates positions through `f_7000b179f8` all_positions, reads `+0xc8` | body read (batch 091) |
 | `0x7000b1372c` | `0x94` | 0 | reads and writes the `filter_pos_name` option inside `DD_MS_FILTER` and warns when the named opti... | body read (batch main-055) |
 | `0x7000b137c0` | `0x350` | 0 | loads the `LINEUPS` table and sorts the `lineup` entries by `position` into `starters`, `bench` a... | body read (batch main-055) |
@@ -4075,12 +4075,12 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000b184f4` | `0x160` | 1 | basic_string slot 3 (insert/replace): strlen plus memmove into the `+0x18`-sized buffer | body read (batch main-056) |
 | `0x7000b18654` | 0x8 | 1 | basic_string size getter: returns the length field at `+0x18` | body read (batch main-056) |
 | `0x7000b1865c` | 0x8 | 0 | returns the constant 2 (basic_string type tag for this vtable) | body read (batch main-056) |
-| `0x7000b18730` | `0x10` | 0 | thunk that tail-calls the TAB_LINEUP_SELECT lineup-tab UI builder `f_7000b18740` | body read (batch main-056) |
+| `0x7000b18730` | `0x10` | 0 | thunk that tail-calls the `TAB_LINEUP_SELECT` lineup-tab UI builder `f_7000b18740` | body read (batch main-056) |
 | `0x7000b18740` | `0x258` | 1 | builds the lineup-tab UI: writes `SLOT_COLORNAME` and `TAB_ACTIVE_COLOR` onto the `CARD` widget f... | body read (batch main-056) |
 | `0x7000b18998` | `0xe0` | 0 | reads the `arena_cards` / `arena_card` entry from `DD_MS_DATA` and marks it `SELL_CARD` | body read (batch main-056) |
 | `0x7000b18ac8` | `0x58` | 0 | when `+0x104` >= 1 opens the `PlayerCard` panel | body read (batch 091) |
 | `0x7000b18b20` | `0xd0` | 0 | parses the `RIGHT` / `DOWN` navigation argument with strcasecmp and returns the resolved direction | body read (batch main-056) |
-| `0x7000b18bf0` | `0xb0` | 0 | atoi-parses option 1, loads DD_LINEUP_DATA from `DiamondDynasty` | body read (batch 091) |
+| `0x7000b18bf0` | `0xb0` | 0 | atoi-parses option 1, loads `DD_LINEUP_DATA` from `DiamondDynasty` | body read (batch 091) |
 | `0x7000b18ca0` | `0xbc` | 0 | marks the `DiamondDynasty` lineup entry `SELL_CARD` after resolving the filter_pos_name position, s... | body read (batch main-056) |
 | `0x7000b18dac` | `0x64` | 0 | validates positions through `f_7000b1a558` all_positions, reads `+0xc8` | body read (batch 091) |
 | `0x7000b18e10` | `0x350` | 0 | maps the `lineup` page at `+0xc8` to a `LINEUPS` section (`starters`, `bench`, `relief`) and return... | body read (batch main-056) |
@@ -4119,7 +4119,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000b1b53c` | 0x8 | 1 | basic_string size getter returning the `+0x18` length | body read (batch main-056) |
 | `0x7000b1b544` | 0x8 | 0 | returns the constant 2 as the basic_string type tag | body read (batch main-056) |
 | `0x7000b1b610` | 0x4 | 0 | deleting-destructor thunk for vtable `0x70021ac510`: tail-calls free | body read (batch main-056) |
-| `0x7000b1b740` | `0x10` | 0 | thunk that tail-calls the HAS_RECORDS profile row builder `f_7000b1b750` | body read (batch main-056) |
+| `0x7000b1b740` | `0x10` | 0 | thunk that tail-calls the `HAS_RECORDS` profile row builder `f_7000b1b750` | body read (batch main-056) |
 | `0x7000b1b750` | `0x22c` | 1 | builds the profile row: binds `PROFILE`, `PLAYER` and `STASH_NAME` fields and the `HAS_RECORDS` f... | body read (batch main-056) |
 | `0x7000b1b97c` | `0x220` | 0 | sets up arena matchup `list` paging: reads `page`, `per_page` and `list` and the `Stick_Left` sel... | body read (batch main-056) |
 | `0x7000b1bb9c` | `0x60` | 0 | reads the `current_row` and stores its `ref_id` into the row selection | body read (batch main-056) |
@@ -4156,7 +4156,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000b1d974` | 0x8 | 0 | returns the constant 2 as the basic_string type tag | body read (batch main-056) |
 | `0x7000b1da40` | 0x4 | 0 | deleting-destructor thunk for vtable `0x70021ac8b8`: tail-calls free | body read (batch main-056) |
 | `0x7000b1db70` | 0x4 | 0 | deleting-destructor thunk for vtable `0x70021ac920`: tail-calls free | body read (batch main-056) |
-| `0x7000b1dd00` | `0x10` | 0 | thunk that tail-calls the NONE menu row builder `f_7000b1dd10` | body read (batch main-056) |
+| `0x7000b1dd00` | `0x10` | 0 | thunk that tail-calls the `NONE` menu row builder `f_7000b1dd10` | body read (batch main-056) |
 | `0x7000b1dd10` | `0x1e4` | 1 | builds the `NONE` placeholder row on the `+0xc70` widget of the shared UI object | body read (batch main-056) |
 | `0x7000b1def4` | `0x44` | 0 | stores the skill level from `f_7000b1ea0c` into `+0x98` | body read (batch 091) |
 | `0x7000b1df38` | `0xb8` | 0 | reads the `VS_CPU` skill-level count (`VSCPU_VALUE.SKILL_LEVEL.VCOUNT`) and calls `f_7000b1ea0c` pe... | body read (batch main-056) |
@@ -4360,7 +4360,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000b31aa0` | `0x2a4` | 1 | builds the lineup-select tab row at `+0xd98`: `CUR_LINEUP_TAB`, `SLOT_COLORNAME`,... | body read (batch main-058) |
 | `0x7000b31d44` | `0x200` | 0 | reads the `arena_cards` "`arena_card`" block's `roster_player_id`/`position` (`SELL_CARD` handler) | body read (batch main-058) |
 | `0x7000b31fbc` | `0x134` | 0 | arena-card navigation: matches "`RIGHT`"/"`DOWN`" with strcasecmp to pick the next `arena_card` | body read (batch main-058) |
-| `0x7000b320f0` | `0xb0` | 0 | atoi-parses option 1, loads DD_LINEUP_DATA from `DiamondDynasty` | body read (batch 091) |
+| `0x7000b320f0` | `0xb0` | 0 | atoi-parses option 1, loads `DD_LINEUP_DATA` from `DiamondDynasty` | body read (batch 091) |
 | `0x7000b321a0` | `0x7c` | 0 | reads the "`SELL_CARD`" key through `f_70007dbf20`/`f_7000a64520` and returns the 16-bit result | body read (batch main-058) |
 | `0x7000b32270` | `0x60` | 0 | validates the position name via `f_7000b339bc`, stores `+0xac` | body read (batch 091) |
 | `0x7000b322d0` | `0x354` | 0 | reads the "`LINEUPS`"/"`lineup`" block, mapping the `+0xb4` slot to "`starters`" or "`bench`" | body read (batch main-058) |
@@ -4393,7 +4393,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000b34550` | `0x2c0` | 1 | builds the draft tab row at `+0xfe8` with `ACTIVE_TAB`/`DRAFT_TAB`, `SLOT_COLORNAME` and... | body read (batch main-058) |
 | `0x7000b34810` | `0x2b0` | 0 | reads the `arena_cards` "`arena_card`" row's `roster_player_id`/`position`; longer 190-line varia... | body read (batch main-058) |
 | `0x7000b34b38` | `0x138` | 0 | arena-card navigation on the draft screen: "`RIGHT`"/"`DOWN`" matched with strcasecmp before read... | body read (batch main-058) |
-| `0x7000b34c70` | `0xb0` | 0 | atoi setter then DD_LINEUP_DATA lookups via `f_7000b36284`/`f_7000911538` | body read (batch 092) |
+| `0x7000b34c70` | `0xb0` | 0 | atoi setter then `DD_LINEUP_DATA` lookups via `f_7000b36284`/`f_7000911538` | body read (batch 092) |
 | `0x7000b34d20` | `0x7c` | 0 | reads the "`SELL_CARD`" key and returns the 16-bit result; draft-screen copy of the sell query | body read (batch main-058) |
 | `0x7000b34e10` | `0x1a8` | 0 | builds "`ARENACARD%d`" keys with snprintf and checks `SELL_CARD` on the `DD_LINEUP_DATA` "... | body read (batch main-058) |
 | `0x7000b34fb8` | `0x100` | 0 | guards on `+0xa8`/`+0xb0` being 1 then writes the `DD_LINEUP_DATA` "`position`" field (key spelled "... | body read (batch main-058) |
@@ -4720,7 +4720,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000b64aa4` | `0x248` | 0 | fourth string-vector copy-insert: `+0x18` size check and strlen/memmove element relocation (slot 2) | body read (batch main-062) |
 | `0x7000b65008` | `0x108` | 0 | parses int argument then calls `f_7000a5aa60` | body read (batch 093) |
 | `0x7000b65110` | `0x100` | 0 | parses int argument then calls `f_7000a5aa30` | body read (batch 093) |
-| `0x7000b65210` | `0x10` | 0 | wrapper that tail-jumps into the DEF_ROTATION_STATE panel builder at `0x7000b65220` | body read (batch main-062) |
+| `0x7000b65210` | `0x10` | 0 | wrapper that tail-jumps into the `DEF_ROTATION_STATE` panel builder at `0x7000b65220` | body read (batch main-062) |
 | `0x7000b65220` | `0x250` | 1 | slot 377: fills the rotation panel at `+0xb28` with `DEF_ROTATION_STATE`, `DEF_ROTATION`,... | body read (batch main-062) |
 | `0x7000b65470` | `0x20c` | 1 | fills the challenge-goal table at `+0x90` from the `Homerun Or Inning` / `Plate Appearance` /... | body read (batch main-062) |
 | `0x7000b6567c` | `0x50` | 0 | slot 6 of Co_Op_FindOpponents: clears the `+0x98` flag and rebuilds the list when the index is 1 or... | body read (batch main-062) |
@@ -4729,7 +4729,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000b65e5c` | `0x24` | 0 | destructor: releases members then frees this | body read (batch 093) |
 | `0x7000b65e80` | 0xc | 0 | type-name accessor: returns `x0 + 0x84f`, the "`Co_Op_FindOpponents`" literal | body read (batch main-062) |
 | `0x7000b65eb0` | 0x4 | 0 | slot 1 of vtable `0x70021b2748`: frees this with free | body read (batch main-062) |
-| `0x7000b65fe0` | `0x10` | 0 | wrapper that tail-jumps into the NUM_CAN_COLLECT panel builder at `0x7000b65ff0` | body read (batch main-062) |
+| `0x7000b65fe0` | `0x10` | 0 | wrapper that tail-jumps into the `NUM_CAN_COLLECT` panel builder at `0x7000b65ff0` | body read (batch main-062) |
 | `0x7000b65ff0` | `0x110` | 1 | slot 378: writes `CARD_TOTAL`/`CARD_INDEX`/`NUM_CAN_COLLECT`/`REWARD_ITEM` into the reward panel... | body read (batch main-062) |
 | `0x7000b66100` | `0x1d0` | 0 | requests a `collection` `page`: sends `collection_id`, `page` and `per_page` and stores `DATA_C`... | body read (batch main-062) |
 | `0x7000b662d0` | `0x1f0` | 0 | walks the collection "`items`" array and marks each "`available`" entry while copying the... | body read (batch main-062) |
@@ -5058,7 +5058,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000b8c6f0` | 0x4 | 0 | deleting-destructor thunk for vtable `0x70021b5598` slot 1: tail-calls free | body read (batch main-066) |
 | `0x7000b8c6f4` | `0x248` | 0 | string assign slot 2 of vtable `0x70021b5598`: `+0x18` length guard then strlen/memmove, 163 lines | body read (batch main-066) |
 | `0x7000b8c93c` | `0x160` | 1 | string append slot 3 of vtable `0x70021b5598`: `0x18`-sized copy with strlen/memmove, 103 lines | body read (batch main-066) |
-| `0x7000b8cb70` | `0x10` | 0 | thunk that tail-calls `f_7000b8cb80`, the event poster for SET_COMPLETED_REWARD_INDEX | body read (batch main-066) |
+| `0x7000b8cb70` | `0x10` | 0 | thunk that tail-calls `f_7000b8cb80`, the event poster for `SET_COMPLETED_REWARD_INDEX` | body read (batch main-066) |
 | `0x7000b8cb80` | `0x120` | 1 | fills the `SET_COMPLETED_REWARD_INDEX` event with `SELECTED_SET`, `SET_REWARDHASH` and... | body read (batch main-066) |
 | `0x7000b8cca0` | `0x80` | 0 | reads 'use_bar' and 'throw_hand' fields behind manager `+0xfd0` | body read (batch 094) |
 | `0x7000b8cd68` | `0x98` | 0 | Set_List refresh: drops index 3 of the `+0x698` list, then re-fills the successful_moments and use_... | body read (batch main-066) |
@@ -5134,8 +5134,8 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000b9884c` | 0x4 | 0 | deleting-destructor thunk for vtable `0x70021b6108` slot 1: tail-calls free | body read (batch main-066) |
 | `0x7000b98850` | `0x248` | 0 | string assign slot 2 of vtable `0x70021b6108`: `+0x18` length guard then strlen/memmove, 163 lines | body read (batch main-066) |
 | `0x7000b98a98` | `0x160` | 1 | string append slot 3 of vtable `0x70021b6108`: `0x18`-sized copy with strlen/memmove, 103 lines | body read (batch main-066) |
-| `0x7000b98cd0` | `0x10` | 0 | thunk that tail-calls `f_7000b98ce0`, the PG_REWARD_UPCOMING_XP_TAB panel filler | body read (batch main-066) |
-| `0x7000b98ce0` | `0x384` | 1 | fills the PG_REWARD_UPCOMING_XP_TAB panel: `PROGRAM_LEVEL`, `PROGRAM_NEXT_LEVEL`,... | body read (batch main-066) |
+| `0x7000b98cd0` | `0x10` | 0 | thunk that tail-calls `f_7000b98ce0`, the `PG_REWARD_UPCOMING_XP_TAB` panel filler | body read (batch main-066) |
+| `0x7000b98ce0` | `0x384` | 1 | fills the `PG_REWARD_UPCOMING_XP_TAB` panel: `PROGRAM_LEVEL`, `PROGRAM_NEXT_LEVEL`,... | body read (batch main-066) |
 | `0x7000b9906c` | `0xd8` | 0 | loads `DATA_PG_CURRENT_MISSION` out of the `DATA_PG` `missions` array and walks to the `mission`... | body read (batch main-066) |
 | `0x7000b99144` | `0xc8` | 0 | reads `rewards.reward.vcount` from `DATA_PG` and branches on the pointer at `+0xf58` | body read (batch main-066) |
 | `0x7000b99260` | `0x2d4` | 0 | reads the `OffenseBest%d` and `DefenseBest%d` stat pairs and compares them through `f_7000aa617c`;... | body read (batch main-066) |
@@ -5237,7 +5237,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000ba4bc0` | `0x24` | 0 | deleting destructor: calls `f_7000ba45cc` then frees object | body read (batch 094) |
 | `0x7000ba4be4` | `0x28` | 0 | deleting destructor for `-0x98` subobject: `f_7000ba45cc` then free | body read (batch 094) |
 | `0x7000ba4c0c` | `0xf4` | 0 | slot 6 `SaveUtil` handler: frees `+0x21d0` payload, calls `f_70004dda60` | body read (batch 094) |
-| `0x7000ba4d00` | `0x7d4` | 1 | builds the vault filter/sort option tables ("`Name, Online ID`", the ALL/NONE lists, "... | body read (batch main-067) |
+| `0x7000ba4d00` | `0x7d4` | 1 | builds the vault filter/sort option tables ("`Name, Online ID`", the ALL/`NONE` lists, "... | body read (batch main-067) |
 | `0x7000ba54d4` | `0x518` | 1 | slot 7: resets keyboard state and frees `+0x21d0` buffer | body read (batch 094) |
 | `0x7000ba59ec` | `0x80c` | 0 | ol_Vault slot 8: writes `player_creation[%d].position`/.role/.favor and... | body read (batch main-067) |
 | `0x7000ba6230` | `0x84` | 1 | compares string lengths with strlen and memcmp, logs mismatch | body read (batch 094) |
@@ -5493,7 +5493,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000bcd898` | 0x4 | 0 | slot 1 of the list vtable `0x70021b9828`: frees the object at `x0` by tail-calling free | body read (batch main-070) |
 | `0x7000bcd9c8` | 0x4 | 0 | slot 1 of the name-keyed map vtable `0x70021b9890`: destroys the map by tail-calling free | body read (batch main-070) |
 | `0x7000bcde5c` | `0xe4` | 0 | looks up a UI `item`, reads its `type_id` field and dispatches to `f_70007dbf20`/`f_7000a65a70`; retu... | body read (batch main-070) |
-| `0x7000bcdf40` | `0x10` | 0 | thin wrapper that tail-calls `f_7000bcdf50`, the binder that publishes the CAN_SHOW_STANDARD_PACKAG... | body read (batch main-070) |
+| `0x7000bcdf40` | `0x10` | 0 | thin wrapper that tail-calls `f_7000bcdf50`, the binder that publishes the `CAN_SHOW_STANDARD_PACKAG`... | body read (batch main-070) |
 | `0x7000bcdf50` | `0xa0` | 1 | fills the `0x60`-byte package row at `x0+0x968` from the focused-package fields and tail-calls f_7000... | body read (batch main-070) |
 | `0x7000bce0f8` | 0xc | 0 | tab-name getter returning the `Rtts_Packages_Main` label at widget offset `+0x663` | body read (batch main-070) |
 | `0x7000bce128` | 0x4 | 0 | slot 1 of list vtable `0x70021b99a0`: releases the object with a tail call to free | body read (batch main-070) |
@@ -5553,7 +5553,7 @@ Region B holds 21,726 functions from `0x7000600000` to `0x7000bfffff`. 5,551 car
 | `0x7000be2414` | 0x4 | 0 | slot 1 of list vtable `0x70021ba8c8`: frees the list object by tail-calling free | body read (batch main-070) |
 | `0x7000be2550` | `0x10` | 0 | wrapper that tail-calls `f_7000be2560`, the table-header row publisher | body read (batch main-070) |
 | `0x7000be2560` | `0x98` | 1 | fills the `0x40`-byte table-header row at `x0+0xe28` with the header-tab label and goal level, then t... | body read (batch main-070) |
-| `0x7000be25f8` | `0x1c` | 0 | calls the GM_DATA handler `f_7000be27ec` with null | body read (batch 096) |
+| `0x7000be25f8` | `0x1c` | 0 | calls the `GM_DATA` handler `f_7000be27ec` with null | body read (batch 096) |
 | `0x7000be2614` | `0xd8` | 0 | Goals tab handler: atoi's the argument, writes the result into the `+0x98` slot group and refreshes... | body read (batch main-070) |
 | `0x7000be26ec` | `0x9c` | 0 | advances the Goals sub-tab: increments the byte at `+0x9c` with wraparound at 2, then rebuilds the... | body read (batch main-070) |
 | `0x7000be27e0` | 0xc | 0 | `GmGoals` slot 6 setter: zeroes the `+0x98` field, then tail-calls `f_7000be27ec` to rebuild the goals... | body read (batch main-071) |

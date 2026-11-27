@@ -26,7 +26,7 @@ It was built from the local index (`work/map/index`) with `tools/map_find.py reg
 | Topic | Finding |
 |---|---|
 | Contents | Most of the game's front-end and in-game logic that is not core rendering: the franchise and league database screens (teams, players, rosters, leaderboards), storylines, trades and free agency, challenges, the replay vault and camera editor, audio tables, and the in-game event system |
-| PXP commentary | First of two sub-systems: a play-by-play "PXP" commentary system: a driver function (`<PXP>` string, `0x7000e59c50`), per-event handlers ("PitcherHit", "RunnerScores", "CatchFly"), and audio marker tables for two commentator sets (PXP_RF and pxp_milb) |
+| PXP commentary | First of two sub-systems: a play-by-play "PXP" commentary system: a driver function (`<PXP>` string, `0x7000e59c50`), per-event handlers ("PitcherHit", "RunnerScores", "CatchFly"), and audio marker tables for two commentator sets (`PXP_RF` and pxp_milb) |
 | End-game text | Second sub-system: end-of-game and end-of-plate-appearance summary text generation with records, awards and milestone wording |
 | Layout | Top of the region (`0x7000c00000` to `0x7000d40000`) is mostly menus and data screens; the bottom (`0x7000f00000` to `0x7001000000`) is mostly in-game play and commentary |
 | Confidence | Many subsystem labels are [I]; the strings are [C] but the exact role of most functions has not been checked against code |
@@ -49,7 +49,7 @@ It was built from the local index (`work/map/index`) with `tools/map_find.py reg
 | `0x7000ec0000` | 556 | In-game state: lineup, current batter and pitcher, manager, transitions, theme | [C] strings, [I] role | `CURRENT_PITCHER`, `CURRENT_BATTER`, `Lineup`, `Manager`, `Transitions`, `Theme` |
 | `0x7000f00000` | 891 | Pitching: pitcher and bullpen tables, shifts, cancel and action menus | [C] strings, [I] role | `Bullpen_Table`, `ACT_SET_PITCH_TYPES_BP`, `ACT_DEF_POS_EXIT_MENU`, `Shift`, `rested`, `pinch` |
 | `0x7000f40000` | 516 | Substitutions, batter and pitcher bars, lineup and bench tables, pitch-speed display | [C] strings, [I] role | `LineUp_Table`, `Bench_Table`, `SUBSTITUTION`, `ACT_PITCHER_BAR_OUT`, `%d mph` |
-| `0x7000f80000` | 556 | Play-by-play event handlers (PXP_RF commentary) and its save data | [C] strings, [I] role | `PXP_RF` (6), `PitcherHit`, `BaseHitOutfield`, `Misplay`, `RunnerScores`, `CatchFly`, `pxpSave` |
+| `0x7000f80000` | 556 | Play-by-play event handlers (`PXP_RF` commentary) and its save data | [C] strings, [I] role | `PXP_RF` (6), `PitcherHit`, `BaseHitOutfield`, `Misplay`, `RunnerScores`, `CatchFly`, `pxpSave` |
 | `0x7000fc0000` | 567 | Play-by-play event handlers, second commentary set (pxp_milb), intro scripts | [C] strings, [I] role | `PGPXP` (5), `pxp_milb` (4), `PitchGetsAway`, `HitByPitch`, `TagOutBetweenBases`, `Phrases` |
 
 ## Key functions
@@ -71,7 +71,7 @@ It was built from the local index (`work/map/index`) with `tools/map_find.py reg
 | `0x7000e882f0` | Writes the "Player of the Month" award text | [C] | string `Won the Player of the Month Award for %s` |
 | `0x7000e8a540` | Writes the All-Star representation text | [C] | string `Represented the %s in the %d %s All-Star Game` |
 | `0x7000f4b784` | In-game statistics overlay: pitch speed in mph, solo, left on base, home runs, strikeouts, stolen bases, walks | [I] | strings `%d mph`, `LEFT ON BASE`, `STRIKEOUTS`, `HIT BY PITCHES`; 4,773 lines |
-| `0x7000f93834` | Loads and saves the PXP_RF commentary audio marker and table data | [I] | strings `Audio\PXP_RF.mrk`, `Audio\PXP_RF.tbl`, `PXP_RF_SAVE.BIN`, `ReloadSaveData` |
+| `0x7000f93834` | Loads and saves the `PXP_RF` commentary audio marker and table data | [I] | strings `Audio\PXP_RF.mrk`, `Audio\PXP_RF.tbl`, `PXP_RF_SAVE.BIN`, `ReloadSaveData` |
 | `0x7000f94700` | Pitcher-introduction commentary script | [I] | 2,665 lines; string `[Pitcher Intro: Clear Script Phrases]` |
 | `0x7000f84f20` / `0x7000fcc354` | Play-by-play handler for a ball hit into the outfield | [I] | string `BaseHitOutfield`; 1,103 and 1,053 lines |
 | `0x7000f8a7f0` | Play-by-play handler for runners scoring (also for the winning run) | [I] | strings `RunnerScores`, `RunnerScoresWinning`; 1,143 lines |
@@ -99,7 +99,7 @@ It was built from the local index (`work/map/index`) with `tools/map_find.py reg
 | Vtable | Size | Count | Strings | Role |
 |---|---|---|---|---|
 | `0x70021e0bf0` | 129 | 129 | `Audio\pxp_milb.ctl`, `.mrk`, `.skx`, `.tbl`, `BaseHitOutfield` | [I] play-by-play handler class for the pxp_milb commentary set |
-| `0x70021e07d8` | 129 | 129 | `Audio\PXP_RF.ctl`, `.mrk`, `.skx`, `.tbl`, `BaseHitOutfield` | [I] play-by-play handler class for the PXP_RF commentary set; sibling of the row above |
+| `0x70021e07d8` | 129 | 129 | `Audio\PXP_RF.ctl`, `.mrk`, `.skx`, `.tbl`, `BaseHitOutfield` | [I] play-by-play handler class for the `PXP_RF` commentary set; sibling of the row above |
 | `0x70021d6448` | 129 | 128 | `[FielderMissedCatchHandler: ...]`, `[Chatter Registered By Tsunami]`, `[KillConversation: ...]` | [I] in-game event handler base (missed catch, chatter, conversation kill) |
 | `0x70021cf598` | 97 | 70 | `AR_Primary_Basecolor`, `Home_Primary_Basecolor`, `Away_Secondary_Basecolor` | [I] team colour and uniform material settings |
 | `0x70021d61f8` | 65 | 55 | `Bullpen %d: %s (%d)`, `Enter Game Loop`, `Exit Game Loop` | [I] game-loop and bullpen state |

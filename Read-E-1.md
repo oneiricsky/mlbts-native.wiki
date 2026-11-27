@@ -240,7 +240,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700142dee4` | guarded `+0xc` id test against `0x21` | I |
 | `0x700142df50` | id test then compares byte `+0xb` with `0x21` | I |
 | `0x700142dfc0` | id test then float compare, returns 0/1 | I |
-| `0x700142e080` | id test using unsigned compare (CC_CS) | I |
+| `0x700142e080` | id test using unsigned compare (`CC_CS`) | I |
 | `0x700142e0d0` | guarded `+0xc` id test returning 1 on match | I |
 | `0x700142e140` | guarded `+0xc` id test returning 1 on match | I |
 | `0x700142e1b0` | guarded `+0xc` id test returning 1 on match | I |

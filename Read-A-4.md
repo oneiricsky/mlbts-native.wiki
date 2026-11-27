@@ -36,7 +36,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000468f40` | stores the pointer built from `+0xbc0` + `0x10` into the object's first field | I |
 | `0x7000468f54` | empty function, 5 lines: prologue and return only | I |
 | `0x7000468f58` | destructor: calls `f_7000468f54` then tail free | C |
-| `0x7000468f80` | loads `+0x730` object then builds INV_ANON item | C |
+| `0x7000468f80` | loads `+0x730` object then builds `INV_ANON` item | C |
 | `0x7000469098` | returns the byte at `+0xc19` of the object in `x8` | I |
 | `0x70004690a8` | returns `LD8[+0x8c]` when type byte `+0x88` equals 0xe | I |
 | `0x70004690d0` | calls `f_700040fad4` and returns 0 | I |
@@ -474,10 +474,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70004920ec` | UI panel builder with $%.1fM salary text and `0x100` buffer | C |
 | `0x70004928b0` | walks entries via `f_70006b9da4`, returns 0 when empty | I |
 | `0x70004929ac` | returns 0 unless index is below 0xa, then looks up | I |
-| `0x7000492a3c` | walks a table through `f_70006777b4`, NULL-guarded | I |
+| `0x7000492a3c` | walks a table through `f_70006777b4`, `NULL`-guarded | I |
 | `0x7000492b70` | enumerates entries via `f_70006b9da4` with bounds checks | I |
 | `0x7000492c3c` | collects rows through `f_70006777b4` then tail `f_7000df0950` | I |
-| `0x7000492d90` | thunk: only tail-calls `f_7000492da0`, the slot-108 GIP_NOTABLE entry builder | I |
+| `0x7000492d90` | thunk: only tail-calls `f_7000492da0`, the slot-108 `GIP_NOTABLE` entry builder | I |
 | `0x7000492da0` | vtable slot 108: registers the single `GIP_NOTABLE` entry with a flag at `+0x16` and `0x20`-byte size... | C |
 | `0x7000492dd8` | UI panel builder using `f_7000685a78` with `0x100` buffer | I |
 | `0x700049303c` | builds an ER/RBI stat line, ends with tail `f_7000df0950` | C |
@@ -497,7 +497,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70004940a0` | thunk: single tail call into `f_70004940b0`, the slot-113 perk-summary builder | I |
 | `0x70004940b0` | vtable slot 113: writes the perk-summary rows (`NUM_PERK_CATEGORIES`, `HAS_PERKS`,... | C |
 | `0x7000494190` | UI panel builder calling `f_7000411c50` helpers, clears `+0x5e8` | I |
-| `0x70004944a0` | thunk: only tail-calls `f_70004944b0`, the slot-114 NUM_UNLOCKED_INGAME_PERKS table builder | I |
+| `0x70004944a0` | thunk: only tail-calls `f_70004944b0`, the slot-114 `NUM_UNLOCKED_INGAME_PERKS` table builder | I |
 | `0x70004944b0` | vtable slot 114: builds a `0x620`-byte perk table (`NAME`, `DESC`, `TEXTURE`, `CATEGORY`) at `x1+0x8`... | C |
 | `0x7000494a8c` | very large UI panel builder using `f_7000417204`, 1911 ops omitted | I |
 | `0x70004959f0` | thunk: single tail call into `f_7000495a00`, the slot-115 training/sim-rank builder | I |
@@ -559,7 +559,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700049afb4` | zeroes 8 bytes at `x0` with two 32-bit stores (`ST32[x0+0x3]` and `ST32[x0+0x0]`); two callers | I |
 | `0x700049afc0` | second 12-byte zeroing helper with the same two stores at `x0`; called from `f_7000bce8e0` and f_7000... | I |
 | `0x700049afcc` | tests index>=3 then tail-calls `f_700049aff0` | I |
-| `0x700049afe0` | thunk: only tail-calls `f_700049aff0`, the slot-124 NUM_FRIENDS builder | I |
+| `0x700049afe0` | thunk: only tail-calls `f_700049aff0`, the slot-124 `NUM_FRIENDS` builder | I |
 | `0x700049aff0` | vtable slot 124: calls `f_700049afb4` on `x19+0x7`/`+0xe`/`+0x15` to clear slots, then writes the... | C |
 | `0x700049b15c` | UI panel builder resolving via `f_700181a6bc` then `f_700042fd20` | I |
 | `0x700049b334` | clears a buffer and strncpy's the element label | C |
@@ -575,7 +575,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700049baf0` | thunk: single tail call into `f_700049bb00`, the slot-125 occurrence-row builder | I |
 | `0x700049bb00` | vtable slot 125: writes the occurrence rows (`ACTOR`, `DRAFT_TEAM`, `ORDINAL_STR`,... | C |
 | `0x700049bd30` | upcases text with toupper then builds a panel row | C |
-| `0x700049c270` | thunk: only tail-calls `f_700049c280`, the slot-126 NUM_TEAMS builder | I |
+| `0x700049c270` | thunk: only tail-calls `f_700049c280`, the slot-126 `NUM_TEAMS` builder | I |
 | `0x700049c280` | vtable slot 126: writes the `TEAM`/`NUM_TEAMS`/`DIV_INX` rows at `x1+0xe20` with index `0xed0`, then... | C |
 | `0x700049c2e8` | UI panel builder using `f_70006650e4`, clears `+0x5a8` | I |
 | `0x700049c4c8` | 6-line trampoline into `f_70004b9498` with no argument setup; 15 call sites | I |
@@ -600,8 +600,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70004a0a20` | vtable slot 0: sets vptr from `+0xf10`, calls `f_70015410b4` | I |
 | `0x70004a0b14` | reads byte at `+0x1169` of the `f_70008e0510` object | I |
 | `0x70004a0c40` | builds the On Base status text via `f_7000a17e10` | C |
-| `0x70004a0f60` | forwards the `+0xfd0` object to `f_7000a184f8`, NULL-guarded | I |
-| `0x70004a1070` | forwards the `+0xfd0` object to `f_7000a18814`, NULL-guarded | I |
+| `0x70004a0f60` | forwards the `+0xfd0` object to `f_7000a184f8`, `NULL`-guarded | I |
+| `0x70004a1070` | forwards the `+0xfd0` object to `f_7000a18814`, `NULL`-guarded | I |
 | `0x70004a1178` | moves a small basic_string then tail-calls `f_70004a1220` | C |
 | `0x70004a1220` | clears a 16-bit out param and reads the `+0x958` field | I |
 | `0x70004a1288` | measures string length then tail `f_70000e38a8` | C |
@@ -717,10 +717,10 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70004aa610` | copies a counted string then walks children via `f_70004aa740` | C |
 | `0x70004aa740` | recursively frees list nodes via `f_7000888a48` and `f_70008b8530` | I |
 | `0x70004aa7a0` | vtable slot 137 constructor: stores the float constant `0xbd380000` into the object at `x19+0x40` and... | I |
-| `0x70004aad60` | thunk: single tail call into `f_70004aad70`, the slot-138 IS_SPRING_TRAINING entry builder | I |
+| `0x70004aad60` | thunk: single tail call into `f_70004aad70`, the slot-138 `IS_SPRING_TRAINING` entry builder | I |
 | `0x70004aad70` | vtable slot 138: registers the single `IS_SPRING_TRAINING` entry (`0x20` bytes, flag at `+0x16`) and... | C |
 | `0x70004aada8` | small UI panel builder using `f_70007695f8`, tail `f_7000df0950` | I |
-| `0x70004aae40` | thunk: only tail-calls `f_70004aae50`, the slot-139 POS_STR entry builder | I |
+| `0x70004aae40` | thunk: only tail-calls `f_70004aae50`, the slot-139 `POS_STR` entry builder | I |
 | `0x70004aae50` | vtable slot 139: registers the single `POS_STR` entry (`0x20` bytes, table index `0xd60`) and tail-ca... | C |
 | `0x70004aae88` | UI panel builder with strncpy then tail `f_70004b9aac`(0xb,1) | I |
 | `0x70004aafdc` | bounds-checks `x0` <= 5 and `x1` <= 9, indexes the byte table at `x9+0x53c`, then tail-calls `f_70004b9aac` | I |
@@ -1470,7 +1470,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70004de290` | formats transaction text with `%s` and `%s` `%s`, calls `f_70008a78ac` | I |
 | `0x70004de4f4` | resolves via `f_7000aa60e4` then calls `f_70005e6830` | I |
 | `0x70004de568` | resolves via `f_7000aa60e4`, `f_70005e69d0`, calls `f_70004de764` | I |
-| `0x70004de5e0` | tail-call thunk into `f_70004de5f0`, the IS_DELETE_MODE file-entry writer | C |
+| `0x70004de5e0` | tail-call thunk into `f_70004de5f0`, the `IS_DELETE_MODE` file-entry writer | C |
 | `0x70004de5f0` | file entry slot 160: writes the `MODE_INX`/`IS_DELETE_MODE`/`FILE_`* descriptor, zeroes `+0x118`/+0... | C |
 | `0x70004de740` | vtable `0x700217f490` slot 6 wrapper that calls `f_70004de764`, the strcmp name lookup | C |
 | `0x70004de764` | matches name with strcmp among `f_7000df0e34` results | I |
@@ -1592,7 +1592,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70004e27b4` | indexes 16-bit table at `+0xbcf8` by counter `+0x9e4` | I |
 | `0x70004e2808` | resolves a lineup slot by strcmp (`BATTER`/`PITCHER`/`BENCH`/`BULLPEN`/`LINEUP`) and returns the... | C |
 | `0x70004e293c` | defensive-substitution validation: strcmp `DefensiveSub`, then reports the cannot-be-replaced tex... | C |
-| `0x70004e2af8` | resolves position name via `f_70004e712c`, default NONE | C |
+| `0x70004e2af8` | resolves position name via `f_70004e712c`, default `NONE` | C |
 | `0x70004e2bc0` | returns 1 when the word at `+0x914` equals 5 | I |
 | `0x70004e2bd0` | selects `PlayerCard` widget by kind 2, calls `f_70004d7550`/`f_70004d76d0` | C |
 | `0x70004e2cb4` | opens `BoxScore` panel, reads `LD32[+0xc]` of handle `+0xda0` | C |
@@ -1878,7 +1878,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70004fca5c` | atoi argument then stores it into byte `+0xaa` | I |
 | `0x70004fca90` | jump table on byte `+0xaa` (0..3) calling `f_700043db00` | I |
 | `0x70004fcb50` | mode handler on `+0xaa`: resolves `0xd06` and calls three update helpers | I |
-| `0x70004fcc30` | trampoline to `f_70004fcc40`, the NUM_PERK_OPTIONS reward row builder | C |
+| `0x70004fcc30` | trampoline to `f_70004fcc40`, the `NUM_PERK_OPTIONS` reward row builder | C |
 | `0x70004fcc40` | fills the reward/perk option rows (`x10` = 7, `0x1a0` bytes at `+0x250`) with `REWARD_NAME`/`REWARD_DESC` | C |
 | `0x70004fce30` | second `missions_progress` writer: snprintfs `mission` ids and `is_complete` flags, same 186-line... | C |
 | `0x70004fd0d0` | serialises one `missions_reward_info` record ("`Missions_Reward_Info`") with snprintf/memcpy, ski... | C |
@@ -1988,8 +1988,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70004ffeb4` | 3-slot vtable stub (`0x7002180fa0` slot 1): calls `f_700088feb8`, tails `f_70008b8530` | I |
 | `0x70004ffed8` | this-adjusting thunk (`0x7002180fa0` slot 2): base plus the `+0x20` half offset, jumps slot `x4` | I |
 | `0x70004ffef4` | constructor: zeroes `+0xc0`..`+0xf0`, sets `+0x100` to 0xb | I |
-| `0x70004fff40` | two-hop trampoline: tails `f_70004fff50`, itself a trampoline to the NUM_FILES_DEVICE row builder | I |
-| `0x70004fff50` | trampoline to `f_70004fff60`, the NUM_FILES_DEVICE/NUM_FILES_HOST file-list builder | C |
+| `0x70004fff40` | two-hop trampoline: tails `f_70004fff50`, itself a trampoline to the `NUM_FILES_DEVICE` row builder | I |
+| `0x70004fff50` | trampoline to `f_70004fff60`, the `NUM_FILES_DEVICE`/`NUM_FILES_HOST` file-list builder | C |
 | `0x70004fff60` | fills the save-transfer file list rows (`TITLE`/`TIME`/`SIZE`/`TYPE` columns, slot 172) and tails... | C |
 
 </details>
@@ -2701,7 +2701,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000548e64` | predicate: returns whether the pointer at `+0xc30` is non-null | I |
 | `0x7000548e74` | returns `x1` when both arguments nonzero, stores via `f_700055b040` | I |
 | `0x7000548ea0` | loads a named asset: strlen, a `MemAlign` pool allocation and memmove of the payload (367 lines, 8... | I |
-| `0x70005493d0` | archive stream reader: checks the `1.2.12` header tag and drives the inflate helpers (PA_SAVE.BIN... | C |
+| `0x70005493d0` | archive stream reader: checks the `1.2.12` header tag and drives the inflate helpers (`PA_SAVE`.BIN... | C |
 | `0x7000549620` | allocation shim: allocates `x1`*`x2` elements through the pool allocator `f_700055afd0` | I |
 | `0x7000549630` | free shim: tail to the pool free path `f_700055b040` with (0,1) | I |
 | `0x700054963c` | allocates buffer with operator new[], frees the previous one | I |

@@ -452,14 +452,14 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000763f14` | clears *`x3` then reads fields via `f_7001811970`/`f_700181a81c` | I |
 | `0x7000763fe0` | guards `x2`, calls `f_70018450e8` and parse helpers, returns bit | I |
 | `0x7000764250` | clears vector 8 then parses record through `f_70018450e8` | I |
-| `0x7000764580` | parses record then divides two floats (FOP_DIV) | I |
+| `0x7000764580` | parses record then divides two floats (`FOP_DIV`) | I |
 | `0x7000764830` | extracts 4-bit field from record`+0x8` (bits 58-61) | I |
 | `0x7000764a20` | 201-line table builder: spills eight callee-saved regs, runs the guard helpers, ends extracting a... | I |
 | `0x7000764cb0` | adds 4-bit field of `LD32[x8]` into accumulator `x21` | I |
 | `0x7000764f30` | tests bit 61 and masks low 12 bits of result | I |
 | `0x70007650c0` | parses record via `f_7001811944` into output at `sp+0x18` | I |
 | `0x7000765210` | large omitted body around `f_7001811944`, restores `0x150`-byte frame | H |
-| `0x7000765360` | logs the home and away notable players of the game, including the NULL case "... | C |
+| `0x7000765360` | logs the home and away notable players of the game, including the `NULL` case "... | C |
 | `0x70007662e4` | calls `f_70018113c4`, forwards popped value to `f_7001810f1c` | I |
 | `0x7000766314` | clears out params `x1` and stack`+0x18`, then looks up | I |
 | `0x700076635c` | lookup via `f_7001852118` into *`x2`, then `f_700185220c` | I |
@@ -1494,7 +1494,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70007b9c30` | 187-op routine over six callees, null-guarded | I |
 | `0x70007b9f2c` | type `0x11` handler writing bytes at `x29+0x1d` and `+0x1e` | I |
 | `0x70007ba184` | calls `f_700075890c` for lookup results 1 and 2 | I |
-| `0x70007ba1b0` | builds INV_ANON string list at `+0x730` using strlen | C |
+| `0x70007ba1b0` | builds `INV_ANON` string list at `+0x730` using strlen | C |
 | `0x70007ba4f0` | parses upper-case numeric strings with snprintf, toupper, atof | C |
 | `0x70007ba728` | franchise event handler: gathers the players via `f_700185c420`, runs the roster loops and tails f_... | I |
 | `0x70007baa90` | fills `0x2d0` bytes of 24-byte records at `+0x538` with sentinel | I |
@@ -1702,7 +1702,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70007cee90` | vtable slot 235: registers the "`PARTNERSHIPS`" name (element size `0x20`) on the collection at +0x... | C |
 | `0x70007ceed0` | tree routine calling `f_7000df1d30` and puts | C |
 | `0x70007cf124` | stores `x8` at `+0x0` and its low dword at `+0x8` | I |
-| `0x70007cf134` | tail-call thunk into `f_70007ceed0` from the D_PLYR_CONTRACT path | I |
+| `0x70007cf134` | tail-call thunk into `f_70007ceed0` from the `D_PLYR_CONTRACT` path | I |
 | `0x70007cf138` | writes 32-bit slot when index at most 2 | I |
 | `0x70007cf14c` | reads 32-bit slot when index at most 2 | I |
 | `0x70007cf168` | loads object at `+0xe18` then tail-calls `f_70007ce6e0` | I |
@@ -1768,7 +1768,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70007d391c` | calls `f_70007bbfc0` then handles type`-0x1d` object | I |
 | `0x70007d3a64` | type`-0x21` handler reading `+0x8` and calling `f_700068d4f0` | I |
 | `0x70007d3ad0` | type`-0xd` handler calling six helpers | I |
-| `0x70007d3bb8` | handles INV_ANON inventory object at `+0x730` | C |
+| `0x70007d3bb8` | handles `INV_ANON` inventory object at `+0x730` | C |
 | `0x70007d3db0` | loops calling `f_700068e6a4` with index and context | I |
 | `0x70007d3e10` | loops calling `f_700068e6a4` with index `x19`, 0, `x20` | I |
 | `0x70007d3e68` | calls `f_70007ba1b0` then `f_700077c534`, returns 0 | I |
@@ -2722,14 +2722,14 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000812160` | empty function, 5 lines: 4-byte return stub called from `0x70007e7954` | I |
 | `0x7000812164` | writes 1.0 float pairs at `+0xa50`, tails `f_7000df0950` | I |
 | `0x7000812170` | slot-246 reset: sets the `+0xa50` colour block to alpha 1.0, clears the `+0xa10` buffer header, then... | I |
-| `0x70008121b0` | zero-caller trampoline to the slot-247 NUM_DATAPOINTS getter `f_70008121c0` | C |
+| `0x70008121b0` | zero-caller trampoline to the slot-247 `NUM_DATAPOINTS` getter `f_70008121c0` | C |
 | `0x70008121c0` | slot-247 registration writing the `DATAPOINT` / `NUM_DATAPOINTS` property table into `[x1+0xf40]` | C |
 | `0x7000812230` | large texture-bind build using `f_70008a2370` and `f_7000875370` | C |
 | `0x70008125f0` | sibling texture build using `f_700087542c` and `f_70007d7d9c` | I |
 | `0x7000812940` | sibling texture build using `f_7000875430` and `f_70007d7d70` | I |
 | `0x7000812c80` | tests bit 18 of flags `+0x26` then calls `f_7000812f30` | I |
 | `0x7000812f30` | reads halfword `+0xb9`, calls `f_70008a1590` and `f_7000deff40` | I |
-| `0x7000813210` | builds NULL-terminated argument list then calls `f_7000df1240` | I |
+| `0x7000813210` | builds `NULL`-terminated argument list then calls `f_7000df1240` | I |
 | `0x7000813670` | largest element update, 3616-byte body, six helpers | I |
 | `0x7000814490` | transforms four float pairs and zeroes `+0x38` | I |
 | `0x7000814630` | zeroes state with memset then reads flags `+0x26` | I |
@@ -2776,7 +2776,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700081b730` | index from `+0x11d`, calls `f_70008180e8` | I |
 | `0x700081b984` | passes a zeroed byte at `sp+0x1c` to `f_700081a254` | I |
 | `0x700081b9f0` | largest list-element pass, 4336 bytes, six helpers | I |
-| `0x700081cae0` | NULL-terminated helper list then `f_700081ee10` | I |
+| `0x700081cae0` | `NULL`-terminated helper list then `f_700081ee10` | I |
 | `0x700081ce30` | vertex build using `f_70007d845c` and `f_70007d8214` | I |
 | `0x700081d3a0` | big pass querying `f_700082a208` and `f_7000821200` | I |
 | `0x700081dc50` | accumulates float times index from `+0x11d` | I |
@@ -2890,7 +2890,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700082d320` | sibling of `f_700081b730` using the `+0x11d` index | I |
 | `0x700082d580` | passes a zeroed byte to `f_700082be6c` | I |
 | `0x700082d5e0` | sibling of `f_700081b9f0`, 4352-byte pass | I |
-| `0x700082e6e0` | sibling of `f_700081cae0` with the NULL list call | I |
+| `0x700082e6e0` | sibling of `f_700081cae0` with the `NULL` list call | I |
 | `0x700082ea40` | sibling of `f_700081ce30` vertex pass | I |
 | `0x700082efa0` | sibling of `f_700081d3a0` ending with `f_7000833d70` | I |
 | `0x700082f844` | sibling of `f_700081dc50`: index times float | I |
@@ -2916,7 +2916,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000833b54` | sibling of `f_7000821f08`, two-pointer guard | I |
 | `0x7000833d70` | sibling of `f_7000822120` using `f_7000886ee4` | I |
 | `0x700083431c` | tests query id 3, then tails `f_7000833b54` with id 4 | I |
-| `0x700083435c` | selects `x8` or 1 on CC_LE after comparing `+0x112` and `+0x104` | I |
+| `0x700083435c` | selects `x8` or 1 on `CC_LE` after comparing `+0x112` and `+0x104` | I |
 | `0x7000834484` | applies uiElementDataList mask and dispatches to `f_70008a1820` | C |
 | `0x70008344f0` | draw/update of the vertical list element; logs itself with "`uiElementDataList Mask 0x%lx`" | C |
 | `0x7000834c90` | dispatches on 4-bit subtype at `+0x35` to layout helpers | I |
@@ -2935,7 +2935,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000837640` | constructs element: zeroes stack slot, calls ctor `f_70008a0970` | I |
 | `0x7000837930` | loops the list calling `f_70008a2568` per element | I |
 | `0x7000837db0` | queries `f_7000833b54` then rebuilds children through `f_70007d475c` | I |
-| `0x7000838480` | computes ratio with FOP_DIV and forwards to `f_7000896410` | I |
+| `0x7000838480` | computes ratio with `FOP_DIV` and forwards to `f_7000896410` | I |
 | `0x7000838c4c` | updates element by calling `f_70007e8638` with arguments | I |
 | `0x7000838e10` | rebuilds layout and sets dirty bit `0x40000` in flags at `+0x0` | I |
 | `0x700083984c` | forwards each row to `f_70007e6268` and `f_7000818a60` | I |
@@ -2968,7 +2968,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700083b448` | passes pointer at `+0x30` and `+0x48` base to `f_70007e9eb0` | I |
 | `0x700083b470` | updates row fields then dispatches through `f_700088a8c4` | I |
 | `0x700083b710` | sorts entries with qsort then calls `f_700083c380` and `f_700083c920` | C |
-| `0x700083b908` | returns 0 when non-negative, else `x8` (CC_PL test) | I |
+| `0x700083b908` | returns 0 when non-negative, else `x8` (`CC_PL` test) | I |
 | `0x700083ba1c` | calls `f_70007eab50` for both objects, adding `0xd98` base | I |
 | `0x700083bab8` | compares bit19 of `+0x26` with arg, tails `f_70007ea350` | I |
 | `0x700083bb70` | accumulates float totals, dispatches to `f_70007e8310` | I |
@@ -2986,12 +2986,12 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700083dbfc` | resolves handle with `f_7000889f4c`, calls `f_70007e7448` | I |
 | `0x700083dde4` | resolves handle, allocates via `f_70008a23dc`, calls `f_70011b1024` | I |
 | `0x700083dff8` | reads pointer at `+0x38` then calls `f_70008187f0` | I |
-| `0x700083e0c0` | scales value with FOP_DIV and stores via `f_7000818940` | I |
+| `0x700083e0c0` | scales value with `FOP_DIV` and stores via `f_7000818940` | I |
 | `0x700083e8b4` | computes values with `f_70007e6268`, zeroes result, stores `f_7000818a60` | I |
 | `0x700083f008` | compares field `+0x38` with `x21`, calls `f_7000818b90` | I |
 | `0x700083f0f8` | clears bit7 and sets bit8 of flags at `+0x35` | I |
 | `0x700083f21c` | switches on 3-bit field at `+0x35`, formats via `f_7000df0950` | I |
-| `0x700083f440` | zero-caller trampoline to the slot-251 CAN_SCROLL_RIGHT getter `f_700083f450` | C |
+| `0x700083f440` | zero-caller trampoline to the slot-251 `CAN_SCROLL_RIGHT` getter `f_700083f450` | C |
 | `0x700083f450` | slot-251 registration exposing `CAN_SCROLL_LEFT`/`RIGHT`/UP/DOWN/VERT/HORZ through the table at [... | C |
 | `0x700083f4e8` | masks `x3` to bit0, calls `f_70007f26f0` and `f_700083b3a4` | I |
 | `0x700083f550` | calls `f_70007f27e8`, reads child at `+0x80`, calls `f_700083b3d8` | I |
@@ -3029,7 +3029,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000841ccc` | spills argument to stack and calls `f_7000841d1c` | I |
 | `0x7000841cf8` | forwards stack argument pointer to `f_7000841d1c` | I |
 | `0x7000841d1c` | builds a struct writing `+0x90`, `+0x96`, `+0x98`, tails `f_7000df0950` | I |
-| `0x7000842090` | zero-caller trampoline to the slot-252 MIN_STR getter `f_70008420a0` | C |
+| `0x7000842090` | zero-caller trampoline to the slot-252 `MIN_STR` getter `f_70008420a0` | C |
 | `0x70008420a0` | slot-252 registration: writes `MIN_STR` / `MAX_STR` / `POINT` field descriptors for the block at... | C |
 | `0x7000842194` | constructs object: zeroes out slot, calls `f_70007d8718` family | I |
 | `0x700084247c` | constructs sub-object then calls `f_700087542c` | I |
@@ -3283,7 +3283,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700086b7b4` | sets bit 27 of `+0x70` and returns 1 | I |
 | `0x700086b90c` | recursively frees children at `+0x0`/`+0x8` via `f_70008b8530` | I |
 | `0x700086b970` | copies a `0xf0`-byte item record, tails `f_7000df0950` | I |
-| `0x700086ba80` | zero-caller trampoline to the slot-259 CAN_SCROLL_RIGHT getter `f_700086ba90` | C |
+| `0x700086ba80` | zero-caller trampoline to the slot-259 `CAN_SCROLL_RIGHT` getter `f_700086ba90` | C |
 | `0x700086ba90` | slot-259 registration: `NUM_ROWS`, `CURRENT_ROW` and the six `CAN_SCROLL_`* flags for the widget... | C |
 | `0x700086bb48` | allocates `0x18` bytes from the pool at `+0x6d0` | I |
 | `0x700086bb90` | scales `+0xde` by input float, tails `f_700086bc30` | I |

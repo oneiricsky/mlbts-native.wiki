@@ -1157,7 +1157,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000abef10` | clears 16-bit slot, calls `f_70008bb110` then `f_700069d644` | I |
 | `0x7000abefe0` | large option-list builder using `f_700069b318`, `f_700069b2b4` | I |
 | `0x7000abf470` | calls `f_7000692524` then `f_7000aa60e4` | I |
-| `0x7000abf620` | guards `+0xdf4`, builds PLR_FE area via `f_7000ac8ed0` | C |
+| `0x7000abf620` | guards `+0xdf4`, builds `PLR_FE` area via `f_7000ac8ed0` | C |
 | `0x7000abf93c` | builds a menu list, compares result with 0xe | I |
 | `0x7000abfc3c` | zeroes `+0xf0`/`+0xf8` and stores `+0x98` at `+0x100` | I |
 | `0x7000abfca0` | sets flags `+0x9a`/`+0xfc` from two globals | I |
@@ -1177,7 +1177,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 |---|---|---|
 | `0x7000ac04d0` | walks list at `+0xd80` with `f_7000ac62c0` | I |
 | `0x7000ac05b0` | walks the "`GENRE`"/"`MUSIC`" tables with `f_70008bb110` and ends in three indirect calls | C |
-| `0x7000ac0aa0` | builds PLR_FE card entry via `f_7000ac8ed0` | C |
+| `0x7000ac0aa0` | builds `PLR_FE` card entry via `f_7000ac8ed0` | C |
 | `0x7000ac0f74` | gets list `+0x9b0` head and calls `f_7000aa8304` | I |
 | `0x7000ac1014` | reads 16-bit selection then calls `f_7000ac6e10` | I |
 | `0x7000ac1330` | calls `f_7000692524` then `f_7000ac1014` over `+0xa08` list | I |
@@ -1860,8 +1860,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000ae1d74` | constant getter returning 1 | I |
 | `0x7000ae1d7c` | destructor pair: `f_700088feb8` then tail `f_70008b8530` | I |
 | `0x7000ae1da0` | virtual thunk with a 1-site trap in its body: `+0x20` offset then dispatch via `x4` | I |
-| `0x7000ae1dc0` | forwarding stub to `f_7000ae1dd0`, the method that writes the CUR_ROW field | C |
-| `0x7000ae1dd0` | CUR_ROW row: writes the `+0x4ec` string at the pointer held in `x1+0xcf0` with size `0x20`, then f_7000... | C |
+| `0x7000ae1dc0` | forwarding stub to `f_7000ae1dd0`, the method that writes the `CUR_ROW` field | C |
+| `0x7000ae1dd0` | `CUR_ROW` row: writes the `+0x4ec` string at the pointer held in `x1+0xcf0` with size `0x20`, then f_7000... | C |
 | `0x7000ae1e74` | atoi-parses `x3`[0] and branches into `CoOpLobby` helpers | C |
 | `0x7000ae1f2c` | parses the `gameroom` game options: strcmp against `playnow` and the `Coop_NonDD_Casual` /... | C |
 | `0x7000ae20fc` | reads `+0xc0` and compares it against 4 | I |
@@ -2859,7 +2859,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000b03910` | returns 0 | I |
 | `0x7000b03918` | posts an `ARENA_NOTIF` of the requested `type` to the notification list, resolving the `type` thr... | C |
 | `0x7000b03980` | fills the `P_DATA` `program`'s `reward` and `item` rows, reading the `program` id at `+0x1b8` | C |
-| `0x7000b03af0` | tail-call chain step into `f_7000b03b00`, which declares the OP_PLAYER_TOTAL_CARDS property | C |
+| `0x7000b03af0` | tail-call chain step into `f_7000b03b00`, which declares the `OP_PLAYER_TOTAL_CARDS` property | C |
 | `0x7000b03b00` | declares the opponent-team property block at `+0x9b0` (`OP_TEAM_LOGO`/NAME/`RATING`/RANK/AVG/ERA) a... | C |
 | `0x7000b03e74` | constructor: vtable `+0xab0`, allocates `0x10`, clears `+0xa8`/`+0xb0` | I |
 | `0x7000b03f04` | dd_NavDiamondDynasty slot 0: sets the vtable at `+0xab0`, frees the `+0x98` sub-object, then construc... | C |
@@ -3168,8 +3168,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000b13394` | reads 16-bit value via `f_70008bb110`, copies `+0xbc` into `+0xc4` | I |
 | `0x7000b133e4` | when `+0x274` >= 1 opens the `PlayerCard` panel | C |
 | `0x7000b1343c` | maps the `RIGHT` and `DOWN` navigation strings with strcasecmp and applies the resulting selectio... | C |
-| `0x7000b13510` | atoi-parses option 1, loads DD_LINEUP_DATA from `DiamondDynasty` | C |
-| `0x7000b135c0` | resolves `SELL_CARD` and stores the selected position into the DD_LINEUP_DATA player entry at +0x... | C |
+| `0x7000b13510` | atoi-parses option 1, loads `DD_LINEUP_DATA` from `DiamondDynasty` | C |
+| `0x7000b135c0` | resolves `SELL_CARD` and stores the selected position into the `DD_LINEUP_DATA` player entry at +0x... | C |
 | `0x7000b13680` | initialises -2 sentinel pairs at `+0xb8`..`+0xc8` | I |
 | `0x7000b13698` | validates the -2 sentinels at `+0xb8`..`+0xc8` | I |
 | `0x7000b136d0` | validates positions through `f_7000b179f8` all_positions, reads `+0xc8` | C |
@@ -3237,13 +3237,13 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000b18688` | pointer-to-member thunk over `+0x8`/`+0x18` then tail-dispatch of the member function | I |
 | `0x7000b186a4` | allocates a `0x20`-byte node with `f_7001541064` and fills it with a static table pointer plus the +0... | I |
 | `0x7000b186e8` | equality comparator: compares the `+0x8` key and the 16-byte value at `+0x10` of two objects | I |
-| `0x7000b18730` | thunk that tail-calls the TAB_LINEUP_SELECT lineup-tab UI builder `f_7000b18740` | C |
+| `0x7000b18730` | thunk that tail-calls the `TAB_LINEUP_SELECT` lineup-tab UI builder `f_7000b18740` | C |
 | `0x7000b18740` | builds the lineup-tab UI: writes `SLOT_COLORNAME` and `TAB_ACTIVE_COLOR` onto the `CARD` widget f... | C |
 | `0x7000b18998` | reads the `arena_cards` / `arena_card` entry from `DD_MS_DATA` and marks it `SELL_CARD` | C |
 | `0x7000b18a78` | reads 16-bit value via `f_70008bb110`, copies `+0xbc` into `+0xc4` | I |
 | `0x7000b18ac8` | when `+0x104` >= 1 opens the `PlayerCard` panel | C |
 | `0x7000b18b20` | parses the `RIGHT` / `DOWN` navigation argument with strcasecmp and returns the resolved direction | C |
-| `0x7000b18bf0` | atoi-parses option 1, loads DD_LINEUP_DATA from `DiamondDynasty` | C |
+| `0x7000b18bf0` | atoi-parses option 1, loads `DD_LINEUP_DATA` from `DiamondDynasty` | C |
 | `0x7000b18ca0` | marks the `DiamondDynasty` lineup entry `SELL_CARD` after resolving the filter_pos_name position, s... | C |
 | `0x7000b18d5c` | initialises -2 sentinel pairs at `+0xb8`..`+0xc8` | I |
 | `0x7000b18d74` | validates the -2 sentinels at `+0xb8`..`+0xc8` | I |
@@ -3314,7 +3314,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000b1b6f8` | returns the constant 1 as the container element-size tag | I |
 | `0x7000b1b700` | vtable slot 1 wrapper: calls `f_700088feb8` then tail-calls `f_70008b8530` | I |
 | `0x7000b1b724` | pointer-to-member thunk computing the adjusted this-pointer then tail-dispatching the member | I |
-| `0x7000b1b740` | thunk that tail-calls the HAS_RECORDS profile row builder `f_7000b1b750` | C |
+| `0x7000b1b740` | thunk that tail-calls the `HAS_RECORDS` profile row builder `f_7000b1b750` | C |
 | `0x7000b1b750` | builds the profile row: binds `PROFILE`, `PLAYER` and `STASH_NAME` fields and the `HAS_RECORDS` f... | C |
 | `0x7000b1b97c` | sets up arena matchup `list` paging: reads `page`, `per_page` and `list` and the `Stick_Left` sel... | C |
 | `0x7000b1bb9c` | reads the `current_row` and stores its `ref_id` into the row selection | C |
@@ -3387,7 +3387,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000b1dc40` | pointer-to-member thunk that dispatches the callee held in `x1` after adjusting this from `+0x8`/`+0x18` | I |
 | `0x7000b1dc5c` | equality comparator with swapped operands: compares `x1`'s `+0x8` against `x0`'s, then the `+0x10` pairs | I |
 | `0x7000b1dc9c` | recursively walks a two-child tree from `x1`, null-terminated | I |
-| `0x7000b1dd00` | thunk that tail-calls the NONE menu row builder `f_7000b1dd10` | C |
+| `0x7000b1dd00` | thunk that tail-calls the `NONE` menu row builder `f_7000b1dd10` | C |
 | `0x7000b1dd10` | builds the `NONE` placeholder row on the `+0xc70` widget of the shared UI object | C |
 | `0x7000b1def4` | stores the skill level from `f_7000b1ea0c` into `+0x98` | C |
 | `0x7000b1df38` | reads the `VS_CPU` skill-level count (`VSCPU_VALUE.SKILL_LEVEL.VCOUNT`) and calls `f_7000b1ea0c` pe... | C |

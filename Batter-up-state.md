@@ -25,7 +25,7 @@ Game 1.0.20, class vtable `0x70021e2708` (36 slots), read from the recompiler's 
 
 | Value | Name | Written by | Evidence |
 |---|---|---|---|
-| 0 | NONE | slot 3, slot 6 | `main_0120.c`:51975 to 52016, 54951 |
+| 0 | `NONE` | slot 3, slot 6 | `main_0120.c`:51975 to 52016, 54951 |
 | 1 | `WALK_UP` | the setter only | jump table `main_0120.c`:52058; extra log "ATT_SCREEN: Batter walkup." |
 | 2 | `WALK_UP_PRES` | `c030`, `cc58` | `main_0120.c`:52888, 53777 |
 | 3 | `PLAYERS_SETUP` | `c904`, `cd24`, `d9d0` | `main_0120.c`:53521, 53805, 54764 |
@@ -34,7 +34,7 @@ Game 1.0.20, class vtable `0x70021e2708` (36 slots), read from the recompiler's 
 | 6 | no log | `d4ec` | `main_0120.c`:54381 |
 | 7 | `LAUNCH_PITCH` | `d4ec` | `main_0120.c`:54408 |
 | 8 | `CAREER_PREPITCH` | the setter only | jump table, string at `main_0120.c`:52058 |
-| 9 | IN_PITCH | `e610` | `main_0121.c`:1602 |
+| 9 | `IN_PITCH` | `e610` | `main_0121.c`:1602 |
 | 10 | `MANAGER_MODE` | `d4ec`, `e4ec` | `main_0120.c`:54395, `main_0121.c`:1461 to 1546 |
 | 11 | no log | not found | slot 7 tests it at `main_0120.c`:53456 |
 
@@ -70,7 +70,7 @@ Read as a path:
 
 | Question | Answer | Tag |
 |---|---|---|
-| The path | NONE, then `WALK_UP` or `WALK_UP_PRES`, then `PLAYERS_SETUP`, then `SELECT_PITCH`, then `LAUNCH_PITCH`, then IN_PITCH, with `MANAGER_MODE` reachable from `SELECT_PITCH` | [C] for each row above |
+| The path | `NONE`, then `WALK_UP` or `WALK_UP_PRES`, then `PLAYERS_SETUP`, then `SELECT_PITCH`, then `LAUNCH_PITCH`, then `IN_PITCH`, with `MANAGER_MODE` reachable from `SELECT_PITCH` | [C] for each row above |
 | Order check | that order matches the strings | none |
 | Who first writes 1 or 2 | not shown | none |
 | Setter callers outside this class | `0x7000f27d4c`, `0x7000f281b0`, `0x7000f282b4`, `0x7000f29804` | [C] |
@@ -125,7 +125,7 @@ Handler `0x700108debc` takes (id, payload, this):
 | `0xdc` | if payload field 0xc is non-zero, `[this+0x20]` set to -1 | [C] |
 | `0x11b` | `[this+0x29]` set to 1 | [C] |
 | `0x5b` | subscribed by slot 9 (`main_0121.c:54994`); what its handler does was not read | [C] for the subscription |
-| `0x150`, `0x151` | a call on the object at `[0x700227e000+0x688]` with 5 or 6, then sub-state set to 0 and NONE logged (`0x150` also sets a byte at `+0xba` of the object at `[0x700227e000+0x128]`) | [C] |
+| `0x150`, `0x151` | a call on the object at `[0x700227e000+0x688]` with 5 or 6, then sub-state set to 0 and `NONE` logged (`0x150` also sets a byte at `+0xba` of the object at `[0x700227e000+0x128]`) | [C] |
 | `0x152` | calls `f_70004d2aac(7)` and `f_7000d9b008` with 4.0 | [C] |
 | `0x163` | `[this+0x27]` set to 1 | [C] |
 | `0x167` | if payload field `0x20` is 5, `[this+0x2f]` set to 1 | [C] |
@@ -176,7 +176,7 @@ Case targets for `0x11a` to `0x167` come from the byte table at `0x7001d9c8e9` (
 
 | Question | What is known | Tag |
 |---|---|---|
-| How `BATTER_UP` leaves | no block for sub-states 8 or 9 in slot 7, and no write of another game state in the bodies read; event `0x133` is posted when IN_PITCH starts (`main_0121.c`:1606), so an outside listener is the likely route | [H] |
+| How `BATTER_UP` leaves | no block for sub-states 8 or 9 in slot 7, and no write of another game state in the bodies read; event `0x133` is posted when `IN_PITCH` starts (`main_0121.c`:1606), so an outside listener is the likely route | [H] |
 | What states 4, 6 and 11 mean | state 6 is a variant of the launch when `0x70022b65b0` equals `0x12`; the meaning of that value is unknown | none |
 | What the 7.0 second value times, and why a countdown ends in `MANAGER_MODE` | `e4ec` compares the timer with the float at the pointer `0x7002298000+0x3f8` (`main_0121.c`:1484 to 1491), stores the remaining time to `0x7003b18000+0x1a8`, and on expiry or a true `f_7000f29804` posts event `0x16b` and writes 10; a pitch clock is a guess | [H] |
 | The bodies of the twelve step functions listed at the top, and who first writes sub-states 1 and 2 | not read | none |

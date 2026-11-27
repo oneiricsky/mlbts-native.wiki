@@ -947,8 +947,8 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001071cc0` | `GamePA` destructor: `f_7001071c78` destroys the `+0x668`/`+0x630` members, then the base teardown f_7000... | C |
 | `0x7001071ce4` | allocates the `0x698`-byte `GamePA` object with `f_70003d3d50` and runs its class init `f_7001071aa8` | C |
 | `0x7001071d2c` | `GamePA` startup: `f_70003ed644`, starts cue `0x1c`, stores the ids at `+0x588`/`+0x590` and tail-calls f_7... | I |
-| `0x7001071de8` | loads PA_SAVE.BIN via `f_70003eec94` and picks the mode from `[MODE: SEASON]`/`[MODE: EXHIBITION]`/... | C |
-| `0x7001072224` | `GamePA` shutdown: `f_70003ed630`/`f_70003ee694`, saves PA_SAVE.BIN with `f_70003eec94` and issues the st... | C |
+| `0x7001071de8` | loads `PA_SAVE`.BIN via `f_70003eec94` and picks the mode from `[MODE: SEASON]`/`[MODE: EXHIBITION]`/... | C |
+| `0x7001072224` | `GamePA` shutdown: `f_70003ed630`/`f_70003ee694`, saves `PA_SAVE`.BIN with `f_70003eec94` and issues the st... | C |
 | `0x70010722d8` | copies argument block from +8 then compares `+0x34` with 1 | I |
 | `0x70010723dc` | type `0x26` branch queries `+0xda0` and returns result | I |
 | `0x7001072460` | switch on type `0x1a`/`0x1b`/`0x3d` then 130-op handler | I |
@@ -979,7 +979,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7001074520` | 852-op handler for events `0x163` and `0x164` | I |
 | `0x7001074550` | switches on the event id (1..`0x34`) and tail-calls `f_7001075948`, `f_70010753a4` or `f_7001075da8` | I |
 | `0x70010745fc` | for event ids `0x13`..`0x15`, sets the `+0x554` flag and plays the "`[END GAME]`" tag | C |
-| `0x7001074628` | `GamePA` teardown: stops cue `0x1c`, saves PA_SAVE.BIN with `f_70003eec94` when `+0x538` is set, then f_7... | C |
+| `0x7001074628` | `GamePA` teardown: stops cue `0x1c`, saves `PA_SAVE`.BIN with `f_70003eec94` when `+0x538` is set, then f_7... | C |
 | `0x7001074978` | `GamePA` per-frame update: counts down the `+0x574` timer and calls `f_7001074d90` (Player_IN) plus f_7... | C |
 | `0x7001074d90` | plays the "`Player_IN`" announcement: 10 virtual calls plus `f_7000dd68d4` and `f_7001071230` | C |
 | `0x70010753a4` | gated by sign of `+0x5a4` and flag `+0x5c0` | I |
@@ -1386,19 +1386,19 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700108d4ec` | batter-up handler for the `MANAGER_MODE` and `LAUNCH_PITCH` states; branches on `f_7000203238` and... | C |
 | `0x700108d5d0` | dispatches virtual `+0x58` with 6 on `+0xa08` object | I |
 | `0x700108d720` | branches on int `+0x34`, passes `0x150` to `f_70005e8834` | I |
-| `0x700108d808` | dispatch routine: calls `f_70000aaea0` and `f_7000d9af58`, then the IN_PITCH handler `f_700108e610`; 5... | I |
+| `0x700108d808` | dispatch routine: calls `f_70000aaea0` and `f_7000d9af58`, then the `IN_PITCH` handler `f_700108e610`; 5... | I |
 | `0x700108d9d0` | `PLAYERS_SETUP` step: calls `f_70010a5544`, then dispatches the virtual `+0x80` method on the object it... | C |
 | `0x700108daa0` | probes `f_70010a5544`, dispatches virtual `+0xc0`, calls `f_70010837d0` | I |
 | `0x700108dba4` | dispatches virtual `+0xe8` on `+0xb40` object, ends putchar | C |
-| `0x700108dca4` | batter-up state-NONE enter: clears the `+0x29`/`+0x2b`/`+0x2f` flags and calls `f_7000d81dd8`, `f_7000d827`... | C |
+| `0x700108dca4` | batter-up state-`NONE` enter: clears the `+0x29`/`+0x2b`/`+0x2f` flags and calls `f_7000d81dd8`, `f_7000d827`... | C |
 | `0x700108dd14` | when `+0x18`==0xa and `+0x30`==2, tails `f_70005e6830` with 3 | I |
 | `0x700108dd48` | vtable slot 9 start method: three `f_70005e6830` calls with `x3`=3, ids `0x290` and `0x5b` shown | I |
-| `0x700108debc` | state-NONE handler: clears `+0x18`, calls `f_7001080700`, then compares a value against `0x119` | C |
+| `0x700108debc` | state-`NONE` handler: clears `+0x18`, calls `f_7001080700`, then compares a value against `0x119` | C |
 | `0x700108e1bc` | vtable slot 10 stop method: releases ids `0x290` and `0x5b` through `f_70005e69d0`, plus a `0x152` tail call | I |
 | `0x700108e2e8` | returns 1 when `f_70000aa6c0` true, else reads `+0x680` object | I |
 | `0x700108e328` | guard-flag helper: tests the acquire-load byte at `+0xc80` and fills the table reached from `+0xc88`... | I |
 | `0x700108e4ec` | `MANAGER_MODE` handler: branches on the byte at `+0x28` and the Exit menu option before calling f_700... | C |
-| `0x700108e610` | IN_PITCH handler: gets an object from `f_70002e2348` and dispatches its virtual `+0x60` method with `x1`=1 | C |
+| `0x700108e610` | `IN_PITCH` handler: gets an object from `f_70002e2348` and dispatches its virtual `+0x60` method with `x1`=1 | C |
 | `0x700108e73c` | predicate on the state word at `+0x18`: true for the values 4, 6 or 9 | I |
 | `0x700108e784` | predicate on the state word at `+0x18` (values 3 and 5) that also calls `f_70000a7770`/`f_70000a77f0` a... | I |
 | `0x700108e820` | predicate that dispatches the virtual `+0x80` method and tests the byte at `+0x28`; returns 1 otherwise | I |
@@ -1456,7 +1456,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700108ff50` | post-game-menu state machine: branches on `+0x18`/`+0x1c` through the `PRES_GROUP_A` and wait-for-mes... | C |
 | `0x70010906bc` | builds the game-over message: picks the griefing or mercy-rule text and passes it to the message... | C |
 | `0x70010907f8` | wait-for-message step: calls `f_70005748ac`, scales a float by 5.0 and tests the `+0x1c` sub-state | C |
-| `0x70010908d4` | state-NONE handler: dispatches `+0x80` on the `+0xb40` manager, logs, and clears the `+0x32` byte | C |
+| `0x70010908d4` | state-`NONE` handler: dispatches `+0x80` on the `+0xb40` manager, logs, and clears the `+0x32` byte | C |
 | `0x7001090a58` | post-game-menu advance: dispatches the virtual `+0xa0` method on the `+0xb40` manager and logs the st... | C |
 | `0x7001090bf0` | game-over helper: dispatches `+0xa0` on the `+0xb40` manager and reads the `+0x18`/`+0x1c` state pair | C |
 | `0x7001090cdc` | switches on byte from `f_7001824b74`(`0x13`)==4, calls `f_7000edda58` | I |
@@ -1468,7 +1468,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70010916e8` | checks bytes `+0x2c`/`+0x2d` and `f_7000def94c`, calls `f_70010a7b18` | I |
 | `0x7001091844` | calls `f_7000f32490` with `0x64` on the `+0x778` object, then `f_700107f9e0` and `f_700107eca8` | C |
 | `0x70010918e8` | looks up the id at `+0x698` through `f_700107ef54` and, when found, calls `f_7000ed2780` | C |
-| `0x7001091988` | state-NONE handler: dispatches `+0x80` on the `+0xb40` manager and runs the dissolve effect through f... | C |
+| `0x7001091988` | state-`NONE` handler: dispatches `+0x80` on the `+0xb40` manager and runs the dissolve effect through f... | C |
 | `0x7001091b40` | fills the pitcher line from the `+0x778` object by calling `f_7000f35764` with the IP/H/SO/BB/ER form... | I |
 | `0x7001091e78` | `REPLAY_VAULT` state: plays the replay via `f_70002379a0` and then hands off to the `+0xaa8` object | C |
 | `0x7001091f24` | slot 6: clears `+0x18`, logs the `+0x9b1` name and writes `x20` into the table entry reached from `+0xd00` | C |
@@ -1490,7 +1490,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70010924f8` | destructor stub: tail-calls free, 7 lines, in a three-slot vtable | I |
 | `0x70010924fc` | virtual-call thunk: rebuilds the object from the `+0x10`/`+0x20` pair and tail-dispatches through `x4` | I |
 | `0x7001092518` | inning-over `PRESENTATION` enter: calls method `0x11` on the `+0x5d8` manager, then the presentation... | C |
-| `0x700109276c` | inning-over main update: runs the `START_INNING_PRES` / `CHECK_SUB` / DONE sub-states with 24 ind... | C |
+| `0x700109276c` | inning-over main update: runs the `START_INNING_PRES` / `CHECK_SUB` / `DONE` sub-states with 24 ind... | C |
 | `0x7001093278` | inning change: calls `f_7000d1eef4`(1,1) on `+0x128` owner | I |
 | `0x7001093390` | checks mode `+0x20`==9 on `+0x6b8` object, calls `f_70010a755c` | I |
 | `0x70010934d8` | slot 6: when the `+0x20` flag is set, calls `f_7000eb466c` on the `+0x848` object plus `f_7001674708`/f_7... | I |
@@ -1501,7 +1501,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70010936d4` | name getter: returns this`+0x8c2`, the "`GAME_STATE_INNING_OVER`" literal | C |
 | `0x70010936e0` | empty function, 5 lines: slot 0 stub of vtable `0x70021e2e50` | I |
 | `0x70010936e4` | deleting-destructor stub of vtable `0x70021e2e50` slot 1: subtracts `0x10`, then tail-calls free | I |
-| `0x70010936ec` | in-play NULL enter: prints the `+0xacb` name when `+0xc` was set, then clears `+0xc` through `+0x20` | C |
+| `0x70010936ec` | in-play `NULL` enter: prints the `+0xacb` name when `+0xc` was set, then clears `+0xc` through `+0x20` | C |
 | `0x7001093730` | in-play enter: zeroes `+0x14`/`+0x16`/`+0x30`/`+0x18`, sets the `+0x450` byte and calls `f_7000d6d22c` | I |
 | `0x70010937a0` | in-play leave: clears `+0x14`/`+0x18`/`+0x24` and the `+0x450` byte, then calls `f_7000d9a51c` and `f_7000d9`... | I |
 | `0x7001093804` | slot 9: starts ids `0x38` and `0x41` (`x3`=3) through `f_70005e6830` plus a third tail call | I |
@@ -1597,15 +1597,15 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700109a660` | destructor stub: tail-calls free, slot 1 of a three-slot vtable | I |
 | `0x700109a664` | virtual-call thunk: rebuilds the object from `+0x10`/`+0x20` and tail-dispatches through `x4` | I |
 | `0x700109a680` | play-over `POST_PLAY` enter: clears `+0x8`/`+0x18`/`+0x1d`/`+0x2c`, stores 2 at `+0x24` and prints the stat... | C |
-| `0x700109a6a8` | play-over WAIT enter: clears `+0x8`/`+0x1c`, starts the play-over sequence and decodes a `0xf000` field | C |
+| `0x700109a6a8` | play-over `WAIT` enter: clears `+0x8`/`+0x1c`, starts the play-over sequence and decodes a `0xf000` field | C |
 | `0x700109a978` | calls `f_7000d4be9c`(0) on `+0x6b8` object, reads int `+0x200` | I |
 | `0x700109aa1c` | sets state `+0x20`=6, branches on byte `+0x19`, calls `f_70010e636c` | I |
 | `0x700109ab58` | checks `f_7000d6d81c`/`f_7000d6d82c` on `+0xb30`, clears `+0x2c` | I |
 | `0x700109ac2c` | play-over leave: calls `f_70005e6b40` with `0x229`/`0x14e` and clears the `+0x2c` field | I |
 | `0x700109ac9c` | gates on `f_7000d7412c` for `+0x798` object, then `f_7000d55b00` | I |
 | `0x700109ade4` | challenge handler: checks `f_7000d1b870` on `+0x128`, calls `f_7000d1f938` | I |
-| `0x700109af70` | play-over main state machine for the EXIT, `PRES_GAMEOVER`, `POST_PLAY`, `PRES_ENDOFPLAY`,... | C |
-| `0x700109c0b8` | WAIT timer: accumulates the float at `+0x8`, resets it and runs the wait check through `f_7000a8325c` | C |
+| `0x700109af70` | play-over main state machine for the `EXIT`, `PRES_GAMEOVER`, `POST_PLAY`, `PRES_ENDOFPLAY`,... | C |
+| `0x700109c0b8` | `WAIT` timer: accumulates the float at `+0x8`, resets it and runs the wait check through `f_7000a8325c` | C |
 | `0x700109c1b4` | play-over `PRES_LOAD`: stores 3 at `+0x24`, prints the state name and loads the next sequence | C |
 | `0x700109c414` | dispatches virtual `+0x38` on `+0x128` object, calls `f_700109ac9c` | I |
 | `0x700109c534` | passes `+0x24` to `f_7000e23cec`, dispatches virtual `+0xc0` on `+0xad0` | I |
@@ -1615,7 +1615,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700109cbe8` | play-over effect step: reads the `+0x3d` byte of the `+0x6b8` object and runs the `+0xad0` object with... | I |
 | `0x700109cd28` | game-over setup reading `+0x24` and `+0x5d8`, tail `f_7001c1fb40` | I |
 | `0x700109ce30` | `CHALLENGE_PLAY` state: dispatches `+0xc0` on the `+0xb40` manager and sets the `+0x24` stage | C |
-| `0x700109cf7c` | play-over EXIT: gated on the `+0x1d` flag, runs the exit and teardown sequence on the `+0x6b8` object | C |
+| `0x700109cf7c` | play-over `EXIT`: gated on the `+0x1d` flag, runs the exit and teardown sequence on the `+0x6b8` object | C |
 | `0x700109d3d8` | slot 32: for stage 8 or 5 dispatches `f_7000ecd770` on the object reached from `+0xd00` | I |
 | `0x700109d438` | eight-entry sibling of slot 32: the same stage-8/5 test on `+0x14` and `f_7000ecd770` | I |
 | `0x700109d498` | slot 33: after the `+0xb8` dispatch, rewrites the `+0x24` stage when it is 8 | C |
@@ -1849,7 +1849,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70010a6208` | starts a presentation effect: clears `+0xfa4` and `+0xfa8`, calls six helpers and ends in the SPFX -... | C |
 | `0x70010a6474` | presentation tick: gates on the bytes at `+0xfa2` and `+0x6d` and the pointer at `+0xf70` before runnin... | I |
 | `0x70010a662c` | reads `+0xf70` record fields and tails `f_700178ea10` | I |
-| `0x70010a6654` | clears the `+0x53` flag and drives the home-run animation through `f_7000f56410` (ACT_HR_ANIM_QUICK_OFF) | C |
+| `0x70010a6654` | clears the `+0x53` flag and drives the home-run animation through `f_7000f56410` (`ACT_HR_ANIM_QUICK_OFF`) | C |
 | `0x70010a66a8` | presentation loader: walks the pres list at `+0xa8` and logs the streaming/loaded pres ids, the for... | C |
 | `0x70010a6ec8` | getter returning the pointer at `+0xf40` | I |
 | `0x70010a6ed0` | calls `f_70010ad2c0` and forwards to the returned object's virtual `+0x28` method | I |
@@ -1907,7 +1907,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70010a8a00` | virtual `+0xc8` gate then large 1709-op processing body | I |
 | `0x70010a8aa4` | calls `f_70010ad2c0`, then tail-calls `f_70010af88c` | I |
 | `0x70010a8ab8` | calls `f_70010ad2c0`, then `f_70010af130`, which reports a `PresOSD` element that is missing | C |
-| `0x70010a8acc` | closes the active OSD: reads `+0x108`/`+0x114`, then plays ACT_OSD_EXIT through `f_70010ae174` | C |
+| `0x70010a8acc` | closes the active OSD: reads `+0x108`/`+0x114`, then plays `ACT_OSD_EXIT` through `f_70010ae174` | C |
 | `0x70010a8ba0` | calls `f_70010ad2c0` and returns the byte at `+0x652` of its result | I |
 | `0x70010a8bb8` | mode predicate over the `+0xac8`/`+0x70` entry: tests `+0x20` and `+0x30` against 1, but every path retur... | I |
 | `0x70010a8bf0` | tail call into `f_700179357c` with no argument setup | I |

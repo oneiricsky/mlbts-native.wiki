@@ -257,7 +257,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000888ac0` | returns the constant data pointer `0x7001c7c29` | I |
 | `0x7000888ad0` | builds the `kUIEventEnter%d` event name for a screen change, indexing the `+0x7e0` table and return... | C |
 | `0x7000888ba0` | empty body, returns immediately | H |
-| `0x7000888bb0` | one-line forwarder to `f_7000888bc0`, the ALT_SELECTION_STR action descriptor builder | C |
+| `0x7000888bb0` | one-line forwarder to `f_7000888bc0`, the `ALT_SELECTION_STR` action descriptor builder | C |
 | `0x7000888bc0` | fills a UI action descriptor from the object at `x1+0xcc0` with `TITLE`, `BODY`, `SELECTION_STR` an... | C |
 | `0x7000888c88` | virtual dispatch thunk: jumps to the method at vtable `+0x60` of the object in `x0` | I |
 | `0x7000888cb4` | layout and paint pass for the selection box: formats the "`^b2^ %s`" label and lays out the rows | C |
@@ -1052,7 +1052,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70008bc7b0` | same float computation using field `+0x14` | I |
 | `0x70008bc930` | range-checks index, calls `f_7001819cd0` and `f_70018688e4` | I |
 | `0x70008bc9a0` | initialises buffer at `+0x200` and tails `f_7000df0950` | I |
-| `0x70008bc9b0` | tail-call thunk into the vtable-slot-271 option builder that fills the MIN_VALUE_NUM entry | I |
+| `0x70008bc9b0` | tail-call thunk into the vtable-slot-271 option builder that fills the `MIN_VALUE_NUM` entry | I |
 | `0x70008bc9c0` | vtable slot 271: fills the option dictionary at `+0x980` with `NAME`, `VALUE`, `VALUE_NUM`,... | C |
 | `0x70008bcba0` | marks object ready and builds vector via `f_700154104c` | I |
 | `0x70008bcc80` | populates display_values vector calling `f_70008bde14` and `f_70008bf968` | I |
@@ -1081,7 +1081,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x70008be8ac` | looks up named option, warns via `f_70008be9a0` when missing | C |
 | `0x70008be9a0` | inserts or erases a named option in the list at `+0x10`, shifting the tail with memmove and raising... | C |
 | `0x70008bed20` | removes option from vector, shifting entries with memmove | C |
-| `0x70008bef80` | bulk value dispatcher for the SET_FILTERS handler: copies each filter string into the option list... | I |
+| `0x70008bef80` | bulk value dispatcher for the `SET_FILTERS` handler: copies each filter string into the option list... | I |
 | `0x70008bf160` | predicate on the `+0x58` byte of option `x1`; returns 1 when the index is out of range | C |
 | `0x70008bf1a8` | same predicate on the `+0x59` byte of option `x1`; returns 0 when the index is out of range | C |
 | `0x70008bf1f0` | same predicate on the `+0x5a` byte of option `x1`, returning 0 out of range; two trap sites | C |
@@ -2017,7 +2017,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x7000905ea4` | parses the `DIFFMOD_OUT` string with atoi and stores the difficulty code (bounded to 5) | C |
 | `0x7000905f34` | returns 0 and does nothing else | H |
 | `0x7000905f3c` | calls `f_70009b6a1c` and dispatches virtual slot `+0xb8` | I |
-| `0x7000905f64` | maps the `PLAY_TYPE_`* string (NONE/COOP/VS/AI/`VS_COOP`) to the internal play type | C |
+| `0x7000905f64` | maps the `PLAY_TYPE_`* string (`NONE`/COOP/VS/AI/`VS_COOP`) to the internal play type | C |
 | `0x700090608c` | calls `f_70008e0510` again when the first result is non-null | I |
 | `0x70009060ac` | returns 0 and does nothing else | H |
 | `0x70009060b4` | zeroes `+0xb8`/`+0xc8`/`+0xd8` and builds the lineup object | I |
@@ -3279,7 +3279,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 | `0x700094b660` | grows buffer at `+0x40` then copies element via `f_700094b7a0` | I |
 | `0x700094b7a0` | memmove of elements inside container at `+0x40` | I |
 | `0x700094b824` | stores 16 bytes at `+0xb8`, returns dword at `+0xcc` | I |
-| `0x700094b834` | getter: returns the address of the controller's `+0xb0` field (used by TOK_ASYNC_BREAKDOWN_SIZE) | C |
+| `0x700094b834` | getter: returns the address of the controller's `+0xb0` field (used by `TOK_ASYNC_BREAKDOWN_SIZE`) | C |
 | `0x700094b840` | getter: returns the 32-bit field at `+0xcc` of the `+0x40` controller | I |
 | `0x700094b84c` | assigns string at `+0xf0`, returns byte at `+0xe8` | I |
 | `0x700094b884` | returns true when dword at `+0xcc` equals one | I |

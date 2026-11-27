@@ -1138,7 +1138,7 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | `0x70015c9cb0` | `0x160` | 5 | `OpenSSL` code | strings name the library |
 | `0x70015c9e10` | `0xe0` | 2 | `OpenSSL` code | strings name the library |
 | `0x70015c9ef0` | `0x20` | 1 | wraps strerror_r and reports success as 1 | body read (batch 186) |
-| `0x70015c9f10` | `0x30` | 5 | wraps gmtime_r and returns NULL on failure | body read (batch 186) |
+| `0x70015c9f10` | `0x30` | 5 | wraps gmtime_r and returns `NULL` on failure | body read (batch 186) |
 | `0x70015ca700` | `0x140` | 5 | `OpenSSL` code | strings name the library |
 | `0x70015ca950` | `0x280` | 1 | `OpenSSL` code | strings name the library |
 | `0x70015cabd0` | `0x130` | 32 | `OpenSSL` code | strings name the library |
@@ -1295,7 +1295,7 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | `0x70015ed170` | `0x100` | 27 | sorts the stack with qsort and returns the count | body read (batch 186) |
 | `0x70015ed330` | `0x90` | 77 | `OpenSSL` code | strings name the library |
 | `0x70015ed450` | `0x50` | 6 | sorts with qsort only when the `+0x10` marker is clear | body read (batch 186) |
-| `0x70015ed510` | `0x20` | 1 | sets errno to `0x16` (`EINVAL`) and returns NULL | body read (batch 186) |
+| `0x70015ed510` | `0x20` | 1 | sets errno to `0x16` (`EINVAL`) and returns `NULL` | body read (batch 186) |
 | `0x70015ed530` | `0x20` | 1 | sets errno to `0x16` then returns 0 | body read (batch 187) |
 | `0x70015ed550` | `0x60` | 26 | `OpenSSL` code | strings name the library |
 | `0x70015ed5b0` | `0x20` | 9 | read-locks the rwlock, returns 1 on success | body read (batch 187) |
@@ -2378,7 +2378,7 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | `0x7001703210` | `0xe80` | 1 | builds /`%s`/%sShape%c names and fetches the model records | body read (batch 193) |
 | `0x7001705e20` | `0xec` | 1 | copies and lowercases a `std::string` with tolower | body read (batch 193) |
 | `0x7001705f60` | `0x1e0` | 3 | inserts a string into a tree, allocating a node via operator new | body read (batch 193) |
-| `0x70017074b8` | `0x210` | 1 | rebuilds the model: releases `+0x880`, calls `f_7001706dc0`, uses $(EXT_MOD) | body read (batch 193) |
+| `0x70017074b8` | `0x210` | 1 | rebuilds the model: releases `+0x880`, calls `f_7001706dc0`, uses $(`EXT_MOD`) | body read (batch 193) |
 | `0x70017076d0` | `0x28` | 4 | uses "`eye0`" | string in the body |
 | `0x70017076f8` | `0x148` | 7 | uses "`mouth_low-normal`" | string in the body |
 | `0x7001707840` | `0x178` | 2 | uses "`allEyeLashes`" | string in the body |
@@ -2450,7 +2450,7 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | `0x7001722410` | `0x714` | 2 | uses "`$(PLATFORM)/characters/masterfiles/`" | string in the body |
 | `0x7001722bb8` | `0x18c` | 1 | uses "`Face-normal`" | string in the body |
 | `0x7001722d90` | `0x24c` | 7 | uses "`Face-Normal`" | string in the body |
-| `0x7001722fdc` | `0xf8` | 3 | builds a texture name with .$(EXT_TEX) and loads it | body read (batch 194) |
+| `0x7001722fdc` | `0xf8` | 3 | builds a texture name with .$(`EXT_TEX`) and loads it | body read (batch 194) |
 | `0x70017230d4` | `0x20c` | 4 | uses "`Face-normal`" | string in the body |
 | `0x70017232e0` | `0x20c` | 2 | formats a `%s`/`%s`/`%s`%s path and loads the asset | body read (batch 194) |
 | `0x70017234ec` | `0x40` | 9 | sets the `+0x1660` part from a `%s`-normal name and stores it | body read (batch 194) |
@@ -2516,8 +2516,8 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | `0x700173e630` | `0x250` | 1 | builds a `%s`/`%s`/%s_head path and loads the head textures | body read (batch 194) |
 | `0x700173e880` | `0x3b4` | 4 | uses "`%s/%s/%s_head`" | string in the body |
 | `0x700173f260` | `0x130` | 1 | uses "`$(EXT_MOD)`" | string in the body |
-| `0x700173f390` | `0x5e0` | 1 | loads a model asset by key with the .$(EXT_TEX) variant | body read (batch 194) |
-| `0x700173f970` | `0x788` | 2 | copies a name with strncpy and loads its .$(EXT_TEX) variant | body read (batch 194) |
+| `0x700173f390` | `0x5e0` | 1 | loads a model asset by key with the .$(`EXT_TEX`) variant | body read (batch 194) |
+| `0x700173f970` | `0x788` | 2 | copies a name with strncpy and loads its .$(`EXT_TEX`) variant | body read (batch 194) |
 
 </details>
 <details>
@@ -2529,7 +2529,7 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | `0x7001740980` | `0x6ac` | 2 | uses "`Generated %s.1`" | string in the body |
 | `0x7001741040` | `0x1e0` | 1 | uses "`Head Cache`" | string in the body |
 | `0x7001741220` | `0x4c0` | 1 | uses "`%08X_%08X`" | string in the body |
-| `0x7001742220` | `0x130` | 1 | when state `0x894`==2 loads a .$(EXT_TEX) texture | body read (batch 195) |
+| `0x7001742220` | `0x130` | 1 | when state `0x894`==2 loads a .$(`EXT_TEX`) texture | body read (batch 195) |
 | `0x7001742350` | `0x230` | 1 | drives head and face model setup from the `+0xda0` state | body read (batch 195) |
 | `0x7001742580` | `0x26c` | 6 | generates a cached head asset named %08X_%08X | body read (batch 195) |
 | `0x7001742890` | `0x4c` | 1 | uses "`MLBPlayerManager Object`" | string in the body |
@@ -2669,9 +2669,9 @@ Region E holds 17,451 functions from `0x7001400000` to `0x70017fffff`. 2,801 car
 | `0x7001776d0c` | `0x158` | 0 | slot 42: applies the `+0xb80` material, tails `f_70017295c0` | body read (batch 196) |
 | `0x7001776fa8` | `0x2ac` | 1 | uses "`OffS`" | string in the body |
 | `0x7001777680` | `0x144` | 0 | uses "`Female_2025Uniforms_`" | string in the body |
-| `0x70017778e0` | `0x190` | 3 | builds a NULL%d-named node via `f_70013839d0` | body read (batch 196) |
+| `0x70017778e0` | `0x190` | 3 | builds a `NULL`%d-named node via `f_70013839d0` | body read (batch 196) |
 | `0x70017780f4` | `0x6c` | 0 | uses "`%sH%s`" | string in the body |
-| `0x7001778160` | `0x184` | 1 | builds a NULL%d-named node under the `+0x60` owner | body read (batch 196) |
+| `0x7001778160` | `0x184` | 1 | builds a `NULL`%d-named node under the `+0x60` owner | body read (batch 196) |
 | `0x7001778368` | `0x64` | 0 | uses "`%sG%s`" | string in the body |
 | `0x7001779824` | `0x7c4` | 1 | locates grass/dirt textures, builds helmetScratchesMask%d via `f_700177a3bc` | body read (batch 196) |
 | `0x7001779fe8` | `0x3d4` | 1 | uses "`WARNING: LocateGrassOrDirtTexture: Failed to locate texture "`%s`"...` " | string in the body |

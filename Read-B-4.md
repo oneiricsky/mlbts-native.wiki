@@ -7,7 +7,7 @@ Region B, part 4 of 7: 3,500 functions read from their own code (940 confirmed b
 Rows are in address order, folded in 256 KB bands. The columns are the address, the role in plain words, and the tag that records what the reader relied on.
 
 <details>
-<summary><code>0x7000940000</code> – <code>0x700097ffff</code> · 154 functions</summary>
+<summary><code>0x7000940000</code> to <code>0x700097ffff</code> · 154 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -168,7 +168,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 
 </details>
 <details>
-<summary><code>0x7000980000</code> – <code>0x70009bffff</code> · 1,246 functions</summary>
+<summary><code>0x7000980000</code> to <code>0x70009bffff</code> · 1,246 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -1421,7 +1421,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 
 </details>
 <details>
-<summary><code>0x70009c0000</code> – <code>0x70009fffff</code> · 817 functions</summary>
+<summary><code>0x70009c0000</code> to <code>0x70009fffff</code> · 817 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -2245,7 +2245,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 
 </details>
 <details>
-<summary><code>0x7000a00000</code> – <code>0x7000a3ffff</code> · 513 functions</summary>
+<summary><code>0x7000a00000</code> to <code>0x7000a3ffff</code> · 513 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -2765,7 +2765,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 
 </details>
 <details>
-<summary><code>0x7000a40000</code> – <code>0x7000a7ffff</code> · 567 functions</summary>
+<summary><code>0x7000a40000</code> to <code>0x7000a7ffff</code> · 567 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -3339,7 +3339,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 
 </details>
 <details>
-<summary><code>0x7000a80000</code> – <code>0x7000abffff</code> · 203 functions</summary>
+<summary><code>0x7000a80000</code> to <code>0x7000abffff</code> · 203 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|

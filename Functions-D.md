@@ -7,7 +7,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 2,037 functions, in address order, folded in 256 KB bands.
 
 <details>
-<summary><code>0x7001000000</code> – <code>0x700103ffff</code> · 28 functions</summary>
+<summary><code>0x7001000000</code> to <code>0x700103ffff</code> · 28 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -42,7 +42,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 
 </details>
 <details>
-<summary><code>0x7001040000</code> – <code>0x700107ffff</code> · 142 functions</summary>
+<summary><code>0x7001040000</code> to <code>0x700107ffff</code> · 142 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -191,7 +191,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 
 </details>
 <details>
-<summary><code>0x7001080000</code> – <code>0x70010bffff</code> · 172 functions</summary>
+<summary><code>0x7001080000</code> to <code>0x70010bffff</code> · 172 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -370,7 +370,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 
 </details>
 <details>
-<summary><code>0x70010c0000</code> – <code>0x70010fffff</code> · 104 functions</summary>
+<summary><code>0x70010c0000</code> to <code>0x70010fffff</code> · 104 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -481,7 +481,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 
 </details>
 <details>
-<summary><code>0x7001100000</code> – <code>0x700113ffff</code> · 22 functions</summary>
+<summary><code>0x7001100000</code> to <code>0x700113ffff</code> · 22 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -510,7 +510,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 
 </details>
 <details>
-<summary><code>0x7001140000</code> – <code>0x700117ffff</code> · 135 functions</summary>
+<summary><code>0x7001140000</code> to <code>0x700117ffff</code> · 135 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -652,7 +652,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 
 </details>
 <details>
-<summary><code>0x7001180000</code> – <code>0x70011bffff</code> · 148 functions</summary>
+<summary><code>0x7001180000</code> to <code>0x70011bffff</code> · 148 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -807,7 +807,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 
 </details>
 <details>
-<summary><code>0x70011c0000</code> – <code>0x70011fffff</code> · 209 functions</summary>
+<summary><code>0x70011c0000</code> to <code>0x70011fffff</code> · 209 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -1023,7 +1023,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 
 </details>
 <details>
-<summary><code>0x7001200000</code> – <code>0x700123ffff</code> · 258 functions</summary>
+<summary><code>0x7001200000</code> to <code>0x700123ffff</code> · 258 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -1288,7 +1288,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 
 </details>
 <details>
-<summary><code>0x7001240000</code> – <code>0x700127ffff</code> · 139 functions</summary>
+<summary><code>0x7001240000</code> to <code>0x700127ffff</code> · 139 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -1434,7 +1434,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 
 </details>
 <details>
-<summary><code>0x7001280000</code> – <code>0x70012bffff</code> · 254 functions</summary>
+<summary><code>0x7001280000</code> to <code>0x70012bffff</code> · 254 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -1695,7 +1695,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 
 </details>
 <details>
-<summary><code>0x70012c0000</code> – <code>0x70012fffff</code> · 111 functions</summary>
+<summary><code>0x70012c0000</code> to <code>0x70012fffff</code> · 111 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -1813,7 +1813,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 
 </details>
 <details>
-<summary><code>0x7001300000</code> – <code>0x700133ffff</code> · 164 functions</summary>
+<summary><code>0x7001300000</code> to <code>0x700133ffff</code> · 164 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -1984,7 +1984,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 
 </details>
 <details>
-<summary><code>0x7001340000</code> – <code>0x700137ffff</code> · 53 functions</summary>
+<summary><code>0x7001340000</code> to <code>0x700137ffff</code> · 53 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -2044,7 +2044,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 
 </details>
 <details>
-<summary><code>0x7001380000</code> – <code>0x70013bffff</code> · 53 functions</summary>
+<summary><code>0x7001380000</code> to <code>0x70013bffff</code> · 53 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -2104,7 +2104,7 @@ Region D holds 12,893 functions from `0x7001000000` to `0x70013fffff`. 2,037 car
 
 </details>
 <details>
-<summary><code>0x70013c0000</code> – <code>0x70013fffff</code> · 45 functions</summary>
+<summary><code>0x70013c0000</code> to <code>0x70013fffff</code> · 45 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|

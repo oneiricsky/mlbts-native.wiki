@@ -7,7 +7,7 @@ Region A, part 5 of 5: 1,237 functions read from their own code (314 confirmed b
 Rows are in address order, folded in 256 KB bands. The columns are the address, the role in plain words, and the tag that records what the reader relied on.
 
 <details>
-<summary><code>0x7000580000</code> – <code>0x70005bffff</code> · 520 functions</summary>
+<summary><code>0x7000580000</code> to <code>0x70005bffff</code> · 520 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -534,7 +534,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 
 </details>
 <details>
-<summary><code>0x70005c0000</code> – <code>0x70005fffff</code> · 717 functions</summary>
+<summary><code>0x70005c0000</code> to <code>0x70005fffff</code> · 717 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|

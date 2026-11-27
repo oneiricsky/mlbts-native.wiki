@@ -7,7 +7,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 3,355 functions, in address order, folded in 256 KB bands.
 
 <details>
-<summary><code>0x7000c00000</code> – <code>0x7000c3ffff</code> · 569 functions</summary>
+<summary><code>0x7000c00000</code> to <code>0x7000c3ffff</code> · 569 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -583,7 +583,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 
 </details>
 <details>
-<summary><code>0x7000c40000</code> – <code>0x7000c7ffff</code> · 418 functions</summary>
+<summary><code>0x7000c40000</code> to <code>0x7000c7ffff</code> · 418 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -1008,7 +1008,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 
 </details>
 <details>
-<summary><code>0x7000c80000</code> – <code>0x7000cbffff</code> · 410 functions</summary>
+<summary><code>0x7000c80000</code> to <code>0x7000cbffff</code> · 410 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -1425,7 +1425,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 
 </details>
 <details>
-<summary><code>0x7000cc0000</code> – <code>0x7000cfffff</code> · 291 functions</summary>
+<summary><code>0x7000cc0000</code> to <code>0x7000cfffff</code> · 291 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -1723,7 +1723,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 
 </details>
 <details>
-<summary><code>0x7000d00000</code> – <code>0x7000d3ffff</code> · 204 functions</summary>
+<summary><code>0x7000d00000</code> to <code>0x7000d3ffff</code> · 204 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -1934,7 +1934,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 
 </details>
 <details>
-<summary><code>0x7000d40000</code> – <code>0x7000d7ffff</code> · 119 functions</summary>
+<summary><code>0x7000d40000</code> to <code>0x7000d7ffff</code> · 119 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -2060,7 +2060,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 
 </details>
 <details>
-<summary><code>0x7000d80000</code> – <code>0x7000dbffff</code> · 247 functions</summary>
+<summary><code>0x7000d80000</code> to <code>0x7000dbffff</code> · 247 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -2314,7 +2314,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 
 </details>
 <details>
-<summary><code>0x7000dc0000</code> – <code>0x7000dfffff</code> · 179 functions</summary>
+<summary><code>0x7000dc0000</code> to <code>0x7000dfffff</code> · 179 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -2500,7 +2500,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 
 </details>
 <details>
-<summary><code>0x7000e00000</code> – <code>0x7000e3ffff</code> · 65 functions</summary>
+<summary><code>0x7000e00000</code> to <code>0x7000e3ffff</code> · 65 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -2572,7 +2572,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 
 </details>
 <details>
-<summary><code>0x7000e40000</code> – <code>0x7000e7ffff</code> · 82 functions</summary>
+<summary><code>0x7000e40000</code> to <code>0x7000e7ffff</code> · 82 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -2661,7 +2661,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 
 </details>
 <details>
-<summary><code>0x7000e80000</code> – <code>0x7000ebffff</code> · 168 functions</summary>
+<summary><code>0x7000e80000</code> to <code>0x7000ebffff</code> · 168 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -2836,7 +2836,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 
 </details>
 <details>
-<summary><code>0x7000ec0000</code> – <code>0x7000efffff</code> · 138 functions</summary>
+<summary><code>0x7000ec0000</code> to <code>0x7000efffff</code> · 138 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -2981,7 +2981,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 
 </details>
 <details>
-<summary><code>0x7000f00000</code> – <code>0x7000f3ffff</code> · 243 functions</summary>
+<summary><code>0x7000f00000</code> to <code>0x7000f3ffff</code> · 243 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -3231,7 +3231,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 
 </details>
 <details>
-<summary><code>0x7000f40000</code> – <code>0x7000f7ffff</code> · 164 functions</summary>
+<summary><code>0x7000f40000</code> to <code>0x7000f7ffff</code> · 164 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -3402,7 +3402,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 
 </details>
 <details>
-<summary><code>0x7000f80000</code> – <code>0x7000fbffff</code> · 29 functions</summary>
+<summary><code>0x7000f80000</code> to <code>0x7000fbffff</code> · 29 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -3438,7 +3438,7 @@ Region C holds 13,145 functions from `0x7000c00000` to `0x7000ffffff`. 3,355 car
 
 </details>
 <details>
-<summary><code>0x7000fc0000</code> – <code>0x7000ffffff</code> · 29 functions</summary>
+<summary><code>0x7000fc0000</code> to <code>0x7000ffffff</code> · 29 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|

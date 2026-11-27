@@ -7,7 +7,7 @@ Region A, part 3 of 5: 3,500 functions read from their own code (647 confirmed b
 Rows are in address order, folded in 256 KB bands. The columns are the address, the role in plain words, and the tag that records what the reader relied on.
 
 <details>
-<summary><code>0x7000300000</code> – <code>0x700033ffff</code> · 386 functions</summary>
+<summary><code>0x7000300000</code> to <code>0x700033ffff</code> · 386 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -400,7 +400,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 
 </details>
 <details>
-<summary><code>0x7000340000</code> – <code>0x700037ffff</code> · 411 functions</summary>
+<summary><code>0x7000340000</code> to <code>0x700037ffff</code> · 411 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -818,7 +818,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 
 </details>
 <details>
-<summary><code>0x7000380000</code> – <code>0x70003bffff</code> · 508 functions</summary>
+<summary><code>0x7000380000</code> to <code>0x70003bffff</code> · 508 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -1333,7 +1333,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 
 </details>
 <details>
-<summary><code>0x70003c0000</code> – <code>0x70003fffff</code> · 1,019 functions</summary>
+<summary><code>0x70003c0000</code> to <code>0x70003fffff</code> · 1,019 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -2359,7 +2359,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 
 </details>
 <details>
-<summary><code>0x7000400000</code> – <code>0x700043ffff</code> · 582 functions</summary>
+<summary><code>0x7000400000</code> to <code>0x700043ffff</code> · 582 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -2948,7 +2948,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 
 </details>
 <details>
-<summary><code>0x7000440000</code> – <code>0x700047ffff</code> · 594 functions</summary>
+<summary><code>0x7000440000</code> to <code>0x700047ffff</code> · 594 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|

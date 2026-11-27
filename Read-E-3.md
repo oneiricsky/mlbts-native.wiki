@@ -7,7 +7,7 @@ Region E, part 3 of 3: 346 functions read from their own code (3 confirmed by a 
 Rows are in address order, folded in 256 KB bands. The columns are the address, the role in plain words, and the tag that records what the reader relied on.
 
 <details>
-<summary><code>0x70017c0000</code> – <code>0x70017fffff</code> · 346 functions</summary>
+<summary><code>0x70017c0000</code> to <code>0x70017fffff</code> · 346 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|

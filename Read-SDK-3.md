@@ -7,7 +7,7 @@ Region SDK, part 3 of 3: 3,000 functions read from their own code (1,668 confirm
 Rows are in address order, folded in 256 KB bands. The columns are the address, the role in plain words, and the tag that records what the reader relied on.
 
 <details>
-<summary><code>0x7004d40000</code> – <code>0x7004d7ffff</code> · 544 functions</summary>
+<summary><code>0x7004d40000</code> to <code>0x7004d7ffff</code> · 544 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -558,7 +558,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 
 </details>
 <details>
-<summary><code>0x7004d80000</code> – <code>0x7004dbffff</code> · 2,000 functions</summary>
+<summary><code>0x7004d80000</code> to <code>0x7004dbffff</code> · 2,000 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|
@@ -2565,7 +2565,7 @@ Rows are in address order, folded in 256 KB bands. The columns are the address, 
 
 </details>
 <details>
-<summary><code>0x7004dc0000</code> – <code>0x7004dfffff</code> · 456 functions</summary>
+<summary><code>0x7004dc0000</code> to <code>0x7004dfffff</code> · 456 functions</summary>
 
 | Address | Role | Tag |
 |---|---|---|

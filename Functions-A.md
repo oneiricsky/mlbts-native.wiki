@@ -7,7 +7,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 3,072 functions, in address order, folded in 256 KB bands.
 
 <details>
-<summary><code>0x7000000000</code> – <code>0x700003ffff</code> · 229 functions</summary>
+<summary><code>0x7000000000</code> to <code>0x700003ffff</code> · 229 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -243,7 +243,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x7000040000</code> – <code>0x700007ffff</code> · 160 functions</summary>
+<summary><code>0x7000040000</code> to <code>0x700007ffff</code> · 160 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -410,7 +410,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x7000080000</code> – <code>0x70000bffff</code> · 58 functions</summary>
+<summary><code>0x7000080000</code> to <code>0x70000bffff</code> · 58 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -475,7 +475,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x70000c0000</code> – <code>0x70000fffff</code> · 123 functions</summary>
+<summary><code>0x70000c0000</code> to <code>0x70000fffff</code> · 123 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -605,7 +605,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x7000100000</code> – <code>0x700013ffff</code> · 93 functions</summary>
+<summary><code>0x7000100000</code> to <code>0x700013ffff</code> · 93 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -705,7 +705,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x7000140000</code> – <code>0x700017ffff</code> · 16 functions</summary>
+<summary><code>0x7000140000</code> to <code>0x700017ffff</code> · 16 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -728,7 +728,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x7000180000</code> – <code>0x70001bffff</code> · 54 functions</summary>
+<summary><code>0x7000180000</code> to <code>0x70001bffff</code> · 54 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -789,7 +789,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x70001c0000</code> – <code>0x70001fffff</code> · 35 functions</summary>
+<summary><code>0x70001c0000</code> to <code>0x70001fffff</code> · 35 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -831,7 +831,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x7000200000</code> – <code>0x700023ffff</code> · 60 functions</summary>
+<summary><code>0x7000200000</code> to <code>0x700023ffff</code> · 60 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -898,7 +898,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x7000240000</code> – <code>0x700027ffff</code> · 75 functions</summary>
+<summary><code>0x7000240000</code> to <code>0x700027ffff</code> · 75 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -980,7 +980,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x7000280000</code> – <code>0x70002bffff</code> · 70 functions</summary>
+<summary><code>0x7000280000</code> to <code>0x70002bffff</code> · 70 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -1057,7 +1057,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x70002c0000</code> – <code>0x70002fffff</code> · 102 functions</summary>
+<summary><code>0x70002c0000</code> to <code>0x70002fffff</code> · 102 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -1166,7 +1166,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x7000300000</code> – <code>0x700033ffff</code> · 162 functions</summary>
+<summary><code>0x7000300000</code> to <code>0x700033ffff</code> · 162 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -1335,7 +1335,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x7000340000</code> – <code>0x700037ffff</code> · 74 functions</summary>
+<summary><code>0x7000340000</code> to <code>0x700037ffff</code> · 74 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -1416,7 +1416,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x7000380000</code> – <code>0x70003bffff</code> · 60 functions</summary>
+<summary><code>0x7000380000</code> to <code>0x70003bffff</code> · 60 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -1483,7 +1483,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x70003c0000</code> – <code>0x70003fffff</code> · 208 functions</summary>
+<summary><code>0x70003c0000</code> to <code>0x70003fffff</code> · 208 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -1698,7 +1698,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x7000400000</code> – <code>0x700043ffff</code> · 62 functions</summary>
+<summary><code>0x7000400000</code> to <code>0x700043ffff</code> · 62 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -1767,7 +1767,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x7000440000</code> – <code>0x700047ffff</code> · 203 functions</summary>
+<summary><code>0x7000440000</code> to <code>0x700047ffff</code> · 203 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -1977,7 +1977,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x7000480000</code> – <code>0x70004bffff</code> · 258 functions</summary>
+<summary><code>0x7000480000</code> to <code>0x70004bffff</code> · 258 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -2242,7 +2242,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x70004c0000</code> – <code>0x70004fffff</code> · 280 functions</summary>
+<summary><code>0x70004c0000</code> to <code>0x70004fffff</code> · 280 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -2529,7 +2529,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x7000500000</code> – <code>0x700053ffff</code> · 197 functions</summary>
+<summary><code>0x7000500000</code> to <code>0x700053ffff</code> · 197 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -2733,7 +2733,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x7000540000</code> – <code>0x700057ffff</code> · 134 functions</summary>
+<summary><code>0x7000540000</code> to <code>0x700057ffff</code> · 134 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -2874,7 +2874,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x7000580000</code> – <code>0x70005bffff</code> · 182 functions</summary>
+<summary><code>0x7000580000</code> to <code>0x70005bffff</code> · 182 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
@@ -3063,7 +3063,7 @@ Region A holds 15,237 functions from `0x7000000000` to `0x70005fffff`. 3,072 car
 
 </details>
 <details>
-<summary><code>0x70005c0000</code> – <code>0x70005fffff</code> · 177 functions</summary>
+<summary><code>0x70005c0000</code> to <code>0x70005fffff</code> · 177 functions</summary>
 
 | Address | Bytes | Callers | Role | Basis |
 |---|---|---|---|---|
